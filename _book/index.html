@@ -310,10 +310,10 @@ div.csl-indent {
 <section id="introdução" class="level1 unnumbered">
 <h1 class="unnumbered">Introdução</h1>
 <p><img src="images/capa.jpg" class="capa-livro img-fluid" alt="Capa do livro Ciência de Dados Aplicada, de Magno Severino: no canto inferior esquerdo, uma explosão caótica de pontos e traços coloridos que, rumo ao canto superior direito, se organiza em linhas paralelas e em quatro grupos circulares de pontos."></p>
-<p>Este livro apresenta aplicações práticas de ciência de dados inspiradas em casos reais, vistas sob a ótica de negócios. Em cada capítulo, partimos de um problema que uma empresa poderia enfrentar (prever a falha de uma máquina, precificar um imóvel, entender o perfil dos clientes, definir ações de venda cruzada) e mostramos, passo a passo, como os dados podem ajudar a resolvê-lo.</p>
+<p>Este livro apresenta aplicações práticas de ciência de dados inspiradas em casos reais, vistas sob a ótica de negócios. Em cada capítulo, partimos de um problema que uma empresa poderia enfrentar (prever a falha de uma máquina, precificar um imóvel, entender o perfil dos clientes, definir ações de venda cruzada, apoiar a equipe de atendimento) e mostramos, passo a passo, como os dados podem ajudar a resolvê-lo.</p>
 <p>O foco não está em apresentar uma técnica isolada, mas em mostrar <strong>como ela se encaixa em um projeto de ponta a ponta</strong>: da pergunta de negócio até o uso prático dos resultados.</p>
 <p>Não é preciso saber programar para acompanhar o livro. Os capítulos trazem trechos de código em R e em Python, que reproduzem cada etapa das análises. Esses trechos são <strong>totalmente opcionais</strong>: o texto explica cada passo e interpreta cada resultado, de modo que o livro pode ser lido do começo ao fim sem nenhum conhecimento de linguagens de programação. Quem quiser reproduzir ou adaptar as análises encontra o código completo junto ao texto.</p>
-<p>[Última atualização: <span id="data-atualizacao">27/11/2026</span>.]</p>
+<p>[Última atualização: <span id="data-atualizacao">29/11/2026</span>.]</p>
 <section id="o-processo-que-guia-as-análises-crisp-dm" class="level2">
 <h2 class="anchored" data-anchor-id="o-processo-que-guia-as-análises-crisp-dm">O processo que guia as análises: CRISP-DM</h2>
 <p>Projetos de ciência de dados bem-sucedidos raramente começam pelo algoritmo. Para organizar o trabalho, usamos ao longo do livro o <strong>CRISP-DM</strong> (<em>Cross-Industry Standard Process for Data Mining</em>), um processo criado no fim da década de 1990 por um consórcio de empresas e instituições europeias e que se tornou um dos referenciais mais usados em projetos de análise de dados <span class="citation" data-cites="chapman2000crispdm wirth2000crispdm">(<a href="references.html#ref-chapman2000crispdm" role="doc-biblioref">Chapman et al. 2000</a>; <a href="references.html#ref-wirth2000crispdm" role="doc-biblioref">Wirth e Hipp 2000</a>)</span>. Ele é neutro em relação a setor, ferramenta e técnica, o que o torna adequado para casos tão distintos quanto os deste livro.</p>
@@ -353,7 +353,7 @@ Figura&nbsp;1: Fases do processo CRISP-DM. Fonte: Kenneth Jensen, via Wikimedia 
 </section>
 <section id="o-que-você-vai-encontrar" class="level2">
 <h2 class="anchored" data-anchor-id="o-que-você-vai-encontrar">O que você vai encontrar</h2>
-<p>Os capítulos são estudos de caso <strong>inspirados em situações reais</strong>. Eles usam bases de dados públicas ou simuladas, e cada capítulo indica a origem dos dados e suas limitações. Os resultados, portanto, ilustram o uso das técnicas e não devem ser tomados como conclusões sobre os mercados ou setores retratados.</p>
+<p>Os capítulos são estudos de caso <strong>inspirados em situações reais</strong>. Eles usam bases de dados públicas ou simuladas e, no último caso, um manual de atendimento fictício. Cada capítulo indica a origem dos dados e suas limitações. Os resultados, portanto, ilustram o uso das técnicas e não devem ser tomados como conclusões sobre os mercados ou setores retratados.</p>
 <p>A maior parte dos casos usa técnicas de <strong>aprendizado de máquina</strong>, que costumam ser divididas em dois grandes grupos, conforme o tipo de pergunta que se quer responder.</p>
 <ul>
 <li>No <strong>aprendizado supervisionado</strong>, existe uma variável que queremos prever (a falha de uma máquina, o valor de um aluguel) e um histórico em que essa variável já é conhecida. O modelo aprende com esses exemplos e depois é usado para prever casos novos. Como a resposta certa é conhecida no histórico, é possível medir com precisão quanto o modelo erra.</li>
@@ -385,7 +385,7 @@ Figura&nbsp;1: Fases do processo CRISP-DM. Fonte: Kenneth Jensen, via Wikimedia 
 <section id="modelos-de-linguagem" class="level3">
 <h3 class="anchored" data-anchor-id="modelos-de-linguagem">Modelos de linguagem</h3>
 <ul>
-<li><a href="./07_rag.html"><strong>Conversando com seus documentos</strong></a> (RAG, em Python). Um assistente que responde perguntas com base em um documento e indica a página de onde tirou cada informação. O capítulo explica, com exemplos pequenos, a tokenização e os embeddings, constrói o assistente com a técnica de geração aumentada por recuperação (RAG) sobre o manual de um pacote de gráficos e avalia a taxa de acerto da busca e a qualidade das respostas, além de discutir custos e segurança. Ele não se encaixa bem na divisão anterior: os modelos de linguagem são treinados em enormes volumes de texto sem rótulos, mas aqui são usados para responder perguntas sobre um conteúdo específico.</li>
+<li><a href="./07_rag.html"><strong>Conversando com seus documentos</strong></a> (RAG, em Python). Um clube de assinatura de cafés precisa que a equipe de atendimento encontre a regra certa no manual, e rápido. O capítulo explica, com exemplos pequenos, a tokenização e os embeddings e constrói um assistente que responde com base no manual e indica a seção de onde tirou cada informação, com a técnica de geração aumentada por recuperação (RAG). Depois, mede se o documento melhora as respostas, compara formas de usá-lo e discute erros, custos e segurança. Ele não se encaixa bem na divisão anterior: os modelos de linguagem são treinados em enormes volumes de texto sem rótulos, mas aqui são usados para responder perguntas sobre um conteúdo específico.</li>
 </ul>
 <div id="tbl-casos" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -446,7 +446,7 @@ Tabela&nbsp;1: Resumo dos estudos de caso do livro.
 <td style="text-align: left;">R</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Assistente para documentos</td>
+<td style="text-align: left;">Assistente de atendimento</td>
 <td style="text-align: left;">Modelos de linguagem</td>
 <td style="text-align: left;">RAG</td>
 <td style="text-align: left;">Python</td>
@@ -465,7 +465,7 @@ Tabela&nbsp;1: Resumo dos estudos de caso do livro.
 </section>
 <section id="sec-dados" class="level2">
 <h2 class="anchored" data-anchor-id="sec-dados">Dados e códigos</h2>
-<p>Os códigos-fonte deste livro estão disponíveis no <a href="https://github.com/magnotairone/aplicacoes">repositório do projeto no GitHub</a>, e as bases de dados utilizadas nos capítulos estão reunidas nesta <a href="https://tinyurl.com/3f8ez3hz">pasta pública</a>.</p>
+<p>Os códigos-fonte deste livro estão disponíveis no <a href="https://github.com/magnotairone/aplicacoes">repositório do projeto no GitHub</a>, e as bases de dados e os documentos utilizados nos capítulos estão reunidos nesta <a href="https://tinyurl.com/3f8ez3hz">pasta pública</a>.</p>
 <p>Para reproduzir as análises, baixe os arquivos da pasta e salve-os em um diretório chamado <code>data</code>, no mesmo local em que estiver o código. Os códigos leem os arquivos a partir desse diretório (por exemplo, <code>data/sao-paulo-properties-april-2019.csv</code>).</p>
 <!-- ## Referências desta introdução -->
 <!-- O CRISP-DM é descrito em detalhe no guia original [@chapman2000crispdm]. Para uma leitura voltada a gestores e profissionais de negócio, que usa o mesmo raciocínio de ligar problema de negócio, dados e decisão, veja @provost2013data. -->
