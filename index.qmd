@@ -7,7 +7,7 @@
 
 ![](images/capa.jpg){.capa-livro fig-alt="Capa do livro Ciência de Dados Aplicada, de Magno Severino: no canto inferior esquerdo, uma explosão caótica de pontos e traços coloridos que, rumo ao canto superior direito, se organiza em linhas paralelas e em quatro grupos circulares de pontos."}
 
-Este livro apresenta aplicações práticas de ciência de dados inspiradas em casos reais, vistas sob a ótica de negócios. Em cada capítulo, partimos de um problema que uma empresa poderia enfrentar (prever a falha de uma máquina, precificar um imóvel, entender o perfil dos clientes, definir ações de venda cruzada) e mostramos, passo a passo, como os dados podem ajudar a resolvê-lo.
+Este livro apresenta aplicações práticas de ciência de dados inspiradas em casos reais, vistas sob a ótica de negócios. Em cada capítulo, partimos de um problema que uma empresa poderia enfrentar (prever a falha de uma máquina, precificar um imóvel, entender o perfil dos clientes, definir ações de venda cruzada, apoiar a equipe de atendimento) e mostramos, passo a passo, como os dados podem ajudar a resolvê-lo.
 
 O foco não está em apresentar uma técnica isolada, mas em mostrar **como ela se encaixa em um projeto de ponta a ponta**: da pergunta de negócio até o uso prático dos resultados.
 
@@ -38,7 +38,7 @@ Sempre que possível, os capítulos seguem a lógica do CRISP-DM: começam pelo 
 
 ## O que você vai encontrar
 
-Os capítulos são estudos de caso **inspirados em situações reais**. Eles usam bases de dados públicas ou simuladas, e cada capítulo indica a origem dos dados e suas limitações. Os resultados, portanto, ilustram o uso das técnicas e não devem ser tomados como conclusões sobre os mercados ou setores retratados.
+Os capítulos são estudos de caso **inspirados em situações reais**. Eles usam bases de dados públicas ou simuladas e, no último caso, um manual de atendimento fictício. Cada capítulo indica a origem dos dados e suas limitações. Os resultados, portanto, ilustram o uso das técnicas e não devem ser tomados como conclusões sobre os mercados ou setores retratados.
 
 A maior parte dos casos usa técnicas de **aprendizado de máquina**, que costumam ser divididas em dois grandes grupos, conforme o tipo de pergunta que se quer responder.
 
@@ -65,7 +65,7 @@ Antes desses dois blocos, o livro começa pela análise descritiva, base de qual
 
 ### Modelos de linguagem
 
-- [**Conversando com seus documentos**](07_rag.qmd) (RAG, em Python). Um assistente que responde perguntas com base em um documento e indica a página de onde tirou cada informação. O capítulo explica, com exemplos pequenos, a tokenização e os embeddings, constrói o assistente com a técnica de geração aumentada por recuperação (RAG) sobre o manual de um pacote de gráficos e avalia a taxa de acerto da busca e a qualidade das respostas, além de discutir custos e segurança. Ele não se encaixa bem na divisão anterior: os modelos de linguagem são treinados em enormes volumes de texto sem rótulos, mas aqui são usados para responder perguntas sobre um conteúdo específico.
+- [**Conversando com seus documentos**](07_rag.qmd) (RAG, em Python). Um clube de assinatura de cafés precisa que a equipe de atendimento encontre a regra certa no manual, e rápido. O capítulo explica, com exemplos pequenos, a tokenização e os embeddings e constrói um assistente que responde com base no manual e indica a seção de onde tirou cada informação, com a técnica de geração aumentada por recuperação (RAG). Depois, mede se o documento melhora as respostas, compara formas de usá-lo e discute erros, custos e segurança. Ele não se encaixa bem na divisão anterior: os modelos de linguagem são treinados em enormes volumes de texto sem rótulos, mas aqui são usados para responder perguntas sobre um conteúdo específico.
 
 | Caso | Tipo de aprendizado | Técnica | Linguagem |
 |:--|:--|:--|:--|
@@ -76,7 +76,7 @@ Antes desses dois blocos, o livro começa pela análise descritiva, base de qual
 | Mercados de bebidas | Não supervisionado | Agrupamento | R |
 | Clientes de um mercado | Não supervisionado | Agrupamento | Python |
 | Venda cruzada | Não supervisionado | Regras de associação | R |
-| Assistente para documentos | Modelos de linguagem | RAG | Python |
+| Assistente de atendimento | Modelos de linguagem | RAG | Python |
 
 : Resumo dos estudos de caso do livro. {#tbl-casos}
 
@@ -88,7 +88,7 @@ Este material não é um curso de programação. Alguma familiaridade com R ou P
 
 ## Dados e códigos {#sec-dados}
 
-Os códigos-fonte deste livro estão disponíveis no [repositório do projeto no GitHub](https://github.com/magnotairone/aplicacoes), e as bases de dados utilizadas nos capítulos estão reunidas nesta [pasta pública](https://tinyurl.com/3f8ez3hz).
+Os códigos-fonte deste livro estão disponíveis no [repositório do projeto no GitHub](https://github.com/magnotairone/aplicacoes), e as bases de dados e os documentos utilizados nos capítulos estão reunidos nesta [pasta pública](https://tinyurl.com/3f8ez3hz).
 
 Para reproduzir as análises, baixe os arquivos da pasta e salve-os em um diretório chamado `data`, no mesmo local em que estiver o código. Os códigos leem os arquivos a partir desse diretório (por exemplo, `data/sao-paulo-properties-april-2019.csv`).
 

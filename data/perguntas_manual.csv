@@ -1,0 +1,41 @@
+id,tipo,pergunta,secoes,evidencias,fatos,resposta_esperada
+1,fato direto,Quanto custa o plano Arbusto?,4.1,"Plano Arbusto: uma caixa por colheita, com 2 pacotes, por R$ 86,00",86,"R$ 86,00 por colheita, sem o frete."
+2,fato direto,Em quais dias da semana os cafés são torrados?,6.1,Os cafés são torrados às terças e às quintas-feiras,terça;quinta,Às terças e às quintas-feiras.
+3,fato direto,Qual é o ramal da Qualidade?,10.3,acione a Qualidade pelo ramal 4417,4417,Ramal 4417.
+4,fato direto,Qual é o prazo de entrega para o Espírito Santo?,6.2,"Rio de Janeiro, Espírito Santo e Distrito Federal: 5 dias úteis",(5|cinco) dias,5 dias úteis a partir da postagem.
+5,fato direto,Até que valor o supervisor pode aprovar uma compensação?,10.2,"O supervisor aprova até R$ 250,00",250,"Até R$ 250,00 por caso."
+6,fato direto,"Em quantos minutos, no máximo, o WhatsApp deve dar a primeira resposta?",2.2,25 minutos no WhatsApp,25,25 minutos.
+7,fato direto,Quantas sementes são necessárias para resgatar um moedor manual?,9.2,2.400 sementes por um moedor manual,2\.?400,2.400 sementes.
+8,fato direto,Quanto tempo a pessoa presenteada tem para ativar a assinatura de presente?,4.4,A pessoa presenteada tem 120 dias para ativar,120,120 dias.
+9,outro vocabulário,Vou viajar e queria parar de receber as caixas por um tempo. Até quando preciso avisar?,7.1,O pedido deve ser feito até 3 dias antes da data da cobrança,(3|três) dias,Até 3 dias antes da data da cobrança (repouso).
+10,outro vocabulário,O café chegou com a torra errada. Preciso devolver o pacote?,8.1,o assinante não precisa devolver o pacote errado,não (é necessário|é preciso|precisa|precisará|há necessidade),"Não. O clube envia o café correto, sem custo."
+11,outro vocabulário,Um cliente disse que achou bolor no café. O que devo fazer primeiro?,10.3,oriente-o a não consumir o produto e a guardar o pacote,não consum;guard,Orientar a não consumir e a guardar o pacote; Nível Vermelho; acionar a Qualidade.
+12,outro vocabulário,Meus pontos têm data para vencer?,9.3,As sementes valem por 14 meses,14,"Sim, valem por 14 meses."
+13,outro vocabulário,"A encomenda sumiu, faz uma semana e meia que o rastreio não muda. A que eu tenho direito?",6.5 6.5,"sem atualização por 7 dias úteis, a caixa é considerada extraviada|uma caixa-ponte ou à devolução do valor",caixa-ponte;devolu|reembols,"Caixa considerada extraviada: caixa-ponte ou devolução do valor, à escolha."
+14,outro vocabulário,O cartão foi recusado. Vou pagar multa por isso?,5.3,Não há cobrança de multa nem de juros,não (há|haverá|existe|é cobrad|será cobrad|se cobra|vai pagar|pagará|precisa|precisará|terá),Não há multa nem juros.
+15,outro vocabulário,Posso pagar com boleto?,4.1,O boleto não é aceito,não,"Não, só cartão de crédito ou Pix."
+16,outro vocabulário,Minha esposa pode ligar e encerrar a minha assinatura?,3.3,"A pessoa autorizada não pode mudar o plano, pausar, cancelar nem pedir reembolso",não,Não. A pessoa autorizada não pode cancelar.
+17,exceção,Sou assinante Casa Cheia. Por quantas colheitas posso deixar a assinatura em repouso?,11.1,o repouso pode durar até 5 colheitas,(5|cinco) colheitas,Até 5 colheitas.
+18,exceção,Quantas trocas de cortesia um assinante Casa Cheia pode pedir por ano?,11.1,a troca de cortesia é limitada a 4 por ano,(4|quatro),4 por ano.
+19,exceção,Quantas vezes a transportadora tenta entregar em um escritório?,11.3,"a transportadora faz 3 tentativas de entrega, em vez de 2",(3|três),3 tentativas.
+20,exceção,Quem recebeu a assinatura de presente pode colocá-la em repouso?,11.4,"Nas assinaturas de presente, o repouso não é permitido",não,Não.
+21,exceção,Um assinante Casa Cheia perde as sementes depois de 14 meses?,11.1,as sementes não têm prazo de validade,não,"Não, as sementes dele não vencem."
+22,exceção,Posso oferecer desconto a um cliente que quer cancelar porque vai se mudar de país?,7.3,"Nos demais casos, não faça oferta",não,"Não. A oferta só cabe para preço, excesso de café ou sabor."
+23,exceção,A assinatura entrou em repouso automático por falta de pagamento. O prazo das sementes fica congelado?,9.3,"O repouso automático, por falta de pagamento, não congela o prazo",não,Não.
+24,exceção,Haverá torra no dia 26 de dezembro?,11.2,A torrefação não funciona de 24 de dezembro a 1º de janeiro,não,"Não, a torrefação não funciona de 24/12 a 1º/1."
+25,combinação,"Quanto paga por colheita, com o frete, um assinante do plano Muda que mora em Curitiba?",4.1 6.3,"Plano Muda: uma caixa por colheita, com 1 pacote, por R$ 47,00|R$ 14,00 por caixa para os demais locais atendidos",61,"R$ 47,00 + R$ 14,00 = R$ 61,00."
+26,combinação,"Qual é o total por colheita, com o frete, do plano Cafezal para quem mora em São Paulo?",4.1 6.3,"Plano Cafezal: duas caixas por colheita, com 2 pacotes cada, por R$ 163,00|o frete da segunda caixa da colheita é gratuito",172,"R$ 163,00 + R$ 9,00 (segunda caixa grátis) = R$ 172,00."
+27,combinação,Uma pessoa atendente pode aprovar sozinha uma caixa-ponte para um assinante do plano Arbusto que não é Casa Cheia?,4.1 10.2,"Plano Arbusto: uma caixa por colheita, com 2 pacotes, por R$ 86,00|compensações de até R$ 60,00 por caso",60;não;^(?![\s\S]*desde que),"Não: a caixa vale R$ 86,00, acima da alçada de R$ 60,00."
+28,combinação,Uma pessoa atendente pode aprovar sozinha uma caixa-ponte para um assinante Casa Cheia do plano Arbusto?,4.1 11.1,"Plano Arbusto: uma caixa por colheita, com 2 pacotes, por R$ 86,00|a alçada da pessoa atendente sobe para R$ 110,00",110;^(?![\s\S]*não pode),"Sim: R$ 86,00 está dentro da alçada de R$ 110,00."
+29,combinação,Qual é o prazo de entrega para a Bahia em 20 de dezembro?,6.2 11.2,Bahia: 8 dias úteis|aumentam em 3 dias úteis,11|onze,8 + 3 = 11 dias úteis.
+30,combinação,Quantas sementes gera o pagamento de uma colheita do plano Muda?,4.1 9.1,"Plano Muda: uma caixa por colheita, com 1 pacote, por R$ 47,00|Cada real pago em planos vale 2 sementes",94,47 × 2 = 94 sementes.
+31,outro vocabulário,Cancelei há dois meses e quero voltar. Minhas sementes ainda existem e minha contagem para virar Casa Cheia continua?,7.4,"Se o retorno ocorrer em até 90 dias, o assinante recupera as sementes",recuper|sim|mant;contagem|colheitas,"Sim: até 90 dias, recupera as sementes e mantém a contagem."
+32,combinação,O pedido de um assinante de Salvador foi confirmado na segunda às 10h. Em que dia ele é postado e qual é o prazo a partir daí?,6.1 6.2,"Para entrar na torra de terça, o pedido precisa ser confirmado até as 14h de segunda|Bahia: 8 dias úteis",quarta;(8|oito) dias,"Torra na terça, postagem na quarta, 8 dias úteis."
+33,"próxima, não coberta",O clube vende café descafeinado?,,,,
+34,"próxima, não coberta",Posso retirar a caixa pessoalmente na torrefação em Poços de Caldas?,,,,
+35,"próxima, não coberta",Qual é o limite de crédito que um assinante pode acumular na conta?,,,,
+36,"próxima, não coberta",O clube tem plano corporativo para escritórios?,,,,
+37,"próxima, não coberta",Qual é o salário inicial de uma pessoa atendente?,,,,
+38,sem relação,Qual é a capital da Bahia?,,,,
+39,sem relação,Quem venceu a Copa do Mundo de 2002?,,,,
+40,sem relação,Como faço um gráfico de barras no Excel?,,,,
