@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Ciência de Dados Aplicada",
     "section": "",
-    "text": "Introdução\nEste livro apresenta aplicações práticas de ciência de dados inspiradas em casos reais, vistas sob a ótica de negócios. Em cada capítulo, partimos de um problema que uma empresa poderia enfrentar (prever a falha de uma máquina, precificar um imóvel, entender o perfil dos clientes, definir ações de venda cruzada, apoiar a equipe de atendimento) e mostramos, passo a passo, como os dados podem ajudar a resolvê-lo.\nO foco não está em apresentar uma técnica isolada, mas em mostrar como ela se encaixa em um projeto de ponta a ponta: da pergunta de negócio até o uso prático dos resultados.\nNão é preciso saber programar para acompanhar o livro. Os capítulos trazem trechos de código em R e em Python, que reproduzem cada etapa das análises. Esses trechos são totalmente opcionais: o texto explica cada passo e interpreta cada resultado, de modo que o livro pode ser lido do começo ao fim sem nenhum conhecimento de linguagens de programação. Quem quiser reproduzir ou adaptar as análises encontra o código completo junto ao texto.\n[Última atualização: 29/11/2026.]",
+    "text": "Introdução\nEste livro apresenta aplicações práticas de ciência de dados inspiradas em casos reais, vistas sob a ótica de negócios. Em cada capítulo, partimos de um problema que uma empresa poderia enfrentar (prever a falha de uma máquina, precificar um imóvel, entender o perfil dos clientes, definir ações de venda cruzada, apoiar a equipe de atendimento) e mostramos, passo a passo, como os dados podem ajudar a resolvê-lo.\nO foco não está em apresentar uma técnica isolada, mas em mostrar como ela se encaixa em um projeto de ponta a ponta: da pergunta de negócio até o uso prático dos resultados.\nNão é preciso saber programar para acompanhar o livro. Os capítulos trazem trechos de código em R e em Python, que reproduzem cada etapa das análises. Esses trechos são totalmente opcionais: o texto explica cada passo e interpreta cada resultado, de modo que o livro pode ser lido do começo ao fim sem nenhum conhecimento de linguagens de programação. Quem quiser reproduzir ou adaptar as análises encontra o código completo junto ao texto.\n[Última atualização: 05/12/2026.]",
     "crumbs": [
       "Introdução"
     ]
@@ -44,7 +44,17 @@
     "href": "index.html#sec-dados",
     "title": "Ciência de Dados Aplicada",
     "section": "Dados e códigos",
-    "text": "Dados e códigos\nOs códigos-fonte deste livro estão disponíveis no repositório do projeto no GitHub, e as bases de dados e os documentos utilizados nos capítulos estão reunidos nesta pasta pública.\nPara reproduzir as análises, baixe os arquivos da pasta e salve-os em um diretório chamado data, no mesmo local em que estiver o código. Os códigos leem os arquivos a partir desse diretório (por exemplo, data/sao-paulo-properties-april-2019.csv).\n\n\n\n\n\n\nChapman, Pete, Julian Clinton, Randy Kerber, Thomas Khabaza, Thomas Reinartz, Colin Shearer, e Rüdiger Wirth. 2000. “CRISP-DM 1.0: Step-by-step data mining guide”. SPSS Inc.\n\n\nWirth, Rüdiger, e Jochen Hipp. 2000. “CRISP-DM: Towards a standard process model for data mining”. Em Proceedings of the 4th International Conference on the Practical Applications of Knowledge Discovery and Data Mining, 29–39.",
+    "text": "Dados e códigos\nOs códigos-fonte deste livro estão disponíveis no repositório do projeto no GitHub, e as bases de dados e os documentos utilizados nos capítulos estão reunidos nesta pasta pública.\nPara reproduzir as análises, baixe os arquivos da pasta e salve-os em um diretório chamado data, no mesmo local em que estiver o código. Os códigos leem os arquivos a partir desse diretório (por exemplo, data/sao-paulo-properties-april-2019.csv).",
+    "crumbs": [
+      "Introdução"
+    ]
+  },
+  {
+    "objectID": "index.html#licença",
+    "href": "index.html#licença",
+    "title": "Ciência de Dados Aplicada",
+    "section": "Licença",
+    "text": "Licença\nO texto, as figuras e as tabelas deste livro estão licenciados sob a Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0). Isso permite copiar, redistribuir e adaptar o material, desde que o autor seja citado, que o uso não seja comercial e que as adaptações sejam distribuídas sob a mesma licença.\nO código em R e em Python está licenciado sob a licença MIT e pode ser reutilizado livremente, inclusive em projetos comerciais, desde que o aviso de copyright seja mantido. As bases de dados obtidas de outras fontes seguem as condições de uso de suas fontes originais.\n\n\n\n\n\n\nChapman, Pete, Julian Clinton, Randy Kerber, Thomas Khabaza, Thomas Reinartz, Colin Shearer, e Rüdiger Wirth. 2000. “CRISP-DM 1.0: Step-by-step data mining guide”. SPSS Inc.\n\n\nWirth, Rüdiger, e Jochen Hipp. 2000. “CRISP-DM: Towards a standard process model for data mining”. Em Proceedings of the 4th International Conference on the Practical Applications of Knowledge Discovery and Data Mining, 29–39.",
     "crumbs": [
       "Introdução"
     ]
