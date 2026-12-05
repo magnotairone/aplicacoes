@@ -10,6 +10,8 @@ book:
   subtitle: "estudos de caso de ciência de dados para negócios"
   author: "Magno Severino"
   date: "03/02/2026"
+  page-footer:
+    center: "© 2026 Magno Severino · Texto sob licença [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br) · Código sob licença [MIT](https://github.com/magnotairone/aplicacoes/blob/main/LICENSE.md)"
   tools:
     - icon: github
       href: https://github.com/magnotairone/aplicacoes

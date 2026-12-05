@@ -92,6 +92,12 @@ Os códigos-fonte deste livro estão disponíveis no [repositório do projeto no
 
 Para reproduzir as análises, baixe os arquivos da pasta e salve-os em um diretório chamado `data`, no mesmo local em que estiver o código. Os códigos leem os arquivos a partir desse diretório (por exemplo, `data/sao-paulo-properties-april-2019.csv`).
 
+## Licença
+
+O texto, as figuras e as tabelas deste livro estão licenciados sob a [Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br). Isso permite copiar, redistribuir e adaptar o material, desde que o autor seja citado, que o uso não seja comercial e que as adaptações sejam distribuídas sob a mesma licença.
+
+O código em R e em Python está licenciado sob a [licença MIT](https://github.com/magnotairone/aplicacoes/blob/main/LICENSE.md) e pode ser reutilizado livremente, inclusive em projetos comerciais, desde que o aviso de copyright seja mantido. As bases de dados obtidas de outras fontes seguem as condições de uso de suas fontes originais.
+
 <!-- ## Referências desta introdução -->
 
 <!-- O CRISP-DM é descrito em detalhe no guia original [@chapman2000crispdm]. Para uma leitura voltada a gestores e profissionais de negócio, que usa o mesmo raciocínio de ligar problema de negócio, dados e decisão, veja @provost2013data. -->
