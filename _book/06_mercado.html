@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Estratégias de Cross-Selling em Mercado – Ciência de Dados Aplicada</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./07_rag.html" rel="next">
+<link href="./05_cluster_pda.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06_mercado.html">Regras de associação</a></li><li class="breadcrumb-item"><a href="./06_mercado.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Estratégias de Cross-Selling em Mercado</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Ciência de Dados Aplicada</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Procurar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introdução</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01_analise_descritiva.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de Nova York</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Classificação</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02_classificacao_manutencao_preventiva.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Análise de Manutenção Preditiva</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Regressão</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03_regressao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Aluguel de apartamentos na cidade de São Paulo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03a_anexo_regressao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Um modelo otimizado para sugerir o aluguel</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Agrupamento</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04_cluster_538.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Segmentação de mercados de bebidas no mundo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05_cluster_pda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Análise de agrupamento de clientes do mercado</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Regras de associação</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06_mercado.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Estratégias de Cross-Selling em Mercado</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Modelos de linguagem</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07_rag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Conversando com seus documentos: RAG</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referências</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Índice</h2>
+   
+  <ul>
+  <li><a href="#conceitos-básicos" id="toc-conceitos-básicos" class="nav-link active" data-scroll-target="#conceitos-básicos"><span class="header-section-number">7.1</span> Conceitos básicos</a></li>
+  <li><a href="#os-dados-do-mercado" id="toc-os-dados-do-mercado" class="nav-link" data-scroll-target="#os-dados-do-mercado"><span class="header-section-number">7.2</span> Os dados do mercado</a>
+  <ul class="collapse">
+  <li><a href="#diagnóstico-da-operação" id="toc-diagnóstico-da-operação" class="nav-link" data-scroll-target="#diagnóstico-da-operação">Diagnóstico da operação</a></li>
+  </ul></li>
+  <li><a href="#da-nota-fiscal-à-cesta" id="toc-da-nota-fiscal-à-cesta" class="nav-link" data-scroll-target="#da-nota-fiscal-à-cesta"><span class="header-section-number">7.3</span> Da nota fiscal à cesta</a>
+  <ul class="collapse">
+  <li><a href="#escolher-o-nível-do-item" id="toc-escolher-o-nível-do-item" class="nav-link" data-scroll-target="#escolher-o-nível-do-item">Escolher o nível do item</a></li>
+  <li><a href="#retirar-a-sacola" id="toc-retirar-a-sacola" class="nav-link" data-scroll-target="#retirar-a-sacola">Retirar a sacola</a></li>
+  <li><a href="#uma-linha-por-item-em-cada-cesta" id="toc-uma-linha-por-item-em-cada-cesta" class="nav-link" data-scroll-target="#uma-linha-por-item-em-cada-cesta">Uma linha por item em cada cesta</a></li>
+  <li><a href="#e-as-cestas-com-um-único-item" id="toc-e-as-cestas-com-um-único-item" class="nav-link" data-scroll-target="#e-as-cestas-com-um-único-item">E as cestas com um único item?</a></li>
+  <li><a href="#converter-para-transactions" id="toc-converter-para-transactions" class="nav-link" data-scroll-target="#converter-para-transactions">Converter para <code>transactions</code></a></li>
+  </ul></li>
+  <li><a href="#o-algoritmo-apriori" id="toc-o-algoritmo-apriori" class="nav-link" data-scroll-target="#o-algoritmo-apriori"><span class="header-section-number">7.4</span> O algoritmo <em>apriori</em></a>
+  <ul class="collapse">
+  <li><a href="#quanta-evidência-existe-por-trás-de-cada-regra" id="toc-quanta-evidência-existe-por-trás-de-cada-regra" class="nav-link" data-scroll-target="#quanta-evidência-existe-por-trás-de-cada-regra">Quanta evidência existe por trás de cada regra?</a></li>
+  </ul></li>
+  <li><a href="#confiança-versus-lift" id="toc-confiança-versus-lift" class="nav-link" data-scroll-target="#confiança-versus-lift"><span class="header-section-number">7.5</span> Confiança versus lift</a>
+  <ul class="collapse">
+  <li><a href="#as-cinco-regras-de-maior-confiança" id="toc-as-cinco-regras-de-maior-confiança" class="nav-link" data-scroll-target="#as-cinco-regras-de-maior-confiança">As cinco regras de maior confiança</a></li>
+  <li><a href="#as-cinco-regras-de-maior-lift" id="toc-as-cinco-regras-de-maior-lift" class="nav-link" data-scroll-target="#as-cinco-regras-de-maior-lift">As cinco regras de maior lift</a></li>
+  <li><a href="#do-lift-ao-potencial" id="toc-do-lift-ao-potencial" class="nav-link" data-scroll-target="#do-lift-ao-potencial">Do lift ao potencial</a></li>
+  </ul></li>
+  <li><a href="#uma-associação-inesperada" id="toc-uma-associação-inesperada" class="nav-link" data-scroll-target="#uma-associação-inesperada"><span class="header-section-number">7.6</span> Uma associação inesperada</a>
+  <ul class="collapse">
+  <li><a href="#o-padrão-é-da-cesta-ou-do-cliente" id="toc-o-padrão-é-da-cesta-ou-do-cliente" class="nav-link" data-scroll-target="#o-padrão-é-da-cesta-ou-do-cliente">O padrão é da cesta ou do cliente?</a></li>
+  </ul></li>
+  <li><a href="#quando-a-associação-depende-do-contexto" id="toc-quando-a-associação-depende-do-contexto" class="nav-link" data-scroll-target="#quando-a-associação-depende-do-contexto"><span class="header-section-number">7.7</span> Quando a associação depende do contexto</a>
+  <ul class="collapse">
+  <li><a href="#vela-pilha-e-temporal" id="toc-vela-pilha-e-temporal" class="nav-link" data-scroll-target="#vela-pilha-e-temporal">Vela, pilha e temporal</a></li>
+  </ul></li>
+  <li><a href="#quando-a-associação-foi-criada-pelo-mercado" id="toc-quando-a-associação-foi-criada-pelo-mercado" class="nav-link" data-scroll-target="#quando-a-associação-foi-criada-pelo-mercado"><span class="header-section-number">7.8</span> Quando a associação foi criada pelo mercado</a></li>
+  <li><a href="#do-lift-ao-valor" id="toc-do-lift-ao-valor" class="nav-link" data-scroll-target="#do-lift-ao-valor"><span class="header-section-number">7.9</span> Do lift ao valor</a></li>
+  <li><a href="#uso-prático-das-regras" id="toc-uso-prático-das-regras" class="nav-link" data-scroll-target="#uso-prático-das-regras"><span class="header-section-number">7.10</span> Uso prático das regras</a></li>
+  <li><a href="#conclusão" id="toc-conclusão" class="nav-link" data-scroll-target="#conclusão"><span class="header-section-number">7.11</span> Conclusão</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06_mercado.html">Regras de associação</a></li><li class="breadcrumb-item"><a href="./06_mercado.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Estratégias de Cross-Selling em Mercado</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Estratégias de Cross-Selling em Mercado</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Como os supermercados e e-commerces decidem o layout das gôndolas ou as recomendações de “compre junto”? Imagine que você é o Category Manager de uma rede de supermercados e precisa decidir quais produtos colocar em promoção conjunta. Neste capítulo, usamos o algoritmo Apriori para minerar associações entre produtos e entender o trade-off entre volume (quantas cestas a regra alcança) e especificidade (quão forte é a associação). Em um mar de milhares de regras, como identificar aquelas que têm evidência suficiente e relevância comercial?</p>
+<p>Diferentemente de muitos exemplos de livro, não partimos de uma base pronta para o algoritmo. Partimos das <strong>notas fiscais</strong> do mercado, como elas saem do caixa, e mostramos o tratamento necessário para chegar ao formato de transações.</p>
+<p>Perguntas que o Category Manager quer responder:</p>
+<ul>
+<li>Quais produtos costumam ser comprados juntos?</li>
+<li>Quais combinações merecem uma promoção conjunta, uma exposição lado a lado ou uma recomendação de “compre junto”?</li>
+<li>Quais regras têm evidência suficiente e alcance relevante para justificar uma ação?</li>
+<li>Uma associação vale o tempo todo ou só em certos dias?</li>
+<li>A associação vem do comportamento do cliente ou foi criada por uma ação do próprio mercado?</li>
+</ul>
+<p>Seguimos as etapas do CRISP-DM apresentadas na introdução do livro. Todo o trabalho é feito em <strong>R</strong>, com o pacote <code>arules</code> <span class="citation" data-cites="hahsler2005arules">(<a href="references.html#ref-hahsler2005arules" role="doc-biblioref">Hahsler, Grün, e Hornik 2005</a>)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Etapa do CRISP-DM</th>
+<th>Onde aparece no capítulo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Entendimento do negócio</td>
+<td>Esta introdução: as decisões do Category Manager</td>
+</tr>
+<tr class="even">
+<td>Entendimento dos dados</td>
+<td>Os dados do mercado; diagnóstico da operação</td>
+</tr>
+<tr class="odd">
+<td>Preparação dos dados</td>
+<td>Da nota fiscal à cesta: categorias, sacolas, linhas repetidas e conversão para <code>transactions</code></td>
+</tr>
+<tr class="even">
+<td>Modelagem</td>
+<td>O algoritmo <em>apriori</em></td>
+</tr>
+<tr class="odd">
+<td>Avaliação</td>
+<td>Evidência por trás das regras, confiança versus lift, uma associação inesperada, o papel do tempo e das promoções</td>
+</tr>
+<tr class="even">
+<td>Implantação</td>
+<td>Do lift ao valor e uso prático das regras</td>
+</tr>
+</tbody>
+</table>
+<section id="conceitos-básicos" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="conceitos-básicos"><span class="header-section-number">7.1</span> Conceitos básicos</h2>
+<p>Uma regra de associação tem a forma “se <span class="math inline">\(X\)</span>, então <span class="math inline">\(Y\)</span>”. Seus elementos e suas métricas são:</p>
+<ul>
+<li><strong>Antecedente (<span class="math inline">\(X\)</span>):</strong> o(s) produto(s) que já está(ão) na cesta do cliente.</li>
+<li><strong>Consequente (<span class="math inline">\(Y\)</span>):</strong> o produto que queremos associar ao antecedente (o “próximo passo” da recomendação).</li>
+<li><strong>Suporte:</strong> a proporção de cestas que contêm <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> juntos, em relação ao total de cestas. Mede o <strong>alcance</strong> da regra: é um nicho ou é massa?</li>
+<li><strong>Confiança:</strong> entre as cestas que contêm <span class="math inline">\(X\)</span>, a proporção que também contém <span class="math inline">\(Y\)</span>.</li>
+<li><strong>Lift:</strong> a razão entre a confiança e a proporção de cestas que contêm <span class="math inline">\(Y\)</span>. Valores acima de 1 indicam que <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> aparecem juntos com mais frequência do que o esperado se fossem independentes.</li>
+</ul>
+<p>Em termos de probabilidades:</p>
+<p><span class="math display">\[
+\text{suporte} = P(X \cap Y), \qquad
+\text{confiança} = \frac{P(X \cap Y)}{P(X)}, \qquad
+\text{lift} = \frac{\text{confiança}}{P(Y)}.
+\]</span></p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Associação não é causa">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Aviso</span>Associação não é causa
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>O lift mede <strong>co-ocorrência</strong> nas cestas, e não o efeito de uma oferta. Uma regra com lift alto não garante que oferecer <span class="math inline">\(Y\)</span> a quem comprou <span class="math inline">\(X\)</span> aumentará as vendas. Isso só pode ser verificado com um teste (por exemplo, um teste A/B com grupo de controle).</p>
+</div>
+</div>
+</section>
+<section id="os-dados-do-mercado" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="os-dados-do-mercado"><span class="header-section-number">7.2</span> Os dados do mercado</h2>
+<p>Os dados vêm de um mercado de bairro e cobrem três meses de vendas (setembro a novembro de 2025). Eles estão em três tabelas:</p>
+<ul>
+<li><code>mercado_notas.csv</code>: os <strong>itens das notas fiscais</strong>. Cada linha é um item de uma compra, com a data e a hora, o cliente (quando ele informa o CPF), o código do produto, a quantidade, o valor unitário e o valor total.</li>
+<li><code>mercado_produtos.csv</code>: o <strong>catálogo de produtos</strong>, com a descrição, a marca, a categoria, a seção da loja, a unidade de venda (unidade ou quilo) e o preço de tabela.</li>
+<li><code>clima_diario.csv</code>: a <strong>chuva diária</strong> (em mm) registrada na cidade, uma fonte externa que usaremos mais adiante.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled" title="Sobre os dados">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Sobre os dados
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A base é <strong>simulada</strong> para fins didáticos: o mercado, os clientes e as marcas são fictícios, mas as compras foram geradas a partir de hábitos plausíveis (compra do mês, café da manhã, churrasco, feijoada etc.), com preços e quantidades coerentes. O script que gera os dados está em <code>scripts/gera_notas_mercado.py</code>. O que foi colocado de propósito na simulação é revelado no fim do capítulo.</p>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(arules)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>notas    <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/mercado_notas.csv"</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>                     <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">id_cliente =</span> <span class="fu">col_character</span>()))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>produtos <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/mercado_produtos.csv"</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>clima    <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/clima_diario.csv"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(notas)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 119,122
+Columns: 7
+$ id_compra      &lt;dbl&gt; 100001, 100001, 100001, 100001, 100001, 100002, 100002,…
+$ data_hora      &lt;dttm&gt; 2025-09-01 20:21:00, 2025-09-01 20:21:00, 2025-09-01 2…
+$ id_cliente     &lt;chr&gt; NA, NA, NA, NA, NA, "C02984", "C02984", "C02984", "C029…
+$ cod_produto    &lt;chr&gt; "P0096", "P0057", "P0043", "P0001", "P0054", "P0039", "…
+$ quantidade     &lt;dbl&gt; 1.000, 1.978, 2.000, 0.100, 2.000, 1.000, 1.000, 1.517,…
+$ valor_unitario &lt;dbl&gt; 6.49, 15.90, 4.99, 16.90, 5.49, 8.79, 6.49, 6.99, 6.49,…
+$ valor_total    &lt;dbl&gt; 6.49, 31.45, 9.98, 1.69, 10.98, 8.79, 6.49, 10.60, 6.49…</code></pre>
+</div>
+</div>
+<p>São 119.122 linhas, que correspondem a 18.034 notas fiscais. O catálogo tem 110 produtos, organizados em 77 categorias, além da sacola plástica. Uma nota fiscal tem esta cara:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>cod_sacola <span class="ot">&lt;-</span> produtos<span class="sc">$</span>cod_produto[produtos<span class="sc">$</span>categoria <span class="sc">==</span> <span class="st">"sacola"</span>]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>id_exemplo <span class="ot">&lt;-</span> notas <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(id_compra) <span class="sc">|&gt;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(id_cliente), <span class="fu">any</span>(<span class="fu">duplicated</span>(cod_produto)),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>         <span class="fu">any</span>(cod_produto <span class="sc">==</span> cod_sacola), <span class="fu">between</span>(<span class="fu">n</span>(), <span class="dv">7</span>, <span class="dv">9</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(id_compra) <span class="sc">|&gt;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">first</span>()</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>notas <span class="sc">|&gt;</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(id_compra <span class="sc">==</span> id_exemplo) <span class="sc">|&gt;</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(produtos, <span class="at">by =</span> <span class="st">"cod_produto"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(cod_produto, descricao, categoria, quantidade, valor_unitario, valor_total)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 9 × 6
+  cod_produto descricao          categoria quantidade valor_unitario valor_total
+  &lt;chr&gt;       &lt;chr&gt;              &lt;chr&gt;          &lt;dbl&gt;          &lt;dbl&gt;       &lt;dbl&gt;
+1 P0039       Achocolatado em P… achocola…      1               8.79        8.79
+2 P0008       Leite Desnatado 1L leite          1               5.69        5.69
+3 P0008       Leite Desnatado 1L leite          1               5.69        5.69
+4 P0045       Molho de Tomate T… molho_to…      1               3.49        3.49
+5 P0001       Pão Francês        pao_fran…      0.456          16.9         7.71
+6 P0015       Presunto Cozido F… presunto       0.161          39.9         6.42
+7 P0014       Queijo Mussarela … queijo_m…      0.414          54.9        22.7 
+8 P0013       Requeijão Cremoso… requeijao      1               7.29        7.29
+9 P0110       Sacola Plástica    sacola         3               0.1         0.3 </code></pre>
+</div>
+</div>
+<p>A nota 100004 mostra três características que vão exigir tratamento antes da modelagem:</p>
+<ul>
+<li><strong>O mesmo produto aparece em mais de uma linha.</strong> É comum o operador do caixa passar o mesmo item duas vezes, em vez de digitar a quantidade.</li>
+<li><strong>Há uma sacola plástica</strong>, que é registrada como um item da nota.</li>
+<li><strong>Os produtos estão no nível de SKU</strong> (marca e embalagem), e não da categoria. “Leite Integral 1L” de duas marcas diferentes são produtos diferentes.</li>
+</ul>
+<section id="diagnóstico-da-operação" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="diagnóstico-da-operação">Diagnóstico da operação</h3>
+<p>Antes de pensar em associações, vale entender o movimento da loja. Agregamos as linhas por nota:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>resumo_notas <span class="ot">&lt;-</span> notas <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(id_compra) <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">data_hora   =</span> <span class="fu">first</span>(data_hora),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">id_cliente  =</span> <span class="fu">first</span>(id_cliente),</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_linhas    =</span> <span class="fu">n</span>(),</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">valor_total =</span> <span class="fu">sum</span>(valor_total)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">data       =</span> <span class="fu">as.Date</span>(data_hora),</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">dia_semana =</span> <span class="fu">factor</span>(lubridate<span class="sc">::</span><span class="fu">wday</span>(data, <span class="at">week_start =</span> <span class="dv">1</span>), <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">7</span>,</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>                        <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"seg"</span>, <span class="st">"ter"</span>, <span class="st">"qua"</span>, <span class="st">"qui"</span>, <span class="st">"sex"</span>, <span class="st">"sáb"</span>, <span class="st">"dom"</span>))</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(resumo_notas[, <span class="fu">c</span>(<span class="st">"n_linhas"</span>, <span class="st">"valor_total"</span>)])</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    n_linhas       valor_total    
+ Min.   : 1.000   Min.   :  0.68  
+ 1st Qu.: 4.000   1st Qu.: 30.03  
+ Median : 6.000   Median : 51.39  
+ Mean   : 6.605   Mean   : 71.12  
+ 3rd Qu.: 8.000   3rd Qu.: 88.14  
+ Max.   :28.000   Max.   :451.70  </code></pre>
+</div>
+</div>
+<p>O ticket médio é de R$ 71,12, bem acima da mediana (R$ 51,39): a maioria das compras é pequena, e algumas compras grandes (a “compra do mês”) puxam a média para cima. O faturamento do período foi de R$ 1.282.582. Em 62% das notas o cliente informou o CPF, o que identifica 2.899 clientes distintos. As demais compras são anônimas.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="06_mercado_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>O movimento cresce na sexta-feira e chega ao máximo no sábado. Esse padrão semanal será útil mais adiante, quando olharmos o churrasco.</p>
+</section>
+</section>
+<section id="da-nota-fiscal-à-cesta" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="da-nota-fiscal-à-cesta"><span class="header-section-number">7.3</span> Da nota fiscal à cesta</h2>
+<p>O algoritmo <em>apriori</em> não trabalha com notas fiscais. Ele espera uma lista de <strong>cestas</strong>, em que cada cesta é o conjunto de itens de uma compra, sem quantidades e sem valores. No <code>arules</code>, essa lista é um objeto da classe <code>transactions</code>, uma matriz esparsa de cestas por itens. Esta seção mostra as decisões tomadas para ir de uma estrutura à outra.</p>
+<section id="escolher-o-nível-do-item" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="escolher-o-nível-do-item">Escolher o nível do item</h3>
+<p>A primeira decisão é <strong>o que é um item</strong>. Se usarmos o SKU, “Leite Integral 1L Vale Leiteiro” e “Leite Integral 1L Leve Bem” serão itens diferentes, e a associação entre leite e café ficará dividida entre várias combinações de marcas, cada uma com pouca evidência. Para entender o comportamento de compra, usamos a <strong>categoria</strong> do produto, trazida do catálogo:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>itens <span class="ot">&lt;-</span> notas <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(produtos <span class="sc">|&gt;</span> <span class="fu">select</span>(cod_produto, categoria, marca), <span class="at">by =</span> <span class="st">"cod_produto"</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>itens <span class="sc">|&gt;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(categoria, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">5</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 2
+  categoria        n
+  &lt;chr&gt;        &lt;int&gt;
+1 sacola       15367
+2 pao_frances   7220
+3 leite         5102
+4 banana        3424
+5 refrigerante  3318</code></pre>
+</div>
+</div>
+</section>
+<section id="retirar-a-sacola" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="retirar-a-sacola">Retirar a sacola</h3>
+<p>A sacola plástica aparece em 85% das notas. Ela não diz nada sobre o comportamento de compra, mas, por estar em quase todas as cestas, entraria como consequente de muitas regras com confiança alta (o mesmo efeito de um produto muito popular, que discutiremos adiante). Por isso, ela sai da base:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>itens <span class="ot">&lt;-</span> itens <span class="sc">|&gt;</span> <span class="fu">filter</span>(categoria <span class="sc">!=</span> <span class="st">"sacola"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="uma-linha-por-item-em-cada-cesta" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="uma-linha-por-item-em-cada-cesta">Uma linha por item em cada cesta</h3>
+<p>As linhas repetidas do mesmo produto e os produtos diferentes da mesma categoria (duas marcas de biscoito, por exemplo) precisam virar <strong>um único item</strong> na cesta. Para o <em>apriori</em>, interessa apenas se a categoria está ou não na compra:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>itens_cesta <span class="ot">&lt;-</span> itens <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(id_compra, categoria)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>As 103.755 linhas (sem as sacolas) viraram 101.536 pares nota–categoria.</p>
+</section>
+<section id="e-as-cestas-com-um-único-item" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="e-as-cestas-com-um-único-item">E as cestas com um único item?</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>tamanho <span class="ot">&lt;-</span> itens_cesta <span class="sc">|&gt;</span> <span class="fu">count</span>(id_compra, <span class="at">name =</span> <span class="st">"n_itens"</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(tamanho<span class="sc">$</span>n_itens <span class="sc">==</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.05400909</code></pre>
+</div>
+</div>
+<p>Cerca de 5% das compras têm um único item. Elas não geram nenhuma regra (uma regra precisa de pelo menos dois itens), mas <strong>mantê-las</strong> é importante: elas entram no total de cestas, que é o denominador do suporte. Retirá-las faria todas as combinações parecerem mais frequentes do que são na operação real.</p>
+</section>
+<section id="converter-para-transactions" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="converter-para-transactions">Converter para <code>transactions</code></h3>
+<p>Por fim, a função <code>split()</code> agrupa as categorias por nota, gerando uma lista com uma cesta por compra, e <code>as()</code> converte essa lista no formato do <code>arules</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>cestas <span class="ot">&lt;-</span> <span class="fu">split</span>(itens_cesta<span class="sc">$</span>categoria, itens_cesta<span class="sc">$</span>id_compra)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>trans  <span class="ot">&lt;-</span> <span class="fu">as</span>(cestas, <span class="st">"transactions"</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>n_cestas <span class="ot">&lt;-</span> <span class="fu">length</span>(trans)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(trans)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>transactions as itemMatrix in sparse format with
+ 18034 rows (elements/itemsets/transactions) and
+ 77 columns (items) and a density of 0.07312018 
+
+most frequent items:
+ pao_frances        leite       banana refrigerante         cafe      (Other) 
+        7220         4569         3424         3124         3088        80111 
+
+element (itemset/transaction) length distribution:
+sizes
+   1    2    3    4    5    6    7    8    9   10   11   12   13   14   15   16 
+ 974 1685 2573 2907 2810 2164 1452  881  484  296  253  222  248  235  237  201 
+  17   18   19   20   21   22   23   25 
+ 152  111   79   30   22   10    7    1 
+
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   1.00    3.00    5.00    5.63    7.00   25.00 
+
+includes extended item information - examples:
+        labels
+1 achocolatado
+2       acucar
+3 agua_mineral
+
+includes extended transaction information - examples:
+  transactionID
+1        100001
+2        100002
+3        100003</code></pre>
+</div>
+</div>
+<p>Temos 18.034 cestas e 77 itens distintos. A densidade de 0,073 indica que uma cesta típica contém uma pequena fração das categorias disponíveis. O tamanho mediano da cesta é de 5 itens. Os itens mais frequentes são pao_frances (em 40% das cestas), leite (25%) e banana (19%).</p>
+<div class="callout callout-style-default callout-important callout-titled" title="O que se perde na transformação">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>O que se perde na transformação
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ao passar da nota fiscal para a cesta, perdemos a <strong>quantidade</strong>, o <strong>valor</strong>, a <strong>marca</strong>, o <strong>cliente</strong> e a <strong>data</strong>. O <em>apriori</em> não precisa dessas informações, mas a análise precisa: vamos usá-las para segmentar as cestas no tempo, verificar promoções e estimar o valor das regras. Por isso, guardamos uma tabela auxiliar com as informações de cada nota, indexada pelo mesmo identificador das cestas:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>info_cestas <span class="ot">&lt;-</span> resumo_notas <span class="sc">|&gt;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">id_compra =</span> <span class="fu">as.character</span>(id_compra)) <span class="sc">|&gt;</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="fu">match</span>(<span class="fu">transactionInfo</span>(trans)<span class="sc">$</span>transactionID, id_compra))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="o-algoritmo-apriori" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="o-algoritmo-apriori"><span class="header-section-number">7.4</span> O algoritmo <em>apriori</em></h2>
+<p>O algoritmo <em>Apriori</em> é um método popular para mineração de regras de associação em conjuntos de dados <span class="citation" data-cites="agrawal1994fast">(<a href="references.html#ref-agrawal1994fast" role="doc-biblioref">Agrawal e Srikant 1994</a>)</span>. Ele opera em duas etapas principais: primeiro, <strong>identifica</strong> todos os conjuntos de itens frequentes, ou seja, aqueles que aparecem com uma frequência maior que um limite pré-definido (suporte mínimo). Em seguida, com base nesses conjuntos frequentes, <strong>gera regras</strong> de associação, que são implicações do tipo “se <span class="math inline">\(X\)</span>, então <span class="math inline">\(Y\)</span>”, onde <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> são conjuntos de itens, calculando medidas como <em>confiança</em> e <em>lift</em> para avaliar a força das associações entre os itens.</p>
+<p>A <em>confiança</em> de uma regra é a probabilidade condicional de que um item (ou conjunto de itens) <span class="math inline">\(Y\)</span> seja comprado, dado que o item (ou conjunto de itens) <span class="math inline">\(X\)</span> também foi comprado. Em outras palavras, é a proporção de transações que contêm tanto <span class="math inline">\(X\)</span> quanto <span class="math inline">\(Y\)</span>, em relação ao número de transações que contêm <span class="math inline">\(X\)</span>. Uma alta confiança indica que o item <span class="math inline">\(Y\)</span> é frequentemente comprado quando o item <span class="math inline">\(X\)</span> é comprado, o que sugere uma associação entre eles. Mas atenção: se <span class="math inline">\(Y\)</span> for um item muito popular, a confiança será alta mesmo sem relação específica com <span class="math inline">\(X\)</span>.</p>
+<p>O <em>lift</em> de uma regra é uma medida de quão mais frequentemente <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> ocorrem juntos do que seria esperado se fossem independentes. Em termos simples, o lift é a razão entre a confiança da regra e a proporção de transações que contêm <span class="math inline">\(Y\)</span> (o suporte de <span class="math inline">\(Y\)</span>). Um lift maior que 1 indica que a regra tem uma associação positiva (os itens ocorrem juntos com mais frequência do que o esperado ao acaso), enquanto um lift menor que 1 indica uma associação negativa (os itens ocorrem juntos com menos frequência do que o esperado ao acaso).</p>
+<p>Não queremos todas as regras possíveis (seriam milhões). Precisamos filtrar aquelas que têm evidência suficiente e potencial de negócio.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Gerando regras: queremos combinações que apareçam em pelo menos 1% das cestas</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># e em que pelo menos 60% das cestas com o antecedente também tenham o consequente (confiança)</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>rules_todas <span class="ot">&lt;-</span> <span class="fu">apriori</span>(trans, <span class="at">parameter =</span> <span class="fu">list</span>(<span class="at">sup =</span> <span class="fl">0.01</span>, <span class="at">conf =</span> <span class="fl">0.6</span>, <span class="at">minlen =</span> <span class="dv">2</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Apriori
+
+Parameter specification:
+ confidence minval smax arem  aval originalSupport maxtime support minlen
+        0.6    0.1    1 none FALSE            TRUE       5    0.01      2
+ maxlen target  ext
+     10  rules TRUE
+
+Algorithmic control:
+ filter tree heap memopt load sort verbose
+    0.1 TRUE TRUE  FALSE TRUE    2    TRUE
+
+Absolute minimum support count: 180 
+
+set item appearances ...[0 item(s)] done [0.00s].
+set transactions ...[77 item(s), 18034 transaction(s)] done [0.02s].
+sorting and recoding items ... [73 item(s)] done [0.00s].
+creating transaction tree ... done [0.01s].
+checking subsets of size 1 2 3 4 5 6 done [0.03s].
+writing ... [2958 rule(s)] done [0.00s].
+creating S4 object  ... done [0.00s].</code></pre>
+</div>
+</div>
+<p>Um suporte mínimo de 1% equivale a pelo menos 181 cestas das 18.034 da base. O algoritmo encontrou 2.958 regras.</p>
+<p>Muitas dessas regras são <strong>redundantes</strong>: uma regra é redundante quando existe outra, mais simples (com menos itens no antecedente), com confiança igual ou maior. Mantemos apenas as não redundantes.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>rules <span class="ot">&lt;-</span> rules_todas[<span class="sc">!</span><span class="fu">is.redundant</span>(rules_todas)]</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Restaram 2.011 regras. O código abaixo exibe as cinco de maior suporte, ou seja, as que alcançam mais cestas.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">inspect</span>(<span class="fu">head</span>(rules, <span class="at">n =</span> <span class="dv">5</span>, <span class="at">by =</span> <span class="st">"support"</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    lhs                   rhs           support    confidence coverage 
+[1] {leite}            =&gt; {pao_frances} 0.15509593 0.6121690  0.2533548
+[2] {queijo_mussarela} =&gt; {pao_frances} 0.09504270 0.7720721  0.1231008
+[3] {presunto}         =&gt; {pao_frances} 0.08739048 0.7598843  0.1150050
+[4] {manteiga}         =&gt; {pao_frances} 0.07635577 0.7072419  0.1079627
+[5] {feijao}           =&gt; {arroz}       0.07369413 0.6861125  0.1074082
+    lift     count
+[1] 1.529066 2797 
+[2] 1.928469 1714 
+[3] 1.898027 1576 
+[4] 1.766537 1377 
+[5] 5.624252 1329 </code></pre>
+</div>
+</div>
+<p>Como ler as regras acima, usando os números do resultado:</p>
+<ul>
+<li><strong>Regra 1</strong>, <code>{leite} =&gt; {pao_frances}</code>: o leite aparece em 25% das cestas (coverage), e em 61% delas havia também pão francês. Parece uma regra forte, mas o pão está em 40% de todas as cestas, e o lift é de apenas 1,5. A associação existe, mas boa parte da confiança vem da popularidade do próprio pão.</li>
+<li><strong>Regras 2 a 4</strong> também terminam em pão francês, com antecedentes típicos do café da manhã (mussarela, presunto e manteiga). A confiança vai de 71% a 77%, e o lift fica abaixo de 2.</li>
+<li><strong>Regra 5</strong>, <code>{feijao} =&gt; {arroz}</code>: o arroz está em apenas 12% das cestas, mas em 69% das cestas com feijão. O lift de 5,6 indica uma associação bem mais forte que as anteriores: é a dupla da compra do mês.</li>
+<li><strong>Evidência:</strong> cada uma dessas regras se apoia em mais de 1.300 cestas.</li>
+</ul>
+<section id="quanta-evidência-existe-por-trás-de-cada-regra" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="quanta-evidência-existe-por-trás-de-cada-regra">Quanta evidência existe por trás de cada regra?</h3>
+<p>Um ponto crítico é o <strong>número de cestas</strong> por trás de cada regra. Com poucas cestas, a confiança e o lift oscilam muito: uma cesta a mais ou a menos pode mudar bastante o resultado.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">quality</span>(rules)<span class="sc">$</span>count)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  181.0   209.0   255.0   301.2   340.0  2797.0 </code></pre>
+</div>
+</div>
+<p>A mediana é de 255 cestas por regra. Com o suporte mínimo de 1%, nenhuma regra se apoia em menos de 181 cestas, uma base de evidência bem mais sólida do que a de regras com poucas dezenas de casos. Ainda assim, ao examinar milhares de combinações possíveis, algumas regras aparecem apenas por acaso. Por isso, as regras devem ser vistas como <strong>hipóteses</strong> a testar, e não como fatos.</p>
+</section>
+</section>
+<section id="confiança-versus-lift" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="confiança-versus-lift"><span class="header-section-number">7.5</span> Confiança versus lift</h2>
+<p>No negócio, existe um trade-off:</p>
+<ul>
+<li><p><strong>Regras de Alta Confiança</strong>: São óbvias (ex: quem compra arroz, compra feijão). O risco de errar é baixo, mas o valor agregado da sugestão também pode ser baixo.</p></li>
+<li><p><strong>Regras de Alto Lift</strong>: Mostram associações mais fortes do que o esperado ao acaso. Algumas são surpreendentes, mas costumam alcançar poucas cestas.</p></li>
+</ul>
+<p>O gráfico abaixo mostra cada regra como um ponto: o suporte (alcance) no eixo x, a confiança no eixo y e o lift na cor.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="06_mercado_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>As regras de maior alcance, à direita, têm lift baixo (cor clara): são as do pão francês e do leite. As de lift acima de 10 (cor escura) estão todas à esquerda, com suporte de no máximo 2,9%. Não há nenhuma regra que una alto alcance e alto lift, e esse é o dilema do negócio.</p>
+<section id="as-cinco-regras-de-maior-confiança" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="as-cinco-regras-de-maior-confiança">As cinco regras de maior confiança</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">inspect</span>(<span class="fu">head</span>(rules, <span class="at">n =</span> <span class="dv">5</span>, <span class="at">by =</span> <span class="st">"confidence"</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    lhs                                     rhs                support   
+[1] {chocolate_po, creme_de_leite}       =&gt; {leite_condensado} 0.01025840
+[2] {leite, margarina, presunto}         =&gt; {pao_frances}      0.01208828
+[3] {leite, queijo_mussarela, requeijao} =&gt; {pao_frances}      0.01486082
+[4] {margarina, presunto}                =&gt; {pao_frances}      0.02168127
+[5] {acucar, detergente, feijao, frango} =&gt; {arroz}            0.01086836
+    confidence coverage   lift      count
+[1] 0.9203980  0.01114561 18.483806 185  
+[2] 0.9159664  0.01319729  2.287886 218  
+[3] 0.9115646  0.01630254  2.276891 268  
+[4] 0.9114219  0.02378840  2.276535 391  
+[5] 0.9074074  0.01197738  7.438266 196  </code></pre>
+</div>
+</div>
+<p>As cinco regras têm confiança acima de 91%, mas o lift conta histórias bem diferentes:</p>
+<ul>
+<li><strong>Regra 1</strong>, a do brigadeiro: quem leva chocolate em pó e creme de leite leva leite condensado em 92% das vezes, com lift de 18,5. O leite condensado é pouco frequente na base, e a associação é muito específica.</li>
+<li><strong>Regras 2 a 4</strong>, as do café da manhã: a confiança é praticamente a mesma, mas o lift não passa de 2,3. O pão francês já é comprado em 40% das cestas, e a regra pouco acrescenta a isso.</li>
+<li><strong>Regra 5</strong>, a da compra do mês: um antecedente de quatro itens (açúcar, detergente, feijão e frango) que termina em arroz, com lift de 7,4.</li>
+</ul>
+<p>Ordenar as regras pela confiança, portanto, mistura associações específicas com associações que apenas refletem a popularidade do consequente.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Impactos práticos">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Impactos práticos
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>O pão francês está em 40% de todas as cestas e é o consequente de 56 regras. Todas têm confiança de pelo menos 60%, mas o lift mediano delas é de apenas 2,0. Faz sentido gastar verba de marketing recomendando pão francês para quem leva leite? Provavelmente não: quem vai ao mercado comprar o café da manhã já leva o pão.</p>
+<p>Já o arroz é o consequente de 27% das regras, por outro motivo: as compras do mês são grandes e geram muitas combinações de itens que terminam em arroz. Muitas regras com o mesmo consequente não significam muitas oportunidades diferentes.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="as-cinco-regras-de-maior-lift" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="as-cinco-regras-de-maior-lift">As cinco regras de maior lift</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>top_lift <span class="ot">&lt;-</span> <span class="fu">head</span>(rules, <span class="at">n =</span> <span class="dv">5</span>, <span class="at">by =</span> <span class="st">"lift"</span>)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">inspect</span>(top_lift)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    lhs                               rhs                support    confidence
+[1] {paio}                         =&gt; {feijao_preto}     0.01297549 0.7672131 
+[2] {carne_seca}                   =&gt; {feijao_preto}     0.01425086 0.6871658 
+[3] {chocolate_po, creme_de_leite} =&gt; {leite_condensado} 0.01025840 0.9203980 
+[4] {granulado}                    =&gt; {leite_condensado} 0.01397361 0.7636364 
+[5] {chocolate_po}                 =&gt; {leite_condensado} 0.02157037 0.7509653 
+    coverage   lift     count
+[1] 0.01691250 23.02150 234  
+[2] 0.02073860 20.61955 257  
+[3] 0.01114561 18.48381 185  
+[4] 0.01829877 15.33565 252  
+[5] 0.02872352 15.08119 389  </code></pre>
+</div>
+</div>
+<p>As cinco regras de maior lift são <strong>receitas</strong>. Duas são da feijoada (paio e carne seca levam ao feijão preto) e três são do brigadeiro (chocolate em pó, granulado e creme de leite levam ao leite condensado). O lift varia de 15,1 a 23,0: o feijão preto e o leite condensado são pouco frequentes na base, o que permite lifts altos.</p>
+<p>Diferentemente das regras de alta confiança, essas associações são específicas e têm boa evidência (de 185 a 389 cestas). Mas são <strong>óbvias para o negócio</strong>: o Category Manager não precisa de um algoritmo para saber que quem leva paio está fazendo feijoada.</p>
+</section>
+<section id="do-lift-ao-potencial" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="do-lift-ao-potencial">Do lift ao potencial</h3>
+<p>Um lift alto diz que a associação é forte, mas não diz <strong>quanto ela vale</strong>. Para isso, olhamos o alcance: em quantas cestas a regra se aplica e quantas delas ainda “faltam” o item do consequente (a verdadeira margem de oportunidade).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>potencial <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">regra =</span> <span class="fu">labels</span>(top_lift),</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">cestas com X</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">quality</span>(top_lift)<span class="sc">$</span>coverage <span class="sc">*</span> n_cestas),</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">cestas com X e Y</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">quality</span>(top_lift)<span class="sc">$</span>count),</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">cestas com X sem Y</span><span class="st">`</span> <span class="ot">=</span> <span class="st">`</span><span class="at">cestas com X</span><span class="st">`</span> <span class="sc">-</span> <span class="st">`</span><span class="at">cestas com X e Y</span><span class="st">`</span>,</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">% do total de cestas com X</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">quality</span>(top_lift)<span class="sc">$</span>coverage, <span class="dv">2</span>)</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">regra</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">cestas com X</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">cestas com X e Y</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">cestas com X sem Y</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">% do total de cestas com X</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">{paio} =&gt; {feijao_preto}</td>
+<td style="text-align: right;">305</td>
+<td style="text-align: right;">234</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">1.69</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">{carne_seca} =&gt; {feijao_preto}</td>
+<td style="text-align: right;">374</td>
+<td style="text-align: right;">257</td>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;">2.07</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">{chocolate_po,creme_de_leite} =&gt; {leite_condensado}</td>
+<td style="text-align: right;">201</td>
+<td style="text-align: right;">185</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1.11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">{granulado} =&gt; {leite_condensado}</td>
+<td style="text-align: right;">330</td>
+<td style="text-align: right;">252</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">1.83</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">{chocolate_po} =&gt; {leite_condensado}</td>
+<td style="text-align: right;">518</td>
+<td style="text-align: right;">389</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">2.87</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>O antecedente aparece, no máximo, em 2,87% das cestas, e as cestas com <span class="math inline">\(X\)</span> sem <span class="math inline">\(Y\)</span> vão de 16 a 129 em três meses. O potencial de venda adicional é pequeno em termos absolutos. Ainda assim, essas regras são úteis para <strong>exposição</strong>: montar um kit feijoada ou deixar o leite condensado perto do chocolate em pó facilita a compra de quem já está montando a receita.</p>
+</section>
+</section>
+<section id="uma-associação-inesperada" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="uma-associação-inesperada"><span class="header-section-number">7.6</span> Uma associação inesperada</h2>
+<p>As regras de lift mais alto que vimos até aqui são, em sua maioria, <strong>receitas</strong>: quem leva feijão preto e carne seca está montando uma feijoada. São associações fortes, mas que qualquer funcionário do mercado conhece. A pergunta mais interessante é se existe alguma associação forte que <strong>não</strong> tenha uma explicação imediata.</p>
+<p>Para procurá-la, olhamos apenas os pares de itens (um item no antecedente e um no consequente), com um suporte mínimo menor, e listamos, para cada item, o parceiro com o qual ele tem o maior lift:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>pares <span class="ot">&lt;-</span> <span class="fu">apriori</span>(trans,</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>                 <span class="at">parameter =</span> <span class="fu">list</span>(<span class="at">sup =</span> <span class="fl">0.005</span>, <span class="at">conf =</span> <span class="fl">0.1</span>, <span class="at">minlen =</span> <span class="dv">2</span>, <span class="at">maxlen =</span> <span class="dv">2</span>),</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>                 <span class="at">control =</span> <span class="fu">list</span>(<span class="at">verbose =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>melhor_parceiro <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">item     =</span> <span class="fu">unlist</span>(<span class="fu">as</span>(<span class="fu">lhs</span>(pares), <span class="st">"list"</span>)),</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">parceiro =</span> <span class="fu">unlist</span>(<span class="fu">as</span>(<span class="fu">rhs</span>(pares), <span class="st">"list"</span>)),</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">lift     =</span> <span class="fu">quality</span>(pares)<span class="sc">$</span>lift,</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">cestas   =</span> <span class="fu">quality</span>(pares)<span class="sc">$</span>count</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(item) <span class="sc">|&gt;</span></span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(lift, <span class="at">n =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(lift <span class="sc">&gt;</span> <span class="dv">8</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(lift))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">item</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">parceiro</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">lift</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">cestas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">paio</td>
+<td style="text-align: left;">carne_seca</td>
+<td style="text-align: left;">26,6</td>
+<td style="text-align: right;">168</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">carne_seca</td>
+<td style="text-align: left;">paio</td>
+<td style="text-align: left;">26,6</td>
+<td style="text-align: right;">168</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">feijao_preto</td>
+<td style="text-align: left;">paio</td>
+<td style="text-align: left;">23,0</td>
+<td style="text-align: right;">234</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">couve</td>
+<td style="text-align: left;">paio</td>
+<td style="text-align: left;">22,0</td>
+<td style="text-align: right;">143</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">bacon</td>
+<td style="text-align: left;">paio</td>
+<td style="text-align: left;">20,5</td>
+<td style="text-align: right;">144</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">farinha_mandioca</td>
+<td style="text-align: left;">paio</td>
+<td style="text-align: left;">20,4</td>
+<td style="text-align: right;">134</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">chocolate_po</td>
+<td style="text-align: left;">granulado</td>
+<td style="text-align: left;">19,0</td>
+<td style="text-align: right;">180</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">granulado</td>
+<td style="text-align: left;">chocolate_po</td>
+<td style="text-align: left;">19,0</td>
+<td style="text-align: right;">180</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">leite_condensado</td>
+<td style="text-align: left;">granulado</td>
+<td style="text-align: left;">15,3</td>
+<td style="text-align: right;">252</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fralda</td>
+<td style="text-align: left;">lenco_umedecido</td>
+<td style="text-align: left;">14,3</td>
+<td style="text-align: right;">185</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">lenco_umedecido</td>
+<td style="text-align: left;">fralda</td>
+<td style="text-align: left;">14,3</td>
+<td style="text-align: right;">185</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">creme_de_leite</td>
+<td style="text-align: left;">granulado</td>
+<td style="text-align: left;">11,9</td>
+<td style="text-align: right;">144</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">farofa_pronta</td>
+<td style="text-align: left;">pao_de_alho</td>
+<td style="text-align: left;">11,3</td>
+<td style="text-align: right;">273</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pao_de_alho</td>
+<td style="text-align: left;">farofa_pronta</td>
+<td style="text-align: left;">11,3</td>
+<td style="text-align: right;">273</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">picanha</td>
+<td style="text-align: left;">pao_de_alho</td>
+<td style="text-align: left;">11,2</td>
+<td style="text-align: right;">330</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sal_grosso</td>
+<td style="text-align: left;">picanha</td>
+<td style="text-align: left;">10,7</td>
+<td style="text-align: right;">366</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">carvao</td>
+<td style="text-align: left;">sal_grosso</td>
+<td style="text-align: left;">10,4</td>
+<td style="text-align: right;">482</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">energetico</td>
+<td style="text-align: left;">fralda</td>
+<td style="text-align: left;">10,3</td>
+<td style="text-align: right;">166</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">gelo</td>
+<td style="text-align: left;">sal_grosso</td>
+<td style="text-align: left;">8,8</td>
+<td style="text-align: right;">274</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">linguica</td>
+<td style="text-align: left;">pao_de_alho</td>
+<td style="text-align: left;">8,1</td>
+<td style="text-align: right;">382</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>A lista confirma o que vimos: quase todos os pares são receitas ou missões de compra conhecidas, como a feijoada (paio, carne seca, couve, bacon e farinha), o brigadeiro (chocolate em pó, granulado e leite condensado) e o churrasco (picanha, carvão, sal grosso, pão de alho e farofa). O par fralda e lenço umedecido também é esperado: são itens da higiene do bebê.</p>
+<p>Uma linha, porém, não se encaixa em nenhuma receita: o melhor parceiro do <strong>energético</strong> é a <strong>fralda</strong>, com lift de 10,3. Quem leva energético leva fralda 10 vezes mais do que o esperado se os dois itens fossem independentes. Vejamos as regras que partem da fralda:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>regras_fralda <span class="ot">&lt;-</span> <span class="fu">subset</span>(pares, lhs <span class="sc">%in%</span> <span class="st">"fralda"</span>)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">inspect</span>(<span class="fu">head</span>(<span class="fu">sort</span>(regras_fralda, <span class="at">by =</span> <span class="st">"lift"</span>), <span class="dv">4</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    lhs         rhs               support     confidence coverage   lift     
+[1] {fralda} =&gt; {lenco_umedecido} 0.010258401 0.3156997  0.03249418 14.340876
+[2] {fralda} =&gt; {energetico}      0.009204835 0.2832765  0.03249418 10.341311
+[3] {fralda} =&gt; {cafe}            0.016801597 0.5170648  0.03249418  3.019672
+[4] {fralda} =&gt; {banana}          0.007042254 0.2167235  0.03249418  1.141470
+    count
+[1] 185  
+[2] 166  
+[3] 303  
+[4] 127  </code></pre>
+</div>
+</div>
+<p>Além do lenço umedecido, a fralda se associa ao <strong>energético</strong> (confiança de 28% e lift de 10,3) e ao <strong>café</strong> (confiança de 52% e lift de 3,0). Nenhuma das duas regras estava entre as 2.011 regras da seção anterior: a do energético tem suporte de 0,92%, abaixo do mínimo de 1%, e a do café tem confiança abaixo de 60%. Para encontrá-las, foi preciso relaxar os parâmetros e procurar de forma deliberada.</p>
+<p>Uma explicação plausível é que famílias com um bebê recém-nascido dormem pouco e compensam com café e energético. Mas essa é uma <strong>hipótese</strong>, e não uma conclusão: a cesta mostra que os itens foram comprados juntos, e não por quê.</p>
+<section id="o-padrão-é-da-cesta-ou-do-cliente" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="o-padrão-é-da-cesta-ou-do-cliente">O padrão é da cesta ou do cliente?</h3>
+<p>Como parte das notas tem o CPF do cliente, podemos ir além da cesta. Se a associação reflete o dia a dia de famílias com bebê, esses clientes devem comprar mais café e energético <strong>também nas compras em que não levam fralda</strong>. Marcamos como “comprador de fralda” o cliente identificado que levou fralda ao menos uma vez no período e comparamos as suas outras compras com as dos demais clientes:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>cesta_tem <span class="ot">&lt;-</span> <span class="cf">function</span>(item) <span class="fu">as.vector</span>(trans <span class="sc">%in%</span> item)</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>compras_clientes <span class="ot">&lt;-</span> info_cestas <span class="sc">|&gt;</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">fralda     =</span> <span class="fu">cesta_tem</span>(<span class="st">"fralda"</span>),</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>         <span class="at">cafe       =</span> <span class="fu">cesta_tem</span>(<span class="st">"cafe"</span>),</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>         <span class="at">energetico =</span> <span class="fu">cesta_tem</span>(<span class="st">"energetico"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(id_cliente)) <span class="sc">|&gt;</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(id_cliente) <span class="sc">|&gt;</span></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">comprador_fralda =</span> <span class="fu">any</span>(fralda)) <span class="sc">|&gt;</span></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>comparacao_clientes <span class="ot">&lt;-</span> compras_clientes <span class="sc">|&gt;</span></span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span>fralda) <span class="sc">|&gt;</span></span>
+<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="at">grupo =</span> <span class="fu">if_else</span>(comprador_fralda, <span class="st">"compradores de fralda"</span>, <span class="st">"demais clientes"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb31-16"><a href="#cb31-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">clientes        =</span> <span class="fu">n_distinct</span>(id_cliente),</span>
+<span id="cb31-17"><a href="#cb31-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">compras         =</span> <span class="fu">n</span>(),</span>
+<span id="cb31-18"><a href="#cb31-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">% com café</span><span class="st">`</span>       <span class="ot">=</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(cafe), <span class="dv">1</span>),</span>
+<span id="cb31-19"><a href="#cb31-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">% com energético</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(energetico), <span class="dv">1</span>)</span>
+<span id="cb31-20"><a href="#cb31-20" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">grupo</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">clientes</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">compras</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">% com café</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">% com energético</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">compradores de fralda</td>
+<td style="text-align: right;">113</td>
+<td style="text-align: right;">399</td>
+<td style="text-align: right;">32.1</td>
+<td style="text-align: right;">17.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">demais clientes</td>
+<td style="text-align: right;">2747</td>
+<td style="text-align: right;">10352</td>
+<td style="text-align: right;">14.8</td>
+<td style="text-align: right;">1.3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Os 113 clientes identificados que compraram fralda no período levaram café em 32% das compras <strong>sem fralda</strong>, contra 15% dos demais clientes. No energético, a diferença é ainda maior: 17,5% contra 1,3%. O padrão acompanha o <strong>cliente</strong>, e não apenas a cesta em que a fralda aparece, o que reforça a hipótese de um hábito da família.</p>
+<p>Isso muda o tipo de ação possível. Em vez de (ou além de) colocar o energético perto das fraldas, o mercado pode oferecer cupons de café e energético aos clientes identificados que compram fralda, por exemplo em um programa de fidelidade. Como sempre, o efeito dessa ação precisa ser medido com um grupo de controle.</p>
+</section>
+</section>
+<section id="quando-a-associação-depende-do-contexto" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="quando-a-associação-depende-do-contexto"><span class="header-section-number">7.7</span> Quando a associação depende do contexto</h2>
+<p>As regras que geramos até aqui usam todas as cestas dos três meses. Mas alguns comportamentos só aparecem em certos dias. A coluna de data, que guardamos na tabela auxiliar, permite verificar isso.</p>
+<p>Comecemos por um exemplo simples. A proporção de cestas com carvão varia muito ao longo da semana:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>info_cestas <span class="sc">|&gt;</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">carvao =</span> <span class="fu">cesta_tem</span>(<span class="st">"carvao"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(dia_semana) <span class="sc">|&gt;</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="st">`</span><span class="at">% de cestas com carvão</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(carvao), <span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> dia_semana, <span class="at">values_from =</span> <span class="st">`</span><span class="at">% de cestas com carvão</span><span class="st">`</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 7
+    seg   ter   qua   qui   sex   sáb   dom
+  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1   2.9   2.1   2.8   3.2   6.6  11.4  10.8</code></pre>
+</div>
+</div>
+<p>De segunda a quinta, o carvão aparece em cerca de 2% a 3% das cestas. Na sexta, a proporção mais que dobra, e no sábado e no domingo chega a cerca de 11%. As regras do churrasco que encontramos (como <code>{carvao} =&gt; {cerveja}</code>) misturam os dois períodos: a associação é a mesma, mas o seu <strong>alcance</strong> é muito maior no fim de semana. Para quem decide quando montar o kit churrasco, essa diferença importa.</p>
+<section id="vela-pilha-e-temporal" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="vela-pilha-e-temporal">Vela, pilha e temporal</h3>
+<p>Um padrão menos óbvio aparece quando olhamos, dia a dia, a proporção de cestas com vela:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>diario <span class="ot">&lt;-</span> info_cestas <span class="sc">|&gt;</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">vela =</span> <span class="fu">cesta_tem</span>(<span class="st">"vela"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(data) <span class="sc">|&gt;</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">prop_vela =</span> <span class="fu">mean</span>(vela), <span class="at">cestas =</span> <span class="fu">n</span>())</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="06_mercado_files/figure-html/unnamed-chunk-41-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Na maior parte dos dias, a vela quase não aparece nas cestas: em 83 dos 91 dias, menos de 1% das cestas a incluem. Mas há 6 dias em que mais de 5% das cestas levam vela.</p>
+<p>Para entender o que acontece nesses dias, cruzamos as vendas com a tabela de chuva diária. Esse é um exemplo de uso de uma <strong>fonte externa</strong>: a nota fiscal não registra o clima, mas a data permite juntar as duas informações.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>diario_clima <span class="ot">&lt;-</span> diario <span class="sc">|&gt;</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(clima, <span class="at">by =</span> <span class="st">"data"</span>)</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>diario_clima <span class="sc">|&gt;</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(prop_vela)) <span class="sc">|&gt;</span></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">8</span>) <span class="sc">|&gt;</span></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">prop_vela =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> prop_vela, <span class="dv">1</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 4
+  data       prop_vela cestas chuva_mm
+  &lt;date&gt;         &lt;dbl&gt;  &lt;int&gt;    &lt;dbl&gt;
+1 2025-09-18      12.6    143     63.1
+2 2025-11-27      12.4    137     61.3
+3 2025-11-16      12.3    179     62.6
+4 2025-10-28      10.9    128     77.1
+5 2025-10-05       8.4    143     65.3
+6 2025-09-28       7.9    165     82.1
+7 2025-10-15       2.5    118     63.8
+8 2025-09-23       1.1    176      0  </code></pre>
+</div>
+</div>
+<p>Os seis dias com maior proporção de cestas com vela tiveram mais de 60 mm de chuva. O sétimo dia da lista também teve um temporal, com uma proporção menor de cestas com vela, mas ainda muito acima do normal. A partir do oitavo, a proporção cai para perto de 1% e a chuva desaparece. O gráfico abaixo mostra a relação para todos os dias do período.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="06_mercado_files/figure-html/unnamed-chunk-44-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Chamaremos de <strong>dias de temporal</strong> aqueles com 40 mm de chuva ou mais. Será que as regras desses dias são diferentes das regras da base inteira?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>dias_temporal <span class="ot">&lt;-</span> clima <span class="sc">|&gt;</span> <span class="fu">filter</span>(chuva_mm <span class="sc">&gt;=</span> <span class="dv">40</span>) <span class="sc">|&gt;</span> <span class="fu">pull</span>(data)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>trans_temporal <span class="ot">&lt;-</span> trans[info_cestas<span class="sc">$</span>data <span class="sc">%in%</span> dias_temporal]</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>rules_temporal <span class="ot">&lt;-</span> <span class="fu">apriori</span>(trans_temporal,</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>                          <span class="at">parameter =</span> <span class="fu">list</span>(<span class="at">sup =</span> <span class="fl">0.01</span>, <span class="at">conf =</span> <span class="fl">0.6</span>, <span class="at">minlen =</span> <span class="dv">2</span>),</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>                          <span class="at">control =</span> <span class="fu">list</span>(<span class="at">verbose =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>rules_temporal <span class="ot">&lt;-</span> rules_temporal[<span class="sc">!</span><span class="fu">is.redundant</span>(rules_temporal)]</span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>itens_temporal <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"vela"</span>, <span class="st">"pilha"</span>, <span class="st">"fosforo"</span>)</span>
+<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a><span class="co"># regras com esses itens na base inteira e nos dias de temporal</span></span>
+<span id="cb37-13"><a href="#cb37-13" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(<span class="fu">subset</span>(rules, lhs <span class="sc">%in%</span> itens_temporal <span class="sc">|</span> rhs <span class="sc">%in%</span> itens_temporal))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>regras_vela <span class="ot">&lt;-</span> <span class="fu">subset</span>(rules_temporal, lhs <span class="sc">%in%</span> itens_temporal <span class="sc">|</span> rhs <span class="sc">%in%</span> itens_temporal)</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">inspect</span>(<span class="fu">head</span>(<span class="fu">sort</span>(regras_vela, <span class="at">by =</span> <span class="st">"lift"</span>), <span class="dv">5</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    lhs                        rhs    support    confidence coverage   lift    
+[1] {agua_mineral, fosforo} =&gt; {vela} 0.02961500 0.8571429  0.03455084 8.770563
+[2] {fosforo, pilha}        =&gt; {vela} 0.02270484 0.8518519  0.02665350 8.716423
+[3] {agua_mineral, pilha}   =&gt; {vela} 0.02467917 0.8064516  0.03060217 8.251874
+[4] {fosforo}               =&gt; {vela} 0.05429418 0.7971014  0.06811451 8.156200
+[5] {pilha}                 =&gt; {vela} 0.04442251 0.7894737  0.05626851 8.078150
+    count
+[1] 30   
+[2] 23   
+[3] 25   
+[4] 55   
+[5] 45   </code></pre>
+</div>
+</div>
+<p>Na base inteira, <strong>nenhuma</strong> das 2.011 regras envolve vela, pilha ou fósforo. A vela está em apenas 0,61% das cestas, e vela e pilha aparecem juntas em 0,25% delas, abaixo do suporte mínimo de 1%.</p>
+<p>Nos 7 dias de temporal (1.013 cestas), o quadro muda: a vela está em 9,8% das cestas, e vela e pilha aparecem juntas em 4,4%. As regras ligam pilha, fósforo e água mineral à vela, com confiança perto de 80% e lift em torno de 8. É a “compra de emergência” de quem tem medo de ficar sem luz.</p>
+<p>A associação sempre existiu, mas ficava <strong>diluída</strong> entre os dias sem chuva. Isso mostra que segmentar as cestas por contexto (dia da semana, clima, datas comemorativas) pode revelar regras que a base inteira esconde. A ação correspondente também é condicionada ao contexto: montar uma ponta de gôndola com vela, pilha e fósforo quando a previsão do tempo indicar temporal.</p>
+</section>
+</section>
+<section id="quando-a-associação-foi-criada-pelo-mercado" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="quando-a-associação-foi-criada-pelo-mercado"><span class="header-section-number">7.8</span> Quando a associação foi criada pelo mercado</h2>
+<p>Entre os pares que geramos na seção anterior, há um que chama a atenção do Category Manager de mercearia:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>regra_lanche <span class="ot">&lt;-</span> <span class="fu">subset</span>(pares, lhs <span class="sc">%in%</span> <span class="st">"achocolatado"</span> <span class="sc">&amp;</span> rhs <span class="sc">%in%</span> <span class="st">"biscoito_recheado"</span>)</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="fu">inspect</span>(regra_lanche)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    lhs               rhs                 support    confidence coverage  
+[1] {achocolatado} =&gt; {biscoito_recheado} 0.02090496 0.2677557  0.07807475
+    lift     count
+[1] 2.461114 377  </code></pre>
+</div>
+</div>
+<p>A regra <code>{achocolatado} =&gt; {biscoito_recheado}</code> tem lift de 2,5 e se apoia em 377 cestas. A história parece boa: achocolatado e biscoito recheado formam o lanche das crianças, e um kit permanente com os dois produtos poderia aumentar as vendas.</p>
+<p>Antes de transformar a regra em ação, verificamos se ela é <strong>estável no tempo</strong>. Calculamos o lift do par semana a semana:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>lift_par <span class="ot">&lt;-</span> <span class="cf">function</span>(t, a, b) {</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  pa <span class="ot">&lt;-</span> <span class="fu">mean</span>(t <span class="sc">%in%</span> a)</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>  pb <span class="ot">&lt;-</span> <span class="fu">mean</span>(t <span class="sc">%in%</span> b)</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>  pab <span class="ot">&lt;-</span> <span class="fu">mean</span>(t <span class="sc">%ain%</span> <span class="fu">c</span>(a, b))</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>  pab <span class="sc">/</span> (pa <span class="sc">*</span> pb)</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>info_cestas <span class="ot">&lt;-</span> info_cestas <span class="sc">|&gt;</span></span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">semana =</span> lubridate<span class="sc">::</span><span class="fu">floor_date</span>(data, <span class="st">"week"</span>, <span class="at">week_start =</span> <span class="dv">1</span>))</span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>lift_semanal <span class="ot">&lt;-</span> info_cestas <span class="sc">|&gt;</span></span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(semana) <span class="sc">|&gt;</span></span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(semana) <span class="sc">|&gt;</span></span>
+<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rowwise</span>() <span class="sc">|&gt;</span></span>
+<span id="cb43-15"><a href="#cb43-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb43-16"><a href="#cb43-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">t =</span> <span class="fu">list</span>(trans[info_cestas<span class="sc">$</span>semana <span class="sc">==</span> semana]),</span>
+<span id="cb43-17"><a href="#cb43-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">lift =</span> <span class="fu">lift_par</span>(t, <span class="st">"achocolatado"</span>, <span class="st">"biscoito_recheado"</span>),</span>
+<span id="cb43-18"><a href="#cb43-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">prop_par =</span> <span class="fu">mean</span>(t <span class="sc">%ain%</span> <span class="fu">c</span>(<span class="st">"achocolatado"</span>, <span class="st">"biscoito_recheado"</span>))</span>
+<span id="cb43-19"><a href="#cb43-19" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb43-20"><a href="#cb43-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb43-21"><a href="#cb43-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>t)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="06_mercado_files/figure-html/unnamed-chunk-49-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>O gráfico conta outra história. Em quase todas as semanas, o lift fica perto de 1 ou abaixo dele (entre 0,3 e 1,2): fora de uma semana, comprar achocolatado não aumenta a chance de comprar biscoito recheado. Na semana que começa em 20/10, o lift salta para 3,0, e 22% das cestas levam os dois produtos. Sozinha, essa semana responde por 83% de todas as cestas com o par no período.</p>
+<p>Para descobrir o que aconteceu nessa semana, voltamos às notas fiscais, que guardam a <strong>marca</strong> e o <strong>preço</strong> de cada item. Comparamos o preço médio pago por cada biscoito recheado na semana do pico e no restante do período:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>semana_pico <span class="ot">&lt;-</span> lift_semanal <span class="sc">|&gt;</span> <span class="fu">slice_max</span>(lift, <span class="at">n =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">pull</span>(semana)</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>itens <span class="sc">|&gt;</span></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(categoria <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"achocolatado"</span>, <span class="st">"biscoito_recheado"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(produtos <span class="sc">|&gt;</span> <span class="fu">select</span>(cod_produto, descricao), <span class="at">by =</span> <span class="st">"cod_produto"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">periodo =</span> <span class="fu">if_else</span>(</span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a>    lubridate<span class="sc">::</span><span class="fu">floor_date</span>(<span class="fu">as.Date</span>(data_hora), <span class="st">"week"</span>, <span class="at">week_start =</span> <span class="dv">1</span>) <span class="sc">==</span> semana_pico,</span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"semana do pico"</span>, <span class="st">"demais semanas"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(categoria, marca, descricao, periodo) <span class="sc">|&gt;</span></span>
+<span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">preco_medio =</span> <span class="fu">round</span>(<span class="fu">mean</span>(valor_unitario), <span class="dv">2</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb44-11"><a href="#cb44-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> periodo, <span class="at">values_from =</span> preco_medio)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 5
+  categoria         marca       descricao      `demais semanas` `semana do pico`
+  &lt;chr&gt;             &lt;chr&gt;       &lt;chr&gt;                     &lt;dbl&gt;            &lt;dbl&gt;
+1 achocolatado      Cacauzinho  Achocolatado …             9.99             9.99
+2 achocolatado      Choco Mais  Achocolatado …             8.79             8.79
+3 biscoito_recheado Crocantinho Biscoito Rech…             3.29             1.91
+4 biscoito_recheado Crocantinho Biscoito Rech…             3.29             3.29
+5 biscoito_recheado Delícia     Biscoito Rech…             3.59             3.59</code></pre>
+</div>
+</div>
+<p>Apenas um produto mudou de preço: o biscoito recheado de chocolate da marca Crocantinho, cujo preço médio caiu de R$ 3,29 para R$ 1,91 na semana do pico. Os demais biscoitos e os dois achocolatados mantiveram o preço. Uma queda de preço em um único produto, concentrada em uma semana, é a marca de uma <strong>promoção</strong>. Na prática, o passo seguinte seria confirmar com a área comercial o calendário de encartes, que mostraria um “leve o achocolatado e ganhe desconto no biscoito”.</p>
+<p>A regra, portanto, não descreve um hábito espontâneo dos clientes: ela registra o efeito de uma ação do próprio mercado. Um kit permanente baseado nela partiria de uma premissa falsa. Note também que, no nível da categoria, as marcas não aparecem. Foi preciso voltar às notas fiscais, com marca e preço, para entender a regra.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Regras também registram as ações do mercado">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Aviso</span>Regras também registram as ações do mercado
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>As regras descrevem o que aconteceu nas cestas, inclusive o que foi provocado pelo próprio mercado: promoções, encartes, rupturas de estoque e mudanças de layout. Antes de usar uma regra para planejar uma ação, vale cruzá-la com o calendário comercial e verificar se ela se mantém nos períodos sem ação.</p>
+</div>
+</div>
+</section>
+<section id="do-lift-ao-valor" class="level2" data-number="7.9">
+<h2 data-number="7.9" class="anchored" data-anchor-id="do-lift-ao-valor"><span class="header-section-number">7.9</span> Do lift ao valor</h2>
+<p>Até aqui, ordenamos as regras por confiança ou por lift. Mas o Category Manager quer saber <strong>quanto cada regra pode render</strong>. Os valores das notas fiscais permitem uma estimativa simples.</p>
+<p>Para cada regra <span class="math inline">\(X \Rightarrow Y\)</span>, consideramos as cestas que têm <span class="math inline">\(X\)</span>, mas <strong>ainda não têm</strong> <span class="math inline">\(Y\)</span>: são as compras em que uma sugestão poderia acrescentar o item. Supondo, de forma otimista, que uma parte dessas cestas igual à confiança da regra aceitaria a sugestão, o ganho esperado é:</p>
+<p><span class="math display">\[
+\text{ganho esperado} = (\text{cestas com } X \text{ sem } Y) \times \text{confiança} \times \text{gasto médio com } Y.
+\]</span></p>
+<p>O gasto médio com <span class="math inline">\(Y\)</span> é calculado nas notas fiscais: o valor gasto na categoria <span class="math inline">\(Y\)</span>, em média, nas cestas que a contêm.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>gasto_categoria <span class="ot">&lt;-</span> itens <span class="sc">|&gt;</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(id_compra, categoria) <span class="sc">|&gt;</span></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">gasto =</span> <span class="fu">sum</span>(valor_total), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(categoria) <span class="sc">|&gt;</span></span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">gasto_medio =</span> <span class="fu">mean</span>(gasto))</span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a>valor_regras <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">regra     =</span> <span class="fu">labels</span>(rules),</span>
+<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">categoria =</span> <span class="fu">unlist</span>(<span class="fu">as</span>(<span class="fu">rhs</span>(rules), <span class="st">"list"</span>)),</span>
+<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">com_x     =</span> <span class="fu">round</span>(<span class="fu">quality</span>(rules)<span class="sc">$</span>coverage <span class="sc">*</span> n_cestas),</span>
+<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">com_x_y   =</span> <span class="fu">quality</span>(rules)<span class="sc">$</span>count,</span>
+<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">confianca =</span> <span class="fu">quality</span>(rules)<span class="sc">$</span>confidence,</span>
+<span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">lift      =</span> <span class="fu">quality</span>(rules)<span class="sc">$</span>lift</span>
+<span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb46-15"><a href="#cb46-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(gasto_categoria, <span class="at">by =</span> <span class="st">"categoria"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb46-16"><a href="#cb46-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">com_x_sem_y =</span> com_x <span class="sc">-</span> com_x_y,</span>
+<span id="cb46-17"><a href="#cb46-17" aria-hidden="true" tabindex="-1"></a>         <span class="at">ganho_esperado =</span> com_x_sem_y <span class="sc">*</span> confianca <span class="sc">*</span> gasto_medio)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Comparamos as cinco regras de maior lift com as cinco de maior ganho esperado:</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">ranking</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">regra</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">lift</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">confianca</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">cestas com X sem Y</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">gasto médio com Y (R$)</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">ganho esperado (R$)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">maior lift</td>
+<td style="text-align: left;">{paio} =&gt; {feijao_preto}</td>
+<td style="text-align: left;">23,0</td>
+<td style="text-align: left;">77%</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: left;">11,24</td>
+<td style="text-align: left;">613</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">maior lift</td>
+<td style="text-align: left;">{carne_seca} =&gt; {feijao_preto}</td>
+<td style="text-align: left;">20,6</td>
+<td style="text-align: left;">69%</td>
+<td style="text-align: right;">117</td>
+<td style="text-align: left;">11,24</td>
+<td style="text-align: left;">904</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">maior lift</td>
+<td style="text-align: left;">{chocolate_po,creme_de_leite} =&gt; {leite_condensado}</td>
+<td style="text-align: left;">18,5</td>
+<td style="text-align: left;">92%</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: left;">8,72</td>
+<td style="text-align: left;">128</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">maior lift</td>
+<td style="text-align: left;">{granulado} =&gt; {leite_condensado}</td>
+<td style="text-align: left;">15,3</td>
+<td style="text-align: left;">76%</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: left;">8,72</td>
+<td style="text-align: left;">520</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">maior lift</td>
+<td style="text-align: left;">{chocolate_po} =&gt; {leite_condensado}</td>
+<td style="text-align: left;">15,1</td>
+<td style="text-align: left;">75%</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: left;">8,72</td>
+<td style="text-align: left;">845</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">maior ganho esperado</td>
+<td style="text-align: left;">{leite} =&gt; {pao_frances}</td>
+<td style="text-align: left;">1,5</td>
+<td style="text-align: left;">61%</td>
+<td style="text-align: right;">1772</td>
+<td style="text-align: left;">7,60</td>
+<td style="text-align: left;">8.242</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">maior ganho esperado</td>
+<td style="text-align: left;">{feijao} =&gt; {arroz}</td>
+<td style="text-align: left;">5,6</td>
+<td style="text-align: left;">69%</td>
+<td style="text-align: right;">608</td>
+<td style="text-align: left;">19,65</td>
+<td style="text-align: left;">8.196</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">maior ganho esperado</td>
+<td style="text-align: left;">{arroz,feijao} =&gt; {cafe}</td>
+<td style="text-align: left;">3,6</td>
+<td style="text-align: left;">62%</td>
+<td style="text-align: right;">503</td>
+<td style="text-align: left;">23,81</td>
+<td style="text-align: left;">7.443</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">maior ganho esperado</td>
+<td style="text-align: left;">{carvao} =&gt; {cerveja}</td>
+<td style="text-align: left;">5,6</td>
+<td style="text-align: left;">68%</td>
+<td style="text-align: right;">357</td>
+<td style="text-align: left;">29,35</td>
+<td style="text-align: left;">7.129</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">maior ganho esperado</td>
+<td style="text-align: left;">{feijao,leite} =&gt; {cafe}</td>
+<td style="text-align: left;">3,6</td>
+<td style="text-align: left;">61%</td>
+<td style="text-align: right;">443</td>
+<td style="text-align: left;">23,81</td>
+<td style="text-align: left;">6.452</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Os dois rankings não têm nenhuma regra em comum. As receitas de lift alto rendem pouco, de R$ 128 a R$ 904 no período, porque quase todas as cestas com o antecedente já têm o consequente. As regras de maior ganho esperado têm lift modesto, mas se aplicam a centenas de cestas que ainda não têm o consequente, ou envolvem um consequente de gasto alto, como a cerveja na regra <code>{carvao} =&gt; {cerveja}</code> (gasto médio de R$ 29,35 por cesta).</p>
+<p>Duas ressalvas. A primeira é que o ganho esperado usa uma hipótese otimista, e não considera a margem de cada produto: com dados de margem, a mesma conta poderia ser feita com o lucro. A segunda é que a regra de maior ganho, <code>{leite} =&gt; {pao_frances}</code>, provavelmente superestima o ganho: quem leva leite sem pão pode já ter comprado o pão na padaria da esquina. O ganho esperado é um critério para <strong>priorizar testes</strong>, e não uma previsão de receita.</p>
+</section>
+<section id="uso-prático-das-regras" class="level2" data-number="7.10">
+<h2 data-number="7.10" class="anchored" data-anchor-id="uso-prático-das-regras"><span class="header-section-number">7.10</span> Uso prático das regras</h2>
+<p>A última etapa do CRISP-DM é a <strong>implantação</strong>. Algumas formas de transformar as regras em ação:</p>
+<ul>
+<li><strong>Exposição e layout:</strong> usar regras de antecedente curto (1 ou 2 itens) para posicionar produtos próximos ou montar kits, como o kit feijoada ou o kit churrasco.</li>
+<li><strong>Ações condicionadas ao contexto:</strong> montar uma ponta de gôndola com vela, pilha e fósforo quando a previsão indicar temporal, ou reforçar o estoque de carvão às sextas-feiras.</li>
+<li><strong>Recomendações a partir da cesta:</strong> exibir “compre junto” a partir dos itens que o cliente já escolheu. O código abaixo mostra uma função simples que, dada uma cesta, devolve as regras aplicáveis cujo consequente ainda não está na cesta.</li>
+<li><strong>Aplicações no e-commerce:</strong> no ambiente online, a mesma lógica pode ser usada em vários pontos da jornada: na página do produto (“quem comprou este item também comprou”), no carrinho (sugerir um complemento antes do pagamento), em e-mails pós-compra e em kits com preço combinado. Diferentemente da loja física, o site conhece a cesta em tempo real e pode medir o efeito de cada sugestão (cliques, conversão, ticket médio) com testes A/B. Em contrapartida, é preciso evitar sugestões óbvias, itens sem estoque e itens de baixa margem.</li>
+<li><strong>Testar antes de ampliar:</strong> cada ação deve ser testada com um grupo de controle, para medir o aumento real das vendas e da margem.</li>
+<li><strong>Atualizar periodicamente:</strong> as regras devem ser recalculadas com dados mais recentes e comparadas entre períodos, para separar padrões estáveis de efeitos de sazonalidade e de promoções.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>recomendar <span class="ot">&lt;-</span> <span class="cf">function</span>(itens, regras, <span class="at">n =</span> <span class="dv">3</span>) {</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># regras cujo antecedente está contido na cesta</span></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>  lhs_ok <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">as</span>(<span class="fu">lhs</span>(regras), <span class="st">"list"</span>), <span class="cf">function</span>(x) <span class="fu">all</span>(x <span class="sc">%in%</span> itens))</span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>  candidatas <span class="ot">&lt;-</span> regras[lhs_ok]</span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># descarta regras cujo consequente já está na cesta</span></span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>  rhs_novo <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">sapply</span>(<span class="fu">as</span>(<span class="fu">rhs</span>(candidatas), <span class="st">"list"</span>), <span class="cf">function</span>(x) <span class="fu">any</span>(x <span class="sc">%in%</span> itens))</span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="fu">sort</span>(candidatas[rhs_novo], <span class="at">by =</span> <span class="st">"lift"</span>), n)</span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a><span class="fu">inspect</span>(<span class="fu">recomendar</span>(<span class="fu">c</span>(<span class="st">"carvao"</span>, <span class="st">"cerveja"</span>), rules))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    lhs                  rhs        support    confidence coverage   lift    
+[1] {carvao, cerveja} =&gt; {linguica} 0.02661639 0.6315789  0.04214262 8.628708
+    count
+[1] 480  </code></pre>
+</div>
+</div>
+<p>A função <code>recomendar()</code> recebe a cesta atual do cliente (<code>itens</code>), o conjunto de regras (<code>regras</code>) e o número de sugestões desejado (<code>n</code>), e segue três passos:</p>
+<ol type="1">
+<li><strong>Seleciona as regras aplicáveis:</strong> aquelas cujo antecedente está inteiro dentro da cesta. A expressão <code>as(lhs(regras), "list")</code> transforma o antecedente de cada regra em um vetor de itens, e <code>all(x %in% itens)</code> verifica se todos eles estão na cesta.</li>
+<li><strong>Descarta as regras cujo consequente já está na cesta,</strong> pois recomendar o que o cliente já escolheu não acrescenta nada.</li>
+<li><strong>Ordena pelo lift e devolve as <code>n</code> melhores.</strong> O critério poderia ser outro, como a confiança ou o ganho esperado calculado na seção anterior.</li>
+</ol>
+<p>No exemplo, a cesta contém carvão e cerveja, e a função sugere linguiça, completando o churrasco. Se nenhuma regra se aplicar à cesta, a função devolve um resultado vazio, e o sistema precisa de uma alternativa (por exemplo, os produtos mais vendidos).</p>
+<p>Com as regras que geramos (suporte mínimo de 1% e confiança mínima de 60%), em que proporção das cestas da base a função devolve ao menos uma sugestão?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>cestas_lista <span class="ot">&lt;-</span> <span class="fu">as</span>(trans, <span class="st">"list"</span>)</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>tem_recomendacao <span class="ot">&lt;-</span> <span class="fu">sapply</span>(cestas_lista, <span class="cf">function</span>(cesta) {</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">length</span>(<span class="fu">recomendar</span>(cesta, rules, <span class="at">n =</span> <span class="dv">1</span>)) <span class="sc">&gt;</span> <span class="dv">0</span></span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Em 52,4% das cestas há alguma regra aplicável com consequente ainda ausente. As cestas sem sugestão são menores (4,1 itens, em média, contra 7,1 das demais): com poucos itens, é mais difícil que a cesta contenha o antecedente inteiro de alguma regra. Em um sistema real de recomendação, é comum usar parâmetros menos restritivos e limitar o tamanho do antecedente, trocando precisão por cobertura. Também vale combinar as regras com o contexto: usar as regras dos dias de temporal quando chove, e as do churrasco no fim de semana.</p>
+</section>
+<section id="conclusão" class="level2" data-number="7.11">
+<h2 data-number="7.11" class="anchored" data-anchor-id="conclusão"><span class="header-section-number">7.11</span> Conclusão</h2>
+<p>Neste capítulo, partimos de 18.034 notas fiscais de um mercado, transformamos essas notas em cestas e usamos o algoritmo <em>apriori</em> para entender quais produtos costumam ser comprados juntos. Alguns aprendizados importantes:</p>
+<ul>
+<li><strong>A preparação dos dados é parte da análise.</strong> Escolher o nível do item (SKU ou categoria), retirar a sacola e consolidar as linhas repetidas muda as regras que o algoritmo encontra.</li>
+<li><strong>Confiança alta pode refletir apenas a popularidade do consequente.</strong></li>
+<li><strong>Lift alto, sozinho, costuma apontar receitas conhecidas.</strong> As associações realmente inesperadas, como a da fralda com o energético, precisam ser procuradas e depois investigadas.</li>
+<li><strong>O contexto muda as regras.</strong> Uma associação fraca na base inteira pode ser forte em certos dias, como a de vela e pilha nos dias de temporal.</li>
+<li><strong>As regras também registram as ações do mercado.</strong> Uma regra criada por um encarte não descreve o comportamento espontâneo do cliente.</li>
+<li><strong>Uma regra descreve co-compra, e não o efeito de uma ação.</strong> Só um teste com grupo de controle mostra se uma oferta realmente aumenta as vendas.</li>
+</ul>
+<p><strong>Limitações:</strong></p>
+<ul>
+<li>Os dados são simulados e cobrem três meses de um único mercado.</li>
+<li>Ao agregar os produtos em categorias, perdemos as associações entre marcas, que podem interessar a fornecedores.</li>
+<li>Os resultados dependem dos parâmetros escolhidos (suporte e confiança mínimos).</li>
+<li>Com muitas combinações possíveis, algumas regras aparecem por acaso, sobretudo as que têm poucas cestas.</li>
+<li>O ganho esperado usa uma hipótese otimista de aceitação e não considera a margem de cada produto.</li>
+<li>As regras são descritivas e não causais.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled" title="Como os dados foram simulados">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Como os dados foram simulados
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Cada nota fiscal foi gerada a partir de uma <strong>missão de compra</strong> sorteada de acordo com o dia da semana: compra do mês, café da manhã, compra rápida, churrasco (mais frequente de sexta a domingo), feijoada (mais frequente às quartas e aos sábados), jantar de massa, limpeza, doce (brigadeiro), hortifrúti e lanche. Cada missão define a chance de cada categoria entrar na cesta, e alguns itens avulsos são sorteados de acordo com a popularidade de cada produto. Sobre esse comportamento de base, a simulação plantou três padrões:</p>
+<ol type="1">
+<li><strong>Famílias com bebê.</strong> Cerca de 6% dos clientes têm um bebê em casa. Em qualquer compra, esses clientes levam fralda com chance de 55%, lenço umedecido com chance de 30%, café com chance de 45% e energético com chance de 30%. Por isso, o padrão aparece também nas compras sem fralda.</li>
+<li><strong>Dias de temporal.</strong> Em 7 dias do período, a chuva passou de 40 mm. Nesses dias, o movimento da loja cai 25%, o churrasco fica bem menos frequente e 12% das compras são de “emergência”, com vela (80%), pilha (55%), fósforo (50%) e água mineral (55%).</li>
+<li><strong>O encarte.</strong> Na semana de 20 a 26 de outubro, um encarte ofereceu 50% de desconto no biscoito recheado Crocantinho de chocolate para quem levasse o achocolatado Cacauzinho de 400 g. Cerca de 22% das cestas da semana levaram o combo. Fora dessa semana, achocolatado e biscoito recheado pertencem a missões diferentes (café da manhã e lanche) e não têm associação positiva.</li>
+</ol>
+<p>Além disso, cerca de 15% dos itens com mais de uma unidade foram registrados em duas linhas da nota, 85% das notas incluem sacola e 40% dos clientes não informam o CPF.</p>
+</div>
+</div>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-agrawal1994fast" class="csl-entry" role="listitem">
+Agrawal, Rakesh, e Ramakrishnan Srikant. 1994. <span>“Fast algorithms for mining association rules”</span>. Em <em>Proceedings of the 20th International Conference on Very Large Data Bases (VLDB)</em>, 487–99.
+</div>
+<div id="ref-hahsler2005arules" class="csl-entry" role="listitem">
+Hahsler, Michael, Bettina Grün, e Kurt Hornik. 2005. <span>“arules – A computational environment for mining association rules and frequent item sets”</span>. <em>Journal of Statistical Software</em> 14 (15): 1–25.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./05_cluster_pda.html" class="pagination-link" aria-label="Análise de agrupamento de clientes do mercado">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Análise de agrupamento de clientes do mercado</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./07_rag.html" class="pagination-link" aria-label="Conversando com seus documentos: RAG">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Conversando com seus documentos: RAG</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Magno Severino · Texto sob licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a> · Código sob licença <a href="https://github.com/magnotairone/aplicacoes/blob/main/LICENSE.md">MIT</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,839 @@
+---
+output: html_document
+editor_options:
+  chunk_output_type: console
+---
+
+# Estratégias de Cross-Selling em Mercado
+
+```{r include=FALSE}
+library(kableExtra)
+
+knitr::opts_chunk$set(
+  warning = FALSE,
+  message = FALSE,
+  echo = TRUE
+)
+
+generate_table <- function(df){
+  if (knitr::is_html_output()){
+    df |>
+      kable("html")
+  } else {
+    df |>
+      kable("latex")
+  }
+}
+
+fmt <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = ".")
+pct <- function(x, d = 1) paste0(fmt(100 * x, d), "%")
+```
+
+Como os supermercados e e-commerces decidem o layout das gôndolas ou as recomendações de "compre junto"? Imagine que você é o Category Manager de uma rede de supermercados e precisa decidir quais produtos colocar em promoção conjunta. Neste capítulo, usamos o algoritmo Apriori para minerar associações entre produtos e entender o trade-off entre volume (quantas cestas a regra alcança) e especificidade (quão forte é a associação). Em um mar de milhares de regras, como identificar aquelas que têm evidência suficiente e relevância comercial?
+
+Diferentemente de muitos exemplos de livro, não partimos de uma base pronta para o algoritmo. Partimos das **notas fiscais** do mercado, como elas saem do caixa, e mostramos o tratamento necessário para chegar ao formato de transações.
+
+Perguntas que o Category Manager quer responder:
+
+- Quais produtos costumam ser comprados juntos?
+- Quais combinações merecem uma promoção conjunta, uma exposição lado a lado ou uma recomendação de "compre junto"?
+- Quais regras têm evidência suficiente e alcance relevante para justificar uma ação?
+- Uma associação vale o tempo todo ou só em certos dias?
+- A associação vem do comportamento do cliente ou foi criada por uma ação do próprio mercado?
+
+Seguimos as etapas do CRISP-DM apresentadas na introdução do livro. Todo o trabalho é feito em **R**, com o pacote `arules` [@hahsler2005arules].
+
+| Etapa do CRISP-DM | Onde aparece no capítulo |
+|---|---|
+| Entendimento do negócio | Esta introdução: as decisões do Category Manager |
+| Entendimento dos dados | Os dados do mercado; diagnóstico da operação |
+| Preparação dos dados | Da nota fiscal à cesta: categorias, sacolas, linhas repetidas e conversão para `transactions` |
+| Modelagem | O algoritmo *apriori* |
+| Avaliação | Evidência por trás das regras, confiança versus lift, uma associação inesperada, o papel do tempo e das promoções |
+| Implantação | Do lift ao valor e uso prático das regras |
+
+## Conceitos básicos
+
+Uma regra de associação tem a forma "se $X$, então $Y$". Seus elementos e suas métricas são:
+
+- **Antecedente ($X$):** o(s) produto(s) que já está(ão) na cesta do cliente.
+- **Consequente ($Y$):** o produto que queremos associar ao antecedente (o "próximo passo" da recomendação).
+- **Suporte:** a proporção de cestas que contêm $X$ e $Y$ juntos, em relação ao total de cestas. Mede o **alcance** da regra: é um nicho ou é massa?
+- **Confiança:** entre as cestas que contêm $X$, a proporção que também contém $Y$.
+- **Lift:** a razão entre a confiança e a proporção de cestas que contêm $Y$. Valores acima de 1 indicam que $X$ e $Y$ aparecem juntos com mais frequência do que o esperado se fossem independentes.
+
+Em termos de probabilidades:
+
+$$
+\text{suporte} = P(X \cap Y), \qquad
+\text{confiança} = \frac{P(X \cap Y)}{P(X)}, \qquad
+\text{lift} = \frac{\text{confiança}}{P(Y)}.
+$$
+
+::: {.callout-warning title="Associação não é causa"}
+O lift mede **co-ocorrência** nas cestas, e não o efeito de uma oferta. Uma regra com lift alto não garante que oferecer $Y$ a quem comprou $X$ aumentará as vendas. Isso só pode ser verificado com um teste (por exemplo, um teste A/B com grupo de controle).
+:::
+
+## Os dados do mercado
+
+Os dados vêm de um mercado de bairro e cobrem três meses de vendas (setembro a novembro de 2025). Eles estão em três tabelas:
+
+- `mercado_notas.csv`: os **itens das notas fiscais**. Cada linha é um item de uma compra, com a data e a hora, o cliente (quando ele informa o CPF), o código do produto, a quantidade, o valor unitário e o valor total.
+- `mercado_produtos.csv`: o **catálogo de produtos**, com a descrição, a marca, a categoria, a seção da loja, a unidade de venda (unidade ou quilo) e o preço de tabela.
+- `clima_diario.csv`: a **chuva diária** (em mm) registrada na cidade, uma fonte externa que usaremos mais adiante.
+
+::: {.callout-note title="Sobre os dados"}
+A base é **simulada** para fins didáticos: o mercado, os clientes e as marcas são fictícios, mas as compras foram geradas a partir de hábitos plausíveis (compra do mês, café da manhã, churrasco, feijoada etc.), com preços e quantidades coerentes. O script que gera os dados está em `scripts/gera_notas_mercado.py`. O que foi colocado de propósito na simulação é revelado no fim do capítulo.
+:::
+
+```{r}
+library(arules)
+library(dplyr)
+library(tidyr)
+library(readr)
+library(ggplot2)
+
+notas    <- read_csv("data/mercado_notas.csv",
+                     col_types = cols(id_cliente = col_character()))
+produtos <- read_csv("data/mercado_produtos.csv")
+clima    <- read_csv("data/clima_diario.csv")
+
+glimpse(notas)
+```
+
+```{r include=FALSE}
+n_linhas  <- nrow(notas)
+n_notas   <- n_distinct(notas$id_compra)
+n_prod    <- nrow(produtos)
+n_cat     <- n_distinct(produtos$categoria)
+fatur     <- sum(notas$valor_total)
+```
+
+São `r fmt(n_linhas, 0)` linhas, que correspondem a `r fmt(n_notas, 0)` notas fiscais. O catálogo tem `r n_prod` produtos, organizados em `r n_cat - 1` categorias, além da sacola plástica. Uma nota fiscal tem esta cara:
+
+```{r}
+cod_sacola <- produtos$cod_produto[produtos$categoria == "sacola"]
+
+id_exemplo <- notas |>
+  group_by(id_compra) |>
+  filter(!is.na(id_cliente), any(duplicated(cod_produto)),
+         any(cod_produto == cod_sacola), between(n(), 7, 9)) |>
+  pull(id_compra) |>
+  first()
+
+notas |>
+  filter(id_compra == id_exemplo) |>
+  left_join(produtos, by = "cod_produto") |>
+  select(cod_produto, descricao, categoria, quantidade, valor_unitario, valor_total)
+```
+
+```{r echo=FALSE}
+nota_ex <- notas |> filter(id_compra == id_exemplo)
+```
+
+A nota `r as.character(id_exemplo)` mostra três características que vão exigir tratamento antes da modelagem:
+
+- **O mesmo produto aparece em mais de uma linha.** É comum o operador do caixa passar o mesmo item duas vezes, em vez de digitar a quantidade.
+- **Há uma sacola plástica**, que é registrada como um item da nota.
+- **Os produtos estão no nível de SKU** (marca e embalagem), e não da categoria. "Leite Integral 1L" de duas marcas diferentes são produtos diferentes.
+
+### Diagnóstico da operação {.unnumbered}
+
+Antes de pensar em associações, vale entender o movimento da loja. Agregamos as linhas por nota:
+
+```{r}
+resumo_notas <- notas |>
+  group_by(id_compra) |>
+  summarise(
+    data_hora   = first(data_hora),
+    id_cliente  = first(id_cliente),
+    n_linhas    = n(),
+    valor_total = sum(valor_total)
+  ) |>
+  mutate(
+    data       = as.Date(data_hora),
+    dia_semana = factor(lubridate::wday(data, week_start = 1), levels = 1:7,
+                        labels = c("seg", "ter", "qua", "qui", "sex", "sáb", "dom"))
+  )
+
+summary(resumo_notas[, c("n_linhas", "valor_total")])
+```
+
+```{r include=FALSE}
+ticket_medio   <- mean(resumo_notas$valor_total)
+ticket_mediano <- median(resumo_notas$valor_total)
+prop_cpf       <- mean(!is.na(resumo_notas$id_cliente))
+n_clientes     <- n_distinct(resumo_notas$id_cliente, na.rm = TRUE)
+```
+
+O ticket médio é de R\$ `r fmt(ticket_medio)`, bem acima da mediana (R\$ `r fmt(ticket_mediano)`): a maioria das compras é pequena, e algumas compras grandes (a "compra do mês") puxam a média para cima. O faturamento do período foi de R\$ `r fmt(fatur, 0)`. Em `r pct(prop_cpf, 0)` das notas o cliente informou o CPF, o que identifica `r fmt(n_clientes, 0)` clientes distintos. As demais compras são anônimas.
+
+```{r echo=FALSE}
+resumo_notas |>
+  count(dia_semana) |>
+  mutate(media_dia = n / 13) |>
+  ggplot(aes(x = dia_semana, y = media_dia)) +
+  geom_col(fill = "#3182bd") +
+  labs(title = "Número médio de notas por dia da semana",
+       x = NULL, y = "Notas por dia") +
+  theme_bw()
+```
+
+O movimento cresce na sexta-feira e chega ao máximo no sábado. Esse padrão semanal será útil mais adiante, quando olharmos o churrasco.
+
+## Da nota fiscal à cesta
+
+O algoritmo *apriori* não trabalha com notas fiscais. Ele espera uma lista de **cestas**, em que cada cesta é o conjunto de itens de uma compra, sem quantidades e sem valores. No `arules`, essa lista é um objeto da classe `transactions`, uma matriz esparsa de cestas por itens. Esta seção mostra as decisões tomadas para ir de uma estrutura à outra.
+
+### Escolher o nível do item {.unnumbered}
+
+A primeira decisão é **o que é um item**. Se usarmos o SKU, "Leite Integral 1L Vale Leiteiro" e "Leite Integral 1L Leve Bem" serão itens diferentes, e a associação entre leite e café ficará dividida entre várias combinações de marcas, cada uma com pouca evidência. Para entender o comportamento de compra, usamos a **categoria** do produto, trazida do catálogo:
+
+```{r}
+itens <- notas |>
+  left_join(produtos |> select(cod_produto, categoria, marca), by = "cod_produto")
+
+itens |>
+  count(categoria, sort = TRUE) |>
+  head(5)
+```
+
+### Retirar a sacola {.unnumbered}
+
+```{r include=FALSE}
+prop_sacola <- itens |>
+  group_by(id_compra) |>
+  summarise(tem = any(categoria == "sacola")) |>
+  pull(tem) |>
+  mean()
+```
+
+A sacola plástica aparece em `r pct(prop_sacola, 0)` das notas. Ela não diz nada sobre o comportamento de compra, mas, por estar em quase todas as cestas, entraria como consequente de muitas regras com confiança alta (o mesmo efeito de um produto muito popular, que discutiremos adiante). Por isso, ela sai da base:
+
+```{r}
+itens <- itens |> filter(categoria != "sacola")
+```
+
+### Uma linha por item em cada cesta {.unnumbered}
+
+As linhas repetidas do mesmo produto e os produtos diferentes da mesma categoria (duas marcas de biscoito, por exemplo) precisam virar **um único item** na cesta. Para o *apriori*, interessa apenas se a categoria está ou não na compra:
+
+```{r}
+itens_cesta <- itens |>
+  distinct(id_compra, categoria)
+```
+
+```{r include=FALSE}
+n_linhas_sem_sacola <- nrow(itens)
+n_itens_cesta <- nrow(itens_cesta)
+```
+
+As `r fmt(n_linhas_sem_sacola, 0)` linhas (sem as sacolas) viraram `r fmt(n_itens_cesta, 0)` pares nota–categoria.
+
+### E as cestas com um único item? {.unnumbered}
+
+```{r}
+tamanho <- itens_cesta |> count(id_compra, name = "n_itens")
+mean(tamanho$n_itens == 1)
+```
+
+Cerca de `r pct(mean(tamanho$n_itens == 1), 0)` das compras têm um único item. Elas não geram nenhuma regra (uma regra precisa de pelo menos dois itens), mas **mantê-las** é importante: elas entram no total de cestas, que é o denominador do suporte. Retirá-las faria todas as combinações parecerem mais frequentes do que são na operação real.
+
+### Converter para `transactions` {.unnumbered}
+
+Por fim, a função `split()` agrupa as categorias por nota, gerando uma lista com uma cesta por compra, e `as()` converte essa lista no formato do `arules`:
+
+```{r}
+cestas <- split(itens_cesta$categoria, itens_cesta$id_compra)
+trans  <- as(cestas, "transactions")
+
+n_cestas <- length(trans)
+summary(trans)
+```
+
+```{r include=FALSE}
+freq_itens <- sort(itemFrequency(trans), decreasing = TRUE)
+dens <- mean(size(trans)) / ncol(trans)
+```
+
+Temos `r fmt(n_cestas, 0)` cestas e `r ncol(trans)` itens distintos. A densidade de `r fmt(dens, 3)` indica que uma cesta típica contém uma pequena fração das categorias disponíveis. O tamanho mediano da cesta é de `r median(size(trans))` itens. Os itens mais frequentes são `r names(freq_itens)[1]` (em `r pct(freq_itens[1], 0)` das cestas), `r names(freq_itens)[2]` (`r pct(freq_itens[2], 0)`) e `r names(freq_itens)[3]` (`r pct(freq_itens[3], 0)`).
+
+::: {.callout-important title="O que se perde na transformação"}
+Ao passar da nota fiscal para a cesta, perdemos a **quantidade**, o **valor**, a **marca**, o **cliente** e a **data**. O *apriori* não precisa dessas informações, mas a análise precisa: vamos usá-las para segmentar as cestas no tempo, verificar promoções e estimar o valor das regras. Por isso, guardamos uma tabela auxiliar com as informações de cada nota, indexada pelo mesmo identificador das cestas:
+
+```{r}
+info_cestas <- resumo_notas |>
+  mutate(id_compra = as.character(id_compra)) |>
+  slice(match(transactionInfo(trans)$transactionID, id_compra))
+```
+:::
+
+## O algoritmo _apriori_
+
+O algoritmo *Apriori* é um método popular para mineração de regras de associação em conjuntos de dados [@agrawal1994fast].
+Ele opera em duas etapas principais: primeiro, **identifica** todos os conjuntos de itens frequentes, ou seja, aqueles que aparecem com uma frequência maior que um limite pré-definido (suporte mínimo).
+Em seguida, com base nesses conjuntos frequentes, **gera regras** de associação, que são implicações do tipo "se $X$, então $Y$", onde $X$ e $Y$ são conjuntos de itens, calculando medidas como _confiança_ e _lift_ para avaliar a força das associações entre os itens.
+
+A _confiança_ de uma regra é a probabilidade condicional de que um item (ou conjunto de itens) $Y$ seja comprado, dado que o item (ou conjunto de itens) $X$ também foi comprado.
+Em outras palavras, é a proporção de transações que contêm tanto $X$ quanto $Y$, em relação ao número de transações que contêm $X$.
+Uma alta confiança indica que o item $Y$ é frequentemente comprado quando o item $X$ é comprado, o que sugere uma associação entre eles. Mas atenção: se $Y$ for um item muito popular, a confiança será alta mesmo sem relação específica com $X$.
+
+O _lift_ de uma regra é uma medida de quão mais frequentemente $X$ e $Y$ ocorrem juntos do que seria esperado se fossem independentes.
+Em termos simples, o lift é a razão entre a confiança da regra e a proporção de transações que contêm $Y$ (o suporte de $Y$).
+Um lift maior que 1 indica que a regra tem uma associação positiva (os itens ocorrem juntos com mais frequência do que o esperado ao acaso), enquanto um lift menor que 1 indica uma associação negativa (os itens ocorrem juntos com menos frequência do que o esperado ao acaso).
+
+Não queremos todas as regras possíveis (seriam milhões). Precisamos filtrar aquelas que têm evidência suficiente e potencial de negócio.
+
+```{r}
+# Gerando regras: queremos combinações que apareçam em pelo menos 1% das cestas
+# e em que pelo menos 60% das cestas com o antecedente também tenham o consequente (confiança)
+rules_todas <- apriori(trans, parameter = list(sup = 0.01, conf = 0.6, minlen = 2))
+```
+
+Um suporte mínimo de 1% equivale a pelo menos `r ceiling(0.01 * n_cestas)` cestas das `r fmt(n_cestas, 0)` da base. O algoritmo encontrou `r fmt(length(rules_todas), 0)` regras.
+
+Muitas dessas regras são **redundantes**: uma regra é redundante quando existe outra, mais simples (com menos itens no antecedente), com confiança igual ou maior. Mantemos apenas as não redundantes.
+
+```{r}
+rules <- rules_todas[!is.redundant(rules_todas)]
+```
+
+Restaram `r fmt(length(rules), 0)` regras. O código abaixo exibe as cinco de maior suporte, ou seja, as que alcançam mais cestas.
+
+```{r}
+inspect(head(rules, n = 5, by = "support"))
+```
+
+```{r include=FALSE}
+q_sup <- quality(head(rules, n = 5, by = "support"))
+sup_pao <- unname(itemFrequency(trans)["pao_frances"])
+sup_arroz <- unname(itemFrequency(trans)["arroz"])
+```
+
+Como ler as regras acima, usando os números do resultado:
+
+- **Regra 1**, `{leite} => {pao_frances}`: o leite aparece em `r pct(q_sup$coverage[1], 0)` das cestas (coverage), e em `r pct(q_sup$confidence[1], 0)` delas havia também pão francês. Parece uma regra forte, mas o pão está em `r pct(sup_pao, 0)` de todas as cestas, e o lift é de apenas `r fmt(q_sup$lift[1], 1)`. A associação existe, mas boa parte da confiança vem da popularidade do próprio pão.
+- **Regras 2 a 4** também terminam em pão francês, com antecedentes típicos do café da manhã (mussarela, presunto e manteiga). A confiança vai de `r pct(min(q_sup$confidence[2:4]), 0)` a `r pct(max(q_sup$confidence[2:4]), 0)`, e o lift fica abaixo de 2.
+- **Regra 5**, `{feijao} => {arroz}`: o arroz está em apenas `r pct(sup_arroz, 0)` das cestas, mas em `r pct(q_sup$confidence[5], 0)` das cestas com feijão. O lift de `r fmt(q_sup$lift[5], 1)` indica uma associação bem mais forte que as anteriores: é a dupla da compra do mês.
+- **Evidência:** cada uma dessas regras se apoia em mais de `r fmt(floor(min(q_sup$count) / 100) * 100, 0)` cestas.
+
+### Quanta evidência existe por trás de cada regra? {.unnumbered}
+
+Um ponto crítico é o **número de cestas** por trás de cada regra. Com poucas cestas, a confiança e o lift oscilam muito: uma cesta a mais ou a menos pode mudar bastante o resultado.
+
+```{r}
+summary(quality(rules)$count)
+```
+
+A mediana é de `r median(quality(rules)$count)` cestas por regra. Com o suporte mínimo de 1%, nenhuma regra se apoia em menos de `r ceiling(0.01 * n_cestas)` cestas, uma base de evidência bem mais sólida do que a de regras com poucas dezenas de casos. Ainda assim, ao examinar milhares de combinações possíveis, algumas regras aparecem apenas por acaso. Por isso, as regras devem ser vistas como **hipóteses** a testar, e não como fatos.
+
+## Confiança versus lift
+
+No negócio, existe um trade-off:
+
+- **Regras de Alta Confiança**: São óbvias (ex: quem compra arroz, compra feijão). O risco de errar é baixo, mas o valor agregado da sugestão também pode ser baixo.
+
+- **Regras de Alto Lift**: Mostram associações mais fortes do que o esperado ao acaso. Algumas são surpreendentes, mas costumam alcançar poucas cestas.
+
+O gráfico abaixo mostra cada regra como um ponto: o suporte (alcance) no eixo x, a confiança no eixo y e o lift na cor.
+
+```{r echo=FALSE}
+qual <- as.data.frame(quality(rules))
+
+ggplot(qual, aes(x = support, y = confidence, fill = lift)) +
+  geom_point(shape = 21, size = 3, color = "grey25", stroke = 0.3, alpha = 0.8) +
+  scale_x_continuous(labels = scales::label_percent(accuracy = 0.1, decimal.mark = ",")) +
+  scale_y_continuous(labels = scales::label_percent(accuracy = 1)) +
+  scale_fill_gradient(low = "#9ecae1", high = "#08306b") +
+  labs(title = "Regras de associação: alcance, confiança e lift",
+       x = "Suporte",
+       y = "Confiança",
+       fill = "Lift") +
+  theme_bw()
+```
+
+```{r include=FALSE}
+sup_max_lift10 <- max(qual$support[qual$lift > 10])
+```
+
+As regras de maior alcance, à direita, têm lift baixo (cor clara): são as do pão francês e do leite. As de lift acima de 10 (cor escura) estão todas à esquerda, com suporte de no máximo `r pct(sup_max_lift10, 1)`. Não há nenhuma regra que una alto alcance e alto lift, e esse é o dilema do negócio.
+
+### As cinco regras de maior confiança {.unnumbered}
+
+```{r}
+inspect(head(rules, n = 5, by = "confidence"))
+```
+
+```{r include=FALSE}
+q_conf <- quality(head(rules, n = 5, by = "confidence"))
+```
+
+As cinco regras têm confiança acima de `r pct(min(q_conf$confidence), 0)`, mas o lift conta histórias bem diferentes:
+
+- **Regra 1**, a do brigadeiro: quem leva chocolate em pó e creme de leite leva leite condensado em `r pct(q_conf$confidence[1], 0)` das vezes, com lift de `r fmt(q_conf$lift[1], 1)`. O leite condensado é pouco frequente na base, e a associação é muito específica.
+- **Regras 2 a 4**, as do café da manhã: a confiança é praticamente a mesma, mas o lift não passa de `r fmt(max(q_conf$lift[2:4]), 1)`. O pão francês já é comprado em `r pct(sup_pao, 0)` das cestas, e a regra pouco acrescenta a isso.
+- **Regra 5**, a da compra do mês: um antecedente de quatro itens (açúcar, detergente, feijão e frango) que termina em arroz, com lift de `r fmt(q_conf$lift[5], 1)`.
+
+Ordenar as regras pela confiança, portanto, mistura associações específicas com associações que apenas refletem a popularidade do consequente.
+
+```{r include=FALSE}
+rhs_itens <- unlist(as(rhs(rules), "list"))
+regras_pao <- rules[rhs_itens == "pao_frances"]
+prop_arroz <- mean(rhs_itens == "arroz")
+```
+
+::: {.callout-tip collapse="false" title="Impactos práticos"}
+O pão francês está em `r pct(sup_pao, 0)` de todas as cestas e é o consequente de `r length(regras_pao)` regras. Todas têm confiança de pelo menos 60%, mas o lift mediano delas é de apenas `r fmt(median(quality(regras_pao)$lift), 1)`. Faz sentido gastar verba de marketing recomendando pão francês para quem leva leite? Provavelmente não: quem vai ao mercado comprar o café da manhã já leva o pão.
+
+Já o arroz é o consequente de `r pct(prop_arroz, 0)` das regras, por outro motivo: as compras do mês são grandes e geram muitas combinações de itens que terminam em arroz. Muitas regras com o mesmo consequente não significam muitas oportunidades diferentes.
+:::
+
+### As cinco regras de maior lift {.unnumbered}
+
+```{r}
+top_lift <- head(rules, n = 5, by = "lift")
+inspect(top_lift)
+```
+
+As cinco regras de maior lift são **receitas**. Duas são da feijoada (paio e carne seca levam ao feijão preto) e três são do brigadeiro (chocolate em pó, granulado e creme de leite levam ao leite condensado). O lift varia de `r fmt(min(quality(top_lift)$lift), 1)` a `r fmt(max(quality(top_lift)$lift), 1)`: o feijão preto e o leite condensado são pouco frequentes na base, o que permite lifts altos.
+
+Diferentemente das regras de alta confiança, essas associações são específicas e têm boa evidência (de `r min(quality(top_lift)$count)` a `r max(quality(top_lift)$count)` cestas). Mas são **óbvias para o negócio**: o Category Manager não precisa de um algoritmo para saber que quem leva paio está fazendo feijoada.
+
+### Do lift ao potencial {.unnumbered}
+
+Um lift alto diz que a associação é forte, mas não diz **quanto ela vale**. Para isso, olhamos o alcance: em quantas cestas a regra se aplica e quantas delas ainda "faltam" o item do consequente (a verdadeira margem de oportunidade).
+
+```{r}
+potencial <- tibble(
+  regra = labels(top_lift),
+  `cestas com X` = round(quality(top_lift)$coverage * n_cestas),
+  `cestas com X e Y` = round(quality(top_lift)$count),
+  `cestas com X sem Y` = `cestas com X` - `cestas com X e Y`,
+  `% do total de cestas com X` = round(100 * quality(top_lift)$coverage, 2)
+)
+```
+
+```{r echo=FALSE}
+generate_table(potencial)
+```
+
+O antecedente aparece, no máximo, em `r fmt(max(potencial$"% do total de cestas com X"))`% das cestas, e as cestas com $X$ sem $Y$ vão de `r min(potencial$"cestas com X sem Y")` a `r max(potencial$"cestas com X sem Y")` em três meses. O potencial de venda adicional é pequeno em termos absolutos. Ainda assim, essas regras são úteis para **exposição**: montar um kit feijoada ou deixar o leite condensado perto do chocolate em pó facilita a compra de quem já está montando a receita.
+
+## Uma associação inesperada
+
+As regras de lift mais alto que vimos até aqui são, em sua maioria, **receitas**: quem leva feijão preto e carne seca está montando uma feijoada. São associações fortes, mas que qualquer funcionário do mercado conhece. A pergunta mais interessante é se existe alguma associação forte que **não** tenha uma explicação imediata.
+
+Para procurá-la, olhamos apenas os pares de itens (um item no antecedente e um no consequente), com um suporte mínimo menor, e listamos, para cada item, o parceiro com o qual ele tem o maior lift:
+
+```{r}
+pares <- apriori(trans,
+                 parameter = list(sup = 0.005, conf = 0.1, minlen = 2, maxlen = 2),
+                 control = list(verbose = FALSE))
+
+melhor_parceiro <- tibble(
+  item     = unlist(as(lhs(pares), "list")),
+  parceiro = unlist(as(rhs(pares), "list")),
+  lift     = quality(pares)$lift,
+  cestas   = quality(pares)$count
+) |>
+  group_by(item) |>
+  slice_max(lift, n = 1) |>
+  ungroup() |>
+  filter(lift > 8) |>
+  arrange(desc(lift))
+```
+
+```{r echo=FALSE}
+melhor_parceiro |>
+  mutate(lift = fmt(lift, 1)) |>
+  generate_table()
+```
+
+```{r include=FALSE}
+mp_energ <- melhor_parceiro |> filter(item == "energetico")
+```
+
+A lista confirma o que vimos: quase todos os pares são receitas ou missões de compra conhecidas, como a feijoada (paio, carne seca, couve, bacon e farinha), o brigadeiro (chocolate em pó, granulado e leite condensado) e o churrasco (picanha, carvão, sal grosso, pão de alho e farofa). O par fralda e lenço umedecido também é esperado: são itens da higiene do bebê.
+
+Uma linha, porém, não se encaixa em nenhuma receita: o melhor parceiro do **energético** é a **fralda**, com lift de `r fmt(mp_energ$lift, 1)`. Quem leva energético leva fralda `r fmt(mp_energ$lift, 0)` vezes mais do que o esperado se os dois itens fossem independentes. Vejamos as regras que partem da fralda:
+
+```{r}
+regras_fralda <- subset(pares, lhs %in% "fralda")
+inspect(head(sort(regras_fralda, by = "lift"), 4))
+```
+
+```{r include=FALSE}
+qf <- quality(sort(regras_fralda, by = "lift"))
+lab_f <- labels(sort(regras_fralda, by = "lift"))
+q_energ <- quality(subset(regras_fralda, rhs %in% "energetico"))
+q_cafe  <- quality(subset(regras_fralda, rhs %in% "cafe"))
+```
+
+Além do lenço umedecido, a fralda se associa ao **energético** (confiança de `r pct(q_energ$confidence, 0)` e lift de `r fmt(q_energ$lift, 1)`) e ao **café** (confiança de `r pct(q_cafe$confidence, 0)` e lift de `r fmt(q_cafe$lift, 1)`). Nenhuma das duas regras estava entre as `r fmt(length(rules), 0)` regras da seção anterior: a do energético tem suporte de `r pct(q_energ$support, 2)`, abaixo do mínimo de 1%, e a do café tem confiança abaixo de 60%. Para encontrá-las, foi preciso relaxar os parâmetros e procurar de forma deliberada.
+
+Uma explicação plausível é que famílias com um bebê recém-nascido dormem pouco e compensam com café e energético. Mas essa é uma **hipótese**, e não uma conclusão: a cesta mostra que os itens foram comprados juntos, e não por quê.
+
+### O padrão é da cesta ou do cliente? {.unnumbered}
+
+Como parte das notas tem o CPF do cliente, podemos ir além da cesta. Se a associação reflete o dia a dia de famílias com bebê, esses clientes devem comprar mais café e energético **também nas compras em que não levam fralda**. Marcamos como "comprador de fralda" o cliente identificado que levou fralda ao menos uma vez no período e comparamos as suas outras compras com as dos demais clientes:
+
+```{r}
+cesta_tem <- function(item) as.vector(trans %in% item)
+
+compras_clientes <- info_cestas |>
+  mutate(fralda     = cesta_tem("fralda"),
+         cafe       = cesta_tem("cafe"),
+         energetico = cesta_tem("energetico")) |>
+  filter(!is.na(id_cliente)) |>
+  group_by(id_cliente) |>
+  mutate(comprador_fralda = any(fralda)) |>
+  ungroup()
+
+comparacao_clientes <- compras_clientes |>
+  filter(!fralda) |>
+  group_by(grupo = if_else(comprador_fralda, "compradores de fralda", "demais clientes")) |>
+  summarise(
+    clientes        = n_distinct(id_cliente),
+    compras         = n(),
+    `% com café`       = round(100 * mean(cafe), 1),
+    `% com energético` = round(100 * mean(energetico), 1)
+  )
+```
+
+```{r echo=FALSE}
+generate_table(comparacao_clientes)
+```
+
+```{r include=FALSE}
+cc <- comparacao_clientes |> arrange(grupo == "compradores de fralda")
+```
+
+Os `r cc$clientes[2]` clientes identificados que compraram fralda no período levaram café em `r fmt(cc[["% com café"]][2], 0)`% das compras **sem fralda**, contra `r fmt(cc[["% com café"]][1], 0)`% dos demais clientes. No energético, a diferença é ainda maior: `r fmt(cc[["% com energético"]][2], 1)`% contra `r fmt(cc[["% com energético"]][1], 1)`%. O padrão acompanha o **cliente**, e não apenas a cesta em que a fralda aparece, o que reforça a hipótese de um hábito da família.
+
+Isso muda o tipo de ação possível. Em vez de (ou além de) colocar o energético perto das fraldas, o mercado pode oferecer cupons de café e energético aos clientes identificados que compram fralda, por exemplo em um programa de fidelidade. Como sempre, o efeito dessa ação precisa ser medido com um grupo de controle.
+
+## Quando a associação depende do contexto
+
+As regras que geramos até aqui usam todas as cestas dos três meses. Mas alguns comportamentos só aparecem em certos dias. A coluna de data, que guardamos na tabela auxiliar, permite verificar isso.
+
+Comecemos por um exemplo simples. A proporção de cestas com carvão varia muito ao longo da semana:
+
+```{r}
+info_cestas |>
+  mutate(carvao = cesta_tem("carvao")) |>
+  group_by(dia_semana) |>
+  summarise(`% de cestas com carvão` = round(100 * mean(carvao), 1)) |>
+  pivot_wider(names_from = dia_semana, values_from = `% de cestas com carvão`)
+```
+
+De segunda a quinta, o carvão aparece em cerca de 2% a 3% das cestas. Na sexta, a proporção mais que dobra, e no sábado e no domingo chega a cerca de 11%. As regras do churrasco que encontramos (como `{carvao} => {cerveja}`) misturam os dois períodos: a associação é a mesma, mas o seu **alcance** é muito maior no fim de semana. Para quem decide quando montar o kit churrasco, essa diferença importa.
+
+### Vela, pilha e temporal {.unnumbered}
+
+Um padrão menos óbvio aparece quando olhamos, dia a dia, a proporção de cestas com vela:
+
+```{r}
+diario <- info_cestas |>
+  mutate(vela = cesta_tem("vela")) |>
+  group_by(data) |>
+  summarise(prop_vela = mean(vela), cestas = n())
+```
+
+```{r echo=FALSE}
+ggplot(diario, aes(x = data, y = prop_vela)) +
+  geom_line(color = "grey40") +
+  geom_point(size = 1.2, color = "grey40") +
+  scale_y_continuous(labels = scales::label_percent(accuracy = 1)) +
+  labs(title = "Proporção diária de cestas com vela",
+       x = NULL, y = "Cestas com vela") +
+  theme_bw()
+```
+
+```{r include=FALSE}
+dias_baixo <- sum(diario$prop_vela < 0.01)
+dias_pico <- sum(diario$prop_vela > 0.05)
+```
+
+Na maior parte dos dias, a vela quase não aparece nas cestas: em `r dias_baixo` dos `r nrow(diario)` dias, menos de 1% das cestas a incluem. Mas há `r dias_pico` dias em que mais de 5% das cestas levam vela.
+
+Para entender o que acontece nesses dias, cruzamos as vendas com a tabela de chuva diária. Esse é um exemplo de uso de uma **fonte externa**: a nota fiscal não registra o clima, mas a data permite juntar as duas informações.
+
+```{r}
+diario_clima <- diario |>
+  left_join(clima, by = "data")
+
+diario_clima |>
+  arrange(desc(prop_vela)) |>
+  head(8) |>
+  mutate(prop_vela = round(100 * prop_vela, 1))
+```
+
+Os seis dias com maior proporção de cestas com vela tiveram mais de 60 mm de chuva. O sétimo dia da lista também teve um temporal, com uma proporção menor de cestas com vela, mas ainda muito acima do normal. A partir do oitavo, a proporção cai para perto de 1% e a chuva desaparece. O gráfico abaixo mostra a relação para todos os dias do período.
+
+```{r echo=FALSE}
+ggplot(diario_clima, aes(x = chuva_mm, y = prop_vela)) +
+  geom_point(color = "#3182bd", alpha = 0.8, size = 2) +
+  scale_y_continuous(labels = scales::label_percent(accuracy = 1)) +
+  labs(title = "Chuva e proporção de cestas com vela",
+       x = "Chuva no dia (mm)", y = "Cestas com vela") +
+  theme_bw()
+```
+
+Chamaremos de **dias de temporal** aqueles com 40 mm de chuva ou mais. Será que as regras desses dias são diferentes das regras da base inteira?
+
+```{r}
+dias_temporal <- clima |> filter(chuva_mm >= 40) |> pull(data)
+
+trans_temporal <- trans[info_cestas$data %in% dias_temporal]
+
+rules_temporal <- apriori(trans_temporal,
+                          parameter = list(sup = 0.01, conf = 0.6, minlen = 2),
+                          control = list(verbose = FALSE))
+rules_temporal <- rules_temporal[!is.redundant(rules_temporal)]
+
+itens_temporal <- c("vela", "pilha", "fosforo")
+
+# regras com esses itens na base inteira e nos dias de temporal
+length(subset(rules, lhs %in% itens_temporal | rhs %in% itens_temporal))
+regras_vela <- subset(rules_temporal, lhs %in% itens_temporal | rhs %in% itens_temporal)
+inspect(head(sort(regras_vela, by = "lift"), 5))
+```
+
+```{r include=FALSE}
+n_temp_cestas <- length(trans_temporal)
+sup_vela_total <- unname(itemFrequency(trans)["vela"])
+sup_vela_temp  <- unname(itemFrequency(trans_temporal)["vela"])
+sup_vp_total   <- mean(trans %ain% c("vela", "pilha"))
+sup_vp_temp    <- mean(trans_temporal %ain% c("vela", "pilha"))
+```
+
+Na base inteira, **nenhuma** das `r fmt(length(rules), 0)` regras envolve vela, pilha ou fósforo. A vela está em apenas `r pct(sup_vela_total, 2)` das cestas, e vela e pilha aparecem juntas em `r pct(sup_vp_total, 2)` delas, abaixo do suporte mínimo de 1%.
+
+Nos `r length(dias_temporal)` dias de temporal (`r fmt(n_temp_cestas, 0)` cestas), o quadro muda: a vela está em `r pct(sup_vela_temp, 1)` das cestas, e vela e pilha aparecem juntas em `r pct(sup_vp_temp, 1)`. As regras ligam pilha, fósforo e água mineral à vela, com confiança perto de 80% e lift em torno de 8. É a "compra de emergência" de quem tem medo de ficar sem luz.
+
+A associação sempre existiu, mas ficava **diluída** entre os dias sem chuva. Isso mostra que segmentar as cestas por contexto (dia da semana, clima, datas comemorativas) pode revelar regras que a base inteira esconde. A ação correspondente também é condicionada ao contexto: montar uma ponta de gôndola com vela, pilha e fósforo quando a previsão do tempo indicar temporal.
+
+## Quando a associação foi criada pelo mercado
+
+Entre os pares que geramos na seção anterior, há um que chama a atenção do Category Manager de mercearia:
+
+```{r}
+regra_lanche <- subset(pares, lhs %in% "achocolatado" & rhs %in% "biscoito_recheado")
+inspect(regra_lanche)
+```
+
+A regra `{achocolatado} => {biscoito_recheado}` tem lift de `r fmt(quality(regra_lanche)$lift, 1)` e se apoia em `r quality(regra_lanche)$count` cestas. A história parece boa: achocolatado e biscoito recheado formam o lanche das crianças, e um kit permanente com os dois produtos poderia aumentar as vendas.
+
+Antes de transformar a regra em ação, verificamos se ela é **estável no tempo**. Calculamos o lift do par semana a semana:
+
+```{r}
+lift_par <- function(t, a, b) {
+  pa <- mean(t %in% a)
+  pb <- mean(t %in% b)
+  pab <- mean(t %ain% c(a, b))
+  pab / (pa * pb)
+}
+
+info_cestas <- info_cestas |>
+  mutate(semana = lubridate::floor_date(data, "week", week_start = 1))
+
+lift_semanal <- info_cestas |>
+  distinct(semana) |>
+  arrange(semana) |>
+  rowwise() |>
+  mutate(
+    t = list(trans[info_cestas$semana == semana]),
+    lift = lift_par(t, "achocolatado", "biscoito_recheado"),
+    prop_par = mean(t %ain% c("achocolatado", "biscoito_recheado"))
+  ) |>
+  ungroup() |>
+  select(-t)
+```
+
+```{r echo=FALSE}
+ggplot(lift_semanal, aes(x = semana, y = lift)) +
+  geom_hline(yintercept = 1, linetype = "dashed", color = "grey50") +
+  geom_line(color = "grey40") +
+  geom_point(size = 2, color = "#08519c") +
+  labs(title = "Lift semanal de {achocolatado} => {biscoito_recheado}",
+       x = "Semana (início)", y = "Lift") +
+  theme_bw()
+```
+
+```{r include=FALSE}
+pico <- lift_semanal |> slice_max(lift, n = 1)
+outras <- lift_semanal |> filter(semana != pico$semana)
+n_par_pico <- sum(trans[info_cestas$semana == pico$semana] %ain% c("achocolatado", "biscoito_recheado"))
+n_par_total <- sum(trans %ain% c("achocolatado", "biscoito_recheado"))
+```
+
+O gráfico conta outra história. Em quase todas as semanas, o lift fica perto de 1 ou abaixo dele (entre `r fmt(min(outras$lift), 1)` e `r fmt(max(outras$lift), 1)`): fora de uma semana, comprar achocolatado não aumenta a chance de comprar biscoito recheado. Na semana que começa em `r format(pico$semana, "%d/%m")`, o lift salta para `r fmt(pico$lift, 1)`, e `r pct(pico$prop_par, 0)` das cestas levam os dois produtos. Sozinha, essa semana responde por `r pct(n_par_pico / n_par_total, 0)` de todas as cestas com o par no período.
+
+Para descobrir o que aconteceu nessa semana, voltamos às notas fiscais, que guardam a **marca** e o **preço** de cada item. Comparamos o preço médio pago por cada biscoito recheado na semana do pico e no restante do período:
+
+```{r}
+semana_pico <- lift_semanal |> slice_max(lift, n = 1) |> pull(semana)
+
+itens |>
+  filter(categoria %in% c("achocolatado", "biscoito_recheado")) |>
+  left_join(produtos |> select(cod_produto, descricao), by = "cod_produto") |>
+  mutate(periodo = if_else(
+    lubridate::floor_date(as.Date(data_hora), "week", week_start = 1) == semana_pico,
+    "semana do pico", "demais semanas")) |>
+  group_by(categoria, marca, descricao, periodo) |>
+  summarise(preco_medio = round(mean(valor_unitario), 2), .groups = "drop") |>
+  pivot_wider(names_from = periodo, values_from = preco_medio)
+```
+
+```{r include=FALSE}
+preco_croc_pico <- itens |>
+  filter(marca == "Crocantinho",
+         cod_produto == produtos$cod_produto[produtos$descricao == "Biscoito Recheado Chocolate 130g"],
+         lubridate::floor_date(as.Date(data_hora), "week", week_start = 1) == semana_pico) |>
+  pull(valor_unitario) |>
+  mean()
+```
+
+Apenas um produto mudou de preço: o biscoito recheado de chocolate da marca Crocantinho, cujo preço médio caiu de R\$ 3,29 para R\$ `r fmt(preco_croc_pico)` na semana do pico. Os demais biscoitos e os dois achocolatados mantiveram o preço. Uma queda de preço em um único produto, concentrada em uma semana, é a marca de uma **promoção**. Na prática, o passo seguinte seria confirmar com a área comercial o calendário de encartes, que mostraria um "leve o achocolatado e ganhe desconto no biscoito".
+
+A regra, portanto, não descreve um hábito espontâneo dos clientes: ela registra o efeito de uma ação do próprio mercado. Um kit permanente baseado nela partiria de uma premissa falsa. Note também que, no nível da categoria, as marcas não aparecem. Foi preciso voltar às notas fiscais, com marca e preço, para entender a regra.
+
+::: {.callout-warning title="Regras também registram as ações do mercado"}
+As regras descrevem o que aconteceu nas cestas, inclusive o que foi provocado pelo próprio mercado: promoções, encartes, rupturas de estoque e mudanças de layout. Antes de usar uma regra para planejar uma ação, vale cruzá-la com o calendário comercial e verificar se ela se mantém nos períodos sem ação.
+:::
+
+## Do lift ao valor
+
+Até aqui, ordenamos as regras por confiança ou por lift. Mas o Category Manager quer saber **quanto cada regra pode render**. Os valores das notas fiscais permitem uma estimativa simples.
+
+Para cada regra $X \Rightarrow Y$, consideramos as cestas que têm $X$, mas **ainda não têm** $Y$: são as compras em que uma sugestão poderia acrescentar o item. Supondo, de forma otimista, que uma parte dessas cestas igual à confiança da regra aceitaria a sugestão, o ganho esperado é:
+
+$$
+\text{ganho esperado} = (\text{cestas com } X \text{ sem } Y) \times \text{confiança} \times \text{gasto médio com } Y.
+$$
+
+O gasto médio com $Y$ é calculado nas notas fiscais: o valor gasto na categoria $Y$, em média, nas cestas que a contêm.
+
+```{r}
+gasto_categoria <- itens |>
+  group_by(id_compra, categoria) |>
+  summarise(gasto = sum(valor_total), .groups = "drop") |>
+  group_by(categoria) |>
+  summarise(gasto_medio = mean(gasto))
+
+valor_regras <- tibble(
+  regra     = labels(rules),
+  categoria = unlist(as(rhs(rules), "list")),
+  com_x     = round(quality(rules)$coverage * n_cestas),
+  com_x_y   = quality(rules)$count,
+  confianca = quality(rules)$confidence,
+  lift      = quality(rules)$lift
+) |>
+  left_join(gasto_categoria, by = "categoria") |>
+  mutate(com_x_sem_y = com_x - com_x_y,
+         ganho_esperado = com_x_sem_y * confianca * gasto_medio)
+```
+
+Comparamos as cinco regras de maior lift com as cinco de maior ganho esperado:
+
+```{r echo=FALSE}
+bind_rows(
+  valor_regras |> slice_max(lift, n = 5) |> mutate(ranking = "maior lift"),
+  valor_regras |> slice_max(ganho_esperado, n = 5) |> mutate(ranking = "maior ganho esperado")
+) |>
+  transmute(ranking, regra,
+            lift = fmt(lift, 1),
+            confianca = pct(confianca, 0),
+            `cestas com X sem Y` = com_x_sem_y,
+            `gasto médio com Y (R$)` = fmt(gasto_medio),
+            `ganho esperado (R$)` = fmt(ganho_esperado, 0)) |>
+  generate_table()
+```
+
+```{r include=FALSE}
+top_ganho <- valor_regras |> slice_max(ganho_esperado, n = 5)
+top_lift_v <- valor_regras |> slice_max(lift, n = 5)
+```
+
+Os dois rankings não têm nenhuma regra em comum. As receitas de lift alto rendem pouco, de R\$ `r fmt(min(top_lift_v$ganho_esperado), 0)` a R\$ `r fmt(max(top_lift_v$ganho_esperado), 0)` no período, porque quase todas as cestas com o antecedente já têm o consequente. As regras de maior ganho esperado têm lift modesto, mas se aplicam a centenas de cestas que ainda não têm o consequente, ou envolvem um consequente de gasto alto, como a cerveja na regra `{carvao} => {cerveja}` (gasto médio de R\$ `r fmt(top_ganho$gasto_medio[top_ganho$regra == "{carvao} => {cerveja}"])` por cesta).
+
+Duas ressalvas. A primeira é que o ganho esperado usa uma hipótese otimista, e não considera a margem de cada produto: com dados de margem, a mesma conta poderia ser feita com o lucro. A segunda é que a regra de maior ganho, `{leite} => {pao_frances}`, provavelmente superestima o ganho: quem leva leite sem pão pode já ter comprado o pão na padaria da esquina. O ganho esperado é um critério para **priorizar testes**, e não uma previsão de receita.
+
+## Uso prático das regras
+
+A última etapa do CRISP-DM é a **implantação**. Algumas formas de transformar as regras em ação:
+
+- **Exposição e layout:** usar regras de antecedente curto (1 ou 2 itens) para posicionar produtos próximos ou montar kits, como o kit feijoada ou o kit churrasco.
+- **Ações condicionadas ao contexto:** montar uma ponta de gôndola com vela, pilha e fósforo quando a previsão indicar temporal, ou reforçar o estoque de carvão às sextas-feiras.
+- **Recomendações a partir da cesta:** exibir "compre junto" a partir dos itens que o cliente já escolheu. O código abaixo mostra uma função simples que, dada uma cesta, devolve as regras aplicáveis cujo consequente ainda não está na cesta.
+- **Aplicações no e-commerce:** no ambiente online, a mesma lógica pode ser usada em vários pontos da jornada: na página do produto ("quem comprou este item também comprou"), no carrinho (sugerir um complemento antes do pagamento), em e-mails pós-compra e em kits com preço combinado. Diferentemente da loja física, o site conhece a cesta em tempo real e pode medir o efeito de cada sugestão (cliques, conversão, ticket médio) com testes A/B. Em contrapartida, é preciso evitar sugestões óbvias, itens sem estoque e itens de baixa margem.
+- **Testar antes de ampliar:** cada ação deve ser testada com um grupo de controle, para medir o aumento real das vendas e da margem.
+- **Atualizar periodicamente:** as regras devem ser recalculadas com dados mais recentes e comparadas entre períodos, para separar padrões estáveis de efeitos de sazonalidade e de promoções.
+
+```{r}
+recomendar <- function(itens, regras, n = 3) {
+  # regras cujo antecedente está contido na cesta
+  lhs_ok <- sapply(as(lhs(regras), "list"), function(x) all(x %in% itens))
+  candidatas <- regras[lhs_ok]
+  # descarta regras cujo consequente já está na cesta
+  rhs_novo <- !sapply(as(rhs(candidatas), "list"), function(x) any(x %in% itens))
+  head(sort(candidatas[rhs_novo], by = "lift"), n)
+}
+
+inspect(recomendar(c("carvao", "cerveja"), rules))
+```
+
+A função `recomendar()` recebe a cesta atual do cliente (`itens`), o conjunto de regras (`regras`) e o número de sugestões desejado (`n`), e segue três passos:
+
+1. **Seleciona as regras aplicáveis:** aquelas cujo antecedente está inteiro dentro da cesta. A expressão `as(lhs(regras), "list")` transforma o antecedente de cada regra em um vetor de itens, e `all(x %in% itens)` verifica se todos eles estão na cesta.
+2. **Descarta as regras cujo consequente já está na cesta,** pois recomendar o que o cliente já escolheu não acrescenta nada.
+3. **Ordena pelo lift e devolve as `n` melhores.** O critério poderia ser outro, como a confiança ou o ganho esperado calculado na seção anterior.
+
+No exemplo, a cesta contém carvão e cerveja, e a função sugere linguiça, completando o churrasco. Se nenhuma regra se aplicar à cesta, a função devolve um resultado vazio, e o sistema precisa de uma alternativa (por exemplo, os produtos mais vendidos).
+
+Com as regras que geramos (suporte mínimo de 1% e confiança mínima de 60%), em que proporção das cestas da base a função devolve ao menos uma sugestão?
+
+```{r}
+cestas_lista <- as(trans, "list")
+
+tem_recomendacao <- sapply(cestas_lista, function(cesta) {
+  length(recomendar(cesta, rules, n = 1)) > 0
+})
+```
+
+```{r include=FALSE}
+tam_sem <- mean(size(trans)[!tem_recomendacao])
+tam_com <- mean(size(trans)[tem_recomendacao])
+```
+
+Em `r pct(mean(tem_recomendacao), 1)` das cestas há alguma regra aplicável com consequente ainda ausente. As cestas sem sugestão são menores (`r fmt(tam_sem, 1)` itens, em média, contra `r fmt(tam_com, 1)` das demais): com poucos itens, é mais difícil que a cesta contenha o antecedente inteiro de alguma regra. Em um sistema real de recomendação, é comum usar parâmetros menos restritivos e limitar o tamanho do antecedente, trocando precisão por cobertura. Também vale combinar as regras com o contexto: usar as regras dos dias de temporal quando chove, e as do churrasco no fim de semana.
+
+## Conclusão
+
+Neste capítulo, partimos de `r fmt(n_notas, 0)` notas fiscais de um mercado, transformamos essas notas em cestas e usamos o algoritmo *apriori* para entender quais produtos costumam ser comprados juntos. Alguns aprendizados importantes:
+
+- **A preparação dos dados é parte da análise.** Escolher o nível do item (SKU ou categoria), retirar a sacola e consolidar as linhas repetidas muda as regras que o algoritmo encontra.
+- **Confiança alta pode refletir apenas a popularidade do consequente.**
+- **Lift alto, sozinho, costuma apontar receitas conhecidas.** As associações realmente inesperadas, como a da fralda com o energético, precisam ser procuradas e depois investigadas.
+- **O contexto muda as regras.** Uma associação fraca na base inteira pode ser forte em certos dias, como a de vela e pilha nos dias de temporal.
+- **As regras também registram as ações do mercado.** Uma regra criada por um encarte não descreve o comportamento espontâneo do cliente.
+- **Uma regra descreve co-compra, e não o efeito de uma ação.** Só um teste com grupo de controle mostra se uma oferta realmente aumenta as vendas.
+
+**Limitações:**
+
+* Os dados são simulados e cobrem três meses de um único mercado.
+* Ao agregar os produtos em categorias, perdemos as associações entre marcas, que podem interessar a fornecedores.
+* Os resultados dependem dos parâmetros escolhidos (suporte e confiança mínimos).
+* Com muitas combinações possíveis, algumas regras aparecem por acaso, sobretudo as que têm poucas cestas.
+* O ganho esperado usa uma hipótese otimista de aceitação e não considera a margem de cada produto.
+* As regras são descritivas e não causais.
+
+::: {.callout-note collapse="true" title="Como os dados foram simulados"}
+Cada nota fiscal foi gerada a partir de uma **missão de compra** sorteada de acordo com o dia da semana: compra do mês, café da manhã, compra rápida, churrasco (mais frequente de sexta a domingo), feijoada (mais frequente às quartas e aos sábados), jantar de massa, limpeza, doce (brigadeiro), hortifrúti e lanche. Cada missão define a chance de cada categoria entrar na cesta, e alguns itens avulsos são sorteados de acordo com a popularidade de cada produto. Sobre esse comportamento de base, a simulação plantou três padrões:
+
+1. **Famílias com bebê.** Cerca de 6% dos clientes têm um bebê em casa. Em qualquer compra, esses clientes levam fralda com chance de 55%, lenço umedecido com chance de 30%, café com chance de 45% e energético com chance de 30%. Por isso, o padrão aparece também nas compras sem fralda.
+2. **Dias de temporal.** Em `r length(dias_temporal)` dias do período, a chuva passou de 40 mm. Nesses dias, o movimento da loja cai 25%, o churrasco fica bem menos frequente e 12% das compras são de "emergência", com vela (80%), pilha (55%), fósforo (50%) e água mineral (55%).
+3. **O encarte.** Na semana de 20 a 26 de outubro, um encarte ofereceu 50% de desconto no biscoito recheado Crocantinho de chocolate para quem levasse o achocolatado Cacauzinho de 400 g. Cerca de 22% das cestas da semana levaram o combo. Fora dessa semana, achocolatado e biscoito recheado pertencem a missões diferentes (café da manhã e lanche) e não têm associação positiva.
+
+Além disso, cerca de 15% dos itens com mais de uma unidade foram registrados em duas linhas da nota, 85% das notas incluem sacola e 40% dos clientes não informam o CPF.
+:::

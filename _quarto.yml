@@ -35,7 +35,7 @@ book:
         - 05_cluster_pda.qmd
     - part: Regras de associação
       chapters:
-        - 06_groceries.qmd
+        - 06_mercado.qmd
     - part: Modelos de linguagem
       chapters:
         - 07_rag.qmd
