@@ -1,6 +1,6 @@
 # Dos problemas de negócio aos modelos {#sec-problemas-negocio}
 
-O [capítulo anterior](01_analise_descritiva.qmd) mostrou quanto os dados ensinam sem modelo algum: tabelas, gráficos e medidas resumo bastaram para encontrar os gargalos dos voos de Nova York. Mas algumas perguntas não se respondem olhando para o passado. O gestor pode querer saber se **o voo de amanhã** vai atrasar, uma indústria se **esta máquina** vai falhar na próxima semana, uma loja **quais clientes** vão aderir a um programa. Nesses casos, é preciso um modelo que aprenda com o histórico e faça previsões sobre casos novos.
+O [capítulo anterior](01_analise_descritiva.qmd) mostrou quanto os dados ensinam sem modelo algum: tabelas, gráficos e medidas resumo bastaram para encontrar os gargalos dos voos de Nova York. Mas algumas perguntas não se respondem olhando para o passado. A gestão de operações pode querer saber se **o voo de amanhã** vai atrasar, uma indústria se **esta máquina** vai falhar na próxima semana, uma loja **quais clientes** vão aderir a um programa. Nesses casos, é preciso um modelo que aprenda com o histórico e faça previsões sobre casos novos.
 
 Este capítulo, assim como o capítulo [Eu preciso de um modelo?](00_preciso_de_um_modelo.qmd), não tem código. Ele trata da ponte entre o negócio e o modelo, nos dois sentidos: como **traduzir um problema de negócio em um problema de ciência de dados** e como **traduzir as previsões de um modelo em valor para o negócio**. As técnicas em si ficam para os capítulos seguintes. Ao longo do texto, usamos o caso da loja de material de construção apresentado no capítulo [Eu preciso de um modelo?](00_preciso_de_um_modelo.qmd): prever quais clientes vão aderir ao programa para profissionais, entre os que não se cadastraram pela página voltada a esse público.
 
@@ -62,7 +62,7 @@ Um modelo pronto entrega previsões, não resultados. O caminho de volta, da pre
 
 As métricas usuais de avaliação (acurácia, erro médio, área sob a curva ROC) medem quanto o modelo acerta. O negócio, porém, se interessa por lucro, custo, receita, clientes. As duas coisas nem sempre andam juntas, porque **erros diferentes têm custos diferentes**. No capítulo de [manutenção preditiva](02_classificacao_manutencao_preventiva.qmd), uma quebra não detectada custa 20 vezes mais do que uma inspeção desnecessária, e o modelo de maior acurácia não é o de menor custo. Por isso o capítulo escolhe o limiar de decisão que minimiza o custo total, e não o que maximiza a acurácia.
 
-Na loja, o raciocínio é o mesmo. Suponha que cada contato custe R$ 30, somando o desconto oferecido e o tempo do atendente, e que cada novo profissional no programa traga R$ 2.000 de margem no primeiro ano. Contatar 10 mil clientes custa R$ 300 mil, qualquer que seja o critério de escolha. Escolhidos ao acaso, eles geram cerca de 200 adesões, ou R$ 400 mil de margem. Escolhidos pelo modelo, cerca de 800 adesões, ou R$ 1,6 milhão. É essa diferença, e não a acurácia, que diz se o modelo vale a pena.
+Na loja, o raciocínio é o mesmo. Suponha que cada contato custe R$ 30, somando o desconto oferecido e o tempo da equipe de atendimento, e que cada novo profissional no programa traga R$ 2.000 de margem no primeiro ano. Contatar 10 mil clientes custa R$ 300 mil, qualquer que seja o critério de escolha. Escolhidos ao acaso, eles geram cerca de 200 adesões, ou R$ 400 mil de margem. Escolhidos pelo modelo, cerca de 800 adesões, ou R$ 1,6 milhão. É essa diferença, e não a acurácia, que diz se o modelo vale a pena.
 
 ### Comparar com uma referência
 
@@ -89,7 +89,7 @@ Mesmo um modelo que gera valor pode falhar de formas que as métricas não mostr
 
 - **O histórico carrega as escolhas do passado.** Se o programa nunca foi divulgado nas lojas de certas regiões, o modelo pode aprender que clientes dessas regiões não aderem, quando na verdade nunca foram convidados. A campanha passaria a reforçar a distorção.
 - **Dados pessoais têm regras de uso.** Histórico de compras e endereços de entrega são dados pessoais, e seu uso para direcionar campanhas está sujeito à Lei Geral de Proteção de Dados (LGPD). Isso deve ser discutido com a área jurídica antes do projeto, e não depois.
-- **Quem executa precisa entender a indicação.** O atendente que liga para o cliente trabalha melhor se souber por que ele foi indicado ("comprou 40 sacos de cimento em três meses, com entregas em quatro endereços") do que se receber apenas uma probabilidade.
+- **Quem executa precisa entender a indicação.** Quem liga para o cliente trabalha melhor se souber por que ele foi indicado ("comprou 40 sacos de cimento em três meses, com entregas em quatro endereços") do que se receber apenas uma probabilidade.
 - **O modelo envelhece.** Uma mudança nas condições do programa, uma nova loja ou uma alta no preço do cimento mudam o comportamento dos clientes, e o histórico deixa de representar o presente. Esse fenômeno, chamado de ***drift***, é o motivo pelo qual a fase de implantação do CRISP-DM inclui monitoramento e manutenção.
 
 ## Um roteiro em uma página

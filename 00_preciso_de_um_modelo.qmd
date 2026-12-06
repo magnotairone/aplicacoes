@@ -8,7 +8,7 @@ Este capítulo não tem código nem dados. Ele parte de um caso inspirado em uma
 
 Uma rede de lojas de material de construção criou um **programa para profissionais**: pedreiros, eletricistas, encanadores e arquitetos que se cadastram têm preço diferenciado, prazo maior de pagamento e atendimento dedicado. Para a loja, esses clientes valem muito: compram com frequência, em volume e para várias obras ao longo do ano.
 
-A equipe de marketing quer **identificar, entre os clientes cadastrados, quem tem perfil de profissional** e ainda não aderiu ao programa, para direcionar a essas pessoas uma campanha específica (convite ao programa, uma condição especial na próxima compra grande e o contato de um atendente). O objetivo é que elas passem a comprar como profissionais **o quanto antes**, em vez de levarem meses para descobrir o programa sozinhas, ou de comprarem na concorrência.
+A equipe de marketing quer **identificar, entre os clientes cadastrados, quem tem perfil de profissional** e ainda não aderiu ao programa, para direcionar a essas pessoas uma campanha específica (convite ao programa, uma condição especial na próxima compra grande e o contato da equipe de atendimento). O objetivo é que elas passem a comprar como profissionais **o quanto antes**, em vez de levarem meses para descobrir o programa sozinhas, ou de comprarem na concorrência.
 
 A pergunta parece pedir um modelo de classificação: a partir do histórico de clientes, prever quem vai aderir ao programa nos próximos 60 dias.
 
@@ -75,7 +75,7 @@ O caso da loja segue um roteiro que vale para outros projetos. Antes de começar
 1. **Que decisão muda com o modelo?** Na loja, a escolha de quem recebe a campanha. Se nenhuma decisão muda (se a campanha iria para todos de qualquer forma, por exemplo), o modelo não tem o que melhorar.
 2. **Uma regra já resolve, ao menos em parte?** Na loja, o canal de cadastro resolvia para 5 mil clientes. Informações que o próprio cliente declara, limites de valor e filtros simples costumam ser candidatos.
 3. **Que tipo de pergunta é?** Perguntas descritivas e diagnósticas, como "onde estão os profissionais que já compram conosco?", se respondem com análise descritiva e investigação, como no [próximo capítulo](01_analise_descritiva.qmd). Uma pergunta preditiva, como "quem vai aderir nos próximos 60 dias?", pede um modelo.
-4. **Contra o que o modelo será comparado?** Na loja, contra escolher 10 mil clientes ao acaso entre os 195 mil. Pode ser também o que a empresa já faz hoje, como a lista montada por um gerente experiente.
+4. **Contra o que o modelo será comparado?** Na loja, contra escolher 10 mil clientes ao acaso entre os 195 mil. Pode ser também o que a empresa já faz hoje, como uma lista montada pela gerência de cada loja, com base na experiência.
 5. **O ganho paga o custo?** As 600 adesões a mais precisam compensar o trabalho de construir o modelo, integrá-lo aos sistemas e mantê-lo atualizado. Se o modelo trouxesse 30 adesões a mais, provavelmente não compensaria.
 
 Quando a resposta indica que um modelo é necessário, surgem outras perguntas, como a definição exata do que prever e de quais informações usar. Elas são o tema do capítulo [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd).
