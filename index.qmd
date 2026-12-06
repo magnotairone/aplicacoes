@@ -89,6 +89,15 @@ Os códigos-fonte deste livro estão disponíveis no [repositório do projeto no
 
 Para reproduzir as análises, baixe os arquivos da pasta e salve-os em um diretório chamado `data`, no mesmo local em que estiver o código. Os códigos leem os arquivos a partir desse diretório (por exemplo, `data/sao-paulo-properties-april-2019.csv`).
 
+## Uso de inteligência artificial
+
+Este livro foi preparado com o apoio de dois modelos de inteligência artificial generativa, o Claude Opus 5.5, da Anthropic, e o Gemini 3.8, do Google, em dois usos:
+
+- **Criação de dados simulados.** Algumas bases de dados foram simuladas para fins didáticos. A inteligência artificial ajudou a criar essas bases, e cada capítulo que usa dados simulados indica isso e descreve como eles foram gerados.
+- **Revisão dos textos.** A redação dos capítulos foi revisada com o apoio de inteligência artificial, em aspectos como clareza, correção gramatical e consistência de termos e de estilo.
+
+A escolha dos casos, a estrutura dos capítulos, as análises e as conclusões são do autor, que revisou todo o conteúdo e é responsável por eventuais erros.
+
 ## Licença
 
 O texto, as figuras e as tabelas deste livro estão licenciados sob a [Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br). Isso permite copiar, redistribuir e adaptar o material, desde que o autor seja citado, que o uso não seja comercial e que as adaptações sejam distribuídas sob a mesma licença.

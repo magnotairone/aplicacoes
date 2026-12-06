@@ -18,7 +18,8 @@ library(kableExtra)
 python_local <- "C:/Users/m_tai/AppData/Local/Programs/Python/Python313/python.exe"
 if (file.exists(python_local)) use_python(python_local, required = TRUE)
 
-# tabelas geradas em Python e exibidas com kable (mesmo padrão do cap. 2)
+# tabelas geradas em Python e exibidas com kable (mesmo padrão do capítulo de
+# manutenção preditiva, 02_classificacao_manutencao_preventiva.qmd)
 tabela <- function(df, caption = NULL, rolagem = FALSE, align = NULL) {
   tab <- knitr::kable(df, "html", caption = caption, row.names = FALSE, align = align,
                       format.args = list(big.mark = ".", decimal.mark = ",")) |>
