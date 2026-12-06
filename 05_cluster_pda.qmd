@@ -39,7 +39,7 @@ knitr::opts_chunk$set(
 
 No cenário atual do varejo, tratar todos os clientes de forma idêntica é uma estratégia ineficiente e dispendiosa. Cada consumidor possui hábitos de compra, preferências e frequências distintas. A Análise de Agrupamento (Clustering) surge como uma ferramenta estatística para transformar bases de dados brutas em inteligência de negócio, permitindo a identificação de padrões ocultos sem a necessidade de rótulos prévios (Aprendizado Não Supervisionado).
 
-O objetivo deste capítulo é aplicar o algoritmo K-Means para segmentar uma base de clientes de um mercado, permitindo que o gestor de marketing responda a perguntas como:
+O objetivo deste capítulo é aplicar o algoritmo K-Means para segmentar uma base de clientes de um mercado, permitindo que a equipe de marketing responda a perguntas como:
 
 - Quem são os nossos clientes "Premium" e como retê-los?
 
@@ -53,7 +53,7 @@ Seguimos as etapas do CRISP-DM apresentadas na introdução do livro. Todo o tra
 
 | Etapa do CRISP-DM | Onde aparece no capítulo |
 |---|---|
-| Entendimento do negócio | Esta introdução: as perguntas do gestor de marketing |
+| Entendimento do negócio | Esta introdução: as perguntas da equipe de marketing |
 | Entendimento dos dados | Dados disponíveis e análise exploratória |
 | Preparação dos dados | Padronização (Z-score) das variáveis |
 | Modelagem | Algoritmo k-médias e escolha de $k$ |
@@ -227,7 +227,7 @@ Observe a correlação entre `dias_ult_compra` e `vlr_tran_total_6m`, de `r py$n
 
 Elas indicam que clientes que estão há mais tempo sem comprar tendem a ter gasto menos nos últimos 6 meses, e que quem compra em mais semanas gasta mais. Note que `r py$num$pct_sem_compra` dos clientes não compraram nada na janela de 6 meses (recência acima de 182 dias e gasto zero). Cuidado com a interpretação: as duas variáveis medem aspectos do mesmo comportamento (quem compra pouco tem, naturalmente, mais dias desde a última compra), e a correlação, por si só, não mostra que o cliente vai abandonar o mercado.
 
-Para o gestor, a recência é um bom **indicador de alerta** para campanhas de win-back (re-engajamento), mas a janela de dias deve ser calibrada pelo ciclo normal de compra dos clientes, e o abandono (*churn*) só pode ser confirmado observando o que acontece depois.
+Para a equipe de marketing, a recência é um bom **indicador de alerta** para campanhas de win-back (re-engajamento), mas a janela de dias deve ser calibrada pelo ciclo normal de compra dos clientes, e o abandono (*churn*) só pode ser confirmado observando o que acontece depois.
 :::
 
 Os códigos abaixo geram histogramas e boxplots de cada variável e gráficos de dispersão para cada par de variáveis. Eles não são executados aqui para não alongar o capítulo, mas podem ser úteis em sua própria análise.
@@ -727,7 +727,7 @@ A escolha final do número de segmentos deve considerar o equilíbrio entre prec
 
 - Diferenciação Estratégica: O agrupamento só faz sentido se os grupos resultantes exigirem ações de negócio distintas. Se dois clusters identificados pelo algoritmo recebem a mesma oferta de "Desconto em Vinhos", eles deveriam, na prática, ser tratados como um único segmento.
 
-O algoritmo K-Means nos ofereceu um mapa, mas a navegação é feita pelo gestor. Identificamos que `r py$num$CD_pct` da base são clientes esporádicos (**Cluster C**, `r py$num$C_pct`) ou inativos (**Cluster D**, `r py$num$D_pct`), que respondem juntos por apenas `r py$num$CD_pct_gasto` do gasto. Este é um insight técnico com uma implicação estratégica relevante, mas que precisa ser lido junto com a tabela de valor de cada grupo: reativar ou estimular esses clientes só compensa se o retorno esperado superar o custo da ação, e isso deve ser testado antes de ser ampliado.
+O algoritmo K-Means nos ofereceu um mapa, mas quem navega é a equipe de marketing. Identificamos que `r py$num$CD_pct` da base são clientes esporádicos (**Cluster C**, `r py$num$C_pct`) ou inativos (**Cluster D**, `r py$num$D_pct`), que respondem juntos por apenas `r py$num$CD_pct_gasto` do gasto. Este é um insight técnico com uma implicação estratégica relevante, mas que precisa ser lido junto com a tabela de valor de cada grupo: reativar ou estimular esses clientes só compensa se o retorno esperado superar o custo da ação, e isso deve ser testado antes de ser ampliado.
 
 ::: {.callout-tip title="Desafio Próximo"}
 Como exercício de reflexão: se o orçamento de marketing fosse cortado pela metade, quais desses 4 clusters você deixaria de atender primeiro? Por quê?

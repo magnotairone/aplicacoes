@@ -670,7 +670,7 @@ if (knitr::is_html_output()){
 Para comparar os modelos, usamos duas métricas, ambas na mesma unidade do aluguel (reais):
 
 - **Erro quadrático médio (EQM)** e sua raiz, a **REQM** (RMSE): penaliza mais os erros grandes.
-- **Erro absoluto médio (MAE)**: é a média dos erros em valor absoluto e tem uma leitura direta para um gestor: "em média, o modelo erra X reais para mais ou para menos".
+- **Erro absoluto médio (MAE)**: é a média dos erros em valor absoluto e tem uma leitura direta para quem decide: "em média, o modelo erra X reais para mais ou para menos".
 
 Incluímos também um **modelo de referência (baseline)**, que prevê para todos os imóveis a média do aluguel no treinamento. Ele serve de régua mínima: um modelo só é útil se for claramente melhor do que isso.
 

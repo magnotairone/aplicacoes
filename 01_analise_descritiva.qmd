@@ -34,7 +34,7 @@ pct <- function(x, d = 1) paste0(fmt_dec(100 * x, d), "%")
 
 Atrasos custam caro: passageiros perdem conexões, tripulações estouram a jornada de trabalho, aeronaves ficam fora de posição para o voo seguinte e o atendimento é sobrecarregado com remarcações. Para reduzi-los, a equipe de operações precisa, antes de tudo, saber **onde** e **quando** eles acontecem.
 
-Neste capítulo, um gestor de operações analisa todos os voos que partiram dos três aeroportos da cidade de Nova York em um ano, para decidir onde concentrar os esforços de melhoria. Quatro perguntas guiam a análise:
+Neste capítulo, a gestão de operações analisa todos os voos que partiram dos três aeroportos da cidade de Nova York em um ano, para decidir onde concentrar os esforços de melhoria. Quatro perguntas guiam a análise:
 
 1. **Gargalos:** quais rotas e companhias concentram os maiores atrasos?
 2. **Aeroportos e horários:** há diferença entre os aeroportos? Em que horários os atrasos pioram?
@@ -47,7 +47,7 @@ Seguimos as etapas do CRISP-DM apresentadas na introdução do livro. Todo o tra
 
 | Etapa do CRISP-DM | Onde aparece no capítulo |
 |---|---|
-| Entendimento do negócio | Esta introdução: as perguntas do gestor de operações |
+| Entendimento do negócio | Esta introdução: as perguntas da gestão de operações |
 | Entendimento dos dados | Dados e ferramentas da análise descritiva |
 | Preparação dos dados | Tratamento dos voos cancelados e junção com os dados de clima |
 | Modelagem | Não se aplica: o capítulo é descritivo |
@@ -325,7 +325,7 @@ A correlação entre as duas é de `r fmt_dec(cor_dist, 2)`: destinos mais dista
 
 ## Estudo de caso
 
-Com as ferramentas apresentadas, voltamos às quatro perguntas do gestor de operações.
+Com as ferramentas apresentadas, voltamos às quatro perguntas da gestão de operações.
 
 ### Gargalos: rotas e companhias
 
@@ -370,7 +370,7 @@ pct_voos_criticos <- nrow(semi_join(voos, rotas_criticas, by = c("origin", "dest
 
 Das `r n_rotas` rotas analisadas, as 10 com maior atraso médio têm um padrão claro: `r n_criticas_ewr` partem de **Newark (EWR)**, e a `r cia_principal` opera `r pct(pct_cia_principal, 0)` dos voos dessas rotas. Na coluna de companhias, cada rota crítica é praticamente operada por **uma única companhia**.
 
-Isso tem uma consequência importante para a interpretação: **não é possível separar o efeito da rota do efeito da companhia**. O atraso pode vir da operação da companhia, do aeroporto, da rota ou de tudo isso junto, e os dados descritivos não dizem qual. Para o gestor, o próximo passo é conversar com a companhia sobre essas rotas específicas, e não concluir de antemão quem é o responsável.
+Isso tem uma consequência importante para a interpretação: **não é possível separar o efeito da rota do efeito da companhia**. O atraso pode vir da operação da companhia, do aeroporto, da rota ou de tudo isso junto, e os dados descritivos não dizem qual. Para a gestão, o próximo passo é conversar com a companhia sobre essas rotas específicas, e não concluir de antemão de quem é a responsabilidade.
 
 Também vale dimensionar o problema: essas 10 rotas somam `r pct(pct_voos_criticos)` dos voos do ano. Resolver os atrasos delas melhora a vida de quem voa nessas rotas, mas não muda o quadro geral. Para isso, é preciso olhar para os aeroportos e os horários.
 
@@ -457,7 +457,7 @@ pico <- slice_max(por_hora, pct_15, n = 1)
 
 Nos três aeroportos, os atrasos **crescem ao longo do dia**. Nos voos previstos até as 7h, `r pct(sum(manha$pct_15 * manha$voos) / sum(manha$voos), 0)` partem com mais de 15 minutos de atraso; no pior horário, às `r pico$hour`h, são `r pct(pico$pct_15, 0)`. É o efeito de **propagação**: a mesma aeronave e a mesma tripulação fazem vários voos por dia, e cada atraso empurra os voos seguintes. De manhã, a operação começa "limpa"; à noite, carrega os atrasos acumulados.
 
-Para o gestor, isso indica onde agir: proteger os primeiros voos do dia, prever folgas entre voos nos horários de pico e ter aeronaves e tripulações de reserva no fim da tarde, quando os atrasos se acumulam.
+Para a gestão, isso indica onde agir: proteger os primeiros voos do dia, prever folgas entre voos nos horários de pico e ter aeronaves e tripulações de reserva no fim da tarde, quando os atrasos se acumulam.
 
 ### Sazonalidade
 
@@ -589,7 +589,7 @@ voos_clima |>
   labs(x = "Precipitação na hora da partida", y = "Voos com mais de 15 min de atraso")
 ```
 
-Ainda assim, o clima não explica a maior parte do problema: `r pct(pct_atrasados_tempo_bom, 0)` dos voos que partiram com mais de 15 minutos de atraso saíram **com tempo bom**. O tempo ruim piora muito a operação quando acontece, mas acontece em poucas horas do ano. A maior parte dos atrasos é operacional, o que é uma boa notícia para o gestor: é a parte que ele consegue controlar.
+Ainda assim, o clima não explica a maior parte do problema: `r pct(pct_atrasados_tempo_bom, 0)` dos voos que partiram com mais de 15 minutos de atraso saíram **com tempo bom**. O tempo ruim piora muito a operação quando acontece, mas acontece em poucas horas do ano. A maior parte dos atrasos é operacional, o que é uma boa notícia para a gestão: é a parte que ela consegue controlar.
 
 ## Uso prático
 

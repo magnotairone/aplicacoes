@@ -392,9 +392,9 @@ window.Quarto = {
 </header>
 
 
-<p>Como os supermercados e e-commerces decidem o layout das gôndolas ou as recomendações de “compre junto”? Imagine que você é o Category Manager de uma rede de supermercados e precisa decidir quais produtos colocar em promoção conjunta. Neste capítulo, usamos o algoritmo Apriori para minerar associações entre produtos e entender o trade-off entre volume (quantas cestas a regra alcança) e especificidade (quão forte é a associação). Em um mar de milhares de regras, como identificar aquelas que têm evidência suficiente e relevância comercial?</p>
+<p>Como os supermercados e e-commerces decidem o layout das gôndolas ou as recomendações de “compre junto”? Imagine que você cuida de uma categoria de produtos em uma rede de supermercados e precisa decidir quais produtos colocar em promoção conjunta. Neste capítulo, usamos o algoritmo Apriori para minerar associações entre produtos e entender o trade-off entre volume (quantas cestas a regra alcança) e especificidade (quão forte é a associação). Em um mar de milhares de regras, como identificar aquelas que têm evidência suficiente e relevância comercial?</p>
 <p>Diferentemente de muitos exemplos de livro, não partimos de uma base pronta para o algoritmo. Partimos das <strong>notas fiscais</strong> do mercado, como elas saem do caixa, e mostramos o tratamento necessário para chegar ao formato de transações.</p>
-<p>Perguntas que o Category Manager quer responder:</p>
+<p>Perguntas que a gerência de categoria quer responder:</p>
 <ul>
 <li>Quais produtos costumam ser comprados juntos?</li>
 <li>Quais combinações merecem uma promoção conjunta, uma exposição lado a lado ou uma recomendação de “compre junto”?</li>
@@ -417,7 +417,7 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td>Entendimento do negócio</td>
-<td>Esta introdução: as decisões do Category Manager</td>
+<td>Esta introdução: as decisões da gerência de categoria</td>
 </tr>
 <tr class="even">
 <td>Entendimento dos dados</td>
@@ -549,7 +549,7 @@ $ valor_total    &lt;dbl&gt; 6.49, 31.45, 9.98, 1.69, 10.98, 8.79, 6.49, 10.60, 
 </div>
 <p>A nota 100004 mostra três características que vão exigir tratamento antes da modelagem:</p>
 <ul>
-<li><strong>O mesmo produto aparece em mais de uma linha.</strong> É comum o operador do caixa passar o mesmo item duas vezes, em vez de digitar a quantidade.</li>
+<li><strong>O mesmo produto aparece em mais de uma linha.</strong> É comum que o mesmo item seja passado duas vezes no caixa, em vez de a quantidade ser digitada.</li>
 <li><strong>Há uma sacola plástica</strong>, que é registrada como um item da nota.</li>
 <li><strong>Os produtos estão no nível de SKU</strong> (marca e embalagem), e não da categoria. “Leite Integral 1L” de duas marcas diferentes são produtos diferentes.</li>
 </ul>
@@ -735,10 +735,10 @@ Algorithmic control:
 Absolute minimum support count: 180 
 
 set item appearances ...[0 item(s)] done [0.00s].
-set transactions ...[77 item(s), 18034 transaction(s)] done [0.02s].
+set transactions ...[77 item(s), 18034 transaction(s)] done [0.01s].
 sorting and recoding items ... [73 item(s)] done [0.00s].
 creating transaction tree ... done [0.01s].
-checking subsets of size 1 2 3 4 5 6 done [0.03s].
+checking subsets of size 1 2 3 4 5 6 done [0.02s].
 writing ... [2958 rule(s)] done [0.00s].
 creating S4 object  ... done [0.00s].</code></pre>
 </div>
@@ -869,7 +869,7 @@ creating S4 object  ... done [0.00s].</code></pre>
 </div>
 </div>
 <p>As cinco regras de maior lift são <strong>receitas</strong>. Duas são da feijoada (paio e carne seca levam ao feijão preto) e três são do brigadeiro (chocolate em pó, granulado e creme de leite levam ao leite condensado). O lift varia de 15,1 a 23,0: o feijão preto e o leite condensado são pouco frequentes na base, o que permite lifts altos.</p>
-<p>Diferentemente das regras de alta confiança, essas associações são específicas e têm boa evidência (de 185 a 389 cestas). Mas são <strong>óbvias para o negócio</strong>: o Category Manager não precisa de um algoritmo para saber que quem leva paio está fazendo feijoada.</p>
+<p>Diferentemente das regras de alta confiança, essas associações são específicas e têm boa evidência (de 185 a 389 cestas). Mas são <strong>óbvias para o negócio</strong>: a gerência de categoria não precisa de um algoritmo para saber que quem leva paio está fazendo feijoada.</p>
 </section>
 <section id="do-lift-ao-potencial" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="do-lift-ao-potencial">Do lift ao potencial</h3>
@@ -1287,7 +1287,7 @@ creating S4 object  ... done [0.00s].</code></pre>
 </section>
 <section id="quando-a-associação-foi-criada-pelo-mercado" class="level2" data-number="9.8">
 <h2 data-number="9.8" class="anchored" data-anchor-id="quando-a-associação-foi-criada-pelo-mercado"><span class="header-section-number">9.8</span> Quando a associação foi criada pelo mercado</h2>
-<p>Entre os pares que geramos na seção anterior, há um que chama a atenção do Category Manager de mercearia:</p>
+<p>Entre os pares que geramos na seção anterior, há um que chama a atenção de quem cuida da mercearia:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>regra_lanche <span class="ot">&lt;-</span> <span class="fu">subset</span>(pares, lhs <span class="sc">%in%</span> <span class="st">"achocolatado"</span> <span class="sc">&amp;</span> rhs <span class="sc">%in%</span> <span class="st">"biscoito_recheado"</span>)</span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="fu">inspect</span>(regra_lanche)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1375,7 +1375,7 @@ creating S4 object  ... done [0.00s].</code></pre>
 </section>
 <section id="do-lift-ao-valor" class="level2" data-number="9.9">
 <h2 data-number="9.9" class="anchored" data-anchor-id="do-lift-ao-valor"><span class="header-section-number">9.9</span> Do lift ao valor</h2>
-<p>Até aqui, ordenamos as regras por confiança ou por lift. Mas o Category Manager quer saber <strong>quanto cada regra pode render</strong>. Os valores das notas fiscais permitem uma estimativa simples.</p>
+<p>Até aqui, ordenamos as regras por confiança ou por lift. Mas a gerência de categoria quer saber <strong>quanto cada regra pode render</strong>. Os valores das notas fiscais permitem uma estimativa simples.</p>
 <p>Para cada regra <span class="math inline">\(X \Rightarrow Y\)</span>, consideramos as cestas que têm <span class="math inline">\(X\)</span>, mas <strong>ainda não têm</strong> <span class="math inline">\(Y\)</span>: são as compras em que uma sugestão poderia acrescentar o item. Supondo, de forma otimista, que uma parte dessas cestas igual à confiança da regra aceitaria a sugestão, o ganho esperado é:</p>
 <p><span class="math display">\[
 \text{ganho esperado} = (\text{cestas com } X \text{ sem } Y) \times \text{confiança} \times \text{gasto médio com } Y.

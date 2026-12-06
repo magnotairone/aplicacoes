@@ -353,7 +353,7 @@ window.Quarto = {
 
 
 <p>No cenário atual do varejo, tratar todos os clientes de forma idêntica é uma estratégia ineficiente e dispendiosa. Cada consumidor possui hábitos de compra, preferências e frequências distintas. A Análise de Agrupamento (Clustering) surge como uma ferramenta estatística para transformar bases de dados brutas em inteligência de negócio, permitindo a identificação de padrões ocultos sem a necessidade de rótulos prévios (Aprendizado Não Supervisionado).</p>
-<p>O objetivo deste capítulo é aplicar o algoritmo K-Means para segmentar uma base de clientes de um mercado, permitindo que o gestor de marketing responda a perguntas como:</p>
+<p>O objetivo deste capítulo é aplicar o algoritmo K-Means para segmentar uma base de clientes de um mercado, permitindo que a equipe de marketing responda a perguntas como:</p>
 <ul>
 <li><p>Quem são os nossos clientes “Premium” e como retê-los?</p></li>
 <li><p>Quais clientes estão pouco ativos e talvez precisem de uma oferta de reativação?</p></li>
@@ -375,7 +375,7 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td>Entendimento do negócio</td>
-<td>Esta introdução: as perguntas do gestor de marketing</td>
+<td>Esta introdução: as perguntas da equipe de marketing</td>
 </tr>
 <tr class="even">
 <td>Entendimento dos dados</td>
@@ -900,7 +900,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <p>Observe a correlação entre <code>dias_ult_compra</code> e <code>vlr_tran_total_6m</code>, de -0,54, e a entre <code>interesse</code> e <code>vlr_tran_total_6m</code>, de 0,86.</p>
 <p>Elas indicam que clientes que estão há mais tempo sem comprar tendem a ter gasto menos nos últimos 6 meses, e que quem compra em mais semanas gasta mais. Note que 10,5% dos clientes não compraram nada na janela de 6 meses (recência acima de 182 dias e gasto zero). Cuidado com a interpretação: as duas variáveis medem aspectos do mesmo comportamento (quem compra pouco tem, naturalmente, mais dias desde a última compra), e a correlação, por si só, não mostra que o cliente vai abandonar o mercado.</p>
-<p>Para o gestor, a recência é um bom <strong>indicador de alerta</strong> para campanhas de win-back (re-engajamento), mas a janela de dias deve ser calibrada pelo ciclo normal de compra dos clientes, e o abandono (<em>churn</em>) só pode ser confirmado observando o que acontece depois.</p>
+<p>Para a equipe de marketing, a recência é um bom <strong>indicador de alerta</strong> para campanhas de win-back (re-engajamento), mas a janela de dias deve ser calibrada pelo ciclo normal de compra dos clientes, e o abandono (<em>churn</em>) só pode ser confirmado observando o que acontece depois.</p>
 </div>
 </div>
 <p>Os códigos abaixo geram histogramas e boxplots de cada variável e gráficos de dispersão para cada par de variáveis. Eles não são executados aqui para não alongar o capítulo, mas podem ser úteis em sua própria análise.</p>
@@ -1608,7 +1608,7 @@ window.Quarto = {
 <li><p>Custo de Implementação: Cada novo segmento exige personalização de catálogo, artes, cupons e logística. Se o ganho em inércia ao aumentar <span class="math inline">\(k\)</span> é marginal, o custo operacional de gerenciar um grupo adicional provavelmente não se paga.</p></li>
 <li><p>Diferenciação Estratégica: O agrupamento só faz sentido se os grupos resultantes exigirem ações de negócio distintas. Se dois clusters identificados pelo algoritmo recebem a mesma oferta de “Desconto em Vinhos”, eles deveriam, na prática, ser tratados como um único segmento.</p></li>
 </ul>
-<p>O algoritmo K-Means nos ofereceu um mapa, mas a navegação é feita pelo gestor. Identificamos que 60,7% da base são clientes esporádicos (<strong>Cluster C</strong>, 41,0%) ou inativos (<strong>Cluster D</strong>, 19,7%), que respondem juntos por apenas 24,2% do gasto. Este é um insight técnico com uma implicação estratégica relevante, mas que precisa ser lido junto com a tabela de valor de cada grupo: reativar ou estimular esses clientes só compensa se o retorno esperado superar o custo da ação, e isso deve ser testado antes de ser ampliado.</p>
+<p>O algoritmo K-Means nos ofereceu um mapa, mas quem navega é a equipe de marketing. Identificamos que 60,7% da base são clientes esporádicos (<strong>Cluster C</strong>, 41,0%) ou inativos (<strong>Cluster D</strong>, 19,7%), que respondem juntos por apenas 24,2% do gasto. Este é um insight técnico com uma implicação estratégica relevante, mas que precisa ser lido junto com a tabela de valor de cada grupo: reativar ou estimular esses clientes só compensa se o retorno esperado superar o custo da ação, e isso deve ser testado antes de ser ampliado.</p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Desafio Próximo">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

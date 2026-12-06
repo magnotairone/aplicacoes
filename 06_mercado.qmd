@@ -29,11 +29,11 @@ fmt <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",
 pct <- function(x, d = 1) paste0(fmt(100 * x, d), "%")
 ```
 
-Como os supermercados e e-commerces decidem o layout das gôndolas ou as recomendações de "compre junto"? Imagine que você é o Category Manager de uma rede de supermercados e precisa decidir quais produtos colocar em promoção conjunta. Neste capítulo, usamos o algoritmo Apriori para minerar associações entre produtos e entender o trade-off entre volume (quantas cestas a regra alcança) e especificidade (quão forte é a associação). Em um mar de milhares de regras, como identificar aquelas que têm evidência suficiente e relevância comercial?
+Como os supermercados e e-commerces decidem o layout das gôndolas ou as recomendações de "compre junto"? Imagine que você cuida de uma categoria de produtos em uma rede de supermercados e precisa decidir quais produtos colocar em promoção conjunta. Neste capítulo, usamos o algoritmo Apriori para minerar associações entre produtos e entender o trade-off entre volume (quantas cestas a regra alcança) e especificidade (quão forte é a associação). Em um mar de milhares de regras, como identificar aquelas que têm evidência suficiente e relevância comercial?
 
 Diferentemente de muitos exemplos de livro, não partimos de uma base pronta para o algoritmo. Partimos das **notas fiscais** do mercado, como elas saem do caixa, e mostramos o tratamento necessário para chegar ao formato de transações.
 
-Perguntas que o Category Manager quer responder:
+Perguntas que a gerência de categoria quer responder:
 
 - Quais produtos costumam ser comprados juntos?
 - Quais combinações merecem uma promoção conjunta, uma exposição lado a lado ou uma recomendação de "compre junto"?
@@ -45,7 +45,7 @@ Seguimos as etapas do CRISP-DM apresentadas na introdução do livro. Todo o tra
 
 | Etapa do CRISP-DM | Onde aparece no capítulo |
 |---|---|
-| Entendimento do negócio | Esta introdução: as decisões do Category Manager |
+| Entendimento do negócio | Esta introdução: as decisões da gerência de categoria |
 | Entendimento dos dados | Os dados do mercado; diagnóstico da operação |
 | Preparação dos dados | Da nota fiscal à cesta: categorias, sacolas, linhas repetidas e conversão para `transactions` |
 | Modelagem | O algoritmo *apriori* |
@@ -133,7 +133,7 @@ nota_ex <- notas |> filter(id_compra == id_exemplo)
 
 A nota `r as.character(id_exemplo)` mostra três características que vão exigir tratamento antes da modelagem:
 
-- **O mesmo produto aparece em mais de uma linha.** É comum o operador do caixa passar o mesmo item duas vezes, em vez de digitar a quantidade.
+- **O mesmo produto aparece em mais de uma linha.** É comum que o mesmo item seja passado duas vezes no caixa, em vez de a quantidade ser digitada.
 - **Há uma sacola plástica**, que é registrada como um item da nota.
 - **Os produtos estão no nível de SKU** (marca e embalagem), e não da categoria. "Leite Integral 1L" de duas marcas diferentes são produtos diferentes.
 
@@ -397,7 +397,7 @@ inspect(top_lift)
 
 As cinco regras de maior lift são **receitas**. Duas são da feijoada (paio e carne seca levam ao feijão preto) e três são do brigadeiro (chocolate em pó, granulado e creme de leite levam ao leite condensado). O lift varia de `r fmt(min(quality(top_lift)$lift), 1)` a `r fmt(max(quality(top_lift)$lift), 1)`: o feijão preto e o leite condensado são pouco frequentes na base, o que permite lifts altos.
 
-Diferentemente das regras de alta confiança, essas associações são específicas e têm boa evidência (de `r min(quality(top_lift)$count)` a `r max(quality(top_lift)$count)` cestas). Mas são **óbvias para o negócio**: o Category Manager não precisa de um algoritmo para saber que quem leva paio está fazendo feijoada.
+Diferentemente das regras de alta confiança, essas associações são específicas e têm boa evidência (de `r min(quality(top_lift)$count)` a `r max(quality(top_lift)$count)` cestas). Mas são **óbvias para o negócio**: a gerência de categoria não precisa de um algoritmo para saber que quem leva paio está fazendo feijoada.
 
 ### Do lift ao potencial {.unnumbered}
 
@@ -615,7 +615,7 @@ A associação sempre existiu, mas ficava **diluída** entre os dias sem chuva. 
 
 ## Quando a associação foi criada pelo mercado
 
-Entre os pares que geramos na seção anterior, há um que chama a atenção do Category Manager de mercearia:
+Entre os pares que geramos na seção anterior, há um que chama a atenção de quem cuida da mercearia:
 
 ```{r}
 regra_lanche <- subset(pares, lhs %in% "achocolatado" & rhs %in% "biscoito_recheado")
@@ -704,7 +704,7 @@ As regras descrevem o que aconteceu nas cestas, inclusive o que foi provocado pe
 
 ## Do lift ao valor
 
-Até aqui, ordenamos as regras por confiança ou por lift. Mas o Category Manager quer saber **quanto cada regra pode render**. Os valores das notas fiscais permitem uma estimativa simples.
+Até aqui, ordenamos as regras por confiança ou por lift. Mas a gerência de categoria quer saber **quanto cada regra pode render**. Os valores das notas fiscais permitem uma estimativa simples.
 
 Para cada regra $X \Rightarrow Y$, consideramos as cestas que têm $X$, mas **ainda não têm** $Y$: são as compras em que uma sugestão poderia acrescentar o item. Supondo, de forma otimista, que uma parte dessas cestas igual à confiança da regra aceitaria a sugestão, o ganho esperado é:
 
