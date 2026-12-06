@@ -334,7 +334,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>Atrasos custam caro: passageiros perdem conexões, tripulações estouram a jornada de trabalho, aeronaves ficam fora de posição para o voo seguinte e o atendimento é sobrecarregado com remarcações. Para reduzi-los, a equipe de operações precisa, antes de tudo, saber <strong>onde</strong> e <strong>quando</strong> eles acontecem.</p>
-<p>Neste capítulo, um gestor de operações analisa todos os voos que partiram dos três aeroportos da cidade de Nova York em um ano, para decidir onde concentrar os esforços de melhoria. Quatro perguntas guiam a análise:</p>
+<p>Neste capítulo, a gestão de operações analisa todos os voos que partiram dos três aeroportos da cidade de Nova York em um ano, para decidir onde concentrar os esforços de melhoria. Quatro perguntas guiam a análise:</p>
 <ol type="1">
 <li><strong>Gargalos:</strong> quais rotas e companhias concentram os maiores atrasos?</li>
 <li><strong>Aeroportos e horários:</strong> há diferença entre os aeroportos? Em que horários os atrasos pioram?</li>
@@ -357,7 +357,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td>Entendimento do negócio</td>
-<td>Esta introdução: as perguntas do gestor de operações</td>
+<td>Esta introdução: as perguntas da gestão de operações</td>
 </tr>
 <tr class="even">
 <td>Entendimento dos dados</td>
@@ -1012,7 +1012,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="estudo-de-caso" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="estudo-de-caso"><span class="header-section-number">2.3</span> Estudo de caso</h2>
-<p>Com as ferramentas apresentadas, voltamos às quatro perguntas do gestor de operações.</p>
+<p>Com as ferramentas apresentadas, voltamos às quatro perguntas da gestão de operações.</p>
 <section id="gargalos-rotas-e-companhias" class="level3" data-number="2.3.1">
 <h3 data-number="2.3.1" class="anchored" data-anchor-id="gargalos-rotas-e-companhias"><span class="header-section-number">2.3.1</span> Gargalos: rotas e companhias</h3>
 <p>Para encontrar os gargalos, calculamos o atraso médio na <strong>chegada</strong> (o que o passageiro sente) e o percentual de voos com mais de 15 minutos de atraso para cada rota (origem e destino). Consideramos apenas rotas com pelo menos 50 voos no ano, para que a média não seja definida por poucos voos.</p>
@@ -1118,7 +1118,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Das 200 rotas analisadas, as 10 com maior atraso médio têm um padrão claro: 9 partem de <strong>Newark (EWR)</strong>, e a ExpressJet Airlines Inc.&nbsp;opera 88% dos voos dessas rotas. Na coluna de companhias, cada rota crítica é praticamente operada por <strong>uma única companhia</strong>.</p>
-<p>Isso tem uma consequência importante para a interpretação: <strong>não é possível separar o efeito da rota do efeito da companhia</strong>. O atraso pode vir da operação da companhia, do aeroporto, da rota ou de tudo isso junto, e os dados descritivos não dizem qual. Para o gestor, o próximo passo é conversar com a companhia sobre essas rotas específicas, e não concluir de antemão quem é o responsável.</p>
+<p>Isso tem uma consequência importante para a interpretação: <strong>não é possível separar o efeito da rota do efeito da companhia</strong>. O atraso pode vir da operação da companhia, do aeroporto, da rota ou de tudo isso junto, e os dados descritivos não dizem qual. Para a gestão, o próximo passo é conversar com a companhia sobre essas rotas específicas, e não concluir de antemão de quem é a responsabilidade.</p>
 <p>Também vale dimensionar o problema: essas 10 rotas somam 1,8% dos voos do ano. Resolver os atrasos delas melhora a vida de quem voa nessas rotas, mas não muda o quadro geral. Para isso, é preciso olhar para os aeroportos e os horários.</p>
 <p>A comparação entre as companhias, com o mesmo critério de pelo menos 50 voos, completa o quadro:</p>
 <div class="cell">
@@ -1220,7 +1220,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Nos três aeroportos, os atrasos <strong>crescem ao longo do dia</strong>. Nos voos previstos até as 7h, 8% partem com mais de 15 minutos de atraso; no pior horário, às 21h, são 37%. É o efeito de <strong>propagação</strong>: a mesma aeronave e a mesma tripulação fazem vários voos por dia, e cada atraso empurra os voos seguintes. De manhã, a operação começa “limpa”; à noite, carrega os atrasos acumulados.</p>
-<p>Para o gestor, isso indica onde agir: proteger os primeiros voos do dia, prever folgas entre voos nos horários de pico e ter aeronaves e tripulações de reserva no fim da tarde, quando os atrasos se acumulam.</p>
+<p>Para a gestão, isso indica onde agir: proteger os primeiros voos do dia, prever folgas entre voos nos horários de pico e ter aeronaves e tripulações de reserva no fim da tarde, quando os atrasos se acumulam.</p>
 </section>
 <section id="sazonalidade" class="level3" data-number="2.3.3">
 <h3 data-number="2.3.3" class="anchored" data-anchor-id="sazonalidade"><span class="header-section-number">2.3.3</span> Sazonalidade</h3>
@@ -1375,7 +1375,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Ainda assim, o clima não explica a maior parte do problema: 80% dos voos que partiram com mais de 15 minutos de atraso saíram <strong>com tempo bom</strong>. O tempo ruim piora muito a operação quando acontece, mas acontece em poucas horas do ano. A maior parte dos atrasos é operacional, o que é uma boa notícia para o gestor: é a parte que ele consegue controlar.</p>
+<p>Ainda assim, o clima não explica a maior parte do problema: 80% dos voos que partiram com mais de 15 minutos de atraso saíram <strong>com tempo bom</strong>. O tempo ruim piora muito a operação quando acontece, mas acontece em poucas horas do ano. A maior parte dos atrasos é operacional, o que é uma boa notícia para a gestão: é a parte que ela consegue controlar.</p>
 </section>
 </section>
 <section id="uso-prático" class="level2" data-number="2.4">
