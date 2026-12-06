@@ -1,0 +1,55 @@
+# Previsão de demanda {#sec-series-temporais}
+
+::: {.callout-warning title="Capítulo em construção"}
+Este capítulo ainda está em planejamento. O texto abaixo é o panorama do que ele vai cobrir.
+:::
+
+Quanto vamos vender na próxima semana? Quanto estoque comprar para o próximo mês? Quantos atendentes escalar para a véspera de um feriado? Prever a demanda é um dos problemas mais comuns nas empresas, e é um problema de regressão com uma particularidade: os dados chegam **em ordem no tempo**, e o passado recente, a época do ano e o dia da semana carregam boa parte da informação. Este capítulo mostra como tratar essa particularidade, desde a exploração da série até uma previsão com faixa de incerteza que possa apoiar uma decisão de compra ou de escala.
+
+**Perguntas que guiam o capítulo:**
+
+1. **Descritiva:** a série tem tendência? Tem sazonalidade semanal ou anual? Como feriados e promoções aparecem nela?
+2. **Preditiva:** quanto se espera vender em cada dia ou semana do horizonte de previsão, e com que incerteza?
+3. **Decisão:** como transformar a previsão, e sua incerteza, em uma quantidade a comprar ou a escalar?
+
+## Panorama do capítulo
+
+### O que muda quando os dados estão no tempo
+
+- A ordem importa: observações vizinhas são parecidas, e o modelo não pode usar o futuro para prever o passado.
+- Os componentes de uma série: tendência, sazonalidade e ruído, e como separá-los visualmente.
+- Datas especiais: feriados, datas comemorativas e promoções.
+
+### Começando pelo simples
+
+- Referências que todo modelo precisa vencer: repetir o último valor, repetir o valor da mesma época do ano anterior, usar a média das últimas semanas. Ligação com o capítulo [Eu preciso de um modelo?](00_preciso_de_um_modelo.qmd).
+
+### Modelos de previsão
+
+- Modelos clássicos de séries temporais, como suavização exponencial e ARIMA.
+- Modelos de regressão com variáveis de calendário e de defasagem (as vendas da semana anterior, o mês, o dia da semana, a presença de feriado), retomando a floresta aleatória e o XGBoost dos capítulos de [regressão](03_regressao.qmd) e do [anexo](03a_anexo_regressao.qmd).
+
+### Avaliando previsões
+
+- Por que a validação cruzada comum não serve: a separação precisa respeitar o tempo, treinando no passado e avaliando no período seguinte, em janelas que avançam.
+- O horizonte de previsão: prever o dia seguinte é bem mais fácil do que prever o mês seguinte.
+- Métricas de erro e como traduzi-las em unidades e em reais.
+
+### Da previsão à decisão
+
+- Intervalos de previsão: em vez de um número, uma faixa provável.
+- Como a faixa orienta a decisão: comprar acima da previsão média quando faltar produto custa mais do que sobrar, e abaixo quando sobrar custa mais, retomando o raciocínio de custos assimétricos do capítulo de [manutenção preditiva](02_classificacao_manutencao_preventiva.qmd).
+
+## Dados
+
+Opções a avaliar:
+
+- **Vendas diárias do mercado simulado** do capítulo de [venda cruzada](06_mercado.qmd), estendidas para dois ou três anos, por categoria de produto. Dá continuidade ao universo do livro e permite controlar sazonalidade, feriados e promoções.
+- **Vendas mensais de combustíveis por estado**, dos dados abertos da Agência Nacional do Petróleo (ANP). São dados reais e longos, com sazonalidade e tendência claras, mas mensais.
+- **Carga de energia elétrica**, dos dados abertos do Operador Nacional do Sistema Elétrico (ONS). São dados reais, diários ou horários, com sazonalidade forte.
+
+## Pendências
+
+- Escolher a base de dados.
+- Confirmar a linguagem: os capítulos de regressão estão em R, e o pacote `fable` cobre bem o tema.
+- Incluir no `_quarto.yml`, na parte de Regressão, quando o capítulo estiver pronto, e atualizar a tabela de tipos de problema do capítulo [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd), que hoje indica que o livro não trata séries temporais.
