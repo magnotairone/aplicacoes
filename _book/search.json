@@ -54,7 +54,7 @@
     "href": "index.html#uso-de-inteligência-artificial",
     "title": "Ciência de Dados Aplicada",
     "section": "Uso de inteligência artificial",
-    "text": "Uso de inteligência artificial\nEste livro foi preparado com o apoio de ferramentas de inteligência artificial generativa, em dois usos:\n\nCriação de dados simulados. Algumas bases de dados foram simuladas para fins didáticos. A inteligência artificial ajudou a criar essas bases, e cada capítulo que usa dados simulados indica isso e descreve como eles foram gerados.\nRevisão dos textos. A redação dos capítulos foi revisada com o apoio de inteligência artificial, em aspectos como clareza, correção gramatical e consistência de termos e de estilo.\n\nA escolha dos casos, a estrutura dos capítulos, as análises e as conclusões são do autor, que revisou todo o conteúdo e é responsável por eventuais erros.",
+    "text": "Uso de inteligência artificial\nEste livro foi preparado com o apoio de dois modelos de inteligência artificial generativa, o Claude Opus 5.5, da Anthropic, e o Gemini 3.8, do Google, em dois usos:\n\nCriação de dados simulados. Algumas bases de dados foram simuladas para fins didáticos. A inteligência artificial ajudou a criar essas bases, e cada capítulo que usa dados simulados indica isso e descreve como eles foram gerados.\nRevisão dos textos. A redação dos capítulos foi revisada com o apoio de inteligência artificial, em aspectos como clareza, correção gramatical e consistência de termos e de estilo.\n\nA escolha dos casos, a estrutura dos capítulos, as análises e as conclusões são do autor, que revisou todo o conteúdo e é responsável por eventuais erros.",
     "crumbs": [
       "Introdução"
     ]
