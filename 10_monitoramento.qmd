@@ -1,0 +1,55 @@
+# Acompanhando um modelo em produção {#sec-monitoramento}
+
+::: {.callout-warning title="Capítulo em construção"}
+Este capítulo ainda está em planejamento. O texto abaixo é o panorama do que ele vai cobrir.
+:::
+
+Um modelo não termina quando é implantado. A partir desse momento, ele passa a receber dados que não viu no treinamento, e o mundo que gerou o histórico continua mudando: máquinas envelhecem, fornecedores mudam, sensores são recalibrados. Um modelo que era bom no dia da implantação pode, meses depois, errar mais sem que ninguém perceba. Este capítulo acompanha o modelo de [manutenção preditiva](02_classificacao_manutencao_preventiva.qmd) ao longo de um ano de uso e mostra como perceber, medir e reagir a essas mudanças.
+
+**Perguntas que guiam o capítulo:**
+
+1. **O que acompanhar:** quais sinais indicam que o modelo pode estar piorando, antes mesmo de as falhas acontecerem?
+2. **Quando agir:** a partir de que ponto uma mudança nos dados justifica retreinar ou rever o modelo?
+3. **Como agir:** retreinar com dados novos, ajustar o limiar de decisão ou voltar à regra anterior?
+
+## Panorama do capítulo
+
+### O que muda depois da implantação
+
+- O conceito de ***drift***: mudança na distribuição das variáveis de entrada (por exemplo, um novo lote de ferramentas com desgaste mais rápido) e mudança na relação entre as variáveis e a falha (por exemplo, uma nova manutenção preventiva que muda o padrão das quebras).
+- Por que o problema é silencioso: o modelo continua devolvendo probabilidades, e nada "quebra" no sistema.
+
+### Os sinais a acompanhar
+
+- **Entradas:** distribuição de temperatura, rotação, torque e desgaste, comparada com a do treinamento. Medidas simples de mudança, como o índice de estabilidade da população (PSI).
+- **Saídas:** a distribuição das probabilidades previstas e o número de alertas por semana.
+- **Desempenho:** taxa de acerto e custo, calculados quando os rótulos chegam.
+- **Negócio:** custo total de inspeções e quebras, a métrica que justificou o modelo no capítulo original.
+
+### O problema dos rótulos atrasados
+
+- Só se sabe se uma previsão estava certa depois que a máquina falha ou passa o período de observação sem falhar. Por isso os sinais de entrada e de saída servem de alerta antecipado.
+- Máquinas inspecionadas por causa do modelo podem deixar de falhar justamente porque foram inspecionadas, o que distorce a avaliação. Ligação com o capítulo de [testes A/B](09_teste_ab.qmd): manter uma pequena parcela de máquinas fora da política ajuda a medir o desempenho real.
+
+### Como reagir
+
+- Retreinar periodicamente ou apenas quando um alarme dispara.
+- Comparar o modelo atual com um modelo retreinado antes de trocar (modelo campeão contra desafiante).
+- Revisar o limiar de decisão quando os custos de inspeção e de quebra mudam, mesmo que o modelo continue bom.
+- O que registrar: versões do modelo, dados de treinamento, previsões feitas e decisões tomadas.
+
+### Um painel de monitoramento
+
+- Proposta de um painel simples, com os sinais acima e limites de alerta, que a equipe de manutenção possa consultar semanalmente.
+
+## Dados
+
+Dados simulados de um ano de operação, mês a mês, a partir da mesma estrutura de variáveis do capítulo de manutenção preditiva. A simulação inclui mudanças conhecidas ao longo do tempo (um novo lote de ferramentas, uma recalibração de sensor e uma mudança na política de manutenção), para que o capítulo mostre quais sinais as detectam e com que atraso.
+
+**Decisão de projeto:** quando este caso for desenvolvido, vale refazer o capítulo original de manutenção preditiva com dados simulados mais realistas, gerados pelo mesmo processo. Assim, os dois capítulos compartilham a mesma base: o original usa o período de treinamento, e este acompanha os meses seguintes. Hoje o capítulo usa a base AI4I 2020, que também é sintética, mas não tem dimensão temporal.
+
+## Pendências
+
+- Definir o processo de simulação e refazer o capítulo de manutenção preditiva com a nova base.
+- Definir a linguagem do capítulo (o original está em Python).
+- Incluir no `_quarto.yml` quando o capítulo estiver pronto.
