@@ -1,11 +1,10 @@
 ---
 engine: knitr
-# Executar este capítulo exige a variável OPENAI_API_KEY (por exemplo, no
-# .Renviron, que não vai para o repositório). Com o freeze do projeto, os
-# resultados ficam em _freeze/ e o livro pode ser renderizado sem a chave.
-# Para renderizar sem executar, acrescente:
-# execute:
-#   eval: false
+# A renderização não chama a API: os embeddings e as respostas do modelo vêm
+# dos arquivos de data/rag/ (ver scripts/saidas_salvas_rag.py), e o capítulo
+# roda sem a variável OPENAI_API_KEY. Para gravar resultados novos, renderize
+# com RAG_GRAVAR=1 e a chave definida (por exemplo, no .Renviron, que não vai
+# para o repositório).
 format:
   html:
     mermaid:
@@ -33,6 +32,16 @@ tabela <- function(df, caption = NULL) {
 #| echo: false
 import warnings
 warnings.filterwarnings("ignore")
+```
+
+```{python}
+#| include: false
+# As chamadas à API (embeddings, modelo de chat e agente) devolvem os resultados
+# salvos em data/rag/: o código mostrado é o real, mas a renderização não chama
+# a API. Veja scripts/saidas_salvas_rag.py.
+import sys
+sys.path.insert(0, "scripts")
+import saidas_salvas_rag
 ```
 
 Em muitas empresas, a resposta para a dúvida de uma pessoa já existe em algum documento (um manual, uma política, um contrato), mas encontrá-la leva tempo, e o resultado depende de quem procura. Um assistente que responde perguntas com base nesses documentos, indicando de qual página tirou a informação, pode reduzir esse tempo e padronizar as respostas.
