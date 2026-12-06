@@ -1,0 +1,52 @@
+# Apresentando resultados para quem decide {#sec-comunicacao}
+
+::: {.callout-warning title="Capítulo em construção"}
+Este capítulo ainda está em planejamento. O texto abaixo é o panorama do que ele vai cobrir.
+:::
+
+Uma análise só gera valor quando alguém decide com base nela. E quem decide raramente tem tempo, ou interesse, para acompanhar a exploração dos dados, a comparação de modelos e as métricas de validação. Muitos projetos bem feitos param aqui: o resultado está certo, mas não convence. Este capítulo curto mostra como transformar as análises do livro em recomendações que um gestor consiga entender, questionar e aprovar.
+
+**Perguntas que guiam o capítulo:**
+
+1. **Mensagem:** qual é a recomendação, e por que ela deve vir antes dos detalhes?
+2. **Tradução:** como apresentar métricas técnicas na linguagem do negócio?
+3. **Incerteza:** como mostrar que o resultado não é exato sem enfraquecer a recomendação?
+
+## Panorama do capítulo
+
+### A conclusão primeiro
+
+- A ordem de um relatório técnico (problema, dados, métodos, resultados, conclusão) é o inverso do que o gestor precisa. A recomendação vem primeiro, e os argumentos e detalhes vêm depois, para quem quiser se aprofundar.
+- Um exemplo reescrito: a conclusão do capítulo de [manutenção preditiva](02_classificacao_manutencao_preventiva.qmd), primeiro como está no livro e depois como um resumo de uma página para a diretoria da fábrica.
+
+### Na linguagem do negócio
+
+- De acurácia e erro médio para reais, horas, clientes e unidades.
+- Comparar sempre com a alternativa: quanto a recomendação muda em relação ao que se faz hoje.
+- Exemplos do livro: o custo total na escolha do limiar da manutenção, o valor de cada segmento de clientes do [mercado](05_cluster_pda.qmd) e a margem da campanha da loja de material de construção.
+
+### Mostrando a incerteza
+
+- Faixas em vez de números exatos, como a faixa de aluguel sugerida no [anexo do capítulo de regressão](03a_anexo_regressao.qmd).
+- Cenários (pessimista, provável, otimista) quando as premissas são incertas, como os custos de inspeção e de quebra.
+- O que dizer quando o resultado é "não sabemos ainda": a proposta de um teste, como no capítulo de [testes A/B](09_teste_ab.qmd).
+
+### Gráficos e painéis
+
+- Um gráfico por mensagem, com o título dizendo a conclusão.
+- Quando um painel faz sentido, e quando ele vira um lugar que ninguém consulta.
+- Retomando a recomendação do capítulo de [análise descritiva](01_analise_descritiva.qmd), o livro *Storytelling com Dados*, de Cole Nussbaumer Knaflic.
+
+### Antes de apresentar
+
+- Uma lista curta de verificação: a recomendação está clara? Os números estão na unidade do negócio? A comparação com a alternativa está explícita? As limitações estão ditas?
+
+## Formato
+
+Capítulo curto, sem código e sem dados novos, no fim do livro. Também pode virar um apêndice.
+
+## Pendências
+
+- Decidir entre capítulo e apêndice.
+- Escolher qual caso do livro será reescrito como exemplo completo.
+- Incluir no `_quarto.yml` quando o capítulo estiver pronto.
