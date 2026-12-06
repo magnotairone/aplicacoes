@@ -1,0 +1,58 @@
+# Quanto vale um cliente {#sec-sobrevivencia-ltv}
+
+::: {.callout-warning title="Capítulo em construção"}
+Este capítulo ainda está em planejamento. O texto abaixo é o panorama do que ele vai cobrir.
+:::
+
+Quanto uma rede de varejo pode gastar para conquistar um novo cliente? Quanto vale a pena investir para reter um cliente que está se afastando? As duas perguntas dependem de uma mesma estimativa: **quanto um cliente ainda vai gerar de margem ao longo do seu relacionamento com a empresa**, o chamado valor do tempo de vida do cliente (*customer lifetime value*, ou LTV). Estimá-lo exige combinar três respostas: **por quanto tempo** o cliente vai continuar comprando, **com que frequência** vai comprar e **quanto** vai gastar a cada compra. Este capítulo apresenta a análise de sobrevivência, a família de métodos feita para estudar o tempo até um evento, e a usa como base de um modelo de LTV para o varejo.
+
+**Perguntas que guiam o capítulo:**
+
+1. **Sobrevivência:** por quanto tempo um cliente típico continua comprando? Esse tempo é diferente entre perfis de clientes?
+2. **Valor:** quanto cada cliente deve gerar de margem nos próximos meses?
+3. **Decisão:** quanto investir para conquistar e para reter cada tipo de cliente?
+
+## Panorama do capítulo
+
+### Por que o tempo é um problema diferente
+
+- O tempo até o cancelamento poderia ser tratado como regressão, mas muitos clientes **ainda estão ativos** no fim do período observado: sabemos apenas que eles duraram pelo menos até ali. Esses casos são chamados de **censurados**, e ignorá-los ou descartá-los distorce as estimativas.
+- O que a análise de sobrevivência acrescenta à classificação: em vez de "vai cancelar nos próximos 60 dias?", a pergunta passa a ser "como a chance de continuar evolui ao longo do tempo?".
+
+### Curvas de sobrevivência
+
+- A curva de Kaplan-Meier: a proporção de clientes que continuam ativos ao longo do tempo, levando em conta os censurados.
+- Comparação entre grupos, como canal de aquisição, primeira categoria comprada ou segmento de clientes do [capítulo de agrupamento](05_cluster_pda.qmd).
+- O modelo de riscos proporcionais de Cox: o efeito de cada característica sobre o risco de abandono.
+
+### Quando o cancelamento não é observado
+
+- Em assinaturas, o cliente avisa que cancelou. No varejo, ele simplesmente para de comprar, e nunca se sabe com certeza se foi embora ou se só está demorando a voltar.
+- Modelos que estimam a probabilidade de o cliente ainda estar ativo a partir da recência e da frequência das compras, como o BG/NBD.
+
+### Do tempo ao valor
+
+- **Abandono:** a probabilidade de o cliente continuar ativo em cada mês futuro.
+- **Frequência:** o número esperado de compras enquanto ele estiver ativo.
+- **Receita:** o valor esperado por compra, convertido em margem, por exemplo com o modelo Gamma-Gamma.
+- **LTV:** a combinação das três partes, mês a mês, ao longo de um horizonte definido e com desconto do valor futuro.
+
+### Usando o LTV
+
+- Quanto pagar para conquistar um cliente, comparando o custo de aquisição com o LTV esperado de cada canal.
+- A quem dirigir ações de retenção: clientes de LTV alto com risco crescente de abandono. Ligação com o capítulo [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd) e com o de [testes A/B](09_teste_ab.qmd): saber quem está em risco não é saber em quem a ação de retenção funciona.
+- Limitações: o LTV é uma projeção, sensível às premissas de horizonte, margem e desconto.
+
+## Dados
+
+Opções a avaliar:
+
+- **Histórico simulado de compras** dos clientes do mercado do [capítulo de agrupamento](05_cluster_pda.qmd), estendido para dois ou três anos, com entradas e saídas de clientes ao longo do período. Mantém o universo do livro e permite conhecer o valor verdadeiro de cada cliente.
+- **Base pública de transações**, como a *Online Retail II* (repositório UCI), com compras reais de um varejista online entre 2009 e 2011.
+
+## Pendências
+
+- Escolher a base de dados.
+- Definir a linguagem e os pacotes (em Python, `lifelines` e `lifetimes`; em R, `survival`; verificar se os pacotes continuam mantidos).
+- Decidir a posição no livro: pode formar uma nova parte, já que não se encaixa nas partes atuais.
+- Incluir no `_quarto.yml` quando o capítulo estiver pronto.
