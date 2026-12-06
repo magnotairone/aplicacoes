@@ -1,0 +1,52 @@
+# O que os clientes estão dizendo {#sec-analise-texto}
+
+::: {.callout-warning title="Capítulo em construção"}
+Este capítulo ainda está em planejamento. O texto abaixo é o panorama do que ele vai cobrir.
+:::
+
+Boa parte do que os clientes pensam de uma empresa está escrita: em chamados de atendimento, avaliações, comentários e pesquisas de satisfação. Esse material raramente vira número, porque ninguém consegue ler milhares de mensagens por mês. O clube de assinatura de cafés do capítulo de [RAG](07_rag.qmd) recebe todos os dias chamados de assinantes, e a gerente de atendimento quer saber **sobre o que** os clientes reclamam, **como** o tom das mensagens evolui e **quais** assuntos aparecem antes de um cancelamento. Este capítulo mostra como transformar texto em informação para essas decisões, dos métodos clássicos aos modelos de linguagem.
+
+**Perguntas que guiam o capítulo:**
+
+1. **Descritiva:** quais assuntos aparecem nos chamados, com que frequência e como isso muda ao longo do tempo?
+2. **Preditiva:** é possível classificar automaticamente o assunto e o sentimento de um novo chamado?
+3. **Decisão:** quais problemas merecem prioridade, considerando o volume de reclamações e a relação com o cancelamento?
+
+## Panorama do capítulo
+
+### Do texto aos números
+
+- Preparação do texto em português: padronizar maiúsculas e acentos, remover palavras muito comuns, agrupar variações de uma mesma palavra.
+- Representar um documento por suas palavras: contagens e pesos que valorizam termos característicos (TF-IDF).
+- As palavras e expressões mais frequentes por mês e por plano de assinatura.
+
+### Encontrando os assuntos
+
+- Agrupar chamados parecidos sem rótulos prévios, retomando a lógica do [capítulo de agrupamento](05_cluster_pda.qmd), ou com modelos de tópicos.
+- Interpretar e nomear os assuntos encontrados (atraso na entrega, cobrança, qualidade do café, troca de plano), da mesma forma que se nomeiam segmentos de clientes.
+
+### Classificando assunto e sentimento
+
+- Um classificador treinado com chamados já rotulados pela equipe, retomando o capítulo de [classificação](02_classificacao_manutencao_preventiva.qmd).
+- Sentimento: abordagens com listas de palavras positivas e negativas e seus limites (ironia, negação, termos do setor).
+- Comparação com um modelo de linguagem usado como classificador, pedindo o assunto e o sentimento de cada chamado. Custo, velocidade e qualidade de cada abordagem.
+
+### Do texto à decisão
+
+- Um painel de assuntos e sentimento por semana, com alertas para assuntos em crescimento.
+- Assuntos que aparecem antes de um cancelamento, com o cuidado de não confundir associação com causa. Ligação com o capítulo de [sobrevivência e LTV](08_sobrevivencia_ltv.qmd).
+- Ligação com o capítulo de [RAG](07_rag.qmd): os assuntos mais frequentes indicam quais seções do manual de atendimento precisam ser melhoradas.
+
+## Dados
+
+Opções a avaliar:
+
+- **Chamados simulados** do clube de assinatura de cafés, coerentes com o manual do capítulo de RAG, com assuntos, tom e cancelamentos conhecidos. Mantém o universo do livro e permite avaliar se os métodos recuperam os assuntos verdadeiros.
+- **Avaliações reais de clientes em português**, como as da base pública de comércio eletrônico da Olist. Verificar a licença de uso.
+
+## Pendências
+
+- Escolher a base de dados e, se simulada, definir os assuntos e o processo de geração.
+- Definir a linguagem do capítulo (o de RAG está em Python).
+- Decidir a posição no livro, por exemplo antes do capítulo de RAG, em uma parte sobre texto e linguagem.
+- Incluir no `_quarto.yml` quando o capítulo estiver pronto.
