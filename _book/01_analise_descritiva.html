@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>1&nbsp; Atrasos de voos nos aeroportos de Nova York – Ciência de Dados Aplicada</title>
+<title>2&nbsp; Atrasos de voos nos aeroportos de Nova York – Ciência de Dados Aplicada</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -65,8 +65,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./02_classificacao_manutencao_preventiva.html" rel="next">
-<link href="./index.html" rel="prev">
+<link href="./01a_problemas_de_negocio.html" rel="next">
+<link href="./00_preciso_de_um_modelo.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -123,7 +123,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01_analise_descritiva.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de Nova York</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01_analise_descritiva.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de Nova York</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
@@ -158,8 +158,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./00_preciso_de_um_modelo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Eu preciso de um modelo?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./01_analise_descritiva.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de Nova York</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de Nova York</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01a_problemas_de_negocio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Dos problemas de negócio aos modelos</span></span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -174,7 +186,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02_classificacao_manutencao_preventiva.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Análise de Manutenção Preditiva</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Análise de Manutenção Preditiva</span></span></a>
   </div>
 </li>
       </ul>
@@ -191,13 +203,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03_regressao.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Aluguel de apartamentos na cidade de São Paulo</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Aluguel de apartamentos na cidade de São Paulo</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03a_anexo_regressao.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Um modelo otimizado para sugerir o aluguel</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Um modelo otimizado para sugerir o aluguel</span></span></a>
   </div>
 </li>
       </ul>
@@ -214,13 +226,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04_cluster_538.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Segmentação de mercados de bebidas no mundo</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Segmentação de mercados de bebidas no mundo</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05_cluster_pda.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Análise de agrupamento de clientes do mercado</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Análise de agrupamento de clientes do mercado</span></span></a>
   </div>
 </li>
       </ul>
@@ -237,7 +249,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06_mercado.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Estratégias de Cross-Selling em Mercado</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Estratégias de Cross-Selling em Mercado</span></span></a>
   </div>
 </li>
       </ul>
@@ -254,7 +266,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07_rag.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Conversando com seus documentos: RAG</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Conversando com seus documentos: RAG</span></span></a>
   </div>
 </li>
       </ul>
@@ -275,27 +287,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Índice</h2>
    
   <ul>
-  <li><a href="#dados" id="toc-dados" class="nav-link active" data-scroll-target="#dados"><span class="header-section-number">1.1</span> Dados</a>
+  <li><a href="#dados" id="toc-dados" class="nav-link active" data-scroll-target="#dados"><span class="header-section-number">2.1</span> Dados</a>
   <ul class="collapse">
-  <li><a href="#para-onde-vão-os-voos" id="toc-para-onde-vão-os-voos" class="nav-link" data-scroll-target="#para-onde-vão-os-voos"><span class="header-section-number">1.1.1</span> Para onde vão os voos</a></li>
+  <li><a href="#para-onde-vão-os-voos" id="toc-para-onde-vão-os-voos" class="nav-link" data-scroll-target="#para-onde-vão-os-voos"><span class="header-section-number">2.1.1</span> Para onde vão os voos</a></li>
   </ul></li>
-  <li><a href="#ferramentas-da-análise-descritiva" id="toc-ferramentas-da-análise-descritiva" class="nav-link" data-scroll-target="#ferramentas-da-análise-descritiva"><span class="header-section-number">1.2</span> Ferramentas da análise descritiva</a>
+  <li><a href="#ferramentas-da-análise-descritiva" id="toc-ferramentas-da-análise-descritiva" class="nav-link" data-scroll-target="#ferramentas-da-análise-descritiva"><span class="header-section-number">2.2</span> Ferramentas da análise descritiva</a>
   <ul class="collapse">
-  <li><a href="#tipos-de-variáveis" id="toc-tipos-de-variáveis" class="nav-link" data-scroll-target="#tipos-de-variáveis"><span class="header-section-number">1.2.1</span> Tipos de variáveis</a></li>
-  <li><a href="#medidas-resumo" id="toc-medidas-resumo" class="nav-link" data-scroll-target="#medidas-resumo"><span class="header-section-number">1.2.2</span> Medidas resumo</a></li>
-  <li><a href="#gráficos-para-uma-variável" id="toc-gráficos-para-uma-variável" class="nav-link" data-scroll-target="#gráficos-para-uma-variável"><span class="header-section-number">1.2.3</span> Gráficos para uma variável</a></li>
-  <li><a href="#gráficos-para-duas-variáveis" id="toc-gráficos-para-duas-variáveis" class="nav-link" data-scroll-target="#gráficos-para-duas-variáveis"><span class="header-section-number">1.2.4</span> Gráficos para duas variáveis</a></li>
+  <li><a href="#tipos-de-variáveis" id="toc-tipos-de-variáveis" class="nav-link" data-scroll-target="#tipos-de-variáveis"><span class="header-section-number">2.2.1</span> Tipos de variáveis</a></li>
+  <li><a href="#medidas-resumo" id="toc-medidas-resumo" class="nav-link" data-scroll-target="#medidas-resumo"><span class="header-section-number">2.2.2</span> Medidas resumo</a></li>
+  <li><a href="#gráficos-para-uma-variável" id="toc-gráficos-para-uma-variável" class="nav-link" data-scroll-target="#gráficos-para-uma-variável"><span class="header-section-number">2.2.3</span> Gráficos para uma variável</a></li>
+  <li><a href="#gráficos-para-duas-variáveis" id="toc-gráficos-para-duas-variáveis" class="nav-link" data-scroll-target="#gráficos-para-duas-variáveis"><span class="header-section-number">2.2.4</span> Gráficos para duas variáveis</a></li>
   </ul></li>
-  <li><a href="#estudo-de-caso" id="toc-estudo-de-caso" class="nav-link" data-scroll-target="#estudo-de-caso"><span class="header-section-number">1.3</span> Estudo de caso</a>
+  <li><a href="#estudo-de-caso" id="toc-estudo-de-caso" class="nav-link" data-scroll-target="#estudo-de-caso"><span class="header-section-number">2.3</span> Estudo de caso</a>
   <ul class="collapse">
-  <li><a href="#gargalos-rotas-e-companhias" id="toc-gargalos-rotas-e-companhias" class="nav-link" data-scroll-target="#gargalos-rotas-e-companhias"><span class="header-section-number">1.3.1</span> Gargalos: rotas e companhias</a></li>
-  <li><a href="#aeroportos-e-horários" id="toc-aeroportos-e-horários" class="nav-link" data-scroll-target="#aeroportos-e-horários"><span class="header-section-number">1.3.2</span> Aeroportos e horários</a></li>
-  <li><a href="#sazonalidade" id="toc-sazonalidade" class="nav-link" data-scroll-target="#sazonalidade"><span class="header-section-number">1.3.3</span> Sazonalidade</a></li>
-  <li><a href="#clima" id="toc-clima" class="nav-link" data-scroll-target="#clima"><span class="header-section-number">1.3.4</span> Clima</a></li>
+  <li><a href="#gargalos-rotas-e-companhias" id="toc-gargalos-rotas-e-companhias" class="nav-link" data-scroll-target="#gargalos-rotas-e-companhias"><span class="header-section-number">2.3.1</span> Gargalos: rotas e companhias</a></li>
+  <li><a href="#aeroportos-e-horários" id="toc-aeroportos-e-horários" class="nav-link" data-scroll-target="#aeroportos-e-horários"><span class="header-section-number">2.3.2</span> Aeroportos e horários</a></li>
+  <li><a href="#sazonalidade" id="toc-sazonalidade" class="nav-link" data-scroll-target="#sazonalidade"><span class="header-section-number">2.3.3</span> Sazonalidade</a></li>
+  <li><a href="#clima" id="toc-clima" class="nav-link" data-scroll-target="#clima"><span class="header-section-number">2.3.4</span> Clima</a></li>
   </ul></li>
-  <li><a href="#uso-prático" id="toc-uso-prático" class="nav-link" data-scroll-target="#uso-prático"><span class="header-section-number">1.4</span> Uso prático</a></li>
-  <li><a href="#conclusão" id="toc-conclusão" class="nav-link" data-scroll-target="#conclusão"><span class="header-section-number">1.5</span> Conclusão</a></li>
-  <li><a href="#referências-e-materiais-complementares" id="toc-referências-e-materiais-complementares" class="nav-link" data-scroll-target="#referências-e-materiais-complementares"><span class="header-section-number">1.6</span> Referências e materiais complementares</a></li>
+  <li><a href="#uso-prático" id="toc-uso-prático" class="nav-link" data-scroll-target="#uso-prático"><span class="header-section-number">2.4</span> Uso prático</a></li>
+  <li><a href="#conclusão" id="toc-conclusão" class="nav-link" data-scroll-target="#conclusão"><span class="header-section-number">2.5</span> Conclusão</a></li>
+  <li><a href="#referências-e-materiais-complementares" id="toc-referências-e-materiais-complementares" class="nav-link" data-scroll-target="#referências-e-materiais-complementares"><span class="header-section-number">2.6</span> Referências e materiais complementares</a></li>
   </ul>
 </nav>
     </div>
@@ -304,7 +316,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de Nova York</span></h1>
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de Nova York</span></h1>
 </div>
 
 
@@ -369,8 +381,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<section id="dados" class="level2" data-number="1.1">
-<h2 data-number="1.1" class="anchored" data-anchor-id="dados"><span class="header-section-number">1.1</span> Dados</h2>
+<section id="dados" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="dados"><span class="header-section-number">2.1</span> Dados</h2>
 <p>Os dados vêm do pacote <code>nycflights13</code>, que reúne informações de todos os voos domésticos que <strong>partiram</strong> dos três aeroportos da cidade de Nova York em <strong>2013</strong>: John F. Kennedy (JFK), LaGuardia (LGA) e Newark (EWR). O pacote traz cinco tabelas:</p>
 <ul>
 <li><code>flights</code>: um registro por voo, com data, horários previstos e realizados, atrasos, companhia aérea, origem, destino e distância;</li>
@@ -522,8 +534,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 </div>
 </div>
-<section id="para-onde-vão-os-voos" class="level3" data-number="1.1.1">
-<h3 data-number="1.1.1" class="anchored" data-anchor-id="para-onde-vão-os-voos"><span class="header-section-number">1.1.1</span> Para onde vão os voos</h3>
+<section id="para-onde-vão-os-voos" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1" class="anchored" data-anchor-id="para-onde-vão-os-voos"><span class="header-section-number">2.1.1</span> Para onde vão os voos</h3>
 <p>O mapa abaixo mostra a malha de rotas, com um painel para cada aeroporto de origem: cada linha liga o aeroporto a um destino, com a espessura proporcional ao número de voos no ano. Em cinza, as rotas dos outros dois aeroportos, para comparação. As coordenadas vêm da tabela <code>airports</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>malha <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
@@ -569,11 +581,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Os voos vão para 105 destinos. O mapa mostra os dos Estados Unidos continentais. Ficam de fora os voos para o Alasca (Anchorage) e o Havaí (Honolulu), fora do continente, e 4 destinos em Porto Rico e nas Ilhas Virgens Americanas (BQN, SJU, STT, PSE), que não têm coordenadas na tabela <code>airports</code>. A malha mostra que os aeroportos têm perfis diferentes. O JFK concentra as rotas longas, para a costa oeste: 39% dos voos de lá passam de 1.500 milhas. No LaGuardia, são só 4%, e o destino mais distante é Denver (DEN), a 1.620 milhas: o aeroporto tem uma <strong>regra de perímetro</strong>, que limita os voos a cerca de 1.500 milhas, com exceção de Denver. Essas diferenças de perfil ajudam a entender as diferenças de desempenho que veremos adiante.</p>
 </section>
 </section>
-<section id="ferramentas-da-análise-descritiva" class="level2" data-number="1.2">
-<h2 data-number="1.2" class="anchored" data-anchor-id="ferramentas-da-análise-descritiva"><span class="header-section-number">1.2</span> Ferramentas da análise descritiva</h2>
+<section id="ferramentas-da-análise-descritiva" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="ferramentas-da-análise-descritiva"><span class="header-section-number">2.2</span> Ferramentas da análise descritiva</h2>
 <p>Antes do estudo de caso, apresentamos as ferramentas que vamos usar, cada uma aplicada a uma pergunta sobre os voos.</p>
-<section id="tipos-de-variáveis" class="level3" data-number="1.2.1">
-<h3 data-number="1.2.1" class="anchored" data-anchor-id="tipos-de-variáveis"><span class="header-section-number">1.2.1</span> Tipos de variáveis</h3>
+<section id="tipos-de-variáveis" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="tipos-de-variáveis"><span class="header-section-number">2.2.1</span> Tipos de variáveis</h3>
 <p>O tipo de uma variável define como resumi-la e qual gráfico usar.</p>
 <ul>
 <li><strong>Qualitativas</strong> (ou categóricas) descrevem atributos:
@@ -589,8 +601,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p>Variáveis de tempo, como mês e dia da semana, ficam no meio do caminho: podem ser tratadas como números ou como categorias ordenadas, conforme o objetivo da análise.</p>
 </section>
-<section id="medidas-resumo" class="level3" data-number="1.2.2">
-<h3 data-number="1.2.2" class="anchored" data-anchor-id="medidas-resumo"><span class="header-section-number">1.2.2</span> Medidas resumo</h3>
+<section id="medidas-resumo" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="medidas-resumo"><span class="header-section-number">2.2.2</span> Medidas resumo</h3>
 <p>As <strong>medidas de posição</strong> indicam onde estão os valores: mínimo, máximo, média, mediana (o valor que divide os dados ao meio) e percentis (o percentil 90, por exemplo, é o valor abaixo do qual estão 90% dos dados). As <strong>medidas de dispersão</strong> indicam o quanto os valores variam: amplitude (máximo menos mínimo), intervalo interquartil (a distância entre os percentis 25 e 75), variância e desvio padrão.</p>
 <p>Vamos calculá-las para o atraso na partida:</p>
 <div class="cell">
@@ -846,8 +858,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="gráficos-para-uma-variável" class="level3" data-number="1.2.3">
-<h3 data-number="1.2.3" class="anchored" data-anchor-id="gráficos-para-uma-variável"><span class="header-section-number">1.2.3</span> Gráficos para uma variável</h3>
+<section id="gráficos-para-uma-variável" class="level3" data-number="2.2.3">
+<h3 data-number="2.2.3" class="anchored" data-anchor-id="gráficos-para-uma-variável"><span class="header-section-number">2.2.3</span> Gráficos para uma variável</h3>
 <p>O <strong>histograma</strong> mostra a distribuição de uma variável quantitativa: ele divide os valores em faixas e conta quantas observações caem em cada uma. O histograma do atraso na partida confirma a assimetria: a grande maioria dos voos está perto de zero, e uma cauda longa se estende para a direita (o gráfico mostra só os atrasos de até 3 horas).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>voos <span class="sc">|&gt;</span></span>
@@ -911,8 +923,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="gráficos-para-duas-variáveis" class="level3" data-number="1.2.4">
-<h3 data-number="1.2.4" class="anchored" data-anchor-id="gráficos-para-duas-variáveis"><span class="header-section-number">1.2.4</span> Gráficos para duas variáveis</h3>
+<section id="gráficos-para-duas-variáveis" class="level3" data-number="2.2.4">
+<h3 data-number="2.2.4" class="anchored" data-anchor-id="gráficos-para-duas-variáveis"><span class="header-section-number">2.2.4</span> Gráficos para duas variáveis</h3>
 <p>O <strong>boxplot</strong> resume a distribuição de uma variável quantitativa e é ótimo para comparar grupos. A caixa vai do percentil 25 ao 75 (o intervalo interquartil), a linha no meio da caixa é a mediana, e as hastes se estendem até 1,5 intervalo interquartil a partir da caixa. Os pontos além das hastes são valores atípicos (<em>outliers</em>). Comparando o atraso na partida entre os aeroportos (o gráfico corta o eixo em 2 horas para mostrar as caixas):</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>voos <span class="sc">|&gt;</span></span>
@@ -998,11 +1010,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>A correlação entre as duas é de -0,43: destinos mais distantes tendem a ter atraso <strong>menor</strong> na chegada. Uma explicação possível é que voos longos conseguem recuperar parte do atraso da partida durante o voo. Mas atenção: a correlação descreve uma tendência média e não prova essa explicação, que precisaria ser verificada.</p>
 </section>
 </section>
-<section id="estudo-de-caso" class="level2" data-number="1.3">
-<h2 data-number="1.3" class="anchored" data-anchor-id="estudo-de-caso"><span class="header-section-number">1.3</span> Estudo de caso</h2>
+<section id="estudo-de-caso" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="estudo-de-caso"><span class="header-section-number">2.3</span> Estudo de caso</h2>
 <p>Com as ferramentas apresentadas, voltamos às quatro perguntas do gestor de operações.</p>
-<section id="gargalos-rotas-e-companhias" class="level3" data-number="1.3.1">
-<h3 data-number="1.3.1" class="anchored" data-anchor-id="gargalos-rotas-e-companhias"><span class="header-section-number">1.3.1</span> Gargalos: rotas e companhias</h3>
+<section id="gargalos-rotas-e-companhias" class="level3" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="gargalos-rotas-e-companhias"><span class="header-section-number">2.3.1</span> Gargalos: rotas e companhias</h3>
 <p>Para encontrar os gargalos, calculamos o atraso médio na <strong>chegada</strong> (o que o passageiro sente) e o percentual de voos com mais de 15 minutos de atraso para cada rota (origem e destino). Consideramos apenas rotas com pelo menos 50 voos no ano, para que a média não seja definida por poucos voos.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>rotas <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
@@ -1131,8 +1143,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>A ExpressJet, que opera quase todas as rotas críticas, também está entre as companhias com maior percentual de voos atrasados (31%), e tem um volume grande: ela faz 36% dos voos de Newark, e 81% dos voos dela saem de lá. Ou seja, o desempenho de Newark e o da ExpressJet estão entrelaçados, o que reforça o cuidado na interpretação.</p>
 </section>
-<section id="aeroportos-e-horários" class="level3" data-number="1.3.2">
-<h3 data-number="1.3.2" class="anchored" data-anchor-id="aeroportos-e-horários"><span class="header-section-number">1.3.2</span> Aeroportos e horários</h3>
+<section id="aeroportos-e-horários" class="level3" data-number="2.3.2">
+<h3 data-number="2.3.2" class="anchored" data-anchor-id="aeroportos-e-horários"><span class="header-section-number">2.3.2</span> Aeroportos e horários</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>por_aeroporto <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="at">Origem =</span> origin) <span class="sc">|&gt;</span></span>
@@ -1210,8 +1222,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Nos três aeroportos, os atrasos <strong>crescem ao longo do dia</strong>. Nos voos previstos até as 7h, 8% partem com mais de 15 minutos de atraso; no pior horário, às 21h, são 37%. É o efeito de <strong>propagação</strong>: a mesma aeronave e a mesma tripulação fazem vários voos por dia, e cada atraso empurra os voos seguintes. De manhã, a operação começa “limpa”; à noite, carrega os atrasos acumulados.</p>
 <p>Para o gestor, isso indica onde agir: proteger os primeiros voos do dia, prever folgas entre voos nos horários de pico e ter aeronaves e tripulações de reserva no fim da tarde, quando os atrasos se acumulam.</p>
 </section>
-<section id="sazonalidade" class="level3" data-number="1.3.3">
-<h3 data-number="1.3.3" class="anchored" data-anchor-id="sazonalidade"><span class="header-section-number">1.3.3</span> Sazonalidade</h3>
+<section id="sazonalidade" class="level3" data-number="2.3.3">
+<h3 data-number="2.3.3" class="anchored" data-anchor-id="sazonalidade"><span class="header-section-number">2.3.3</span> Sazonalidade</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>por_mes <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(arr_delay)) <span class="sc">|&gt;</span></span>
@@ -1256,8 +1268,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Na semana, o pior dia é quinta (28% dos voos atrasados) e o melhor é sábado (17%), o dia com menos voos programados. A sazonalidade ajuda a planejar a capacidade: reforçar equipes e reservas nos meses e dias críticos.</p>
 </section>
-<section id="clima" class="level3" data-number="1.3.4">
-<h3 data-number="1.3.4" class="anchored" data-anchor-id="clima"><span class="header-section-number">1.3.4</span> Clima</h3>
+<section id="clima" class="level3" data-number="2.3.4">
+<h3 data-number="2.3.4" class="anchored" data-anchor-id="clima"><span class="header-section-number">2.3.4</span> Clima</h3>
 <p>Para avaliar o papel do clima, juntamos a cada voo as condições do tempo no aeroporto de origem, na hora prevista da partida. A junção usa o aeroporto e a hora (<code>origin</code> e <code>time_hour</code>), que identificam cada registro da tabela <code>weather</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>voos_clima <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
@@ -1366,15 +1378,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Ainda assim, o clima não explica a maior parte do problema: 80% dos voos que partiram com mais de 15 minutos de atraso saíram <strong>com tempo bom</strong>. O tempo ruim piora muito a operação quando acontece, mas acontece em poucas horas do ano. A maior parte dos atrasos é operacional, o que é uma boa notícia para o gestor: é a parte que ele consegue controlar.</p>
 </section>
 </section>
-<section id="uso-prático" class="level2" data-number="1.4">
-<h2 data-number="1.4" class="anchored" data-anchor-id="uso-prático"><span class="header-section-number">1.4</span> Uso prático</h2>
+<section id="uso-prático" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="uso-prático"><span class="header-section-number">2.4</span> Uso prático</h2>
 <p><strong>Para que serve.</strong> A análise aponta onde concentrar os esforços: os horários de fim de tarde e noite (propagação dos atrasos), o aeroporto de Newark, um pequeno grupo de rotas operadas quase sempre por uma única companhia e os meses de maior movimento. Também mostra que o clima, embora piore muito a operação, explica uma parte menor dos atrasos: há espaço para melhorar a operação mesmo com tempo bom.</p>
 <p><strong>Para que não serve.</strong> A análise descritiva mostra associações, e não causas. Ela não diz, por exemplo, se as rotas críticas atrasam por causa da companhia, do aeroporto ou da rota, nem garante que uma ação específica vai reduzir os atrasos. Essas perguntas exigem investigar a operação e, quando possível, testar as mudanças.</p>
 <p><strong>Como usar.</strong> Os resultados podem virar um <strong>painel de indicadores de pontualidade</strong>, com o percentual de voos com mais de 15 minutos de atraso e o percentual de cancelamentos, por aeroporto, horário, rota e companhia. Acompanhar esses números mês a mês mostra se as ações estão funcionando.</p>
 <p><strong>Manutenção.</strong> Atualizar o painel periodicamente (por exemplo, todo mês) e comparar cada período com o mesmo período do ano anterior, para não confundir sazonalidade com melhora ou piora real.</p>
 </section>
-<section id="conclusão" class="level2" data-number="1.5">
-<h2 data-number="1.5" class="anchored" data-anchor-id="conclusão"><span class="header-section-number">1.5</span> Conclusão</h2>
+<section id="conclusão" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="conclusão"><span class="header-section-number">2.5</span> Conclusão</h2>
 <p>Neste capítulo, usamos a análise descritiva para entender os atrasos em 336.776 voos que partiram de Nova York em 2013. As medidas resumo mostraram que a média engana em distribuições assimétricas, e por isso acompanhamos também o percentual de voos com mais de 15 minutos de atraso. Os gráficos revelaram os padrões principais: os atrasos se acumulam ao longo do dia, Newark tem o pior desempenho, poucas rotas concentram atrasos muito altos, os meses de férias são os mais críticos e o tempo ruim piora bastante a pontualidade, embora a maior parte dos atrasos aconteça com tempo bom.</p>
 <p><strong>Limitações:</strong></p>
 <ul>
@@ -1383,10 +1395,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Nas rotas críticas, o efeito da rota e o da companhia não podem ser separados, porque cada rota é praticamente operada por uma única companhia.</li>
 <li>A análise é descritiva: os padrões encontrados são associações, e não relações de causa e efeito.</li>
 </ul>
-<p><strong>Próximos passos:</strong> incluir o clima no aeroporto de destino; analisar o atraso da aeronave no voo anterior (usando a matrícula, <code>tailnum</code>), para medir diretamente a propagação; repetir a análise com dados recentes; e construir um modelo para <strong>prever</strong> a chance de atraso de um voo, um problema de classificação como o do próximo capítulo.</p>
+<p><strong>Próximos passos:</strong> incluir o clima no aeroporto de destino; analisar o atraso da aeronave no voo anterior (usando a matrícula, <code>tailnum</code>), para medir diretamente a propagação; repetir a análise com dados recentes; e construir um modelo para <strong>prever</strong> a chance de atraso de um voo. Essa última pergunta já não se responde olhando para o passado: saber se o voo de amanhã vai atrasar exige um modelo, e o <a href="./01a_problemas_de_negocio.html">próximo capítulo</a> mostra como transformar uma pergunta como essa em um problema de ciência de dados.</p>
 </section>
-<section id="referências-e-materiais-complementares" class="level2" data-number="1.6">
-<h2 data-number="1.6" class="anchored" data-anchor-id="referências-e-materiais-complementares"><span class="header-section-number">1.6</span> Referências e materiais complementares</h2>
+<section id="referências-e-materiais-complementares" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="referências-e-materiais-complementares"><span class="header-section-number">2.6</span> Referências e materiais complementares</h2>
 <p>O site <a href="https://www.data-to-viz.com/">Data to Viz</a> ajuda a escolher a visualização adequada para cada tipo de dado e objetivo. Ele organiza os principais tipos de gráfico de forma sistemática, com exemplos e orientações sobre vantagens, limitações e boas práticas de cada um.</p>
 <p>Como leitura complementar, recomendamos o livro <em>Storytelling com Dados: um guia sobre visualização de dados para profissionais de negócios</em>, de Cole Nussbaumer Knaflic. Ele mostra como estruturar narrativas claras a partir de dados e como escolhas visuais, foco e contexto transformam uma análise técnica em uma mensagem que apoia decisões.</p>
 
@@ -1796,13 +1808,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./index.html" class="pagination-link" aria-label="Introdução">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Introdução</span>
+      <a href="./00_preciso_de_um_modelo.html" class="pagination-link" aria-label="Eu preciso de um modelo?">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Eu preciso de um modelo?</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./02_classificacao_manutencao_preventiva.html" class="pagination-link" aria-label="Análise de Manutenção Preditiva">
-        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Análise de Manutenção Preditiva</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./01a_problemas_de_negocio.html" class="pagination-link" aria-label="Dos problemas de negócio aos modelos">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Dos problemas de negócio aos modelos</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

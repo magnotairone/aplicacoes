@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- ligações: cada pergunta alimenta a decisão -->
+  <g stroke="#555" stroke-width="2" fill="none" marker-end="url(#seta)">
+    <line x1="290" y1="165" x2="332" y2="203"/>
+    <line x1="530" y1="165" x2="488" y2="203"/>
+    <line x1="290" y1="395" x2="332" y2="357"/>
+    <line x1="530" y1="395" x2="488" y2="357"/>
+  </g>
+
+  <!-- Descritiva -->
+  <g>
+    <rect x="5" y="5" width="300" height="160" rx="10" fill="#EAF1F8" stroke="#4C78A8" stroke-width="2"/>
+    <text x="22" y="37" font-size="21" font-weight="700" fill="#2F5577">Descritiva</text>
+    <text x="22" y="62" font-size="16" font-style="italic" fill="#222">O que aconteceu?</text>
+    <text x="22" y="94" font-size="15" fill="#222">
+      <tspan x="22">Quantos clientes aderiram ao</tspan>
+      <tspan x="22" dy="20">programa, e por qual canal?</tspan>
+    </text>
+    <text x="22" y="148" font-size="13.5" fill="#555">Tabelas, gráficos, medidas resumo</text>
+  </g>
+
+  <!-- Diagnóstica -->
+  <g>
+    <rect x="515" y="5" width="300" height="160" rx="10" fill="#FDF0E4" stroke="#E07B1A" stroke-width="2"/>
+    <text x="532" y="37" font-size="21" font-weight="700" fill="#9A520F">Diagnóstica</text>
+    <text x="532" y="62" font-size="16" font-style="italic" fill="#222">Por que aconteceu?</text>
+    <text x="532" y="94" font-size="15" fill="#222">
+      <tspan x="532">Por que quem vem pela página de</tspan>
+      <tspan x="532" dy="20">profissionais adere tanto mais?</tspan>
+    </text>
+    <text x="532" y="148" font-size="13.5" fill="#555">Comparação de grupos, investigação</text>
+  </g>
+
+  <!-- Preditiva -->
+  <g>
+    <rect x="5" y="395" width="300" height="160" rx="10" fill="#EBF5E9" stroke="#4E9A45" stroke-width="2"/>
+    <text x="22" y="427" font-size="21" font-weight="700" fill="#33692D">Preditiva</text>
+    <text x="22" y="452" font-size="16" font-style="italic" fill="#222">O que vai acontecer?</text>
+    <text x="22" y="484" font-size="15" fill="#222">
+      <tspan x="22">Quem, entre os demais clientes,</tspan>
+      <tspan x="22" dy="20">vai aderir nos próximos 60 dias?</tspan>
+    </text>
+    <text x="22" y="538" font-size="13.5" fill="#555">Modelo preditivo</text>
+  </g>
+
+  <!-- Prescritiva -->
+  <g>
+    <rect x="515" y="395" width="300" height="160" rx="10" fill="#F4ECF3" stroke="#9C5F92" stroke-width="2"/>
+    <text x="532" y="427" font-size="21" font-weight="700" fill="#6E3F67">Prescritiva</text>
+    <text x="532" y="452" font-size="16" font-style="italic" fill="#222">O que devemos fazer?</text>
+    <text x="532" y="484" font-size="15" fill="#222">
+      <tspan x="532">Quais 10 mil clientes contatar,</tspan>
+      <tspan x="532" dy="20">e com que oferta?</tspan>
+    </text>
+    <text x="532" y="538" font-size="13.5" fill="#555">Regras de decisão, otimização, testes</text>
+  </g>
+
+  <!-- a decisão, no centro -->
+  <g>
+    <rect x="330" y="200" width="160" height="160" rx="12" fill="#2B2B2B"/>
+    <text x="410" y="232" font-size="13" font-weight="700" fill="#BBBBBB" text-anchor="middle" letter-spacing="1.5">A DECISÃO</text>
+    <text x="410" y="264" font-size="16" fill="#FFFFFF" text-anchor="middle">
+      <tspan x="410">Quem recebe a</tspan>
+      <tspan x="410" dy="21">campanha do</tspan>
+      <tspan x="410" dy="21">programa para</tspan>
+      <tspan x="410" dy="21">profissionais?</tspan>
+    </text>
+  </g>
+</svg>
