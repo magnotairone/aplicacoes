@@ -42,7 +42,16 @@ Este capítulo retoma dois casos do livro e desenha, analisa e discute um teste 
 - Acompanhar muitas métricas e destacar a que deu "significativa".
 - Grupos de tamanhos diferentes do planejado, sinal de problema no sorteio.
 - Efeito de novidade: a reação inicial a uma mudança nem sempre se mantém.
-- Contaminação entre grupos, como um gerente de fábrica que aplica a nova política também nas máquinas do grupo de controle.
+- Contaminação entre grupos, como a gerência de uma fábrica que aplica a nova política também nas máquinas do grupo de controle.
+
+### Quando testar enquanto decide
+
+- O custo de um teste A/B: enquanto ele dura, parte do público recebe a versão pior. Quando a decisão se repete muitas vezes e a resposta chega rápido, dá para reduzir esse custo.
+- A ideia dos **bandidos multibraço** (*multi-armed bandits*): ajustar a divisão do público durante o teste, dando mais espaço às versões que estão indo melhor. O equilíbrio entre **explorar** (aprender sobre as opções pouco testadas) e **aproveitar** (usar a que parece melhor).
+- A **amostragem de Thompson**, o algoritmo mais usado na prática, explicada de forma intuitiva: cada versão é escolhida na proporção da chance de ser a melhor.
+- **Simulação com o caso 2:** nos mesmos dados das mensagens por segmento, comparar o teste A/B fixo com a amostragem de Thompson quanto à resposta acumulada durante o teste e à precisão da estimativa do efeito no fim.
+- A versão **contextual**: aprender a melhor mensagem para cada perfil de cliente, retomando os segmentos A a D.
+- **Quando o teste clássico continua sendo melhor:** quando é preciso medir o efeito com precisão, quando a resposta demora (como as falhas do caso 1), quando a decisão é única e importante ou quando não há como reajustar a divisão continuamente.
 
 ### Além do teste A/B
 
@@ -57,5 +66,6 @@ Dados simulados para os dois casos, gerados a partir das bases dos capítulos or
 
 - Definir a linguagem do capítulo (R ou Python).
 - Definir os efeitos e as taxas usados na simulação de cada caso.
+- Definir a extensão da seção sobre bandidos multibraço e incluir uma menção curta no capítulo de precificação, remetendo a esta seção (testes de preço adaptativos).
 - Decidir se o capítulo entra em uma nova parte do livro, junto com os capítulos de monitoramento, vieses e comunicação.
 - Incluir no `_quarto.yml` quando o capítulo estiver pronto.
