@@ -1,0 +1,61 @@
+# Testando antes de decidir {#sec-teste-ab}
+
+::: {.callout-warning title="Capítulo em construção"}
+Este capítulo ainda está em planejamento. O texto abaixo é o panorama do que ele vai cobrir.
+:::
+
+Os capítulos anteriores terminam, quase sempre, com uma recomendação: inspecionar as máquinas acima de certo risco, tratar cada segmento de clientes de um jeito, enviar uma campanha a quem tem mais chance de aderir. Mas uma recomendação ainda não é um resultado. Antes de mudar a operação inteira, a empresa precisa saber se a mudança **funciona**, e quanto. A forma mais confiável de responder é um **teste A/B**: dividir as unidades ao acaso em dois grupos, aplicar a mudança a um deles e comparar.
+
+Este capítulo retoma dois casos do livro e desenha, analisa e discute um teste para cada um.
+
+**Perguntas que guiam o capítulo:**
+
+1. **Desenho:** como dividir as unidades, quanto tempo testar e quantas unidades são necessárias para enxergar o efeito?
+2. **Análise:** a diferença entre os grupos é real ou pode ser fruto do acaso? Qual é o tamanho provável do efeito?
+3. **Decisão:** o efeito encontrado justifica a mudança? Ele é o mesmo para todos os grupos?
+
+## Panorama do capítulo
+
+### Por que testar
+
+- Por que comparar "antes e depois" engana: sazonalidade, mudanças de mercado, regressão à média.
+- O papel do sorteio: garantir que os dois grupos só diferem pela ação testada.
+- Ligação com o capítulo [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd): prever um resultado não é o mesmo que saber o efeito de uma ação.
+
+### Caso 1. A nova política de manutenção
+
+- Retoma o [capítulo de manutenção preditiva](02_classificacao_manutencao_preventiva.qmd): a fábrica quer saber se a política de inspeção guiada pelo modelo, com o limiar de menor custo, reduz de fato o custo total em relação à política atual.
+- **Unidade do sorteio:** máquinas ou linhas de produção, e não observações isoladas, porque a política vale para o equipamento.
+- **O desafio da raridade:** falhas são raras, e um teste com poucas máquinas ou pouco tempo pode não ter observações suficientes para detectar uma melhora. Cálculo do tamanho da amostra e da duração do teste.
+- **Métrica de decisão:** custo total por máquina (inspeções e quebras), coerente com o capítulo original, e não apenas o número de falhas.
+
+### Caso 2. Mensagens diferentes para cada segmento
+
+- Retoma a [segmentação de clientes do mercado](05_cluster_pda.qmd): o capítulo propõe ações diferentes para cada grupo (fidelizar o A, ampliar a participação no orçamento do B, criar hábito no C, reativar o D).
+- **O teste:** dentro de cada segmento, sortear clientes entre a mensagem específica do grupo, uma mensagem genérica e um grupo de controle, sem mensagem.
+- **Efeitos diferentes por segmento:** a mensagem de reativação pode funcionar para o grupo D e não fazer diferença no A. Como ler resultados por grupo sem cair em comparações demais.
+- **Do teste à decisão:** quanto custa cada mensagem e qual retorno ela traz em cada segmento.
+
+### Erros comuns
+
+- Olhar o resultado todos os dias e parar o teste no primeiro resultado favorável.
+- Acompanhar muitas métricas e destacar a que deu "significativa".
+- Grupos de tamanhos diferentes do planejado, sinal de problema no sorteio.
+- Efeito de novidade: a reação inicial a uma mudança nem sempre se mantém.
+- Contaminação entre grupos, como um gerente de fábrica que aplica a nova política também nas máquinas do grupo de controle.
+
+### Além do teste A/B
+
+- Quando não é possível sortear: noção de alternativas, como comparar com regiões ou períodos semelhantes, e seus riscos.
+- Ligação com a modelagem de *uplift*: usar os dados de um teste para descobrir **em quem** a ação funciona melhor, retomando a campanha da loja de material de construção.
+
+## Dados
+
+Dados simulados para os dois casos, gerados a partir das bases dos capítulos originais, com efeitos conhecidos. Saber o efeito verdadeiro permite mostrar quando o teste o encontra, quando não o encontra e por quê.
+
+## Pendências
+
+- Definir a linguagem do capítulo (R ou Python).
+- Definir os efeitos e as taxas usados na simulação de cada caso.
+- Decidir se o capítulo entra em uma nova parte do livro, junto com os capítulos de monitoramento, vieses e comunicação.
+- Incluir no `_quarto.yml` quando o capítulo estiver pronto.
