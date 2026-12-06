@@ -1,0 +1,54 @@
+# Escolhendo o preço {#sec-precificacao}
+
+::: {.callout-warning title="Capítulo em construção"}
+Este capítulo ainda está em planejamento. O texto abaixo é o panorama do que ele vai cobrir.
+:::
+
+Os capítulos anteriores respondem, quase sempre, a perguntas descritivas, diagnósticas ou preditivas. Este capítulo trata do quarto tipo de pergunta apresentado em [Eu preciso de um modelo?](00_preciso_de_um_modelo.qmd), a **prescritiva**: o que devemos fazer? O caso é um dos mais comuns no varejo, a escolha do preço. O gerente de categoria do mercado do capítulo de [venda cruzada](06_mercado.qmd) quer saber se vale a pena baixar o preço de um produto: a venda vai subir o suficiente para compensar a margem menor? Responder exige duas etapas: **estimar** como a demanda reage ao preço e **escolher**, entre os preços possíveis, o que melhor atende ao objetivo da empresa.
+
+**Perguntas que guiam o capítulo:**
+
+1. **Preditiva:** quanto a venda de um produto muda quando o preço muda?
+2. **Prescritiva:** qual preço maximiza a margem, respeitando as restrições do negócio?
+3. **Decisão:** quão confiável é essa recomendação, e como confirmá-la antes de aplicá-la a todas as lojas?
+
+## Panorama do capítulo
+
+### Do modelo à decisão
+
+- A diferença entre prever e prescrever: um modelo de demanda diz quanto se vende a cada preço; a otimização escolhe o preço.
+- O objetivo precisa ser escolhido: maximizar a margem, a receita, o volume ou o fluxo de clientes na loja levam a preços diferentes.
+
+### Estimando a reação ao preço
+
+- O conceito de **elasticidade**: a variação percentual da quantidade vendida para cada variação percentual do preço.
+- Um modelo de demanda com preço, dia da semana, sazonalidade e promoções, retomando as ferramentas de [regressão](03_regressao.qmd).
+- A armadilha dos dados observados: se o mercado baixa o preço justamente quando a venda está fraca, a relação entre preço e venda nos dados mistura dois efeitos. Por que variações de preço planejadas, como em um [teste A/B](09_teste_ab.qmd), dão estimativas mais confiáveis.
+- O efeito em outros produtos: a promoção de um biscoito pode tirar vendas de outro, como no capítulo de [venda cruzada](06_mercado.qmd), em que a promoção de uma marca mudou as regras de associação.
+
+### Escolhendo o preço
+
+- A margem como função do preço: (preço menos custo) vezes a quantidade prevista para aquele preço.
+- Busca do melhor preço entre os valores permitidos, com gráficos que mostram a curva de margem e o ponto de máximo.
+- **Restrições do negócio:** preço mínimo e máximo, preços terminados em ,99, estoque disponível, distância em relação à concorrência e coerência entre produtos da mesma categoria.
+- Vários produtos ao mesmo tempo: quando os preços de uma categoria precisam ser escolhidos juntos, o problema se torna uma otimização com restrições.
+
+### Incerteza e confirmação
+
+- A recomendação depende de uma elasticidade estimada, com erro. Cenários com elasticidades mais e menos favoráveis mostram quanto a margem esperada pode variar.
+- Confirmar em campo: aplicar o novo preço em algumas lojas ou semanas sorteadas antes de estendê-lo a toda a rede.
+
+### Outros problemas prescritivos
+
+- Uma visão breve de outras decisões que seguem o mesmo raciocínio (estimar e depois otimizar): distribuir o orçamento de uma campanha entre os segmentos de clientes do capítulo de [agrupamento](05_cluster_pda.qmd), definir a quantidade de estoque e a escala de equipes.
+
+## Dados
+
+Vendas diárias simuladas dos produtos do mercado do capítulo de venda cruzada, por um período maior, com variações de preço conhecidas, promoções e efeitos entre produtos da mesma categoria. Como os efeitos são conhecidos, o capítulo pode mostrar quando a estimativa com dados observados se afasta do valor verdadeiro.
+
+## Pendências
+
+- Definir a linguagem do capítulo e a ferramenta de otimização.
+- Definir os produtos e a categoria do exemplo e os parâmetros da simulação.
+- Decidir a posição no livro, por exemplo em uma parte sobre decisões, junto com os capítulos de testes A/B, monitoramento, vieses e comunicação.
+- Incluir no `_quarto.yml` quando o capítulo estiver pronto.
