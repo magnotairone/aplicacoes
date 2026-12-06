@@ -1,0 +1,128 @@
+# Dos problemas de negócio aos modelos {#sec-problemas-negocio}
+
+O [capítulo anterior](01_analise_descritiva.qmd) mostrou quanto os dados ensinam sem modelo algum: tabelas, gráficos e medidas resumo bastaram para encontrar os gargalos dos voos de Nova York. Mas algumas perguntas não se respondem olhando para o passado. O gestor pode querer saber se **o voo de amanhã** vai atrasar, uma indústria se **esta máquina** vai falhar na próxima semana, uma loja **quais clientes** vão aderir a um programa. Nesses casos, é preciso um modelo que aprenda com o histórico e faça previsões sobre casos novos.
+
+Este capítulo, assim como o capítulo [Eu preciso de um modelo?](00_preciso_de_um_modelo.qmd), não tem código. Ele trata da ponte entre o negócio e o modelo, nos dois sentidos: como **traduzir um problema de negócio em um problema de ciência de dados** e como **traduzir as previsões de um modelo em valor para o negócio**. As técnicas em si ficam para os capítulos seguintes. Ao longo do texto, usamos o caso da loja de material de construção apresentado no capítulo [Eu preciso de um modelo?](00_preciso_de_um_modelo.qmd): prever quais clientes vão aderir ao programa para profissionais, entre os que não se cadastraram pela página voltada a esse público.
+
+## Tipos de problema
+
+As técnicas de **aprendizado de máquina** costumam ser divididas em dois grandes grupos, conforme o tipo de pergunta que se quer responder.
+
+- No **aprendizado supervisionado**, existe uma variável que queremos prever (a falha de uma máquina, o valor de um aluguel, a adesão ao programa) e um histórico em que essa variável já é conhecida. O modelo aprende com esses exemplos e depois é usado para prever casos novos. Quando a variável é uma categoria (falha ou não falha, adere ou não adere), o problema é de **classificação**. Quando é um número (o valor do aluguel), é de **regressão**. Como a resposta certa é conhecida no histórico, é possível medir com precisão quanto o modelo erra.
+- No **aprendizado não supervisionado**, não há uma resposta a prever. O objetivo é descobrir estrutura nos próprios dados, como grupos de clientes parecidos entre si (**agrupamento**) ou produtos que costumam ser comprados juntos (**regras de associação**). Sem um gabarito, a qualidade do resultado é julgada sobretudo pela sua coerência e pela sua utilidade para o negócio.
+
+Os **modelos de linguagem**, tema do último capítulo, não se encaixam bem nessa divisão: são treinados em enormes volumes de texto sem rótulos, mas são usados para tarefas como responder perguntas, resumir ou classificar textos.
+
+O ponto de partida, porém, não é a técnica, e sim a pergunta de negócio. A @tbl-tipos-problema relaciona perguntas comuns ao tipo de tarefa que elas costumam gerar e indica onde cada uma aparece no livro. Algumas tarefas importantes, como a previsão de séries temporais, a detecção de anomalias e os sistemas de recomendação, não são tratadas aqui, mas seguem o mesmo raciocínio.
+
+| Pergunta de negócio | Tarefa | Tipo de aprendizado | Neste livro |
+|:------|:----|:----|:------|
+| Esta máquina vai falhar? Este cliente vai aderir? | Classificação | Supervisionado | [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd) |
+| Quanto vale o aluguel deste imóvel? | Regressão | Supervisionado | [Aluguel de apartamentos](03_regressao.qmd) |
+| Quanto vamos vender no próximo mês? | Previsão de séries temporais | Supervisionado | — |
+| Que perfis de clientes ou de mercados temos? | Agrupamento | Não supervisionado | [Mercados de bebidas](04_cluster_538.qmd), [clientes de um mercado](05_cluster_pda.qmd) |
+| Que produtos são comprados juntos? | Regras de associação | Não supervisionado | [Venda cruzada](06_mercado.qmd) |
+| Esta transação é diferente do normal? | Detecção de anomalias | Em geral, não supervisionado | — |
+| Que produto oferecer a este cliente? | Recomendação | Combina os dois | — |
+| Como responder a uma dúvida com base no manual? | Geração aumentada por recuperação | Modelos de linguagem | [Assistente de atendimento](07_rag.qmd) |
+
+: Perguntas de negócio e os tipos de tarefa que elas costumam gerar. {#tbl-tipos-problema tbl-colwidths="[32,20,20,28]"}
+
+A mesma situação de negócio pode gerar perguntas de tipos diferentes. A loja de material de construção pode querer **prever** quem vai aderir ao programa (classificação), **estimar** quanto um profissional vai comprar no ano (regressão) ou **descobrir** que tipos de profissionais tem (agrupamento). A escolha depende da decisão que se quer apoiar.
+
+## Traduzindo o problema de negócio
+
+"Queremos mais profissionais no programa" é um objetivo de negócio, não um problema de ciência de dados. Para chegar a um problema que um modelo possa resolver, é preciso responder a algumas perguntas, quase sempre nesta ordem.
+
+### A decisão vem primeiro
+
+Que decisão o modelo vai apoiar, quem vai tomá-la e com que frequência? Na loja, a decisão é **a quem enviar a campanha do programa**, tomada pelo marketing uma vez por mês, com orçamento para cerca de 10 mil contatos. Essa resposta define todo o resto: o modelo precisa ordenar os clientes do mais para o menos provável, e o que importa é a qualidade dos primeiros 10 mil, não da lista inteira.
+
+### A unidade de análise
+
+Sobre o que é cada previsão? Pode ser o cliente, a compra, a loja ou o cliente em um determinado mês. Na loja, a unidade é **o cliente**, e só os que não vieram pela página de profissionais, já que para estes vale a regra. Em manutenção preditiva, poderia ser a máquina ou a máquina em um determinado dia. Escolher a unidade errada leva a um modelo que responde a uma pergunta diferente da que o negócio fez.
+
+### O alvo
+
+O que exatamente queremos prever? "Aderir ao programa" precisa virar uma definição precisa: **aderir ao programa nos 60 dias seguintes à data da previsão**. O prazo importa. Sem ele, a variável mistura quem aderiu na semana seguinte com quem aderiu dois anos depois, e o objetivo da loja é antecipar a adesão. Definições diferentes do alvo levam a modelos diferentes, e essa escolha é de negócio, não do algoritmo.
+
+### O momento da previsão
+
+Quando a previsão é feita, e que informações existem **nesse momento**? Esta é a fonte de um dos erros mais comuns em ciência de dados, o **vazamento de informação** (*data leakage*): usar no modelo uma informação que só existe depois do fato que se quer prever. Na loja, o número de compras com preço de profissional seria um ótimo "previsor" da adesão, mas só existe para quem **já aderiu**. Um modelo que o use parecerá excelente na avaliação e será inútil na prática. O capítulo de [manutenção preditiva](02_classificacao_manutencao_preventiva.qmd) traz um exemplo concreto: a variável que descreve o tipo de falha fica de fora do modelo porque só é conhecida depois que a falha acontece.
+
+### O histórico para aprender
+
+As três respostas anteriores dizem como montar a base em que o modelo vai aprender. Na loja, escolhe-se uma data no passado, por exemplo 1º de março, e "fotografa-se" cada cliente elegível naquele dia: suas compras, entregas e uso do aplicativo **até** 1º de março. Em seguida, olha-se para os 60 dias seguintes para saber se ele aderiu ou não ao programa. Repetindo a fotografia em várias datas, obtém-se um histórico de clientes na mesma situação em que estarão os clientes de hoje no momento da previsão. Montar a base dessa forma é o que garante que o modelo aprende apenas com informações que de fato existirão quando ele for usado.
+
+## Da previsão ao valor
+
+Um modelo pronto entrega previsões, não resultados. O caminho de volta, da previsão ao valor para o negócio, também precisa ser desenhado.
+
+### Métricas do modelo e métricas do negócio
+
+As métricas usuais de avaliação (acurácia, erro médio, área sob a curva ROC) medem quanto o modelo acerta. O negócio, porém, se interessa por lucro, custo, receita, clientes. As duas coisas nem sempre andam juntas, porque **erros diferentes têm custos diferentes**. No capítulo de [manutenção preditiva](02_classificacao_manutencao_preventiva.qmd), uma quebra não detectada custa 20 vezes mais do que uma inspeção desnecessária, e o modelo de maior acurácia não é o de menor custo. Por isso o capítulo escolhe o limiar de decisão que minimiza o custo total, e não o que maximiza a acurácia.
+
+Na loja, o raciocínio é o mesmo. Suponha que cada contato custe R$ 30, somando o desconto oferecido e o tempo do atendente, e que cada novo profissional no programa traga R$ 2.000 de margem no primeiro ano. Contatar 10 mil clientes custa R$ 300 mil, qualquer que seja o critério de escolha. Escolhidos ao acaso, eles geram cerca de 200 adesões, ou R$ 400 mil de margem. Escolhidos pelo modelo, cerca de 800 adesões, ou R$ 1,6 milhão. É essa diferença, e não a acurácia, que diz se o modelo vale a pena.
+
+### Comparar com uma referência
+
+Como vimos no capítulo [Eu preciso de um modelo?](00_preciso_de_um_modelo.qmd), um modelo deve ser comparado com o que a empresa faria sem ele: uma regra, tratar todos da mesma forma ou escolher ao acaso. Uma medida útil para isso é o ***lift***: quantas vezes a taxa de adesão entre os clientes escolhidos pelo modelo é maior do que a taxa média. Se entre os 10 mil primeiros da lista a taxa é de 8% e a média do grupo é de 2%, o *lift* é 4. O capítulo de manutenção preditiva usa a mesma ideia ao dividir as máquinas em decis de risco.
+
+### Provar o valor em campo
+
+A avaliação com dados históricos é uma estimativa. A prova de que o modelo gera valor vem do uso real, de preferência com um **grupo de controle**. Na loja, dos 10 mil clientes escolhidos pelo modelo, mil são sorteados para **não** receber a campanha. Comparar a adesão dos que receberam com a dos que não receberam mostra o efeito da campanha. Comparar com clientes escolhidos ao acaso mostra o efeito do modelo. Esse desenho, chamado de **teste A/B** quando há duas versões, ou de **piloto** quando começa em pequena escala, é a forma mais confiável de responder se o projeto valeu a pena.
+
+## Prever não é saber o efeito de uma ação
+
+O cálculo anterior tem uma suposição escondida: a de que as 800 adesões aconteceram por causa da campanha. O capítulo [Eu preciso de um modelo?](00_preciso_de_um_modelo.qmd) terminou com essa mesma dúvida: quem vai aderir ao programa é a mesma pessoa em quem a campanha faz diferença? Não necessariamente. Diante de uma campanha, os clientes podem ser divididos em quatro grupos:
+
+- os que aderem **só se receberem** a campanha;
+- os que aderem **de qualquer forma**, com ou sem campanha;
+- os que **não aderem** de forma alguma;
+- e, às vezes, os que **reagem mal** ao contato e deixam de comprar.
+
+Um modelo que prevê a adesão tende a escolher o segundo grupo, de quem tem maior chance de aderir, mas é com o primeiro que a campanha gera valor. Enviar o desconto a quem aderiria de qualquer forma é um custo sem retorno. Se metade das 800 adesões fosse de clientes que adeririam sem a campanha, o ganho real seria bem menor do que o calculado. O grupo de controle da seção anterior é justamente o que permite medir isso. Separar esses grupos exige outro tipo de modelagem, conhecida como **modelagem de *uplift***, que usa dados de clientes que receberam e que não receberam a campanha para estimar o efeito dela em cada um. Ela foge do escopo deste livro, mas a distinção vale para qualquer projeto em que o modelo serve para escolher a quem dirigir uma ação: prever um resultado não é o mesmo que saber o efeito de agir.
+
+## Riscos e cuidados
+
+Mesmo um modelo que gera valor pode falhar de formas que as métricas não mostram. Na loja, quatro cuidados se destacam:
+
+- **O histórico carrega as escolhas do passado.** Se o programa nunca foi divulgado nas lojas de certas regiões, o modelo pode aprender que clientes dessas regiões não aderem, quando na verdade nunca foram convidados. A campanha passaria a reforçar a distorção.
+- **Dados pessoais têm regras de uso.** Histórico de compras e endereços de entrega são dados pessoais, e seu uso para direcionar campanhas está sujeito à Lei Geral de Proteção de Dados (LGPD). Isso deve ser discutido com a área jurídica antes do projeto, e não depois.
+- **Quem executa precisa entender a indicação.** O atendente que liga para o cliente trabalha melhor se souber por que ele foi indicado ("comprou 40 sacos de cimento em três meses, com entregas em quatro endereços") do que se receber apenas uma probabilidade.
+- **O modelo envelhece.** Uma mudança nas condições do programa, uma nova loja ou uma alta no preço do cimento mudam o comportamento dos clientes, e o histórico deixa de representar o presente. Esse fenômeno, chamado de ***drift***, é o motivo pelo qual a fase de implantação do CRISP-DM inclui monitoramento e manutenção.
+
+## Um roteiro em uma página
+
+Todas essas perguntas podem ser organizadas em um único quadro. O **Machine Learning Canvas**, criado por Louis Dorard em 2015 [@dorard2015mlcanvas], é um modelo de uma página para planejar um projeto de aprendizado de máquina, inspirado no *Business Model Canvas* usado para planejar negócios. Ele obriga a responder, antes de escrever a primeira linha de código, o que se quer prever, que decisão a previsão alimenta, que dados serão usados e como o resultado será medido.
+
+A @tbl-canvas apresenta os blocos do canvas, adaptados e traduzidos, preenchidos para o caso da loja de material de construção. O canvas original, em vários formatos, pode ser baixado no [site do autor](https://www.ownml.co/machine-learning-canvas).
+
+| Bloco | Pergunta | Loja de material de construção |
+|:----|:------|:----------|
+| Proposta de valor | Quem usa o modelo e o que ganha com ele? | O marketing passa a encontrar profissionais que nunca se identificaram como tal e a trazê-los mais cedo para o programa. |
+| Decisões | Como as previsões viram ação? | Todo mês, os 10 mil clientes com maior probabilidade de adesão recebem a campanha do programa. |
+| Tarefa de previsão | O que se prevê, sobre quem e de que tipo é a tarefa? | Classificação: o cliente, entre os que não vieram pela página de profissionais, vai aderir ao programa nos próximos 60 dias? A saída é uma probabilidade. |
+| Fontes de dados | De onde vêm as informações? | Cadastro, notas fiscais, endereços de entrega e uso do aplicativo. |
+| Coleta de dados | Como obter novos exemplos com a resposta conhecida? | Registro mensal das adesões, incluindo um grupo de controle que não recebe a campanha. |
+| Variáveis | Que informações descrevem cada cliente no momento da previsão? | Frequência e volume de compras, categorias compradas, número de endereços de entrega, dias e horários de compra. Sem o canal de cadastro e sem informações posteriores à adesão. |
+| Construção dos modelos | Quando e com que dados o modelo é treinado e atualizado? | Treinado com o histórico dos últimos dois anos e atualizado a cada trimestre. |
+| Realização das previsões | Quando as previsões são feitas e em quanto tempo precisam ficar prontas? | Uma vez por mês, para todos os clientes elegíveis, antes do disparo da campanha. |
+| Simulação de impacto | Antes de implantar, quanto valor se espera e como ele é estimado? | Com dados passados, comparar as adesões entre os 10 mil escolhidos pelo modelo e 10 mil escolhidos ao acaso, e confrontar a margem esperada com o custo da campanha. |
+| Monitoramento | Como acompanhar o modelo em uso? | Taxa de adesão dos contatados em relação ao grupo de controle, receita gerada e estabilidade das variáveis ao longo do tempo. |
+
+: Blocos do Machine Learning Canvas preenchidos para o caso da loja de material de construção. Adaptado de @dorard2015mlcanvas. {#tbl-canvas}
+
+O canvas não substitui o trabalho de cada fase do CRISP-DM, mas funciona como um contrato entre a área de negócio e a equipe de dados: se algum bloco não puder ser preenchido, provavelmente ainda não é hora de modelar.
+
+## Conclusão
+
+Entre o problema de negócio e o modelo há duas traduções. Na ida, "mais profissionais no programa" virou uma tarefa precisa: escolher 10 mil clientes por mês, prevendo para cada um a adesão nos próximos 60 dias, com informações disponíveis no dia da previsão. Na volta, as previsões viraram valor quando foram convertidas em margem e custo, comparadas com a escolha ao acaso e, por fim, testadas com um grupo de controle, que também revela quanto da adesão a campanha de fato causou.
+
+Os capítulos seguintes aplicam essas ideias a casos concretos, começando por um problema de classificação.
+
+## Referências e materiais complementares
+
+O livro *Data Science for Business*, de Foster Provost e Tom Fawcett [@provost2013data], é uma referência para quem quer aprofundar a ponte entre problemas de negócio e ciência de dados. Ele discute em detalhe como formular problemas, como usar o valor esperado para avaliar modelos e como pensar a ciência de dados do ponto de vista de quem toma decisões.
+
+O [Machine Learning Canvas](https://www.ownml.co/machine-learning-canvas) [@dorard2015mlcanvas] está disponível gratuitamente para download, em versões para preencher no computador ou imprimir.

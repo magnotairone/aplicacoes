@@ -20,7 +20,9 @@ book:
       href: LINK_DA_PASTA_AQUI
   chapters:
     - index.qmd
+    - 00_preciso_de_um_modelo.qmd
     - 01_analise_descritiva.qmd
+    - 01a_problemas_de_negocio.qmd
     - part: Classificação
       chapters:
         # - 02_classificacao.qmd

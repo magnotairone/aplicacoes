@@ -612,7 +612,7 @@ Neste capítulo, usamos a análise descritiva para entender os atrasos em `r fmt
 * Nas rotas críticas, o efeito da rota e o da companhia não podem ser separados, porque cada rota é praticamente operada por uma única companhia.
 * A análise é descritiva: os padrões encontrados são associações, e não relações de causa e efeito.
 
-**Próximos passos:** incluir o clima no aeroporto de destino; analisar o atraso da aeronave no voo anterior (usando a matrícula, `tailnum`), para medir diretamente a propagação; repetir a análise com dados recentes; e construir um modelo para **prever** a chance de atraso de um voo, um problema de classificação como o do próximo capítulo.
+**Próximos passos:** incluir o clima no aeroporto de destino; analisar o atraso da aeronave no voo anterior (usando a matrícula, `tailnum`), para medir diretamente a propagação; repetir a análise com dados recentes; e construir um modelo para **prever** a chance de atraso de um voo. Essa última pergunta já não se responde olhando para o passado: saber se o voo de amanhã vai atrasar exige um modelo, e o [próximo capítulo](01a_problemas_de_negocio.qmd) mostra como transformar uma pergunta como essa em um problema de ciência de dados.
 
 ## Referências e materiais complementares
 
