@@ -1,0 +1,50 @@
+# Onde o modelo erra {#sec-vieses}
+
+::: {.callout-warning title="Capítulo em construção"}
+Este capítulo ainda está em planejamento. O texto abaixo é o panorama do que ele vai cobrir.
+:::
+
+Um modelo pode ter um bom erro médio e, ainda assim, errar muito mais para alguns casos do que para outros. No [capítulo de aluguel de apartamentos](03_regressao.qmd), a imobiliária usa um modelo para sugerir o valor do aluguel de um imóvel recém-anunciado. Se esse modelo subestima sistematicamente o aluguel em certos bairros, os proprietários desses bairros recebem sugestões piores, e a imobiliária perde receita e credibilidade justamente onde o erro não aparece na média. Este capítulo retoma esse modelo para investigar **onde** ele erra, **por que** erra e **o que fazer** a respeito.
+
+**Perguntas que guiam o capítulo:**
+
+1. **Diagnóstico:** o erro do modelo é parecido entre regiões, faixas de preço e tipos de imóvel?
+2. **Explicação:** o que leva o modelo a sugerir um valor, de forma geral e para um imóvel específico?
+3. **Decisão:** os erros desiguais são aceitáveis para o uso pretendido? Como reduzi-los ou comunicá-los?
+
+## Panorama do capítulo
+
+### Erro médio e erros por grupo
+
+- Por que uma métrica global pode esconder problemas: o mesmo erro médio pode vir de erros pequenos em toda parte ou de erros grandes concentrados em poucos lugares.
+- Erros por região e por distrito, por faixa de preço e por tamanho do imóvel.
+- Erros com sinal: o modelo **subestima** ou **superestima**? Uma tendência comum é puxar os preços extremos para o meio, subestimando os imóveis caros e superestimando os baratos.
+
+### De onde vêm os vieses
+
+- **Amostragem:** os dados são anúncios, e não contratos fechados, e alguns bairros têm poucos anúncios na base.
+- **Histórico:** o modelo aprende os preços praticados, inclusive suas distorções, e pode reproduzi-las nas sugestões.
+- **Variáveis:** o que o modelo não vê (estado de conservação, vista, segurança) pode estar associado à região e aparecer como erro concentrado.
+
+### Explicando o modelo
+
+- **Visão geral:** quais variáveis mais pesam nas previsões, retomando a importância das variáveis do capítulo original e a comparando com outras medidas, como a importância por permutação.
+- **Efeito de cada variável:** como a sugestão muda quando a metragem ou a distância ao centro aumentam, mantendo o resto constante.
+- **Explicação de uma sugestão:** por que o modelo sugeriu este valor para este imóvel, com a contribuição de cada característica (valores SHAP).
+- Como a explicação ajuda a encontrar vieses: uma variável que pesa de forma inesperada em uma região é uma pista.
+
+### O que fazer
+
+- Reduzir o problema: mais dados para os grupos com poucos exemplos, novas variáveis, modelos separados ou ajustes por região.
+- Conviver com o problema de forma transparente: sugerir uma **faixa** de valores mais larga onde o modelo erra mais, como na função do [anexo do capítulo de regressão](03a_anexo_regressao.qmd).
+- Quando o viés é uma questão de justiça, e não só de precisão: modelos que afetam pessoas (crédito, contratação, preço) exigem cuidados adicionais, e a discussão se estende para a Lei Geral de Proteção de Dados (LGPD).
+
+## Dados
+
+A mesma base de anúncios de aluguel de São Paulo usada nos capítulos de regressão, e o modelo otimizado do anexo, que já inclui o distrito como variável.
+
+## Pendências
+
+- Decidir se o capítulo parte do modelo do capítulo de regressão ou do modelo otimizado do anexo.
+- Os capítulos de regressão estão em R. Verificar os pacotes para explicabilidade (por exemplo, `DALEX` ou `iml`).
+- Incluir no `_quarto.yml` quando o capítulo estiver pronto.
