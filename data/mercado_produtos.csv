@@ -1,0 +1,111 @@
+cod_produto,categoria,secao,unidade,descricao,marca,preco
+P0001,pao_frances,padaria,kg,Pão Francês,Padaria da Casa,16.9
+P0002,pao_de_forma,padaria,un,Pão de Forma Tradicional 500g,Trigal,8.49
+P0003,pao_de_forma,padaria,un,Pão de Forma Integral 400g,Trigal,9.79
+P0004,bolo_pronto,padaria,un,Bolo de Fubá 300g,Padaria da Casa,12.9
+P0005,bolo_pronto,padaria,un,Bolo de Cenoura com Chocolate 300g,Padaria da Casa,14.9
+P0006,leite,laticinios,un,Leite Integral 1L,Vale Leiteiro,5.49
+P0007,leite,laticinios,un,Leite Integral 1L,Leve Bem,4.79
+P0008,leite,laticinios,un,Leite Desnatado 1L,Vale Leiteiro,5.69
+P0009,manteiga,laticinios,un,Manteiga com Sal 200g,Serra Mineira,13.9
+P0010,margarina,laticinios,un,Margarina com Sal 500g,Cremosa,8.99
+P0011,margarina,laticinios,un,Margarina com Sal 250g,Cremosa,5.49
+P0012,requeijao,laticinios,un,Requeijão Cremoso 200g,Serra Mineira,9.49
+P0013,requeijao,laticinios,un,Requeijão Cremoso 200g,Leve Bem,7.29
+P0014,queijo_mussarela,laticinios,kg,Queijo Mussarela Fatiado,Serra Mineira,54.9
+P0015,presunto,laticinios,kg,Presunto Cozido Fatiado,Sabor do Sítio,39.9
+P0016,queijo_parmesao,laticinios,un,Queijo Parmesão Ralado 50g,Serra Mineira,7.99
+P0017,iogurte,laticinios,un,Iogurte Morango 170g,Vale Leiteiro,3.49
+P0018,iogurte,laticinios,un,Bebida Láctea Morango 900g,Vale Leiteiro,8.99
+P0019,leite_condensado,laticinios,un,Leite Condensado 395g,Vale Leiteiro,7.49
+P0020,leite_condensado,laticinios,un,Leite Condensado 395g,Leve Bem,5.99
+P0021,creme_de_leite,laticinios,un,Creme de Leite 200g,Vale Leiteiro,3.99
+P0022,ovos,laticinios,un,Ovos Brancos 12 un,Granja Boa Vista,11.9
+P0023,ovos,laticinios,un,Ovos Vermelhos 20 un,Granja Boa Vista,21.9
+P0024,arroz,mercearia,un,Arroz Branco Tipo 1 5kg,Grão Nobre,27.9
+P0025,arroz,mercearia,un,Arroz Branco Tipo 1 5kg,Leve Bem,23.9
+P0026,arroz,mercearia,un,Arroz Branco Tipo 1 1kg,Grão Nobre,6.49
+P0027,feijao,mercearia,un,Feijão Carioca 1kg,Grão Nobre,7.99
+P0028,feijao,mercearia,un,Feijão Carioca 1kg,Leve Bem,6.79
+P0029,feijao_preto,mercearia,un,Feijão Preto 1kg,Grão Nobre,8.49
+P0030,oleo,mercearia,un,Óleo de Soja 900ml,Campo Dourado,7.49
+P0031,acucar,mercearia,un,Açúcar Refinado 1kg,Doce Lar,4.99
+P0032,acucar,mercearia,un,Açúcar Cristal 5kg,Doce Lar,19.9
+P0033,sal,mercearia,un,Sal Refinado 1kg,Mar Azul,2.99
+P0034,sal_grosso,mercearia,un,Sal Grosso 1kg,Mar Azul,3.49
+P0035,cafe,mercearia,un,Café Torrado e Moído 500g,Fazenda Santa Clara,24.9
+P0036,cafe,mercearia,un,Café Torrado e Moído 500g,Leve Bem,19.9
+P0037,cafe,mercearia,un,Café Extraforte 250g,Fazenda Santa Clara,13.9
+P0038,achocolatado,mercearia,un,Achocolatado em Pó 400g,Cacauzinho,9.99
+P0039,achocolatado,mercearia,un,Achocolatado em Pó 370g,Choco Mais,8.79
+P0040,chocolate_po,mercearia,un,Chocolate em Pó 50% Cacau 200g,Choco Mais,12.9
+P0041,granulado,mercearia,un,Chocolate Granulado 150g,Choco Mais,5.49
+P0042,macarrao,mercearia,un,Macarrão Espaguete 500g,Nonna Rosa,4.99
+P0043,macarrao,mercearia,un,Macarrão Parafuso 500g,Nonna Rosa,4.99
+P0044,macarrao,mercearia,un,Macarrão Espaguete 500g,Leve Bem,3.89
+P0045,molho_tomate,mercearia,un,Molho de Tomate Tradicional 300g,Tomatino,3.49
+P0046,molho_tomate,mercearia,un,Molho de Tomate Manjericão 300g,Tomatino,3.79
+P0047,farinha_mandioca,mercearia,un,Farinha de Mandioca Torrada 500g,Casa da Roça,6.49
+P0048,farofa_pronta,mercearia,un,Farofa Pronta Temperada 250g,Casa da Roça,5.99
+P0049,biscoito_recheado,mercearia,un,Biscoito Recheado Chocolate 130g,Crocantinho,3.29
+P0050,biscoito_recheado,mercearia,un,Biscoito Recheado Morango 130g,Crocantinho,3.29
+P0051,biscoito_recheado,mercearia,un,Biscoito Recheado Chocolate 140g,Delícia,3.59
+P0052,biscoito_agua_sal,mercearia,un,Biscoito Água e Sal 350g,Delícia,6.49
+P0053,atum,mercearia,un,Atum Ralado em Óleo 170g,Mar Azul,8.99
+P0054,sardinha,mercearia,un,Sardinha em Óleo 125g,Mar Azul,5.49
+P0055,carne_moida,acougue,kg,Carne Moída de Patinho,Açougue da Casa,44.9
+P0056,frango,acougue,kg,Peito de Frango,Açougue da Casa,21.9
+P0057,frango,acougue,kg,Coxa e Sobrecoxa de Frango,Açougue da Casa,15.9
+P0058,picanha,acougue,kg,Picanha Bovina,Açougue da Casa,79.9
+P0059,linguica,acougue,kg,Linguiça Toscana,Sabor do Sítio,24.9
+P0060,linguica,acougue,kg,Linguiça Calabresa,Sabor do Sítio,29.9
+P0061,carne_seca,acougue,kg,Carne Seca Dianteiro,Sabor do Sítio,59.9
+P0062,paio,acougue,un,Paio 400g,Sabor do Sítio,17.9
+P0063,bacon,acougue,un,Bacon em Cubos 250g,Sabor do Sítio,12.9
+P0064,banana,hortifruti,kg,Banana Prata,Hortifrúti,6.99
+P0065,tomate,hortifruti,kg,Tomate Italiano,Hortifrúti,8.99
+P0066,cebola,hortifruti,kg,Cebola,Hortifrúti,5.49
+P0067,batata,hortifruti,kg,Batata Inglesa,Hortifrúti,6.49
+P0068,alho,hortifruti,un,Alho Embalado 200g,Hortifrúti,6.99
+P0069,alface,hortifruti,un,Alface Crespa,Hortifrúti,3.99
+P0070,cenoura,hortifruti,kg,Cenoura,Hortifrúti,5.99
+P0071,laranja,hortifruti,kg,Laranja Pera,Hortifrúti,4.49
+P0072,maca,hortifruti,kg,Maçã Gala,Hortifrúti,11.9
+P0073,mamao,hortifruti,un,Mamão Formosa,Hortifrúti,9.9
+P0074,limao,hortifruti,kg,Limão Taiti,Hortifrúti,5.99
+P0075,couve,hortifruti,un,Couve Manteiga Maço,Hortifrúti,3.99
+P0076,cerveja,bebidas,un,Cerveja Pilsen Lata 350ml,Gelada,3.49
+P0077,cerveja,bebidas,un,Cerveja Pilsen Lata 350ml,Rio Claro,3.99
+P0078,cerveja,bebidas,un,Cerveja Puro Malte Long Neck 330ml,Rio Claro,5.99
+P0079,refrigerante,bebidas,un,Refrigerante Cola 2L,Gasosa,9.99
+P0080,refrigerante,bebidas,un,Refrigerante Guaraná 2L,Gasosa,8.49
+P0081,refrigerante,bebidas,un,Refrigerante Guaraná 2L,Leve Bem,5.99
+P0082,suco,bebidas,un,Suco de Uva Integral 1L,Pomar,12.9
+P0083,suco,bebidas,un,Néctar de Laranja 1L,Pomar,6.99
+P0084,agua_mineral,bebidas,un,"Água Mineral sem Gás 1,5L",Fonte Clara,2.99
+P0085,agua_mineral,bebidas,un,Água Mineral sem Gás 5L,Fonte Clara,7.49
+P0086,energetico,bebidas,un,Energético Lata 250ml,Volt,7.99
+P0087,cachaca,bebidas,un,Cachaça Prata 1L,Engenho Velho,19.9
+P0088,gelo,bebidas,un,Gelo em Cubos 5kg,Polar,12.9
+P0089,carvao,bebidas,un,Carvão Vegetal 3kg,Brasa Viva,19.9
+P0090,pao_de_alho,padaria,un,Pão de Alho 400g,Brasa Viva,14.9
+P0091,papel_higienico,limpeza,un,Papel Higiênico Folha Dupla 12 rolos,Macio,21.9
+P0092,papel_higienico,limpeza,un,Papel Higiênico Folha Simples 12 rolos,Leve Bem,13.9
+P0093,sabao_po,limpeza,un,"Sabão em Pó 1,6kg",Brilho,22.9
+P0094,amaciante,limpeza,un,Amaciante 2L,Brilho,15.9
+P0095,detergente,limpeza,un,Detergente Líquido 500ml,Brilho,2.79
+P0096,esponja,limpeza,un,Esponja Dupla Face 4 un,Brilho,6.49
+P0097,agua_sanitaria,limpeza,un,Água Sanitária 2L,Brilho,6.99
+P0098,desinfetante,limpeza,un,Desinfetante Lavanda 2L,Brilho,9.99
+P0099,saco_lixo,limpeza,un,Saco para Lixo 50L 30 un,Brilho,11.9
+P0100,sabonete,higiene,un,Sabonete Erva-Doce 85g,Flor do Campo,2.49
+P0101,creme_dental,higiene,un,Creme Dental 90g,Sorriso,4.99
+P0102,shampoo,higiene,un,Shampoo 350ml,Flor do Campo,14.9
+P0103,fralda,higiene,un,Fralda Descartável RN 36 un,Fofinho,39.9
+P0104,fralda,higiene,un,Fralda Descartável P 46 un,Fofinho,49.9
+P0105,fralda,higiene,un,Fralda Descartável M 40 un,Fofinho,49.9
+P0106,lenco_umedecido,higiene,un,Lenço Umedecido 50 un,Fofinho,9.9
+P0107,vela,utilidades,un,Vela Branca 8 un,Luz,8.99
+P0108,pilha,utilidades,un,Pilha Alcalina AA 4 un,Energia,16.9
+P0109,fosforo,utilidades,un,Fósforo 10 caixas,Chama,4.99
+P0110,sacola,caixa,un,Sacola Plástica,Leve Bem,0.1

@@ -217,7 +217,7 @@ div.csl-indent {
       <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./06_groceries.html" class="sidebar-item-text sidebar-link">
+  <a href="./06_mercado.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Estratégias de Cross-Selling em Mercado</span></span></a>
   </div>
 </li>
@@ -314,7 +314,7 @@ div.csl-indent {
 <p>Este livro apresenta aplicações práticas de ciência de dados inspiradas em casos reais, vistas sob a ótica de negócios. Em cada capítulo, partimos de um problema que uma empresa poderia enfrentar (prever a falha de uma máquina, precificar um imóvel, entender o perfil dos clientes, definir ações de venda cruzada, apoiar a equipe de atendimento) e mostramos, passo a passo, como os dados podem ajudar a resolvê-lo.</p>
 <p>O foco não está em apresentar uma técnica isolada, mas em mostrar <strong>como ela se encaixa em um projeto de ponta a ponta</strong>: da pergunta de negócio até o uso prático dos resultados.</p>
 <p>Não é preciso saber programar para acompanhar o livro. Os capítulos trazem trechos de código em R e em Python, que reproduzem cada etapa das análises. Esses trechos são <strong>totalmente opcionais</strong>: o texto explica cada passo e interpreta cada resultado, de modo que o livro pode ser lido do começo ao fim sem nenhum conhecimento de linguagens de programação. Quem quiser reproduzir ou adaptar as análises encontra o código completo junto ao texto.</p>
-<p>[Última atualização: <span id="data-atualizacao">05/12/2026</span>.]</p>
+<p>[Última atualização: <span id="data-atualizacao">06/12/2026</span>.]</p>
 <section id="o-processo-que-guia-as-análises-crisp-dm" class="level2">
 <h2 class="anchored" data-anchor-id="o-processo-que-guia-as-análises-crisp-dm">O processo que guia as análises: CRISP-DM</h2>
 <p>Projetos de ciência de dados bem-sucedidos raramente começam pelo algoritmo. Para organizar o trabalho, usamos ao longo do livro o <strong>CRISP-DM</strong> (<em>Cross-Industry Standard Process for Data Mining</em>), um processo criado no fim da década de 1990 por um consórcio de empresas e instituições europeias e que se tornou um dos referenciais mais usados em projetos de análise de dados <span class="citation" data-cites="chapman2000crispdm wirth2000crispdm">(<a href="references.html#ref-chapman2000crispdm" role="doc-biblioref">Chapman et al. 2000</a>; <a href="references.html#ref-wirth2000crispdm" role="doc-biblioref">Wirth e Hipp 2000</a>)</span>. Ele é neutro em relação a setor, ferramenta e técnica, o que o torna adequado para casos tão distintos quanto os deste livro.</p>
@@ -380,7 +380,7 @@ Figura&nbsp;1: Fases do processo CRISP-DM. Fonte: Kenneth Jensen, via Wikimedia 
 <ul>
 <li><a href="./04_cluster_538.html"><strong>Segmentação de mercados de bebidas no mundo</strong></a> (agrupamento, em R). Uma multinacional de bebidas quer organizar sua estratégia internacional em poucos grupos de países. Com dados da Organização Mundial da Saúde sobre o consumo de cerveja, vinho e destilados em cerca de 190 países, o capítulo apresenta o algoritmo k-médias e mostra que a escolha das variáveis é uma decisão de negócio: agrupar pelo volume consumido indica onde o hábito é forte, e agrupar pelo mix de bebidas indica o que vender. Dados de população e renda do Banco Mundial completam a análise com o tamanho de cada mercado.</li>
 <li><a href="./05_cluster_pda.html"><strong>Segmentação de clientes de um mercado</strong></a> (agrupamento, em Python). Um gestor de marketing quer parar de tratar todos os clientes da mesma forma. A partir de dados de perfil, de crédito e de comportamento de compra, o k-médias identifica segmentos como clientes de alto valor e clientes pouco ativos, estima quanto vale cada grupo e discute a diferença entre o número de grupos sugerido pela estatística e o mais útil para o negócio.</li>
-<li><a href="./06_groceries.html"><strong>Venda cruzada em supermercado</strong></a> (regras de associação, em R). Um gerente de categoria precisa decidir quais produtos colocar em promoção conjunta ou lado a lado na gôndola. O algoritmo <em>apriori</em> encontra regras do tipo “quem compra X também compra Y”, e o capítulo mostra como separar, entre milhares de regras, as que têm evidência suficiente e alcance comercial relevante.</li>
+<li><a href="./06_mercado.html"><strong>Venda cruzada em supermercado</strong></a> (regras de associação, em R). Um gerente de categoria precisa decidir quais produtos colocar em promoção conjunta ou lado a lado na gôndola. Partindo das notas fiscais de um mercado, o capítulo mostra o tratamento até o formato de transações, usa o algoritmo <em>apriori</em> para encontrar regras do tipo “quem compra X também compra Y” e discute como separar as que têm evidência e valor comercial, como achar associações inesperadas e como o clima e as promoções do próprio mercado mudam as regras.</li>
 </ul>
 </section>
 <section id="modelos-de-linguagem" class="level3">
