@@ -1,0 +1,72 @@
+# Do modelo ao produto {#sec-produtizacao}
+
+::: {.callout-warning title="Capítulo em construção"}
+Este capítulo ainda está em planejamento. O texto abaixo é o panorama do que ele vai cobrir.
+:::
+
+Um modelo pronto no computador de quem o construiu ainda não gera valor. Ele só gera valor quando a previsão chega, na hora certa e no formato certo, a quem vai decidir: uma lista de máquinas para inspecionar na segunda-feira de manhã, uma faixa de aluguel que aparece na tela enquanto o imóvel é cadastrado, um rótulo de segmento no sistema de relacionamento com clientes. Cada capítulo do livro termina mostrando como salvar o modelo e fazer uma previsão. Este capítulo trata do passo seguinte: **como transformar essa previsão em um produto** que alguém usa todos os dias, e quais decisões de formato isso exige.
+
+**Perguntas que guiam o capítulo:**
+
+1. **Uso:** quem vai usar a previsão, em que momento e em que sistema ela precisa aparecer?
+2. **Formato:** a previsão deve ser calculada em lote, de tempos em tempos, ou sob demanda, em tempo real?
+3. **Operação:** o que é preciso para que o produto funcione de forma confiável, com as mesmas informações do treinamento e com uma versão conhecida do modelo?
+
+## Panorama do capítulo
+
+### Começando pelo uso
+
+- A previsão é um insumo, não o produto. O produto é a forma como ela entra no trabalho de alguém: uma lista, um alerta, um campo em um sistema, uma sugestão na tela.
+- As perguntas que definem o formato: com que frequência a decisão é tomada, quanto tempo se pode esperar pela previsão, quem a consome (uma pessoa ou outro sistema) e o que acontece se ela falhar.
+- Ligação com o bloco "Realização das previsões" do Machine Learning Canvas, no capítulo [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd).
+
+### Os casos do livro, lado a lado
+
+Uma tabela que compara o formato natural de cada caso:
+
+- **Manutenção preditiva:** lote diário que gera a lista de inspeção, ou tempo real junto aos sensores, quando a falha é rápida.
+- **Aluguel:** sugestão em tempo real, no momento do cadastro do imóvel.
+- **Segmentação de clientes:** lote mensal, com o segmento gravado no sistema de relacionamento com clientes.
+- **Venda cruzada:** tabela de regras pré-calculada e consultada pelo site na seção "compre junto".
+- **RAG:** consulta interativa, com custo por pergunta.
+- **Loja de material de construção:** lote mensal, com a lista de clientes para a campanha.
+
+### Previsão em lote
+
+- Como funciona: em um horário definido, um script lê os dados mais recentes, aplica o modelo a todos os casos e grava o resultado em uma tabela ou arquivo que outro sistema lê.
+- Quando é a melhor escolha: decisões periódicas, muitos casos de uma vez, tolerância a atraso. É o formato mais simples e o mais comum.
+- **Exemplo mínimo com o modelo de aluguel:** um script em R que carrega o modelo salvo, aplica a todos os imóveis cadastrados no dia e grava as faixas sugeridas.
+
+### Previsão em tempo real
+
+- Como funciona: o modelo fica disponível como um serviço (uma API) que recebe as características de um caso e devolve a previsão em segundos ou menos.
+- Quando é necessária: a decisão acontece no momento da interação, como no cadastro de um imóvel, e não dá para esperar o próximo lote.
+- **Exemplo mínimo com o modelo de aluguel:** uma API pequena com o pacote `plumber`, em R, que recebe metragem, quartos, vagas e localização e devolve a faixa de aluguel sugerida, reaproveitando a função do [anexo do capítulo de regressão](03a_anexo_regressao.qmd).
+- O que muda em relação ao lote: o serviço precisa estar sempre disponível, responder rápido e lidar com entradas incompletas ou inválidas.
+
+### Cuidados que valem para os dois formatos
+
+- **As mesmas informações do treinamento:** as variáveis em produção precisam ser calculadas exatamente como no treinamento. Uma diferença na forma de calcular a distância ao centro ou de agrupar os distritos pode mudar as previsões sem que ninguém perceba. Ligação com o vazamento de informação e o momento da previsão.
+- **Versionamento:** saber qual versão do modelo gerou cada previsão, para poder explicar uma decisão e comparar versões.
+- **Pessoa no circuito:** quando a previsão é uma sugestão a ser revisada e quando ela dispara uma ação automática.
+- **Custos:** de infraestrutura, de manutenção e, nos modelos de linguagem, por chamada.
+- **Registro das previsões:** guardar o que foi previsto e o que foi decidido é o que torna possível acompanhar o modelo depois, tema do capítulo seguinte, de [monitoramento](10_monitoramento.qmd).
+
+### Escolhendo o formato
+
+- Um roteiro curto de perguntas para escolher entre lote e tempo real, começando sempre pelo formato mais simples que atende à decisão.
+
+## Escopo e código
+
+O foco é a **decisão de formato**, e não a engenharia de software. O código se limita ao mínimo para mostrar os dois formatos principais: um script de previsão em lote e uma API pequena, ambos com o modelo de aluguel e em R, a mesma linguagem dos capítulos de regressão. Temas como contêineres, orquestração e infraestrutura em nuvem são apenas mencionados.
+
+## Dados
+
+O modelo de aluguel do anexo do capítulo de regressão e alguns imóveis de exemplo para as previsões.
+
+## Pendências
+
+- Decidir se o capítulo parte do modelo do capítulo de regressão ou do modelo otimizado do anexo (a função de faixa de aluguel está no anexo).
+- Definir como mostrar a API no livro sem que a renderização dependa de um serviço rodando (por exemplo, código com `eval: false` e a resposta da API apresentada como exemplo).
+- Encurtar o "Como usar" dos capítulos de casos, remetendo a este capítulo, quando ele estiver pronto.
+- Incluir no `_quarto.yml`, antes do capítulo de monitoramento, quando o capítulo estiver pronto.
