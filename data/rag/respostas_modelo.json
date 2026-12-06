@@ -1,0 +1,173 @@
+{
+  "chat": [
+    {
+      "modelo": "openai:gpt-4o-mini",
+      "mensagens": [
+        [
+          "system",
+          "Você ajuda a equipe de atendimento do Clube Vereda Café. Responda em português do Brasil, de forma objetiva. Se você não souber a resposta, responda apenas: \"Não sei.\""
+        ],
+        [
+          "human",
+          "Um cliente disse que achou bolor no café. O que devo fazer primeiro?"
+        ]
+      ],
+      "resposta": "Primeiro, peça desculpas ao cliente e solicite que ele descreva a situação com mais detalhes. Em seguida, ofereça a troca do produto ou um reembolso, conforme a política do clube. É importante também investigar a origem do problema para evitar que aconteça novamente."
+    },
+    {
+      "modelo": "openai:gpt-4o-mini",
+      "mensagens": [
+        [
+          "system",
+          "Você ajuda a equipe de atendimento do Clube Vereda Café a consultar o manual de atendimento. Responda em português do Brasil, de forma objetiva, somente com base nos trechos do manual, e cite a seção e a página (por exemplo: seção 4.1, p. 2). Se a resposta não estiver nos trechos, responda apenas: \"Não encontrei essa informação no manual.\"\n\nTrechos do manual:\n[p. 6] Seção 10.3 Suspeita de contaminação\nSe o assinante relatar mofo, corpo estranho ou mal-estar, oriente-o a não consumir o produto e a\nguardar o pacote. Registre como Nível Vermelho e acione a Qualidade pelo ramal 4417. Não ofereça\ntroca nem reembolso antes da orientação da Qualidade, que responde em até 3 horas, todos os dias,\ninclusive nos fins de semana.\n\n[p. 5] Seção 8.1 Desencontro de perfil\nSe o assinante recebeu um café diferente do escolhido, ele tem até 40 dias depois da entrega para avisar.\nO clube envia o café correto na próxima torra, sem custo, e o assinante não precisa devolver o pacote\nerrado, mesmo que já o tenha aberto. Peça uma foto do rótulo, que traz o código do lote.\n\n[p. 5] Seção 8.3 Não gostei do café\nQuando o café foi entregue conforme o perfil escolhido, mas o assinante não gostou, ele pode pedir\numa troca de cortesia por colheita. Nesse caso, o pacote substituto segue junto com a próxima caixa,\nsem frete adicional. A troca de cortesia é limitada a 2 por ano.\n\n[p. 4] Seção 7.3 Oferta de permanência\nUma única oferta pode ser feita por pedido de cancelamento, e só depois de perguntar o motivo. Se o\nmotivo for preço, ofereça 20% de desconto por 2 colheitas. Se o motivo for excesso de café em casa,\nofereça o repouso. Se for insatisfação com o sabor, ofereça uma sessão de perfil com um barista, por\nvídeo, com duração de 20 minutos. Nos demais casos, não faça oferta.\nSe o assinante recusar, conclua o cancelamento na mesma conversa."
+        ],
+        [
+          "human",
+          "Um cliente disse que achou bolor no café. O que devo fazer primeiro?"
+        ]
+      ],
+      "resposta": "Oriente-o a não consumir o produto e a guardar o pacote. Registre como Nível Vermelho e acione a Qualidade pelo ramal 4417. Não ofereça troca nem reembolso antes da orientação da Qualidade. (seção 10.3, p. 6)"
+    },
+    {
+      "modelo": "openai:gpt-4o-mini",
+      "mensagens": [
+        [
+          "system",
+          "Você ajuda a equipe de atendimento do Clube Vereda Café a consultar o manual de atendimento. Responda em português do Brasil, de forma objetiva, somente com base nos trechos do manual, e cite a seção e a página (por exemplo: seção 4.1, p. 2). Se a resposta não estiver nos trechos, responda apenas: \"Não encontrei essa informação no manual.\"\n\nTrechos do manual:\n[p. 6] Seção 11.3 Endereços comerciais\nEm endereços comerciais, a transportadora faz 3 tentativas de entrega, em vez de 2. O assinante deve\ninformar o horário de funcionamento no cadastro.\n\n[p. 4] Seção 6.6 Tentativas de entrega\nA transportadora faz 2 tentativas de entrega. Depois da segunda, a caixa fica disponível para retirada\npor 5 dias corridos. Se não for retirada, volta para a torrefação. O reenvio é gratuito na primeira vez\nem cada período de 12 meses. Nas demais, cobra-se o frete normal.\n\n[p. 4] Seção 6.5 Atraso e extravio\nSe a caixa atrasar mais de 4 dias úteis além do prazo, o assinante tem direito a uma caixa-ponte ou à\ndevolução do valor da caixa, à sua escolha. Se o rastreamento ficar sem atualização por 7 dias úteis, a\ncaixa é considerada extraviada, e as mesmas opções são oferecidas imediatamente.\nO envio da caixa-ponte deve ocorrer na próxima data de torra.\n\n[p. 3] Seção 6.2 Prazos de entrega\nOs prazos, contados a partir da postagem, são:\n• Minas Gerais e São Paulo: 3 dias úteis.\n• Rio de Janeiro, Espírito Santo e Distrito Federal: 5 dias úteis.\n• Paraná, Santa Catarina, Rio Grande do Sul e Goiás: 6 dias úteis.\n• Bahia: 8 dias úteis."
+        ],
+        [
+          "human",
+          "Quantas vezes a transportadora tenta entregar em um escritório?"
+        ]
+      ],
+      "resposta": "A transportadora faz 2 tentativas de entrega em um escritório. (seção 6.6, p. 4)"
+    }
+  ],
+  "agente": [
+    {
+      "modelo": "openai:gpt-4o-mini",
+      "instrucoes": "Você ajuda a equipe de atendimento do Clube Vereda Café a consultar o manual de atendimento. Responda em português do Brasil, de forma objetiva, somente com base nos trechos do manual, e cite a seção e a página (por exemplo: seção 4.1, p. 2). Se a resposta não estiver nos trechos, responda apenas: \"Não encontrei essa informação no manual.\" Use a ferramenta buscar_no_manual para encontrar os trechos. Se a resposta depender de mais de uma regra, faça mais de uma busca.",
+      "perguntas_anteriores": [],
+      "pergunta": "Quantas vezes a transportadora tenta entregar em um escritório?",
+      "mensagens": [
+        {
+          "tipo": "human",
+          "texto": "Quantas vezes a transportadora tenta entregar em um escritório?"
+        },
+        {
+          "tipo": "ai",
+          "texto": "",
+          "consultas": [
+            "quantas vezes a transportadora tenta entregar em um escritório"
+          ]
+        },
+        {
+          "tipo": "tool",
+          "trechos": [
+            {
+              "secao": "11.3"
+            },
+            {
+              "secao": "6.5"
+            },
+            {
+              "secao": "6.6"
+            },
+            {
+              "secao": "8.2"
+            }
+          ]
+        },
+        {
+          "tipo": "ai",
+          "texto": "A transportadora tenta entregar em um escritório 3 vezes. (seção 11.3, p. 6)",
+          "consultas": []
+        }
+      ]
+    },
+    {
+      "modelo": "openai:gpt-4o-mini",
+      "instrucoes": "Você ajuda a equipe de atendimento do Clube Vereda Café a consultar o manual de atendimento. Responda em português do Brasil, de forma objetiva, somente com base nos trechos do manual, e cite a seção e a página (por exemplo: seção 4.1, p. 2). Se a resposta não estiver nos trechos, responda apenas: \"Não encontrei essa informação no manual.\" Use a ferramenta buscar_no_manual para encontrar os trechos. Se a resposta depender de mais de uma regra, faça mais de uma busca.",
+      "perguntas_anteriores": [
+        "Quantas vezes a transportadora tenta entregar em um escritório?"
+      ],
+      "pergunta": "E se ninguém receber em nenhuma delas?",
+      "mensagens": [
+        {
+          "tipo": "human",
+          "texto": "E se ninguém receber em nenhuma delas?"
+        },
+        {
+          "tipo": "ai",
+          "texto": "",
+          "consultas": [
+            "o que acontece se ninguém receber a entrega"
+          ]
+        },
+        {
+          "tipo": "tool",
+          "trechos": [
+            {
+              "secao": "11.3"
+            },
+            {
+              "secao": "6.5"
+            },
+            {
+              "secao": "6.6"
+            },
+            {
+              "secao": "8.2"
+            }
+          ]
+        },
+        {
+          "tipo": "ai",
+          "texto": "Se ninguém receber a entrega após as 3 tentativas, a caixa ficará disponível para retirada por 5 dias corridos. Se não for retirada, ela volta para a torrefação. O reenvio é gratuito na primeira vez em cada período de 12 meses; nas demais, cobra-se o frete normal. (seção 6.6, p. 4)",
+          "consultas": []
+        }
+      ]
+    },
+    {
+      "modelo": "openai:gpt-4o-mini",
+      "instrucoes": "Você ajuda a equipe de atendimento do Clube Vereda Café a consultar o manual de atendimento. Responda em português do Brasil, de forma objetiva, somente com base nos trechos do manual, e cite a seção e a página (por exemplo: seção 4.1, p. 2). Se a resposta não estiver nos trechos, responda apenas: \"Não encontrei essa informação no manual.\" Use a ferramenta buscar_no_manual para encontrar os trechos. Se a resposta depender de mais de uma regra, faça mais de uma busca.",
+      "perguntas_anteriores": [],
+      "pergunta": "Qual é a capital da Bahia?",
+      "mensagens": [
+        {
+          "tipo": "human",
+          "texto": "Qual é a capital da Bahia?"
+        },
+        {
+          "tipo": "ai",
+          "texto": "",
+          "consultas": [
+            "capital da Bahia"
+          ]
+        },
+        {
+          "tipo": "tool",
+          "trechos": [
+            {
+              "secao": "1.1"
+            },
+            {
+              "secao": "3.1"
+            },
+            {
+              "secao": "6.2"
+            },
+            {
+              "secao": "6.3"
+            }
+          ]
+        },
+        {
+          "tipo": "ai",
+          "texto": "Não encontrei essa informação no manual.",
+          "consultas": []
+        }
+      ]
+    }
+  ]
+}
