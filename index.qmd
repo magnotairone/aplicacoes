@@ -40,16 +40,13 @@ Sempre que possível, os capítulos seguem a lógica do CRISP-DM: começam pelo 
 
 Os capítulos são estudos de caso **inspirados em situações reais**. Eles usam bases de dados públicas ou simuladas e, no último caso, um manual de atendimento fictício. Cada capítulo indica a origem dos dados e suas limitações. Os resultados, portanto, ilustram o uso das técnicas e não devem ser tomados como conclusões sobre os mercados ou setores retratados.
 
-A maior parte dos casos usa técnicas de **aprendizado de máquina**, que costumam ser divididas em dois grandes grupos, conforme o tipo de pergunta que se quer responder.
-
-- No **aprendizado supervisionado**, existe uma variável que queremos prever (a falha de uma máquina, o valor de um aluguel) e um histórico em que essa variável já é conhecida. O modelo aprende com esses exemplos e depois é usado para prever casos novos. Como a resposta certa é conhecida no histórico, é possível medir com precisão quanto o modelo erra.
-- No **aprendizado não supervisionado**, não há uma resposta a prever. O objetivo é descobrir estrutura nos próprios dados, como grupos de clientes parecidos entre si ou produtos que costumam ser comprados juntos. Sem um gabarito, a qualidade do resultado é julgada sobretudo pela sua coerência e pela sua utilidade para o negócio.
-
-Antes desses dois blocos, o livro começa pela análise descritiva, base de qualquer projeto, e termina com um caso de modelos de linguagem, que combina várias dessas ideias.
+A maior parte dos casos usa técnicas de **aprendizado de máquina**, divididas entre o **aprendizado supervisionado**, em que há uma variável a prever e um histórico em que ela já é conhecida, e o **aprendizado não supervisionado**, em que o objetivo é descobrir estrutura nos próprios dados. Antes desses dois blocos, o livro traz três capítulos que formam a base de qualquer projeto: dois capítulos conceituais, sem código, sobre quando e como usar um modelo, e entre eles um capítulo de análise descritiva. O livro termina com um caso de modelos de linguagem, que combina várias dessas ideias.
 
 ### Ponto de partida
 
+- [**Eu preciso de um modelo?**](00_preciso_de_um_modelo.qmd) (capítulo conceitual). Uma loja de material de construção quer encontrar, entre seus clientes, os profissionais que ainda não aderiram ao programa criado para eles. O caso mostra que uma regra simples resolve parte do problema, que o valor de um modelo está no que ele acrescenta além do que já se sabe e reúne as perguntas a fazer antes de começar a modelar.
 - [**Atrasos de voos nos aeroportos de Nova York**](01_analise_descritiva.qmd) (análise descritiva, em R). Um gestor de operações quer saber onde e quando os atrasos acontecem. Com os mais de 300 mil voos que partiram de Nova York em 2013, o capítulo apresenta os tipos de variáveis, as medidas resumo e os principais gráficos, e os usa para encontrar os gargalos: rotas e companhias, aeroportos e horários, sazonalidade e o papel do clima.
+- [**Dos problemas de negócio aos modelos**](01a_problemas_de_negocio.qmd) (capítulo conceitual). Apresenta os tipos de problema de aprendizado de máquina e mostra como traduzir um problema de negócio em um problema de ciência de dados (a decisão, a unidade de análise, o alvo, o momento da previsão) e como traduzir as previsões em valor: métricas de negócio, comparação com uma referência, testes em campo e a diferença entre prever um resultado e saber o efeito de uma ação. Termina com o Machine Learning Canvas, um roteiro de uma página para planejar projetos.
 
 ### Aprendizado supervisionado
 

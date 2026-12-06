@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="eixo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+
+  <!-- regiões: cada tipo de análise ocupa uma faixa ampla de valor -->
+  <g stroke-width="2" fill-opacity="0.55">
+    <ellipse cx="200" cy="265" rx="100" ry="165" fill="#EAF1F8" stroke="#4C78A8"/>
+    <ellipse cx="360" cy="262" rx="100" ry="165" fill="#FDF0E4" stroke="#E07B1A"/>
+    <ellipse cx="520" cy="258" rx="100" ry="165" fill="#EBF5E9" stroke="#4E9A45"/>
+    <ellipse cx="680" cy="255" rx="100" ry="165" fill="#F4ECF3" stroke="#9C5F92"/>
+  </g>
+
+  <!-- rótulos, acima das regiões -->
+  <g text-anchor="middle">
+    <text x="200" y="52" font-size="18" font-weight="700" fill="#2F5577">Descritiva</text>
+    <text x="200" y="72" font-size="13.5" font-style="italic" fill="#333">O que aconteceu?</text>
+
+    <text x="360" y="52" font-size="18" font-weight="700" fill="#9A520F">Diagnóstica</text>
+    <text x="360" y="72" font-size="13.5" font-style="italic" fill="#333">Por que aconteceu?</text>
+
+    <text x="520" y="52" font-size="18" font-weight="700" fill="#33692D">Preditiva</text>
+    <text x="520" y="72" font-size="13.5" font-style="italic" fill="#333">O que vai acontecer?</text>
+
+    <text x="680" y="52" font-size="18" font-weight="700" fill="#6E3F67">Prescritiva</text>
+    <text x="680" y="72" font-size="13.5" font-style="italic" fill="#333">O que devemos fazer?</text>
+  </g>
+
+  <!-- a leitura em escada -->
+  <line x1="100" y1="420" x2="770" y2="100" stroke="#444" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="0" y="0" font-size="14" font-style="italic" fill="#444" transform="translate(150 386) rotate(-25.5)">a leitura em escada</text>
+
+  <!-- eixos -->
+  <g stroke="#444" stroke-width="2" marker-end="url(#eixo)">
+    <line x1="60" y1="445" x2="805" y2="445"/>
+    <line x1="60" y1="445" x2="60" y2="20"/>
+  </g>
+  <text x="805" y="472" font-size="15" fill="#333" text-anchor="end">Dificuldade</text>
+  <text x="0" y="0" font-size="15" fill="#333" text-anchor="end" transform="translate(40 100) rotate(-90)">Valor para o negócio</text>
+  <text x="66" y="472" font-size="13" fill="#666">menor</text>
+  <text x="0" y="0" font-size="13" fill="#666" transform="translate(40 440) rotate(-90)">menor</text>
+</svg>

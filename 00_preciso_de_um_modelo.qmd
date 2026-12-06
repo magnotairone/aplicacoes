@@ -1,0 +1,89 @@
+# Eu preciso de um modelo? {#sec-preciso-modelo}
+
+Quando uma empresa decide "usar ciência de dados", a primeira imagem costuma ser a de um modelo de aprendizado de máquina: um algoritmo que recebe muitos dados e devolve previsões. Mas a pergunta que deveria vir antes é mais simples: **eu preciso de um modelo para tomar essa decisão?** Muitas vezes a resposta é não, ou é "só para uma parte do problema".
+
+Este capítulo não tem código nem dados. Ele parte de um caso inspirado em uma situação real, com os números simplificados, para mostrar como uma regra simples pode resolver parte do problema e onde, de fato, um modelo acrescenta valor.
+
+## O caso da loja de material de construção
+
+Uma rede de lojas de material de construção criou um **programa para profissionais**: pedreiros, eletricistas, encanadores e arquitetos que se cadastram têm preço diferenciado, prazo maior de pagamento e atendimento dedicado. Para a loja, esses clientes valem muito: compram com frequência, em volume e para várias obras ao longo do ano.
+
+A equipe de marketing quer **identificar, entre os clientes cadastrados, quem tem perfil de profissional** e ainda não aderiu ao programa, para direcionar a essas pessoas uma campanha específica (convite ao programa, uma condição especial na próxima compra grande e o contato de um atendente). O objetivo é que elas passem a comprar como profissionais **o quanto antes**, em vez de levarem meses para descobrir o programa sozinhas, ou de comprarem na concorrência.
+
+A pergunta parece pedir um modelo de classificação: a partir do histórico de clientes, prever quem vai aderir ao programa nos próximos 60 dias.
+
+## A primeira tentação
+
+O caminho mais comum é reunir todas as informações disponíveis sobre os clientes (cadastro, canal de entrada, histórico de compras, endereços de entrega) e deixar o algoritmo descobrir o que importa. Entre essas informações há uma especialmente forte: **por onde o cliente se cadastrou**. A loja mantém uma página na internet com o título "Você é profissional da construção? Cadastre-se", divulgada em anúncios voltados a esse público.
+
+Suponha, para fixar ideias, que a loja tenha 200 mil clientes cadastrados, dos quais 5 mil vieram por essa página. Entre eles, 60% aderem ao programa. Entre os outros 195 mil, apenas 2%.
+
+Um modelo treinado com essa variável vai aprender, antes de qualquer outra coisa, que quem veio pela página de profissionais tem alta chance de aderir. As métricas de avaliação vão parecer excelentes, porque o modelo acerta com facilidade um grupo inteiro de clientes. Mas o que ele está dizendo é algo que a empresa **já sabia**: afinal, foi ela que criou a página justamente para atrair esse público. Quem se cadastra ali está, na prática, declarando que é profissional.
+
+## O que uma regra simples já resolve
+
+Para os 5 mil clientes que vieram pela página de profissionais, não é preciso modelo algum. Uma **regra** resolve: todo cliente cadastrado pela página recebe a campanha do programa. Ela é simples de explicar, de implantar e de auditar, e não precisa ser treinada, validada nem monitorada.
+
+Uma regra de negócio bem escolhida costuma ser o primeiro concorrente que um modelo precisa vencer. Se o modelo não faz melhor do que ela, ele só acrescenta custo e complexidade.
+
+## Onde o modelo agrega valor
+
+O ganho real está nos **outros 195 mil clientes**, que chegaram pelo caixa da loja, pelo aplicativo ou pelo site comum. Entre eles há profissionais que nunca se identificaram como tal, e não há regra óbvia para encontrá-los. É aqui que um modelo pode ajudar, procurando no comportamento de compra pistas de quem compra para obras de terceiros:
+
+- compras frequentes de cimento, fios, tubos e conexões;
+- volumes acima do que se espera de uma reforma doméstica;
+- entregas em vários endereços diferentes ao longo do ano;
+- compras concentradas em dias úteis e no início da manhã.
+
+Essa mudança de foco altera o projeto inteiro:
+
+- **A variável de canal sai do modelo.** O modelo é treinado e aplicado apenas aos clientes que não vieram pela página de profissionais. Para os que vieram, vale a regra.
+- **A avaliação muda.** Não interessa saber se o modelo acerta na base inteira, porque ali ele se beneficia do grupo fácil. Interessa saber se ele encontra os profissionais entre os 195 mil restantes.
+- **A comparação muda.** O modelo não é comparado com "nada", mas com o que a loja faria sem ele nesse grupo. Se a campanha tem orçamento para contatar 10 mil desses clientes, escolhê-los ao acaso traria cerca de 200 adesões (2% de 10 mil). Se o modelo for capaz de concentrar os mais prováveis e, nesse grupo de 10 mil, a taxa de adesão subir para 8%, seriam cerca de 800. São essas **600 adesões a mais** que justificam o esforço de construir, implantar e manter o modelo.
+
+Em outras palavras, o valor de um modelo não está em quanto ele acerta, mas em **quanto ele acerta além do que já se sabia**.
+
+## Quatro perguntas, não quatro degraus
+
+Um esquema muito usado para organizar as perguntas que os dados podem responder é o chamado *Analytic Ascendancy Model*, atribuído à consultoria Gartner. Ele distingue quatro tipos de análise. A divisão em descritiva, preditiva e prescritiva aparece em um artigo de pesquisadores da IBM de 2010 [@lustig2010analytics], e o esquema do Gartner acrescenta a análise diagnóstica entre a descritiva e a preditiva. No caso da loja, cada tipo corresponde a uma pergunta diferente:
+
+- **Descritiva** (o que aconteceu?): quantos clientes aderiram ao programa, e por qual canal se cadastraram?
+- **Diagnóstica** (por que aconteceu?): por que quem vem pela página de profissionais adere tanto mais do que os outros?
+- **Preditiva** (o que vai acontecer?): quem, entre os demais clientes, vai aderir nos próximos 60 dias?
+- **Prescritiva** (o que devemos fazer?): quais 10 mil clientes contatar, e com que oferta?
+
+No diagrama original, os quatro tipos aparecem em um gráfico de dificuldade contra valor, alinhados na diagonal como degraus de uma escada: cada tipo seria mais difícil e mais valioso que o anterior. A leitura mais comum é a de que toda empresa deveria subir essa escada e que o valor de verdade está no topo, na previsão e na prescrição.
+
+A @fig-estagios-analise redesenha o esquema com os mesmos eixos, mas de outra forma. A dificuldade de fato tende a crescer da análise descritiva para a prescritiva. O valor, não. Cada tipo de análise ocupa uma faixa ampla do eixo vertical: uma tabela bem escolhida pode mudar uma decisão importante, e um modelo sofisticado pode não mudar nada.
+
+![Os quatro tipos de análise em um gráfico de dificuldade contra valor para o negócio. A dificuldade tende a crescer da esquerda para a direita, mas cada tipo pode gerar valor baixo ou alto. A linha tracejada indica a leitura em escada, em que valor e dificuldade crescem juntos. As posições são ilustrativas, e não uma medição. Figura do autor, inspirada no *Analytic Ascendancy Model*, do Gartner.](images/estagios-analise.svg){#fig-estagios-analise width="95%" fig-alt="Gráfico com o eixo horizontal 'Dificuldade' e o eixo vertical 'Valor para o negócio', sem escala numérica. Quatro elipses altas e parcialmente sobrepostas, da esquerda para a direita: Descritiva (o que aconteceu?), Diagnóstica (por que aconteceu?), Preditiva (o que vai acontecer?) e Prescritiva (o que devemos fazer?). Cada elipse se estende de valores baixos a altos. Uma linha tracejada diagonal, rotulada 'a leitura em escada', sobe do canto inferior esquerdo ao superior direito."}
+
+O caso da loja mostra por que a leitura em escada engana.
+
+- **A descoberta mais valiosa veio do primeiro degrau.** Uma tabela simples de adesão por canal de cadastro mostrou que 60% dos clientes vindos da página de profissionais aderem ao programa, contra 2% dos demais. Foi dessa tabela que saiu a regra que resolve 5 mil clientes sem modelo algum.
+- **Prescrever nem sempre exige prever.** Para esses 5 mil clientes, a regra "todo cliente vindo da página recebe a campanha" já é uma prescrição, e nenhuma previsão foi necessária para chegar a ela.
+- **As perguntas se alimentam, em vez de se suceder.** O diagnóstico (o que distingue um profissional?) sugere as pistas que o modelo vai usar. A previsão só gera valor quando vira uma decisão sobre a quem enviar a campanha. E a decisão é avaliada, no fim, comparando quantos aderiram entre os que receberam a campanha e entre os que não receberam, o que é de novo uma pergunta descritiva.
+
+Por isso, na @fig-quatro-perguntas, as quatro perguntas estão ao redor da decisão, e não empilhadas. Nenhuma é superior às outras. Cada uma tem valor quando ajuda a decidir, e a melhor é a mais simples que basta.
+
+![As quatro perguntas analíticas no caso da loja de material de construção. Em vez de degraus a subir, elas aparecem como perguntas diferentes que alimentam a mesma decisão. Figura do autor, inspirada no *Analytic Ascendancy Model*, do Gartner.](images/quatro-perguntas.svg){#fig-quatro-perguntas width="95%" fig-alt="Diagrama com um quadro central escuro, 'A decisão: quem recebe a campanha do programa para profissionais?', e quatro quadros ao redor, cada um com uma seta apontando para o centro. Descritiva: o que aconteceu? Quantos clientes aderiram ao programa, e por qual canal? Diagnóstica: por que aconteceu? Por que quem vem pela página de profissionais adere tanto mais? Preditiva: o que vai acontecer? Quem, entre os demais clientes, vai aderir nos próximos 60 dias? Prescritiva: o que devemos fazer? Quais 10 mil clientes contatar, e com que oferta?"}
+
+## Antes de construir um modelo
+
+O caso da loja segue um roteiro que vale para outros projetos. Antes de começar a modelar, cinco perguntas ajudam a decidir se, e onde, um modelo é necessário:
+
+1. **Que decisão muda com o modelo?** Na loja, a escolha de quem recebe a campanha. Se nenhuma decisão muda (se a campanha iria para todos de qualquer forma, por exemplo), o modelo não tem o que melhorar.
+2. **Uma regra já resolve, ao menos em parte?** Na loja, o canal de cadastro resolvia para 5 mil clientes. Informações que o próprio cliente declara, limites de valor e filtros simples costumam ser candidatos.
+3. **Que tipo de pergunta é?** Perguntas descritivas e diagnósticas, como "onde estão os profissionais que já compram conosco?", se respondem com análise descritiva e investigação, como no [próximo capítulo](01_analise_descritiva.qmd). Uma pergunta preditiva, como "quem vai aderir nos próximos 60 dias?", pede um modelo.
+4. **Contra o que o modelo será comparado?** Na loja, contra escolher 10 mil clientes ao acaso entre os 195 mil. Pode ser também o que a empresa já faz hoje, como a lista montada por um gerente experiente.
+5. **O ganho paga o custo?** As 600 adesões a mais precisam compensar o trabalho de construir o modelo, integrá-lo aos sistemas e mantê-lo atualizado. Se o modelo trouxesse 30 adesões a mais, provavelmente não compensaria.
+
+Quando a resposta indica que um modelo é necessário, surgem outras perguntas, como a definição exata do que prever e de quais informações usar. Elas são o tema do capítulo [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd).
+
+## Uma pergunta que fica para depois
+
+Há uma sutileza no caso da loja. O modelo responde **quem tende a aderir ao programa**. A campanha, porém, só tem valor para quem adere **por causa dela**. Alguns profissionais adeririam de qualquer forma, cedo ou tarde; outros não aderirão nem com o melhor convite. Saber quem vai aderir não é o mesmo que saber em quem a campanha muda o resultado. Voltaremos a essa diferença no capítulo [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd).
+
+## Conclusão
+
+No caso da loja de material de construção, a informação mais forte para prever a adesão ao programa, o canal de cadastro, não precisava de modelo: uma regra resolvia. O modelo passou a fazer sentido apenas para os clientes que a regra não alcançava, e seu valor foi medido pelo que acrescentava nesse grupo, em comparação com a escolha ao acaso. Vale desconfiar, em qualquer projeto, de uma variável que torna a previsão fácil demais: ela pode estar apenas repetindo o que a empresa já sabe.
