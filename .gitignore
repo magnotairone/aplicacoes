@@ -13,3 +13,6 @@ TODO.txt
 # Variáveis de ambiente locais (chaves de API)
 .Renviron
 .env
+
+# Cache do Python
+__pycache__/
