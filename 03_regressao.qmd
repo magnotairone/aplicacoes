@@ -302,7 +302,39 @@ Note que a diferença entre regiões é grande, o que justifica incluir a locali
 
 Abaixo apresentamos a análise gráfica dos dados, com o objetivo de investigar a relação entre as preditoras e o valor de aluguel (variável price).
 
-Nos gráficos de barras, categorias com menos de 30 anúncios foram omitidas (veja as tabelas de frequência logo após cada gráfico), pois a média de pouquíssimos anúncios é pouco confiável.
+As quatro características a seguir são contagens: quartos, banheiros, suítes e vagas. Para cada uma, comparamos a média e a mediana do aluguel e mostramos o percentual de anúncios em cada categoria. Como o gráfico é o mesmo, escrevemos uma função:
+
+```{r}
+grafico_preco <- function(dados, variavel, nome) {
+  dados |>
+    group_by(categoria = {{ variavel }}) |>
+    summarise(n = n(),
+              `Média` = mean(price),
+              `Mediana` = median(price)) |>
+    mutate(`Percentual` = 100 * n / sum(n)) |>
+    filter(n >= 30) |>
+    pivot_longer(c(`Média`, `Mediana`, `Percentual`),
+                 names_to = "medida", values_to = "valor") |>
+    mutate(medida = fct_inorder(medida),
+           painel = if_else(medida == "Percentual",
+                            "Percentual dos anúncios", "Preço do aluguel (R$)"),
+           painel = fct_rev(painel),
+           rotulo = if_else(medida == "Percentual",
+                            scales::number(valor, accuracy = 0.1, decimal.mark = ",", suffix = "%"),
+                            scales::number(valor, accuracy = 1, big.mark = "."))) |>
+    ggplot(aes(x = valor, y = fct_rev(factor(categoria)), fill = medida)) +
+    geom_col(position = position_dodge(width = 0.8, reverse = TRUE), width = 0.75) +
+    geom_text(aes(label = rotulo), hjust = -0.15,
+              position = position_dodge(width = 0.8, reverse = TRUE)) +
+    facet_wrap(~ painel, scales = "free_x") +
+    scale_x_continuous(breaks = NULL, expand = expansion(mult = c(0, 0.25))) +
+    scale_fill_discrete(breaks = c("Média", "Mediana")) +
+    labs(title = paste("Preço de aluguel por quantidade de", tolower(nome)),
+         x = NULL, y = nome, fill = NULL)
+}
+```
+
+Categorias com menos de 30 anúncios foram omitidas, pois a média de pouquíssimos anúncios é pouco confiável. Os percentuais são calculados sobre o total de anúncios, e por isso podem não somar 100%.
 
 ```{r}
 #| fig-height: 4.5
@@ -313,65 +345,20 @@ Nos gráficos de barras, categorias com menos de 30 anúncios foram omitidas (ve
 #|   aluguel: 2.341 e 1.900 reais com 1 quarto, 2.040 e 1.500 com 2, 3.736 e 2.500 com 3,
 #|   8.561 e 6.000 com 4. A média supera a mediana em todos os casos. No segundo, o
 #|   percentual dos anúncios: 15,4% com 1 quarto, 45,3% com 2, 32,2% com 3 e 6,9% com 4.
-resumo_quartos <- dados_aluguel |> 
-  group_by(rooms) |> 
-  summarise(n = n(), 
-            `Média` = mean(price), 
-            `Mediana` = median(price)) |> 
-  mutate(`Percentual` = 100 * n / sum(n)) |> 
-  filter(n >= 30)
-
-resumo_quartos |> 
-  pivot_longer(c(`Média`, `Mediana`, `Percentual`), 
-               names_to = "medida", values_to = "valor") |> 
-  mutate(medida = fct_inorder(medida),
-         painel = if_else(medida == "Percentual", 
-                          "Percentual dos anúncios", "Preço do aluguel (R$)"),
-         painel = fct_rev(painel),
-         rotulo = if_else(medida == "Percentual",
-                          scales::number(valor, accuracy = 0.1, decimal.mark = ",", suffix = "%"),
-                          scales::number(valor, accuracy = 1, big.mark = "."))) |> 
-  ggplot(aes(x = valor, y = fct_rev(factor(rooms)), fill = medida)) +
-  geom_col(position = position_dodge(width = 0.8, reverse = TRUE), width = 0.75) +
-  geom_text(aes(label = rotulo), hjust = -0.15,
-            position = position_dodge(width = 0.8, reverse = TRUE)) +
-  facet_wrap(~ painel, scales = "free_x") +
-  scale_x_continuous(breaks = NULL, expand = expansion(mult = c(0, 0.25))) +
-  scale_fill_discrete(breaks = c("Média", "Mediana")) +
-  labs(title = "Preço de aluguel por quantidade de quartos",
-       x = NULL, y = "Quartos", fill = NULL)
-```
-
-```{r eval=FALSE}
-dados_aluguel |> 
-  group_by(rooms) |> 
-  summarise(perc = 100 * n()/nrow(dados_aluguel))
-```
-
-```{r echo=FALSE}
-generate_table(dados_aluguel |> 
-  group_by(rooms) |> 
-  summarise(perc = 100 * n()/nrow(dados_aluguel)))
+grafico_preco(dados_aluguel, rooms, "Quartos")
 ```
 
 ```{r}
-#| grade: horizontal
+#| fig-height: 5.8
+#| grade: nenhuma
+#| paleta: petroleo, laranja, cinza
 #| fig-alt: >-
-#|   Barras com o preço médio de aluguel por quantidade de banheiros. O preço cresce com o
-#|   número de banheiros: cerca de 1.800 reais com 1, 2.300 com 2, 5.300 com 3 e mais de 12
-#|   mil com 6.
-dados_aluguel |> 
-  group_by(toilets) |> 
-  summarise(price = mean(price), n = n()) |> 
-  filter(n >= 30) |> 
-  ggplot(aes(x = toilets, y = price)) +
-  geom_col() +
-  labs(title = "Preço médio de aluguel por quantidade de banheiros",
-       x = "Banheiros",
-       y = "Preço médio") +
-  scale_y_continuous(labels = scales::label_number(big.mark = ".", decimal.mark = ","),
-                     expand = expansion(mult = c(0, .05))) +
-  scale_x_continuous(breaks = c(1:10))
+#|   Dois painéis de barras por quantidade de banheiros. No primeiro, média e mediana do
+#|   aluguel crescem com o número de banheiros, de 1.808 e 1.500 reais com 1 até 12.308 e
+#|   11.000 com 6, com o maior salto relativo de 2 para 3. A média supera a mediana em
+#|   todos os casos. No segundo, o percentual dos anúncios: 20,7% com 1 banheiro, 61,1%
+#|   com 2, 6,9% com 3, 7,0% com 4, 3,6% com 5 e 0,6% com 6.
+grafico_preco(dados_aluguel, toilets, "Banheiros")
 ```
 
 ```{r eval=FALSE}
@@ -387,23 +374,16 @@ generate_table(dados_aluguel |>
 ```
 
 ```{r}
-#| grade: horizontal
+#| fig-height: 5
+#| grade: nenhuma
+#| paleta: petroleo, laranja, cinza
 #| fig-alt: >-
-#|   Barras com o preço médio de aluguel por quantidade de suítes. O preço cresce de cerca
-#|   de 1.800 reais sem suíte e 2.400 com 1 para 6.500 com 2, 7.800 com 3 e mais de 12 mil
+#|   Dois painéis de barras por quantidade de suítes. No primeiro, média e mediana do
+#|   aluguel crescem com o número de suítes: 1.781 e 1.500 reais sem suíte, 2.394 e 1.855
+#|   com 1, 6.523 e 5.000 com 2, 7.780 e 6.000 com 3, 12.634 e 10.000 com 4. No segundo, o
+#|   percentual dos anúncios: 21,1% sem suíte, 64,3% com 1, 5,0% com 2, 7,4% com 3 e 2,3%
 #|   com 4.
-dados_aluguel |> 
-  group_by(suites) |> 
-  summarise(price = mean(price), n = n()) |> 
-  filter(n >= 30) |> 
-  ggplot(aes(x = suites, y = price)) +
-  geom_bar(stat="identity", width=0.5) + 
-  labs(title = "Preço médio de aluguel por quantidade de suítes",
-       x = "Suítes",
-       y = "Preço médio") +
-  scale_y_continuous(labels = scales::label_number(big.mark = ".", decimal.mark = ","),
-                     expand = expansion(mult = c(0, .05))) +
-  scale_x_continuous(breaks = c(0:10))
+grafico_preco(dados_aluguel, suites, "Suítes")
 ```
 
 ```{r eval=FALSE}
@@ -419,23 +399,16 @@ generate_table(dados_aluguel |>
 ```
 
 ```{r}
-#| grade: horizontal
+#| fig-height: 5.8
+#| grade: nenhuma
+#| paleta: petroleo, laranja, cinza
 #| fig-alt: >-
-#|   Barras com o preço médio de aluguel por quantidade de vagas de estacionamento. O preço
-#|   é parecido com 0 ou 1 vaga, cerca de 1.900 reais, e cresce a partir de 2 vagas, com
-#|   3.800, até quase 17 mil com 5.
-dados_aluguel |> 
-  group_by(parking) |> 
-  summarise(price = mean(price), n = n()) |> 
-  filter(n >= 30) |> 
-  ggplot(aes(parking, price)) +
-  geom_bar(stat="identity", width=0.5) + 
-  labs(title = "Preço médio de aluguel por quantidade de vagas de estacionamento",
-       x = "Vagas de estacionamento",
-       y = "Preço médio") +
-  scale_y_continuous(labels = scales::label_number(big.mark = ".", decimal.mark = ","),
-                     expand = expansion(mult = c(0, .05))) +
-  scale_x_continuous(breaks = c(0:10))
+#|   Dois painéis de barras por quantidade de vagas de estacionamento. No primeiro, média
+#|   e mediana do aluguel são parecidas com 0 vaga, 1.897 e 1.400 reais, e com 1, 1.932 e
+#|   1.600, e crescem a partir de 2 vagas até 16.717 e 15.500 com 5. No segundo, o
+#|   percentual dos anúncios: 3,6% sem vaga, 62,8% com 1, 22,4% com 2, 7,4% com 3, 3,0%
+#|   com 4 e 0,7% com 5.
+grafico_preco(dados_aluguel, parking, "Vagas de estacionamento")
 ```
 
 ```{r eval=FALSE}
