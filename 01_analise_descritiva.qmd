@@ -44,7 +44,7 @@ Neste capítulo, a gestão de operações analisa todos os voos que partiram dos
 
 Para responder, usamos a **análise descritiva**: resumir e visualizar os dados para encontrar padrões, sem construir modelos. Ela é o ponto de partida de qualquer projeto de dados, e muitas vezes já basta para orientar decisões. Ao longo do capítulo, apresentamos as ferramentas básicas da estatística descritiva (tipos de variáveis, medidas resumo e gráficos), sempre aplicadas a uma pergunta do caso.
 
-Seguimos as etapas do CRISP-DM apresentadas na introdução do livro. Todo o trabalho é feito em **R**.
+Seguimos as etapas do [CRISP-DM]{.termo} apresentadas na introdução do livro. Todo o trabalho é feito em **R**.
 
 | Etapa do CRISP-DM | Onde aparece no capítulo |
 |---|---|
@@ -202,7 +202,7 @@ pct_adiantado <- mean(atraso <= 0)
 pct_15 <- mean(atraso > 15)
 ```
 
-A tabela já traz uma lição importante: a **média** do atraso é de `r fmt_dec(media_atraso)` minutos, mas a **mediana** é de `r fmt_dec(mediana_atraso, 0)` minutos. Ou seja, mais da metade dos voos parte no horário ou adiantada (`r pct(pct_adiantado, 0)` deles), e a média é puxada para cima por poucos atrasos muito longos (o máximo passa de 20 horas). Quando a distribuição é assimétrica assim, a média sozinha engana: um "atraso médio de `r fmt_dec(media_atraso, 0)` minutos" não descreve o voo típico.
+A tabela já traz uma lição importante: a **média** do atraso é de `r fmt_dec(media_atraso)` minutos, mas a **mediana** é de `r fmt_dec(mediana_atraso, 0)` minutos. Ou seja, mais da metade dos voos parte no horário ou adiantada (`r pct(pct_adiantado, 0)` deles), e a média é puxada para cima por poucos atrasos muito longos (o máximo passa de 20 horas). Quando a distribuição é [assimétrica]{.termo v="assimetria"} assim, a média sozinha engana: um "atraso médio de `r fmt_dec(media_atraso, 0)` minutos" não descreve o voo típico.
 
 Por isso, ao longo do capítulo, usamos também uma medida mais próxima da experiência do passageiro: o **percentual de voos com mais de 15 minutos de atraso**, critério de pontualidade usado pelas autoridades de aviação dos Estados Unidos. Na base toda, `r pct(pct_15)` dos voos partiram com mais de 15 minutos de atraso.
 
@@ -287,7 +287,7 @@ voos |>
 
 ### Gráficos para duas variáveis
 
-O **boxplot** resume a distribuição de uma variável quantitativa e é ótimo para comparar grupos. A caixa vai do percentil 25 ao 75 (o intervalo interquartil), a linha no meio da caixa é a mediana, e as hastes se estendem até 1,5 intervalo interquartil a partir da caixa. Os pontos além das hastes são valores atípicos (*outliers*). A @fig-voos-boxplot compara o atraso na partida entre os aeroportos (o eixo foi cortado em 2 horas para mostrar as caixas).
+O **boxplot** resume a distribuição de uma variável quantitativa e é ótimo para comparar grupos. A caixa vai do percentil 25 ao 75 (o intervalo interquartil), a linha no meio da caixa é a mediana, e as hastes se estendem até 1,5 intervalo interquartil a partir da caixa. Os pontos além das hastes são [valores atípicos]{.termo v="valor-atipico"} (*outliers*). A @fig-voos-boxplot compara o atraso na partida entre os aeroportos (o eixo foi cortado em 2 horas para mostrar as caixas).
 
 ```{r}
 #| label: fig-voos-boxplot
@@ -387,7 +387,7 @@ por_destino |>
 cor_dist <- cor(por_destino$distancia, por_destino$atraso)
 ```
 
-A correlação entre as duas é de `r fmt_dec(cor_dist, 2)`: destinos mais distantes tendem a ter atraso **menor** na chegada. Uma explicação possível é que voos longos conseguem recuperar parte do atraso da partida durante o voo. Mas atenção: a correlação descreve uma tendência média e não prova essa explicação, que precisaria ser verificada.
+A [correlação]{.termo} entre as duas é de `r fmt_dec(cor_dist, 2)`: destinos mais distantes tendem a ter atraso **menor** na chegada. Uma explicação possível é que voos longos conseguem recuperar parte do atraso da partida durante o voo. Mas atenção: a correlação descreve uma tendência média e não prova essa explicação, que precisaria ser verificada.
 
 ## Estudo de caso
 

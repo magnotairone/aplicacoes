@@ -47,9 +47,9 @@ Três perguntas guiam a análise:
 2. **O quê:** em cada grupo de países, qual linha de produto deve liderar?
 3. **Quanto vale:** qual é o tamanho de cada grupo de mercados, e por onde começar?
 
-Para responder às duas primeiras, usamos o **k-médias** (*k-means*), o algoritmo de agrupamento mais usado na prática. Este capítulo apresenta a técnica em detalhes, com uma base pequena em que é possível ver o que o algoritmo faz. O capítulo seguinte aplica a mesma técnica a uma base de clientes, com mais variáveis e foco na implantação. Para a terceira pergunta, **enriquecemos** a base com dados externos de população e renda.
+Para responder às duas primeiras, usamos o **k-médias** (*k-means*), o algoritmo de [agrupamento]{.termo} mais usado na prática. Este capítulo apresenta a técnica em detalhes, com uma base pequena em que é possível ver o que o algoritmo faz. O capítulo seguinte aplica a mesma técnica a uma base de clientes, com mais variáveis e foco na implantação. Para a terceira pergunta, **enriquecemos** a base com dados externos de população e renda.
 
-Seguimos as etapas do CRISP-DM apresentadas na introdução do livro. Todo o trabalho é feito em **R**.
+Seguimos as etapas do [CRISP-DM]{.termo} apresentadas na introdução do livro. Todo o trabalho é feito em **R**.
 
 | Etapa do CRISP-DM | Onde aparece no capítulo |
 |---|---|
@@ -105,7 +105,7 @@ A base tem `r n_paises` países. A coluna `porcoes` soma as três bebidas e ser�
 
 ## Análise exploratória
 
-As três bebidas têm distribuições bem assimétricas (@fig-bebidas-histogramas): muitos países com consumo baixo e poucos com consumo muito alto. O vinho é o caso mais extremo, com consumo próximo de zero na maior parte dos países.
+As três bebidas têm distribuições bem [assimétricas]{.termo v="assimetria"} (@fig-bebidas-histogramas): muitos países com consumo baixo e poucos com consumo muito alto. O vinho é o caso mais extremo, com consumo próximo de zero na maior parte dos países.
 
 ```{r}
 #| label: fig-bebidas-histogramas
@@ -140,7 +140,7 @@ tab_top5 <- bind_cols(tibble(Posição = 1:5), purrr::map(bebidas, top5))
 tabela(tab_top5)
 ```
 
-E a correlação entre as variáveis:
+E a [correlação]{.termo} entre as variáveis:
 
 ```{r}
 tab_cor <- dados |>

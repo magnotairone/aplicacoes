@@ -21,7 +21,7 @@ Duas perguntas guiam a análise:
 1. **Descritiva:** como o aluguel varia entre as regiões da cidade e de acordo com a metragem, a quantidade de quartos, as vagas de garagem e o condomínio?
 2. **Preditiva:** é possível prever o valor do aluguel de um imóvel dadas as suas características? Com que margem de erro?
 
-Neste capítulo percorremos, de ponta a ponta, o **pipeline de construção de um modelo preditivo**, seguindo as etapas do **CRISP-DM** (*Cross-Industry Standard Process for Data Mining*). Todo o trabalho neste capítulo é feito em **R**, com pacotes como `tidyverse`, `rsample`, `rpart` e `randomForest`.
+Neste capítulo percorremos, de ponta a ponta, o **pipeline de construção de um modelo preditivo**, seguindo as etapas do **[CRISP-DM]{.termo}** (*Cross-Industry Standard Process for Data Mining*). Todo o trabalho neste capítulo é feito em **R**, com pacotes como `tidyverse`, `rsample`, `rpart` e `randomForest`.
 
 | Etapa do CRISP-DM | Onde aparece no capítulo |
 |---|---|
@@ -256,7 +256,7 @@ ggplot(dados_aluguel_sf) +
 
 ### Aluguel por região
 
-Como a localização é o principal fator de preço no mercado imobiliário, vale olhar para os bairros (distritos) antes de modelar. A @fig-aluguel-distritos mostra os 10 distritos com maior e os 10 com menor mediana de aluguel por metro quadrado, considerando apenas distritos com pelo menos 30 anúncios de aluguel.
+Como a localização é o principal fator de preço no mercado imobiliário, vale olhar para os bairros (distritos) antes de modelar. A @fig-aluguel-distritos mostra os 10 distritos com maior e os 10 com menor [mediana]{.termo} de aluguel por metro quadrado, considerando apenas distritos com pelo menos 30 anúncios de aluguel.
 
 ```{r}
 #| label: fig-aluguel-distritos
@@ -454,7 +454,7 @@ generate_table(dados_aluguel |>
 ```
 
 ::: {.callout-warning title="Atenção" collapse="false"}
-Os boxplots da @fig-aluguel-piscina e da @fig-aluguel-mobiliado apresentam o eixo y na escala logarítmica. Essa abordagem é útil especialmente quando os valores discrepantes (outliers) estão muito acima (ou abaixo) dos valores que estão próximos à mediana e ao intervalo interquartílico. Lembre-se também de que o boxplot mostra a mediana, e não a média.
+Os boxplots da @fig-aluguel-piscina e da @fig-aluguel-mobiliado apresentam o eixo y na escala logarítmica. Essa abordagem é útil especialmente quando os valores discrepantes ([outliers]{.termo v="valor-atipico"}) estão muito acima (ou abaixo) dos valores que estão próximos à mediana e ao intervalo interquartílico. Lembre-se também de que o boxplot mostra a mediana, e não a média.
 :::
 
 ::: {.callout-warning title="Atenção aos dados" collapse="false"}
@@ -478,7 +478,7 @@ dados_aluguel <- dados_aluguel |>
          swimming_pool = as.factor(swimming_pool))
 ```
 
-A divisão em treinamento, validação e teste é feita de forma **estratificada pelo preço**: como o aluguel tem cauda longa à direita (poucos imóveis muito caros), a estratificação garante que os três conjuntos tenham distribuições de preço semelhantes.
+A divisão em [treinamento, validação e teste]{.termo v="treinamento-validacao-e-teste"} é feita de forma **estratificada pelo preço**: como o aluguel tem cauda longa à direita (poucos imóveis muito caros), a estratificação garante que os três conjuntos tenham distribuições de preço semelhantes.
 
 ```{r}
 library(rsample)
@@ -498,7 +498,7 @@ Após a limpeza, restam `r nrow(dados_aluguel)` anúncios de aluguel, divididos 
 
 ## Treinamento de Modelos
 
-Nesta análise, abordaremos três modelos: regressão linear, árvore de decisão e floresta aleatória.
+Nesta análise, abordaremos três modelos: [regressão linear]{.termo}, [árvore de decisão]{.termo} e [floresta aleatória]{.termo}.
 
 Os dados já foram divididos em conjuntos de treinamento, validação e teste.
 Cada um dos três modelos será treinado utilizando o conjunto de treinamento.
@@ -506,7 +506,7 @@ As métricas de erro serão calculadas usando o conjunto de validação.
 Com isso, poderemos selecionar o melhor modelo, aquele que apresentar o menor erro no conjunto de validação.
 
 Após a escolha do melhor modelo, iremos reestimá-lo utilizando todos os dados dos conjuntos de treinamento e validação combinados.
-Em seguida, avaliaremos o erro deste modelo final no conjunto de teste, fornecendo uma boa estimativa do erro de generalização esperado para este modelo em novos dados.
+Em seguida, avaliaremos o erro deste modelo final no conjunto de teste, fornecendo uma boa estimativa do [erro de generalização]{.termo} esperado para este modelo em novos dados.
 
 A coluna `id` serve apenas para identificar cada anúncio e **não deve ser usada como variável preditora**. Por isso, ela é removida do conjunto usado para ajustar os modelos.
 
@@ -572,7 +572,7 @@ Por exemplo, cada metro quadrado adicional está associado, em média, a um alug
 ::: {.callout-warning title="Atenção" collapse="false"}
 Essas são **associações**, e não efeitos causais. Além disso, variáveis como `size`, `condo`, `suites` e `parking` são correlacionadas entre si (imóveis maiores tendem a ter mais suítes, mais vagas e condomínio mais caro), o que torna a interpretação isolada de cada coeficiente delicada.
 
-O modelo também foi ajustado diretamente sobre o preço em reais. Como o aluguel é muito assimétrico, uma alternativa comum é modelar o **logaritmo do preço**, o que torna os coeficientes interpretáveis como variações percentuais e costuma melhorar o ajuste. Experimente fazer isso como exercício.
+O modelo também foi ajustado diretamente sobre o preço em reais. Como o aluguel é muito [assimétrico]{.termo v="assimetria"}, uma alternativa comum é modelar o **logaritmo do preço**, o que torna os coeficientes interpretáveis como variações percentuais e costuma melhorar o ajuste. Experimente fazer isso como exercício.
 :::
 
 ### Modelo de Árvore de Decisão
@@ -794,7 +794,7 @@ tabela_metricas_val |>
 ```
 
 ::: {.callout-note title="Limitações desta comparação" collapse="false"}
-Os três modelos foram ajustados com seus parâmetros padrão, sem ajuste fino de hiperparâmetros e sem validação cruzada. A árvore, em particular, está limitada por `cp = 0.01`. Portanto, a comparação vale para estas configurações específicas, e não para o melhor que cada família de modelos poderia alcançar.
+Os três modelos foram ajustados com seus parâmetros padrão, sem ajuste fino de [hiperparâmetros]{.termo v="hiperparametro"} e sem [validação cruzada]{.termo}. A árvore, em particular, está limitada por `cp = 0.01`. Portanto, a comparação vale para estas configurações específicas, e não para o melhor que cada família de modelos poderia alcançar.
 :::
 
 ## Cálculo do erro de generalização
@@ -849,7 +849,7 @@ Quando a REQM é bem maior do que o MAE, isso indica que há alguns erros muito 
 
 ## Importância das Variáveis
 
-Ao avaliar a importância das variáveis em um modelo de regressão, como a floresta aleatória utilizada neste estudo, podemos identificar quais características mais contribuem para as previsões do modelo.
+Ao avaliar a importância das variáveis em um modelo de [regressão]{.termo}, como a floresta aleatória utilizada neste estudo, podemos identificar quais características mais contribuem para as previsões do modelo.
 
 Isso é fundamental para entender o comportamento do modelo e validar se as variáveis mais importantes fazem sentido do ponto de vista do domínio do problema.
 
@@ -884,7 +884,7 @@ Relacionando com o que se espera do mercado imobiliário:
 * **Metragem:** é coerente que o tamanho seja o principal determinante do aluguel, já que ele define diretamente o espaço que está sendo alugado.
 * **Localização:** `longitude` e `latitude` aparecem separadas, mas descrevem uma única informação (onde o imóvel está). Somadas, ficam em um patamar semelhante ao de `rooms` e acima do de `condo`, o que é consistente com o peso da localização na formação de preços em uma cidade tão heterogênea quanto São Paulo. Essa soma é apenas um indicativo, pois a importância conjunta das duas variáveis não é exatamente a soma das individuais.
 * **Condomínio:** funciona como um indicador do padrão do prédio (serviços, áreas comuns, infraestrutura), e por isso carrega informação que vai além do tamanho.
-* **Número de quartos:** aparecer em segundo lugar merece cautela. `rooms` é fortemente correlacionada com `size`, `suites` e `toilets`, e, ao embaralhar seus valores, o teste de permutação cria combinações pouco realistas (como um imóvel de 30 m² com cinco quartos), que aumentam o erro do modelo de forma artificial. Parte dessa importância pode refletir esse efeito, e não um peso próprio dos quartos no preço.
+* **Número de quartos:** aparecer em segundo lugar merece cautela. `rooms` é fortemente [correlacionada]{.termo v="correlacao"} com `size`, `suites` e `toilets`, e, ao embaralhar seus valores, o teste de permutação cria combinações pouco realistas (como um imóvel de 30 m² com cinco quartos), que aumentam o erro do modelo de forma artificial. Parte dessa importância pode refletir esse efeito, e não um peso próprio dos quartos no preço.
 * **Itens de baixa importância:** `swimming_pool`, `furnished`, `elevator` e `new` pouco alteram a previsão. Isso não significa que não influenciem o aluguel. Esses atributos podem ser redundantes com outras variáveis (prédios com piscina e elevador tendem a ter condomínio mais alto, por exemplo) ou variar pouco nos dados.
 
 Do ponto de vista prático, o resultado indica que, para estimar bem um aluguel, o mais importante é ter informações confiáveis sobre **metragem, localização e condomínio**. Atributos adicionais, como piscina ou elevador, acrescentam pouco ao modelo depois que essas informações já estão disponíveis.
