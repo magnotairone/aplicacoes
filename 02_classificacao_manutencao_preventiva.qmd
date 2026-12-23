@@ -10,7 +10,11 @@ editor_options:
 #| include: false
 library(reticulate)
 library(kableExtra)
-use_python("C:/Users/m_tai/AppData/Local/Programs/Python/Python313/python.exe", required = TRUE)
+
+# Python local do autor (Windows). Em outros ambientes, o reticulate usa o Python
+# definido em RETICULATE_PYTHON ou no ambiente do projeto.
+python_local <- "C:/Users/m_tai/AppData/Local/Programs/Python/Python313/python.exe"
+if (file.exists(python_local)) use_python(python_local, required = TRUE)
 
 tabela <- function(df, caption = NULL) {
   knitr::kable(df, "html", caption = caption) |>
