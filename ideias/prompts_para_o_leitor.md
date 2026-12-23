@@ -161,14 +161,15 @@ Um agente próprio no site fica de fora por enquanto: exige servidor, custo por 
 
 Para não manter três cópias, cada prompt fica em um arquivo, que o livro inclui com `{{< include >}}` e a skill usa como referência.
 
-A decidir: a licença dos prompts e da skill. A do texto (CC BY-NC-SA) não permite uso comercial, o que atrapalha quem quer usá-los na empresa; a MIT, já usada no código, permitiria.
+**Licença (decidido em 23/12/2026):** os prompts e a skill usam a MIT, para que o leitor possa usá-los na empresa. O texto do livro continua em CC BY-NC-SA. Ao publicar, incluir a licença na pasta da skill e avisar, na seção "Licença" da introdução, no rodapé e no `LICENSE.md`, que os prompts são MIT.
 
 ## Próximos passos
 
 - [ ] Piloto: os três quadros no capítulo de manutenção preditiva
 - [ ] Testar os prompts em mais de uma IA, com um caso diferente do capítulo
 - [ ] Escrever os prompts dos demais capítulos
-- [ ] Decidir a licença dos prompts
+- [x] Decidir a licença dos prompts e da skill: MIT
+- [ ] Registrar a licença dos prompts no livro e na skill, ao publicar
 - [ ] Montar o capítulo do grafo, quando houver prompts suficientes para ele apontar
 - [ ] Montar a skill e testá-la com casos reais
 - [ ] Explicar o recurso na introdução
