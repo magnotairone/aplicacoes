@@ -369,14 +369,14 @@ window.Quarto = {
 </header>
 
 
-<p>Uma indústria quer decidir quais equipamentos inspecionar <strong>antes</strong> que quebrem. Inspecionar sem necessidade custa pouco, mas uma quebra inesperada custa muito: o equilíbrio entre os dois erros é o centro do problema. Este capítulo constrói modelos de classificação que estimam a probabilidade de falha de um equipamento a partir de sensores operacionais e transforma essa probabilidade em uma regra de decisão.</p>
+<p>Uma indústria quer decidir quais equipamentos inspecionar <strong>antes</strong> que quebrem. Inspecionar sem necessidade custa pouco, mas uma quebra inesperada custa muito: o equilíbrio entre os dois erros é o centro do problema. Este capítulo constrói modelos de <a href="./glossario.html#gl-classificacao" class="termo" data-definicao="Classificação. Tarefa supervisionada em que se prevê uma categoria, como se uma máquina vai falhar ou não.">classificação</a> que estimam a probabilidade de falha de um equipamento a partir de sensores operacionais e transforma essa probabilidade em uma regra de decisão.</p>
 <p>Três perguntas guiam a análise:</p>
 <ol type="1">
 <li><strong>Descritiva:</strong> com que frequência ocorrem falhas e quais condições de operação estão associadas a elas?</li>
 <li><strong>Preditiva:</strong> é possível antecipar uma falha a partir dos sensores? Quão melhor isso é do que não usar modelo algum?</li>
 <li><strong>Decisão:</strong> sabendo que uma quebra custa muito mais do que uma inspeção, a partir de qual probabilidade vale a pena inspecionar?</li>
 </ol>
-<p>Seguimos as etapas do <strong>CRISP-DM</strong>, como nos demais capítulos de modelagem:</p>
+<p>Seguimos as etapas do <strong><a href="./glossario.html#gl-crisp-dm" class="termo" data-definicao="CRISP-DM. Processo que organiza um projeto de dados em seis fases, do entendimento do negócio à implantação, com idas e vindas entre elas.">CRISP-DM</a></strong>, como nos demais capítulos de modelagem:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -428,7 +428,7 @@ window.Quarto = {
 <li><strong>Rotational speed [rpm]</strong>: velocidade de rotação.</li>
 <li><strong>Torque [Nm]</strong>: torque aplicado.</li>
 <li><strong>Tool wear [min]</strong>: tempo de desgaste da ferramenta.</li>
-<li><strong>Target</strong>: variável alvo, 1 se ocorreu falha e 0 caso contrário.</li>
+<li><strong>Target</strong>: variável <a href="./glossario.html#gl-alvo" class="termo" data-definicao="Alvo (variável alvo). Variável que o modelo aprende a prever, com uma definição precisa e um prazo, como a adesão a um programa nos 60 dias seguintes.">alvo</a>, 1 se ocorreu falha e 0 caso contrário.</li>
 <li><strong>Failure Type</strong>: tipo da falha, quando há.</li>
 </ul>
 <div class="cell">
@@ -695,7 +695,7 @@ Name: count, dtype: int64</code></pre>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>num[<span class="st">'pct_falhas'</span>] <span class="op">=</span> pct(target_pct[<span class="dv">1</span>] <span class="op">/</span> <span class="dv">100</span>)</span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>num[<span class="st">'pct_nao_falhas'</span>] <span class="op">=</span> pct(target_pct[<span class="dv">0</span>] <span class="op">/</span> <span class="dv">100</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Apenas 3,4% das observações são falhas (339 casos). Isso tem uma consequência importante: um “modelo” que <strong>sempre</strong> diz “não há falha” já acerta 96,6% das observações. Por isso, <strong>acurácia sozinha não serve</strong> para avaliar os modelos deste capítulo, e vamos compará-los a essa referência ao longo do texto.</p>
+<p>Apenas 3,4% das observações são falhas (339 casos). Isso tem uma consequência importante: um “modelo” que <strong>sempre</strong> diz “não há falha” já acerta 96,6% das observações. Por isso, <strong><a href="./glossario.html#gl-acuracia" class="termo" data-definicao="Acurácia. Proporção de previsões corretas de um modelo de classificação. Engana quando uma das classes é rara, porque um modelo que nunca prevê essa classe já acerta quase sempre.">acurácia</a> sozinha não serve</strong> para avaliar os modelos deste capítulo, e vamos compará-los a essa referência ao longo do texto.</p>
 <p>Estatísticas descritivas das variáveis numéricas:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>num_cols <span class="op">=</span> [<span class="st">'Air temperature [K]'</span>, <span class="st">'Process temperature [K]'</span>,</span>
@@ -783,7 +783,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 <section id="relação-das-variáveis-com-a-falha" class="level3" data-number="4.2.1">
 <h3 data-number="4.2.1" class="anchored" data-anchor-id="relação-das-variáveis-com-a-falha"><span class="header-section-number">4.2.1</span> Relação das variáveis com a falha</h3>
-<p>Em vez de uma matriz de correlação, olhamos diretamente a <strong>taxa de falha</strong> em cada faixa de cada variável (dividida em quintis), na <a href="#fig-falha-faixas" class="quarto-xref">Figura&nbsp;<span>4.1</span></a>. Isso é mais informativo do que um coeficiente de correlação, porque a relação entre sensores e falha costuma <strong>não ser linear</strong>: falhas podem ocorrer tanto com valores muito baixos quanto muito altos.</p>
+<p>Em vez de uma matriz de <a href="./glossario.html#gl-correlacao" class="termo" data-definicao="Correlação. Medida, de -1 a 1, de quanto duas variáveis variam juntas em linha reta. Uma correlação alta não prova que uma causa a outra.">correlação</a>, olhamos diretamente a <strong>taxa de falha</strong> em cada faixa de cada variável (dividida em quintis), na <a href="#fig-falha-faixas" class="quarto-xref">Figura&nbsp;<span>4.1</span></a>. Isso é mais informativo do que um coeficiente de correlação, porque a relação entre sensores e falha costuma <strong>não ser linear</strong>: falhas podem ocorrer tanto com valores muito baixos quanto muito altos.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>taxa_geral <span class="op">=</span> data[<span class="st">'Target'</span>].mean() <span class="op">*</span> <span class="dv">100</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -835,7 +835,7 @@ Figura&nbsp;4.1: Taxa de falha por faixa de cada variável. A linha tracejada in
 <li><strong>Temperatura do processo:</strong> as faixas variam pouco, de 1,7% a 4,8%.</li>
 <li><strong>Type:</strong> a taxa cai de L (3,9%) para M (2,8%) e H (2,1%).</li>
 </ul>
-<p>Rotação e torque andam juntos nesta base (correlação de -0,88): rotação baixa costuma vir com torque alto. As medianas de cada sensor entre máquinas com e sem falha confirmam o padrão: as que falharam giram mais devagar, com mais torque e com a ferramenta mais gasta.</p>
+<p>Rotação e torque andam juntos nesta base (correlação de -0,88): rotação baixa costuma vir com torque alto. As <a href="./glossario.html#gl-mediana" class="termo" data-definicao="Mediana. Valor que divide os dados ordenados ao meio. É pouco afetada por valores muito altos ou muito baixos, ao contrário da média.">medianas</a> de cada sensor entre máquinas com e sem falha confirmam o padrão: as que falharam giram mais devagar, com mais torque e com a ferramenta mais gasta.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>tab_med <span class="op">=</span> data.groupby(<span class="st">'Target'</span>)[num_cols].median().T.<span class="bu">round</span>(<span class="dv">1</span>).reset_index()</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>tab_med.columns <span class="op">=</span> [<span class="st">'Variável'</span>, <span class="st">'Mediana (sem falha)'</span>, <span class="st">'Mediana (com falha)'</span>]</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
@@ -882,7 +882,7 @@ Figura&nbsp;4.1: Taxa de falha por faixa de cada variável. A linha tracejada in
 </div>
 <section id="por-que-failure-type-fica-de-fora" class="level4">
 <h4 class="anchored" data-anchor-id="por-que-failure-type-fica-de-fora">Por que <code>Failure Type</code> fica de fora</h4>
-<p><code>Failure Type</code> descreve a falha que <strong>já aconteceu</strong>. Usá-la para prever a falha seria vazamento de informação (<em>data leakage</em>): o modelo “saberia” a resposta por construção.</p>
+<p><code>Failure Type</code> descreve a falha que <strong>já aconteceu</strong>. Usá-la para prever a falha seria <a href="./glossario.html#gl-vazamento-de-informacao" class="termo" data-definicao="Vazamento de informação (data leakage). Uso, no treinamento, de uma informação que não estaria disponível no momento da previsão. O modelo parece excelente na avaliação e falha na prática.">vazamento de informação</a> (<em>data leakage</em>): o modelo “saberia” a resposta por construção.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>tab_ft <span class="op">=</span> (pd.crosstab(data[<span class="st">'Failure Type'</span>], data[<span class="st">'Target'</span>])</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>            .rename(columns<span class="op">=</span>{<span class="dv">0</span>: <span class="st">'Target = 0'</span>, <span class="dv">1</span>: <span class="st">'Target = 1'</span>})</span>
@@ -952,7 +952,7 @@ Figura&nbsp;4.1: Taxa de falha por faixa de cada variável. A linha tracejada in
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> data[num_cols <span class="op">+</span> cat_cols]</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> data[<span class="st">'Target'</span>]</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>As etapas de transformação (padronização dos sensores e <em>dummies</em> para <code>Type</code>) <strong>não</strong> são feitas aqui, mas dentro de um <code>Pipeline</code> junto com cada modelo. Assim elas são aprendidas só com o treino e reaplicadas automaticamente a dados novos, o que evita vazamento e simplifica a implantação.</p>
+<p>As etapas de transformação (<a href="./glossario.html#gl-padronizacao" class="termo" data-definicao="Padronização. Transformação que subtrai a média de cada variável e divide pelo desvio padrão, para que variáveis em escalas diferentes tenham peso comparável.">padronização</a> dos sensores e <em>dummies</em> para <code>Type</code>) <strong>não</strong> são feitas aqui, mas dentro de um <code>Pipeline</code> junto com cada modelo. Assim elas são aprendidas só com o treino e reaplicadas automaticamente a dados novos, o que evita vazamento e simplifica a implantação.</p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Por que padronizar?">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -963,7 +963,7 @@ Figura&nbsp;4.1: Taxa de falha por faixa de cada variável. A linha tracejada in
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Regressão logística, KNN e redes neurais são sensíveis à escala das variáveis: sem padronização, <code>Rotational speed</code> (na casa dos milhares) domina <code>Tool wear</code> (dezenas) e o treinamento fica instável. Florestas aleatórias não dependem da escala, mas usá-las no mesmo pipeline não prejudica.</p>
+<p><a href="./glossario.html#gl-regressao-logistica" class="termo" data-definicao="Regressão logística. Modelo de classificação que combina as variáveis em uma soma ponderada, como a regressão linear, e a converte em uma probabilidade entre 0 e 1.">Regressão logística</a>, <a href="./glossario.html#gl-knn" class="termo" data-definicao="KNN (k vizinhos mais próximos). Modelo que prevê um caso novo a partir dos k casos mais parecidos do histórico. Na classificação, a probabilidade prevista é a proporção desses vizinhos em que o evento ocorreu.">KNN</a> e <a href="./glossario.html#gl-rede-neural" class="termo" data-definicao="Rede neural. Modelo formado por camadas de operações simples, cujos pesos são ajustados aos poucos durante o treinamento. Capta relações complexas, mas é difícil de interpretar.">redes neurais</a> são sensíveis à escala das variáveis: sem padronização, <code>Rotational speed</code> (na casa dos milhares) domina <code>Tool wear</code> (dezenas) e o treinamento fica instável. <a href="./glossario.html#gl-floresta-aleatoria" class="termo" data-definicao="Floresta aleatória (random forest). Modelo que combina as previsões de muitas árvores de decisão, cada uma treinada com uma parte sorteada dos dados e das variáveis.">Florestas aleatórias</a> não dependem da escala, mas usá-las no mesmo pipeline não prejudica.</p>
 </div>
 </div>
 <section id="separação-dos-dados" class="level3" data-number="4.3.1">
@@ -1541,11 +1541,11 @@ Figura&nbsp;4.2: Taxa de falha real por decil de risco, na validação.
 <p>Note que o ranking por <strong>custo</strong> é diferente do ranking por <strong>acurácia</strong>. Random Forest tem a maior acurácia (98,3%), mas Redes Neurais sai mais barato com este corte: emite 7 alarmes falsos a mais e deixa passar 3 quebras a menos, e cada quebra custa 20 vezes mais do que uma inspeção. Com o corte de 0,50, Random Forest se comporta como um modelo conservador: só alerta quando tem quase certeza (2 FP) e, por isso, deixa passar mais quebras (25 FN). Esse ranking ainda depende do corte, como veremos a seguir. Em manutenção preditiva, em geral é preferível um modelo “barulhento” (mais inspeções desnecessárias) a um “míope” (mais quebras não detectadas).</p>
 <section id="escolha-do-limiar" class="level3" data-number="4.5.1">
 <h3 data-number="4.5.1" class="anchored" data-anchor-id="escolha-do-limiar"><span class="header-section-number">4.5.1</span> Escolha do limiar</h3>
-<p>O corte de 0,50 supõe que os dois erros custam o mesmo, o que não é o caso. Se as probabilidades fossem bem calibradas, valeria a pena inspecionar sempre que a probabilidade de falha <span class="math inline">\(p\)</span> superasse</p>
+<p>O corte de 0,50 supõe que os dois erros custam o mesmo, o que não é o caso. Se as probabilidades fossem bem <a href="./glossario.html#gl-calibracao" class="termo" data-definicao="Calibração. Correspondência entre a probabilidade prevista e a frequência observada. Em um modelo calibrado, o evento ocorre em cerca de 10% dos casos que recebem probabilidade de 10%.">calibradas</a>, valeria a pena inspecionar sempre que a probabilidade de falha <span class="math inline">\(p\)</span> superasse</p>
 <p><span class="math display">\[
 \frac{c_{FP}}{c_{FP} + c_{FN}} = \frac{500}{500 + 10000} \approx 0{,}048.
 \]</span></p>
-<p>Como as probabilidades dos modelos nem sempre são bem calibradas, procuramos o limiar empiricamente: testamos limiares de 0,01 a 0,99 <strong>na validação</strong> e ficamos com o que minimiza o custo de cada modelo (<a href="#fig-falha-limiar" class="quarto-xref">Figura&nbsp;<span>4.3</span></a>).</p>
+<p>Como as probabilidades dos modelos nem sempre são bem calibradas, procuramos o <a href="./glossario.html#gl-limiar" class="termo" data-definicao="Limiar (ponto de corte). Probabilidade a partir da qual a previsão vira ação, como inspecionar uma máquina. Deve levar em conta o custo de cada tipo de erro.">limiar</a> empiricamente: testamos limiares de 0,01 a 0,99 <strong>na validação</strong> e ficamos com o que minimiza o custo de cada modelo (<a href="#fig-falha-limiar" class="quarto-xref">Figura&nbsp;<span>4.3</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>limiares <span class="op">=</span> np.<span class="bu">round</span>(np.arange(<span class="fl">0.01</span>, <span class="fl">1.00</span>, <span class="fl">0.01</span>), <span class="dv">2</span>)</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1818,7 +1818,7 @@ Figura&nbsp;4.3: Custo total na validação em função do limiar de classifica�
 <li>A base é sintética e sem ordem temporal; o desempenho em uma fábrica real pode ser diferente.</li>
 <li>Os custos de inspeção e quebra são hipotéticos.</li>
 <li>Há poucas falhas na validação e no teste, então as diferenças entre modelos próximos e o custo estimado são incertos.</li>
-<li>Os modelos usam hiperparâmetros padrão, sem ajuste fino nem validação cruzada.</li>
+<li>Os modelos usam <a href="./glossario.html#gl-hiperparametro" class="termo" data-definicao="Hiperparâmetro. Configuração do modelo definida antes do treinamento, como a profundidade máxima de uma árvore. Costuma ser escolhida por validação cruzada.">hiperparâmetros</a> padrão, sem ajuste fino nem <a href="./glossario.html#gl-validacao-cruzada" class="termo" data-definicao="Validação cruzada. Procedimento que divide os dados em partes e treina o modelo várias vezes, avaliando-o a cada vez em uma parte que ficou de fora. Dá uma estimativa de erro mais estável do que uma única divisão.">validação cruzada</a>.</li>
 <li>O limiar foi escolhido em um único conjunto de validação.</li>
 <li>Há registros em que <code>Target</code> e <code>Failure Type</code> discordam, e não investigamos a origem.</li>
 </ul>

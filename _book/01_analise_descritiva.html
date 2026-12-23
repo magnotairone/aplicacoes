@@ -348,7 +348,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Clima:</strong> quanto o tempo ruim piora a pontualidade?</li>
 </ol>
 <p>Para responder, usamos a <strong>análise descritiva</strong>: resumir e visualizar os dados para encontrar padrões, sem construir modelos. Ela é o ponto de partida de qualquer projeto de dados, e muitas vezes já basta para orientar decisões. Ao longo do capítulo, apresentamos as ferramentas básicas da estatística descritiva (tipos de variáveis, medidas resumo e gráficos), sempre aplicadas a uma pergunta do caso.</p>
-<p>Seguimos as etapas do CRISP-DM apresentadas na introdução do livro. Todo o trabalho é feito em <strong>R</strong>.</p>
+<p>Seguimos as etapas do <a href="./glossario.html#gl-crisp-dm" class="termo" data-definicao="CRISP-DM. Processo que organiza um projeto de dados em seis fases, do entendimento do negócio à implantação, com idas e vindas entre elas.">CRISP-DM</a> apresentadas na introdução do livro. Todo o trabalho é feito em <strong>R</strong>.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -670,7 +670,7 @@ Figura&nbsp;2.1: Rotas dos voos que partem de cada aeroporto de Nova York para o
 </table>
 </div>
 </div>
-<p>A tabela já traz uma lição importante: a <strong>média</strong> do atraso é de 12,6 minutos, mas a <strong>mediana</strong> é de -2 minutos. Ou seja, mais da metade dos voos parte no horário ou adiantada (61% deles), e a média é puxada para cima por poucos atrasos muito longos (o máximo passa de 20 horas). Quando a distribuição é assimétrica assim, a média sozinha engana: um “atraso médio de 13 minutos” não descreve o voo típico.</p>
+<p>A tabela já traz uma lição importante: a <strong>média</strong> do atraso é de 12,6 minutos, mas a <strong>mediana</strong> é de -2 minutos. Ou seja, mais da metade dos voos parte no horário ou adiantada (61% deles), e a média é puxada para cima por poucos atrasos muito longos (o máximo passa de 20 horas). Quando a distribuição é <a href="./glossario.html#gl-assimetria" class="termo" data-definicao="Assimetria. Característica de uma distribuição em que os valores se estendem mais para um dos lados. Nos atrasos de voos, poucos valores muito altos puxam a média para cima.">assimétrica</a> assim, a média sozinha engana: um “atraso médio de 13 minutos” não descreve o voo típico.</p>
 <p>Por isso, ao longo do capítulo, usamos também uma medida mais próxima da experiência do passageiro: o <strong>percentual de voos com mais de 15 minutos de atraso</strong>, critério de pontualidade usado pelas autoridades de aviação dos Estados Unidos. Na base toda, 21,5% dos voos partiram com mais de 15 minutos de atraso.</p>
 <p>Para um primeiro resumo de todas as variáveis de uma vez, a função <code>skim()</code>, do pacote <code>skimr</code>, mostra a contagem de valores faltantes, as medidas resumo e um mini-histograma de cada variável:</p>
 <div class="cell">
@@ -954,7 +954,7 @@ Figura&nbsp;2.5: Participação de cada aeroporto de origem no total de voos.
 </section>
 <section id="gráficos-para-duas-variáveis" class="level3" data-number="2.2.4">
 <h3 data-number="2.2.4" class="anchored" data-anchor-id="gráficos-para-duas-variáveis"><span class="header-section-number">2.2.4</span> Gráficos para duas variáveis</h3>
-<p>O <strong>boxplot</strong> resume a distribuição de uma variável quantitativa e é ótimo para comparar grupos. A caixa vai do percentil 25 ao 75 (o intervalo interquartil), a linha no meio da caixa é a mediana, e as hastes se estendem até 1,5 intervalo interquartil a partir da caixa. Os pontos além das hastes são valores atípicos (<em>outliers</em>). A <a href="#fig-voos-boxplot" class="quarto-xref">Figura&nbsp;<span>2.6</span></a> compara o atraso na partida entre os aeroportos (o eixo foi cortado em 2 horas para mostrar as caixas).</p>
+<p>O <strong>boxplot</strong> resume a distribuição de uma variável quantitativa e é ótimo para comparar grupos. A caixa vai do percentil 25 ao 75 (o intervalo interquartil), a linha no meio da caixa é a mediana, e as hastes se estendem até 1,5 intervalo interquartil a partir da caixa. Os pontos além das hastes são <a href="./glossario.html#gl-valor-atipico" class="termo" data-definicao="Valor atípico (outlier). Observação muito distante das demais. Pode ser um erro de registro ou um caso real e raro, e a origem deve ser investigada antes de removê-la.">valores atípicos</a> (<em>outliers</em>). A <a href="#fig-voos-boxplot" class="quarto-xref">Figura&nbsp;<span>2.6</span></a> compara o atraso na partida entre os aeroportos (o eixo foi cortado em 2 horas para mostrar as caixas).</p>
 <div class="cell" data-grade="horizontal">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>voos <span class="sc">|&gt;</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(dep_delay)) <span class="sc">|&gt;</span></span>
@@ -1056,7 +1056,7 @@ Figura&nbsp;2.9: Distância média e atraso médio na chegada, por destino. O ta
 </div>
 </div>
 </div>
-<p>A correlação entre as duas é de -0,43: destinos mais distantes tendem a ter atraso <strong>menor</strong> na chegada. Uma explicação possível é que voos longos conseguem recuperar parte do atraso da partida durante o voo. Mas atenção: a correlação descreve uma tendência média e não prova essa explicação, que precisaria ser verificada.</p>
+<p>A <a href="./glossario.html#gl-correlacao" class="termo" data-definicao="Correlação. Medida, de -1 a 1, de quanto duas variáveis variam juntas em linha reta. Uma correlação alta não prova que uma causa a outra.">correlação</a> entre as duas é de -0,43: destinos mais distantes tendem a ter atraso <strong>menor</strong> na chegada. Uma explicação possível é que voos longos conseguem recuperar parte do atraso da partida durante o voo. Mas atenção: a correlação descreve uma tendência média e não prova essa explicação, que precisaria ser verificada.</p>
 </section>
 </section>
 <section id="estudo-de-caso" class="level2" data-number="2.3">

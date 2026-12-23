@@ -16,13 +16,13 @@ knitr::opts_chunk$set(
 
 O capítulo anterior mostrou que é possível estimar o aluguel de um apartamento a partir das suas características, mas com um erro típico ainda relevante para fixar um preço. Este anexo é para quem quer levar aquele modelo a um uso real, como a **sugestão de preço** na hora em que um imóvel é cadastrado em uma plataforma de anúncios. Para essa decisão, não basta um valor: a plataforma precisa sugerir um **preço e uma faixa** em que o aluguel provavelmente vai ficar, com o menor erro possível.
 
-O anexo é mais técnico que os capítulos e pode ser pulado por quem tem interesse apenas na aplicação: o resultado principal está na seção de avaliação no conjunto de teste e na função que sugere o aluguel de um novo imóvel.
+O anexo é mais técnico que os capítulos e pode ser pulado por quem tem interesse apenas na aplicação: o resultado principal está na seção de avaliação no [conjunto de teste]{.termo v="treinamento-validacao-e-teste"} e na função que sugere o aluguel de um novo imóvel.
 
-No capítulo anterior, a floresta aleatória usou apenas latitude e longitude para representar a localização, parâmetros padrão e o preço na escala original. Este anexo implementa os "próximos passos" daquele capítulo para chegar a um modelo mais próximo do que seria usado em produção:
+No capítulo anterior, a [floresta aleatória]{.termo} usou apenas latitude e longitude para representar a localização, parâmetros padrão e o preço na escala original. Este anexo implementa os "próximos passos" daquele capítulo para chegar a um modelo mais próximo do que seria usado em produção:
 
 1. **Distrito** como variável, agrupando os distritos pequenos e codificando cada um pelo seu nível de preço.
 2. **Logaritmo do preço** como variável resposta, o que reduz o peso dos imóveis muito caros.
-3. **Ajuste de hiperparâmetros** com validação cruzada, comparando floresta aleatória e XGBoost.
+3. **Ajuste de [hiperparâmetros]{.termo v="hiperparametro"}** com [validação cruzada]{.termo}, comparando floresta aleatória e [XGBoost]{.termo}.
 4. Uma função que **sugere o aluguel de um novo imóvel**, com uma faixa de valores.
 
 ::: {.callout-note}
@@ -76,7 +76,7 @@ cv <- vfold_cv(treino, v = 5, strata = preco_log)
 
 ## Pré-processamento
 
-A receita abaixo trata o distrito em duas etapas: distritos com menos de 1% dos imóveis são agrupados em "outros", e cada distrito restante é substituído pelo **logaritmo médio do preço** observado nele (codificação por alvo). Isso permite capturar a desigualdade entre bairros vizinhos, sem criar dezenas de colunas. Como a receita é reestimada dentro de cada *fold*, o preço do imóvel avaliado não vaza para a própria codificação.
+A receita abaixo trata o distrito em duas etapas: distritos com menos de 1% dos imóveis são agrupados em "outros", e cada distrito restante é substituído pelo **logaritmo médio do preço** observado nele (codificação por [alvo]{.termo}). Isso permite capturar a desigualdade entre bairros vizinhos, sem criar dezenas de colunas. Como a receita é reestimada dentro de cada *fold*, o preço do imóvel avaliado não vaza para a própria codificação.
 
 ```{r}
 receita <- recipe(preco_log ~ ., data = treino) |> 
@@ -87,7 +87,7 @@ receita <- recipe(preco_log ~ ., data = treino) |>
 
 ## Modelos e ajuste de hiperparâmetros
 
-Comparamos duas famílias de modelos, cada uma com 20 combinações de hiperparâmetros sorteadas de forma espaço-preenchedora. O critério é o RMSE do log do preço na validação cruzada.
+Comparamos duas famílias de modelos, cada uma com 20 combinações de hiperparâmetros sorteadas de forma espaço-preenchedora. O critério é o [RMSE]{.termo v="reqm"} do log do preço na validação cruzada.
 
 ```{r cache=TRUE}
 rf_spec <- rand_forest(mtry = tune(), min_n = tune(), trees = 500) |> 
@@ -173,11 +173,11 @@ comparacao <- bind_rows(
 knitr::kable(comparacao, digits = 1)
 ```
 
-O erro absoluto médio (MAE) passou de `r brl(comparacao$MAE[1])` para `r brl(comparacao$MAE[2])`, e o erro percentual mediano, de `r dec(comparacao$"Erro % mediano"[1])`% para `r dec(comparacao$"Erro % mediano"[2])`%. O erro percentual mediano é uma medida direta para o negócio: em metade dos imóveis, a sugestão erra menos do que esse percentual do aluguel real.
+O erro absoluto médio ([MAE]{.termo}) passou de `r brl(comparacao$MAE[1])` para `r brl(comparacao$MAE[2])`, e o erro percentual mediano, de `r dec(comparacao$"Erro % mediano"[1])`% para `r dec(comparacao$"Erro % mediano"[2])`%. O erro percentual mediano é uma medida direta para o negócio: em metade dos imóveis, a sugestão erra menos do que esse percentual do aluguel real.
 
 ## Sugerindo o aluguel de um novo imóvel
 
-Para o uso em produção, o modelo é reajustado com **todos** os dados. Além do valor sugerido, é útil informar uma **faixa**: usamos a razão entre o aluguel observado e o previsto nas previsões da validação cruzada (cada imóvel previsto por um modelo que não o viu) e tomamos os percentis 10 e 90.
+Para o uso em produção, o modelo é reajustado com **todos** os dados. Além do valor sugerido, é útil informar uma **faixa**: usamos a razão entre o aluguel observado e o previsto nas previsões da validação cruzada (cada imóvel previsto por um modelo que não o viu) e tomamos os [percentis]{.termo v="percentil"} 10 e 90.
 
 ```{r}
 modelo_producao <- fit(wf_final, data = dados_aluguel |> select(-price))

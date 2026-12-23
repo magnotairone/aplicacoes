@@ -19,7 +19,7 @@ tabela <- function(df, caption = NULL) {
 }
 ```
 
-Uma indústria quer decidir quais equipamentos inspecionar **antes** que quebrem. Inspecionar sem necessidade custa pouco, mas uma quebra inesperada custa muito: o equilíbrio entre os dois erros é o centro do problema. Este capítulo constrói modelos de classificação que estimam a probabilidade de falha de um equipamento a partir de sensores operacionais e transforma essa probabilidade em uma regra de decisão.
+Uma indústria quer decidir quais equipamentos inspecionar **antes** que quebrem. Inspecionar sem necessidade custa pouco, mas uma quebra inesperada custa muito: o equilíbrio entre os dois erros é o centro do problema. Este capítulo constrói modelos de [classificação]{.termo} que estimam a probabilidade de falha de um equipamento a partir de sensores operacionais e transforma essa probabilidade em uma regra de decisão.
 
 Três perguntas guiam a análise:
 
@@ -27,7 +27,7 @@ Três perguntas guiam a análise:
 2. **Preditiva:** é possível antecipar uma falha a partir dos sensores? Quão melhor isso é do que não usar modelo algum?
 3. **Decisão:** sabendo que uma quebra custa muito mais do que uma inspeção, a partir de qual probabilidade vale a pena inspecionar?
 
-Seguimos as etapas do **CRISP-DM**, como nos demais capítulos de modelagem:
+Seguimos as etapas do **[CRISP-DM]{.termo}**, como nos demais capítulos de modelagem:
 
 | Etapa do CRISP-DM | Onde aparece no capítulo |
 |---|---|
@@ -52,7 +52,7 @@ O conjunto de dados é o *Predictive Maintenance Dataset* (AI4I 2020, repositór
 - **Rotational speed [rpm]**: velocidade de rotação.
 - **Torque [Nm]**: torque aplicado.
 - **Tool wear [min]**: tempo de desgaste da ferramenta.
-- **Target**: variável alvo, 1 se ocorreu falha e 0 caso contrário.
+- **Target**: variável [alvo]{.termo}, 1 se ocorreu falha e 0 caso contrário.
 - **Failure Type**: tipo da falha, quando há.
 
 ```{python}
@@ -134,7 +134,7 @@ num['pct_falhas'] = pct(target_pct[1] / 100)
 num['pct_nao_falhas'] = pct(target_pct[0] / 100)
 ```
 
-Apenas `r py$num$pct_falhas` das observações são falhas (`r py$num$n_falhas` casos). Isso tem uma consequência importante: um "modelo" que **sempre** diz "não há falha" já acerta `r py$num$pct_nao_falhas` das observações. Por isso, **acurácia sozinha não serve** para avaliar os modelos deste capítulo, e vamos compará-los a essa referência ao longo do texto.
+Apenas `r py$num$pct_falhas` das observações são falhas (`r py$num$n_falhas` casos). Isso tem uma consequência importante: um "modelo" que **sempre** diz "não há falha" já acerta `r py$num$pct_nao_falhas` das observações. Por isso, **[acurácia]{.termo} sozinha não serve** para avaliar os modelos deste capítulo, e vamos compará-los a essa referência ao longo do texto.
 
 Estatísticas descritivas das variáveis numéricas:
 
@@ -154,7 +154,7 @@ tabela(py$desc)
 
 ### Relação das variáveis com a falha
 
-Em vez de uma matriz de correlação, olhamos diretamente a **taxa de falha** em cada faixa de cada variável (dividida em quintis), na @fig-falha-faixas. Isso é mais informativo do que um coeficiente de correlação, porque a relação entre sensores e falha costuma **não ser linear**: falhas podem ocorrer tanto com valores muito baixos quanto muito altos.
+Em vez de uma matriz de [correlação]{.termo}, olhamos diretamente a **taxa de falha** em cada faixa de cada variável (dividida em quintis), na @fig-falha-faixas. Isso é mais informativo do que um coeficiente de correlação, porque a relação entre sensores e falha costuma **não ser linear**: falhas podem ocorrer tanto com valores muito baixos quanto muito altos.
 
 ```{python}
 #| label: fig-falha-faixas
@@ -237,7 +237,7 @@ O risco se concentra nos extremos de poucos sensores:
 - **Temperatura do processo:** as faixas variam pouco, de `r py$num$proc_min` a `r py$num$proc_max`.
 - **Type:** a taxa cai de L (`r py$num$type_L`) para M (`r py$num$type_M`) e H (`r py$num$type_H`).
 
-Rotação e torque andam juntos nesta base (correlação de `r py$num$corr_rpm_tq`): rotação baixa costuma vir com torque alto. As medianas de cada sensor entre máquinas com e sem falha confirmam o padrão: as que falharam giram mais devagar, com mais torque e com a ferramenta mais gasta.
+Rotação e torque andam juntos nesta base (correlação de `r py$num$corr_rpm_tq`): rotação baixa costuma vir com torque alto. As [medianas]{.termo v="mediana"} de cada sensor entre máquinas com e sem falha confirmam o padrão: as que falharam giram mais devagar, com mais torque e com a ferramenta mais gasta.
 
 ```{python}
 tab_med = data.groupby('Target')[num_cols].median().T.round(1).reset_index()
@@ -251,7 +251,7 @@ tabela(py$tab_med)
 
 #### Por que `Failure Type` fica de fora
 
-`Failure Type` descreve a falha que **já aconteceu**. Usá-la para prever a falha seria vazamento de informação (*data leakage*): o modelo "saberia" a resposta por construção.
+`Failure Type` descreve a falha que **já aconteceu**. Usá-la para prever a falha seria [vazamento de informação]{.termo} (*data leakage*): o modelo "saberia" a resposta por construção.
 
 ```{python}
 tab_ft = (pd.crosstab(data['Failure Type'], data['Target'])
@@ -283,10 +283,10 @@ X = data[num_cols + cat_cols]
 y = data['Target']
 ```
 
-As etapas de transformação (padronização dos sensores e *dummies* para `Type`) **não** são feitas aqui, mas dentro de um `Pipeline` junto com cada modelo. Assim elas são aprendidas só com o treino e reaplicadas automaticamente a dados novos, o que evita vazamento e simplifica a implantação.
+As etapas de transformação ([padronização]{.termo} dos sensores e *dummies* para `Type`) **não** são feitas aqui, mas dentro de um `Pipeline` junto com cada modelo. Assim elas são aprendidas só com o treino e reaplicadas automaticamente a dados novos, o que evita vazamento e simplifica a implantação.
 
 ::: {.callout-tip title="Por que padronizar?"}
-Regressão logística, KNN e redes neurais são sensíveis à escala das variáveis: sem padronização, `Rotational speed` (na casa dos milhares) domina `Tool wear` (dezenas) e o treinamento fica instável. Florestas aleatórias não dependem da escala, mas usá-las no mesmo pipeline não prejudica.
+[Regressão logística]{.termo}, [KNN]{.termo} e [redes neurais]{.termo v="rede-neural"} são sensíveis à escala das variáveis: sem padronização, `Rotational speed` (na casa dos milhares) domina `Tool wear` (dezenas) e o treinamento fica instável. [Florestas aleatórias]{.termo v="floresta-aleatoria"} não dependem da escala, mas usá-las no mesmo pipeline não prejudica.
 :::
 
 ### Separação dos dados
@@ -542,13 +542,13 @@ Note que o ranking por **custo** é diferente do ranking por **acurácia**. `r p
 
 ### Escolha do limiar
 
-O corte de 0,50 supõe que os dois erros custam o mesmo, o que não é o caso. Se as probabilidades fossem bem calibradas, valeria a pena inspecionar sempre que a probabilidade de falha $p$ superasse
+O corte de 0,50 supõe que os dois erros custam o mesmo, o que não é o caso. Se as probabilidades fossem bem [calibradas]{.termo v="calibracao"}, valeria a pena inspecionar sempre que a probabilidade de falha $p$ superasse
 
 $$
 \frac{c_{FP}}{c_{FP} + c_{FN}} = \frac{500}{500 + 10000} \approx 0{,}048.
 $$
 
-Como as probabilidades dos modelos nem sempre são bem calibradas, procuramos o limiar empiricamente: testamos limiares de 0,01 a 0,99 **na validação** e ficamos com o que minimiza o custo de cada modelo (@fig-falha-limiar).
+Como as probabilidades dos modelos nem sempre são bem calibradas, procuramos o [limiar]{.termo} empiricamente: testamos limiares de 0,01 a 0,99 **na validação** e ficamos com o que minimiza o custo de cada modelo (@fig-falha-limiar).
 
 ```{python}
 #| label: fig-falha-limiar
@@ -728,7 +728,7 @@ O ponto central é que **o corte de decisão importa tanto quanto o modelo**: co
 - A base é sintética e sem ordem temporal; o desempenho em uma fábrica real pode ser diferente.
 - Os custos de inspeção e quebra são hipotéticos.
 - Há poucas falhas na validação e no teste, então as diferenças entre modelos próximos e o custo estimado são incertos.
-- Os modelos usam hiperparâmetros padrão, sem ajuste fino nem validação cruzada.
+- Os modelos usam [hiperparâmetros]{.termo v="hiperparametro"} padrão, sem ajuste fino nem [validação cruzada]{.termo}.
 - O limiar foi escolhido em um único conjunto de validação.
 - Há registros em que `Target` e `Failure Type` discordam, e não investigamos a origem.
 
