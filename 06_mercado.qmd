@@ -44,7 +44,7 @@ Perguntas que a gerência de categoria quer responder:
 - Uma associação vale o tempo todo ou só em certos dias?
 - A associação vem do comportamento do cliente ou foi criada por uma ação do próprio mercado?
 
-Seguimos as etapas do CRISP-DM apresentadas na introdução do livro. Todo o trabalho é feito em **R**, com o pacote `arules` [@hahsler2005arules].
+Seguimos as etapas do [CRISP-DM]{.termo} apresentadas na introdução do livro. Todo o trabalho é feito em **R**, com o pacote `arules` [@hahsler2005arules].
 
 | Etapa do CRISP-DM | Onde aparece no capítulo |
 |---|---|
@@ -74,7 +74,7 @@ $$
 $$
 
 ::: {.callout-warning title="Associação não é causa"}
-O [lift]{.termo} mede **co-ocorrência** nas cestas, e não o efeito de uma oferta. Uma regra com lift alto não garante que oferecer $Y$ a quem comprou $X$ aumentará as vendas. Isso só pode ser verificado com um teste (por exemplo, um [teste A/B]{.termo v="teste-ab"} com grupo de controle).
+O [lift]{.termo} mede **co-ocorrência** nas cestas, e não o efeito de uma oferta. Uma regra com lift alto não garante que oferecer $Y$ a quem comprou $X$ aumentará as vendas. Isso só pode ser verificado com um teste (por exemplo, um [teste A/B]{.termo v="teste-ab"} com [grupo de controle]{.termo}).
 :::
 
 ## Os dados do mercado
@@ -169,7 +169,7 @@ prop_cpf       <- mean(!is.na(resumo_notas$id_cliente))
 n_clientes     <- n_distinct(resumo_notas$id_cliente, na.rm = TRUE)
 ```
 
-O ticket médio é de R\$ `r fmt(ticket_medio)`, bem acima da mediana (R\$ `r fmt(ticket_mediano)`): a maioria das compras é pequena, e algumas compras grandes (a "compra do mês") puxam a média para cima. O faturamento do período foi de R\$ `r fmt(fatur, 0)`. Em `r pct(prop_cpf, 0)` das notas o cliente informou o CPF, o que identifica `r fmt(n_clientes, 0)` clientes distintos. As demais compras são anônimas.
+O ticket médio é de R\$ `r fmt(ticket_medio)`, bem acima da [mediana]{.termo} (R\$ `r fmt(ticket_mediano)`): a maioria das compras é pequena, e algumas compras grandes (a "compra do mês") puxam a média para cima. O faturamento do período foi de R\$ `r fmt(fatur, 0)`. Em `r pct(prop_cpf, 0)` das notas o cliente informou o CPF, o que identifica `r fmt(n_clientes, 0)` clientes distintos. As demais compras são anônimas.
 
 ```{r echo=FALSE}
 #| label: fig-mercado-dias

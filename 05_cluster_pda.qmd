@@ -49,7 +49,7 @@ O objetivo deste capítulo é aplicar o algoritmo [K-Means]{.termo v="k-medias"}
 
 O funcionamento do k-médias, a [padronização]{.termo} das variáveis e os critérios para escolher o número de grupos foram apresentados no capítulo anterior (@sec-kmeans). Aqui, o foco é o que muda em uma base de clientes real: muitas variáveis, a visualização dos grupos com o [PCA]{.termo}, o valor de cada grupo para o negócio e a implantação da segmentação.
 
-Seguimos as etapas do CRISP-DM apresentadas na introdução do livro. Todo o trabalho é feito em **Python**.
+Seguimos as etapas do [CRISP-DM]{.termo} apresentadas na introdução do livro. Todo o trabalho é feito em **Python**.
 
 | Etapa do CRISP-DM | Onde aparece no capítulo |
 |---|---|
@@ -484,7 +484,7 @@ Com base na tabela e na @fig-clientes-radar, podemos desenhar o perfil comportam
     - **Perfil:** Menor renda (R\$ `r py$num$D_renda`) e menor score Serasa (`r py$num$D_score_serasa`) da base.
     - **Comportamento:** A mediana de recência é de `r py$num$D_dias_ult_compra` dias, bem além da janela de 6 meses: `r py$num$D_pct_sem_compra` dos clientes do grupo não compraram nada no período, e os demais fizeram poucas compras no início da janela (em geral, há mais de quatro meses) e pararam. O gasto mediano no semestre é zero. A foto da base não permite afirmar se são ex-clientes perdidos para a concorrência ou clientes ocasionais (de compra única, por exemplo).
     - **Estratégia:** Reativação seletiva e de baixo custo (evitando subsidiar clientes sem potencial de retorno).
-    - **Ação:** Testar uma campanha automatizada de reativação (e-mail/push) com grupo de controle antes de investir em cupons agressivos.
+    - **Ação:** Testar uma campanha automatizada de reativação (e-mail/push) com [grupo de controle]{.termo} antes de investir em cupons agressivos.
 
 ```{python include=FALSE}
 # <!-- Interpretação dos grupos -->
