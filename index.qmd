@@ -38,7 +38,7 @@ Sempre que possível, os capítulos seguem a lógica do CRISP-DM: começam pelo 
 
 ## O que você vai encontrar
 
-Os capítulos são estudos de caso **inspirados em situações reais**. Eles usam bases de dados públicas ou simuladas e, no último caso, um manual de atendimento fictício. Cada capítulo indica a origem dos dados e suas limitações. Os resultados, portanto, ilustram o uso das técnicas e não devem ser tomados como conclusões sobre os mercados ou setores retratados.
+Os capítulos são estudos de caso **inspirados em situações reais**. Eles usam bases de dados públicas ou simuladas e, no último caso, um manual de atendimento fictício. Cada capítulo indica a origem dos dados e suas limitações. Os resultados, portanto, ilustram o uso das técnicas e não devem ser tomados como conclusões sobre os mercados ou setores retratados. Os termos técnicos estão reunidos em um [glossário](glossario.qmd), no fim do livro.
 
 A maior parte dos casos usa técnicas de **aprendizado de máquina**, divididas entre o **aprendizado supervisionado**, em que há uma variável a prever e um histórico em que ela já é conhecida, e o **aprendizado não supervisionado**, em que o objetivo é descobrir estrutura nos próprios dados. Antes desses dois blocos, o livro traz três capítulos que formam a base de qualquer projeto: dois capítulos conceituais, sem código, sobre quando e como usar um modelo, e entre eles um capítulo de análise descritiva. O livro termina com um caso de modelos de linguagem, que combina várias dessas ideias.
 

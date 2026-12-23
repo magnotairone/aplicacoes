@@ -32,7 +32,7 @@ fmt <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",
 pct <- function(x, d = 1) paste0(fmt(100 * x, d), "%")
 ```
 
-Como os supermercados e e-commerces decidem o layout das gôndolas ou as recomendações de "compre junto"? Imagine que você cuida de uma categoria de produtos em uma rede de supermercados e precisa decidir quais produtos colocar em promoção conjunta. Neste capítulo, usamos o algoritmo Apriori para minerar associações entre produtos e entender o trade-off entre volume (quantas cestas a regra alcança) e especificidade (quão forte é a associação). Em um mar de milhares de regras, como identificar aquelas que têm evidência suficiente e relevância comercial?
+Como os supermercados e e-commerces decidem o layout das gôndolas ou as recomendações de "compre junto"? Imagine que você cuida de uma categoria de produtos em uma rede de supermercados e precisa decidir quais produtos colocar em promoção conjunta. Neste capítulo, usamos o algoritmo [Apriori]{.termo} para minerar associações entre produtos e entender o trade-off entre volume (quantas cestas a regra alcança) e especificidade (quão forte é a associação). Em um mar de milhares de regras, como identificar aquelas que têm evidência suficiente e relevância comercial?
 
 Diferentemente de muitos exemplos de livro, não partimos de uma base pronta para o algoritmo. Partimos das **notas fiscais** do mercado, como elas saem do caixa, e mostramos o tratamento necessário para chegar ao formato de transações.
 
@@ -44,7 +44,7 @@ Perguntas que a gerência de categoria quer responder:
 - Uma associação vale o tempo todo ou só em certos dias?
 - A associação vem do comportamento do cliente ou foi criada por uma ação do próprio mercado?
 
-Seguimos as etapas do CRISP-DM apresentadas na introdução do livro. Todo o trabalho é feito em **R**, com o pacote `arules` [@hahsler2005arules].
+Seguimos as etapas do [CRISP-DM]{.termo} apresentadas na introdução do livro. Todo o trabalho é feito em **R**, com o pacote `arules` [@hahsler2005arules].
 
 | Etapa do CRISP-DM | Onde aparece no capítulo |
 |---|---|
@@ -74,7 +74,7 @@ $$
 $$
 
 ::: {.callout-warning title="Associação não é causa"}
-O lift mede **co-ocorrência** nas cestas, e não o efeito de uma oferta. Uma regra com lift alto não garante que oferecer $Y$ a quem comprou $X$ aumentará as vendas. Isso só pode ser verificado com um teste (por exemplo, um teste A/B com grupo de controle).
+O [lift]{.termo} mede **co-ocorrência** nas cestas, e não o efeito de uma oferta. Uma regra com lift alto não garante que oferecer $Y$ a quem comprou $X$ aumentará as vendas. Isso só pode ser verificado com um teste (por exemplo, um [teste A/B]{.termo v="teste-ab"} com [grupo de controle]{.termo}).
 :::
 
 ## Os dados do mercado
@@ -169,7 +169,7 @@ prop_cpf       <- mean(!is.na(resumo_notas$id_cliente))
 n_clientes     <- n_distinct(resumo_notas$id_cliente, na.rm = TRUE)
 ```
 
-O ticket médio é de R\$ `r fmt(ticket_medio)`, bem acima da mediana (R\$ `r fmt(ticket_mediano)`): a maioria das compras é pequena, e algumas compras grandes (a "compra do mês") puxam a média para cima. O faturamento do período foi de R\$ `r fmt(fatur, 0)`. Em `r pct(prop_cpf, 0)` das notas o cliente informou o CPF, o que identifica `r fmt(n_clientes, 0)` clientes distintos. As demais compras são anônimas.
+O ticket médio é de R\$ `r fmt(ticket_medio)`, bem acima da [mediana]{.termo} (R\$ `r fmt(ticket_mediano)`): a maioria das compras é pequena, e algumas compras grandes (a "compra do mês") puxam a média para cima. O faturamento do período foi de R\$ `r fmt(fatur, 0)`. Em `r pct(prop_cpf, 0)` das notas o cliente informou o CPF, o que identifica `r fmt(n_clientes, 0)` clientes distintos. As demais compras são anônimas.
 
 ```{r echo=FALSE}
 #| label: fig-mercado-dias
@@ -195,7 +195,7 @@ O algoritmo *apriori* não trabalha com notas fiscais. Ele espera uma lista de *
 
 ### Escolher o nível do item {.unnumbered}
 
-A primeira decisão é **o que é um item**. Se usarmos o SKU, "Leite Integral 1L Vale Leiteiro" e "Leite Integral 1L Leve Bem" serão itens diferentes, e a associação entre leite e café ficará dividida entre várias combinações de marcas, cada uma com pouca evidência. Para entender o comportamento de compra, usamos a **categoria** do produto, trazida do catálogo:
+A primeira decisão é **o que é um item**. Se usarmos o [SKU]{.termo}, "Leite Integral 1L Vale Leiteiro" e "Leite Integral 1L Leve Bem" serão itens diferentes, e a associação entre leite e café ficará dividida entre várias combinações de marcas, cada uma com pouca evidência. Para entender o comportamento de compra, usamos a **categoria** do produto, trazida do catálogo:
 
 ```{r}
 itens <- notas |>
@@ -216,7 +216,7 @@ prop_sacola <- itens |>
   mean()
 ```
 
-A sacola plástica aparece em `r pct(prop_sacola, 0)` das notas. Ela não diz nada sobre o comportamento de compra, mas, por estar em quase todas as cestas, entraria como consequente de muitas regras com confiança alta (o mesmo efeito de um produto muito popular, que discutiremos adiante). Por isso, ela sai da base:
+A sacola plástica aparece em `r pct(prop_sacola, 0)` das notas. Ela não diz nada sobre o comportamento de compra, mas, por estar em quase todas as cestas, entraria como [consequente]{.termo v="antecedente-e-consequente"} de muitas regras com [confiança]{.termo} alta (o mesmo efeito de um produto muito popular, que discutiremos adiante). Por isso, ela sai da base:
 
 ```{r}
 itens <- itens |> filter(categoria != "sacola")
@@ -245,7 +245,7 @@ tamanho <- itens_cesta |> count(id_compra, name = "n_itens")
 mean(tamanho$n_itens == 1)
 ```
 
-Cerca de `r pct(mean(tamanho$n_itens == 1), 0)` das compras têm um único item. Elas não geram nenhuma regra (uma regra precisa de pelo menos dois itens), mas **mantê-las** é importante: elas entram no total de cestas, que é o denominador do suporte. Retirá-las faria todas as combinações parecerem mais frequentes do que são na operação real.
+Cerca de `r pct(mean(tamanho$n_itens == 1), 0)` das compras têm um único item. Elas não geram nenhuma regra (uma regra precisa de pelo menos dois itens), mas **mantê-las** é importante: elas entram no total de cestas, que é o denominador do [suporte]{.termo}. Retirá-las faria todas as combinações parecerem mais frequentes do que são na operação real.
 
 ### Converter para `transactions` {.unnumbered}
 
@@ -278,7 +278,7 @@ info_cestas <- resumo_notas |>
 
 ## O algoritmo _apriori_
 
-O algoritmo *Apriori* é um método popular para mineração de regras de associação em conjuntos de dados [@agrawal1994fast].
+O algoritmo *Apriori* é um método popular para mineração de [regras de associação]{.termo v="regra-de-associacao"} em conjuntos de dados [@agrawal1994fast].
 Ele opera em duas etapas principais: primeiro, **identifica** todos os conjuntos de itens frequentes, ou seja, aqueles que aparecem com uma frequência maior que um limite pré-definido (suporte mínimo).
 Em seguida, com base nesses conjuntos frequentes, **gera regras** de associação, que são implicações do tipo "se $X$, então $Y$", onde $X$ e $Y$ são conjuntos de itens, calculando medidas como _confiança_ e _lift_ para avaliar a força das associações entre os itens.
 

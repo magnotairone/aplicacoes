@@ -42,9 +42,14 @@ book:
       chapters:
         - 07_rag.qmd
     # - summary.qmd
+    - glossario.qmd
     - references.qmd
 
 bibliography: references.bib
+
+# links dos termos marcados com {.termo} para o glossário
+filters:
+  - glossario/termos.lua
 
 format:
   html:
@@ -52,6 +57,7 @@ format:
       - cosmo
       - brand
     css: styles.css
+    include-after-body: glossario/termos.html
     toc: true
     number-sections: true
     number-depth: 3

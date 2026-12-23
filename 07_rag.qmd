@@ -54,9 +54,9 @@ import saidas_salvas_rag
 
 Em muitas empresas, a resposta para a dúvida de uma pessoa já existe em algum documento (um manual, uma política, um contrato), mas encontrá-la leva tempo, e o resultado depende de quem procura. Um assistente que responde perguntas com base nesses documentos, indicando de qual página tirou a informação, pode reduzir esse tempo e padronizar as respostas.
 
-Modelos de linguagem, sozinhos, não conhecem os documentos internos de uma empresa e podem inventar respostas plausíveis, mas erradas. A técnica de **RAG** (*Retrieval-Augmented Generation*, ou geração aumentada por recuperação) reduz esse risco em duas etapas: primeiro **recupera** os trechos do documento relacionados à pergunta e depois pede ao modelo que **gere** a resposta usando apenas esses trechos.
+[Modelos de linguagem]{.termo v="modelo-de-linguagem"}, sozinhos, não conhecem os documentos internos de uma empresa e podem inventar respostas plausíveis, mas erradas. A técnica de **RAG** (*Retrieval-Augmented Generation*, ou geração aumentada por recuperação) reduz esse risco em duas etapas: primeiro **recupera** os trechos do documento relacionados à pergunta e depois pede ao modelo que **gere** a resposta usando apenas esses trechos.
 
-Neste capítulo construímos um assistente de RAG do início ao fim, seguindo as etapas do CRISP-DM apresentadas na introdução do livro. Antes de usar as ferramentas prontas, explicamos com exemplos pequenos dois conceitos que sustentam tudo: a **tokenização** e os **embeddings**. Todo o trabalho é feito em **Python**, com a biblioteca LangChain.
+Neste capítulo construímos um assistente de RAG do início ao fim, seguindo as etapas do [CRISP-DM]{.termo} apresentadas na introdução do livro. Antes de usar as ferramentas prontas, explicamos com exemplos pequenos dois conceitos que sustentam tudo: a **[tokenização]{.termo v="token"}** e os **[embeddings]{.termo v="embedding"}**. Todo o trabalho é feito em **Python**, com a biblioteca LangChain.
 
 O estudo de caso é um **clube de assinatura de cafés**, o Clube Vereda Café. A equipe de atendimento recebe perguntas sobre planos, entregas, pausas, trocas e reembolsos, e as regras estão em um manual de 6 páginas e 45 seções. O problema é conhecido de quem já trabalhou com atendimento: quem está há pouco tempo na equipe demora a achar a regra, duas pessoas respondem de formas diferentes, e as exceções são esquecidas. Queremos um assistente que encontre a regra e diga em que seção ela está, para a pessoa conferir antes de responder ao cliente.
 
@@ -73,7 +73,7 @@ O clube e o manual são **fictícios** e foram criados para este capítulo. Há 
 
 ## Como o RAG funciona
 
-O processo tem duas fases, mostradas na @fig-rag-fases. A **indexação** é feita uma vez (ou quando o documento muda): o documento é dividido em pedaços, cada pedaço é transformado em um vetor numérico (embedding) e os vetores são guardados em um banco vetorial. A **consulta** acontece a cada pergunta: a pergunta também vira um vetor, o banco devolve os pedaços mais parecidos, e o modelo de linguagem responde com base neles.
+O processo tem duas fases, mostradas na @fig-rag-fases. A **indexação** é feita uma vez (ou quando o documento muda): o documento é dividido em [pedaços]{.termo v="pedaco"}, cada pedaço é transformado em um vetor numérico (embedding) e os vetores são guardados em um [banco vetorial]{.termo}. A **consulta** acontece a cada pergunta: a pergunta também vira um vetor, o banco devolve os pedaços mais parecidos, e o modelo de linguagem responde com base neles.
 
 ```{mermaid}
 %%| eval: true
@@ -105,7 +105,7 @@ flowchart TB
 ::: {.callout-note title="O que mudou em relação às versões anteriores do LangChain"}
 O LangChain mudou bastante desde as primeiras versões. Neste capítulo usamos a API atual (série 1.x):
 
-- as cadeias `RetrievalQA`, `create_retrieval_chain` e `create_history_aware_retriever` deram lugar a **agentes** criados com `create_agent`, que recebem uma ferramenta de busca (as cadeias antigas foram para um pacote de legado, o `langchain-classic`; confira o guia de migração da documentação);
+- as cadeias `RetrievalQA`, `create_retrieval_chain` e `create_history_aware_retriever` deram lugar a **[agentes]{.termo v="agente"}** criados com `create_agent`, que recebem uma ferramenta de busca (as cadeias antigas foram para um pacote de legado, o `langchain-classic`; confira o guia de migração da documentação);
 - o histórico de conversa passa a ser guardado por um **checkpointer** (`InMemorySaver`) e identificado por `thread_id`, em vez de `RunnableWithMessageHistory`;
 - os divisores de texto ficam no pacote `langchain-text-splitters`, e o recomendado é o `RecursiveCharacterTextSplitter`;
 - o modelo de embeddings `text-embedding-ada-002` deu lugar à família `text-embedding-3`;
@@ -161,7 +161,7 @@ NOME_INDICE = "rag-documento"
 
 Um modelo de linguagem não recebe texto: recebe uma sequência de números inteiros. O **tokenizador** é quem faz a conversão. Ele divide o texto em pedaços (os *tokens*) que podem ser uma palavra inteira, parte de uma palavra ou até um único caractere, e troca cada pedaço pelo seu número em um vocabulário fixo.
 
-Isso importa na prática por três motivos: o **custo** é cobrado por token, a **janela de contexto** do modelo é limitada em tokens, e o tamanho dos pedaços em que dividimos o documento deve levar isso em conta.
+Isso importa na prática por três motivos: o **custo** é cobrado por token, a **[janela de contexto]{.termo}** do modelo é limitada em tokens, e o tamanho dos pedaços em que dividimos o documento deve levar isso em conta.
 
 ### Construindo um tokenizador do zero
 
@@ -346,7 +346,7 @@ M = np.array([vetor(d) for d in docs_tokens])
 print("Cada trecho vira um vetor com", M.shape[1], "posições (uma por palavra do vocabulário).")
 ```
 
-Para buscar, transformamos a pergunta no mesmo tipo de vetor e comparamos com cada trecho pela similaridade do cosseno.
+Para buscar, transformamos a pergunta no mesmo tipo de vetor e comparamos com cada trecho pela [similaridade do cosseno]{.termo}.
 
 ```{python}
 def cos(a, b):
@@ -375,7 +375,7 @@ A primeira pergunta encontra o trecho certo, porque compartilha palavras com ele
 
 ### O RAG em poucas linhas
 
-Com a busca por similaridade já temos a etapa de recuperação. Falta só a etapa de geração: montar um *prompt* que junta os trechos encontrados e a pergunta e entregá-lo a um modelo de linguagem.
+Com a busca por similaridade já temos a etapa de recuperação. Falta só a etapa de geração: montar um *[prompt]{.termo}* que junta os trechos encontrados e a pergunta e entregá-lo a um modelo de linguagem.
 
 ```{python}
 def montar_prompt(pergunta, k=2):
@@ -426,7 +426,7 @@ sim
 As frases com o mesmo sentido (as duas primeiras, e as duas seguintes) têm similaridade maior entre si do que com as demais, mesmo compartilhando poucas palavras. A separação nem sempre é grande, e o valor absoluto da similaridade importa menos do que a **ordem**: o que a busca usa é quais trechos são os mais parecidos.
 
 ::: {.callout-tip title="Visualizando embeddings com o PCA"}
-Vetores de 1536 dimensões não podem ser desenhados, mas podemos projetá-los em duas dimensões com o **PCA**, como no capítulo de agrupamento. Frases de assuntos parecidos tendem a formar grupos no gráfico.
+Vetores de 1536 dimensões não podem ser desenhados, mas podemos projetá-los em duas dimensões com o **[PCA]{.termo}**, como no capítulo de agrupamento. Frases de assuntos parecidos tendem a formar grupos no gráfico.
 
 ```{python}
 #| eval: false
@@ -922,7 +922,7 @@ O ideal é que as perguntas sejam escritas por pessoas diferentes, e não por qu
 
 ### A busca traz o que é preciso?
 
-A medida é a **taxa de recuperação completa**: a proporção de perguntas em que **todas** as evidências estão entre os $k$ trechos recuperados. Como o conjunto é pequeno, reportamos o intervalo de confiança de Wilson para proporções. Comparamos as duas formas de dividir o manual, por tamanho fixo e por seção, com a busca direta (a pergunta como foi escrita).
+A medida é a **taxa de recuperação completa**: a proporção de perguntas em que **todas** as evidências estão entre os $k$ trechos recuperados. Como o conjunto é pequeno, reportamos o [intervalo de confiança]{.termo} de Wilson para proporções. Comparamos as duas formas de dividir o manual, por tamanho fixo e por seção, com a busca direta (a pergunta como foi escrita).
 
 ```{python}
 def normalizar_espacos(texto):
@@ -1177,11 +1177,11 @@ A última etapa do CRISP-DM é a implantação: colocar o assistente nas mãos d
 - **Interface:** o assistente pode ser exposto em um aplicativo web (por exemplo, com Shiny ou Streamlit) ou na ferramenta que a equipe já usa, como Slack ou Teams. Mostre sempre as seções recuperadas, para que a resposta possa ser conferida.
 - **Pessoa no circuito:** o assistente apoia quem atende e não fala diretamente com o cliente. Em respostas de impacto (valores, prazos, alçadas, saúde), a pessoa deve conferir a regra na fonte.
 - **Custos e latência:** os embeddings do documento são pagos uma vez. A cada pergunta, paga-se o modelo de linguagem pelos tokens da pergunta, dos trechos e da resposta. O agente faz mais de uma chamada por pergunta e, por isso, custa mais e demora mais.
-- **Dados pessoais e LGPD:** as perguntas e os trechos são enviados ao provedor do modelo. Oriente a equipe a não incluir dados pessoais de clientes, verifique os termos de uso e de tratamento de dados do provedor e registre a base legal para o tratamento.
+- **Dados pessoais e [LGPD]{.termo}:** as perguntas e os trechos são enviados ao provedor do modelo. Oriente a equipe a não incluir dados pessoais de clientes, verifique os termos de uso e de tratamento de dados do provedor e registre a base legal para o tratamento.
 - **Segurança:** documentos recuperados podem conter textos que parecem instruções, e o modelo pode segui-las (*injeção indireta de comandos*). Não existe defesa completa; trate o conteúdo recuperado como dado, valide as respostas antes de agir sobre elas e limite o que o assistente é capaz de fazer.
 - **Manutenção:** quando o manual muda, o índice precisa ser refeito. Guarde a versão do documento e a data da indexação, e repita a avaliação a cada mudança de documento, de modelo ou de parâmetros. Uma resposta baseada em uma versão antiga é um erro difícil de perceber.
 - **O manual também melhora:** perguntas em que o assistente se abstém mostram o que falta no manual, e erros recorrentes mostram regras mal escritas ou espalhadas demais.
-- **Medir o impacto:** se o objetivo é reduzir o tempo de busca por informação, meça isso (por exemplo, o tempo médio de atendimento e a consistência das respostas) comparando um grupo que usa o assistente com um grupo de controle.
+- **Medir o impacto:** se o objetivo é reduzir o tempo de busca por informação, meça isso (por exemplo, o tempo médio de atendimento e a consistência das respostas) comparando um grupo que usa o assistente com um [grupo de controle]{.termo}.
 
 ## Conclusão
 

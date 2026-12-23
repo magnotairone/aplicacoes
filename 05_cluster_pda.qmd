@@ -37,9 +37,9 @@ knitr::opts_chunk$set(
 ```
 
 
-No cenário atual do varejo, tratar todos os clientes de forma idêntica é uma estratégia ineficiente e dispendiosa. Cada consumidor possui hábitos de compra, preferências e frequências distintas. A Análise de Agrupamento (Clustering) surge como uma ferramenta estatística para transformar bases de dados brutas em inteligência de negócio, permitindo a identificação de padrões ocultos sem a necessidade de rótulos prévios (Aprendizado Não Supervisionado).
+No cenário atual do varejo, tratar todos os clientes de forma idêntica é uma estratégia ineficiente e dispendiosa. Cada consumidor possui hábitos de compra, preferências e frequências distintas. A Análise de [Agrupamento]{.termo} (Clustering) surge como uma ferramenta estatística para transformar bases de dados brutas em inteligência de negócio, permitindo a identificação de padrões ocultos sem a necessidade de rótulos prévios ([Aprendizado Não Supervisionado]{.termo}).
 
-O objetivo deste capítulo é aplicar o algoritmo K-Means para segmentar uma base de clientes de um mercado, permitindo que a equipe de marketing responda a perguntas como:
+O objetivo deste capítulo é aplicar o algoritmo [K-Means]{.termo v="k-medias"} para segmentar uma base de clientes de um mercado, permitindo que a equipe de marketing responda a perguntas como:
 
 - Quem são os nossos clientes "Premium" e como retê-los?
 
@@ -47,9 +47,9 @@ O objetivo deste capítulo é aplicar o algoritmo K-Means para segmentar uma bas
 
 - Como otimizar o orçamento de marketing focando nos grupos com maior potencial de retorno?
 
-O funcionamento do k-médias, a padronização das variáveis e os critérios para escolher o número de grupos foram apresentados no capítulo anterior (@sec-kmeans). Aqui, o foco é o que muda em uma base de clientes real: muitas variáveis, a visualização dos grupos com o PCA, o valor de cada grupo para o negócio e a implantação da segmentação.
+O funcionamento do k-médias, a [padronização]{.termo} das variáveis e os critérios para escolher o número de grupos foram apresentados no capítulo anterior (@sec-kmeans). Aqui, o foco é o que muda em uma base de clientes real: muitas variáveis, a visualização dos grupos com o [PCA]{.termo}, o valor de cada grupo para o negócio e a implantação da segmentação.
 
-Seguimos as etapas do CRISP-DM apresentadas na introdução do livro. Todo o trabalho é feito em **Python**.
+Seguimos as etapas do [CRISP-DM]{.termo} apresentadas na introdução do livro. Todo o trabalho é feito em **Python**.
 
 | Etapa do CRISP-DM | Onde aparece no capítulo |
 |---|---|
@@ -168,7 +168,7 @@ num["corr_freq_valor"] = fmt_dec(rfm.loc["interesse", "vlr_tran_total_6m"], 2)
 
 ## Análise Exploratória de Dados
 
-Antes de aplicarmos qualquer algoritmo de agrupamento, precisamos conhecer a "matéria-prima" do nosso estudo. A análise exploratória nos ajuda a entender a dimensão dos dados, identificar valores atípicos (outliers) e observar como as variáveis de consumo se relacionam entre si.
+Antes de aplicarmos qualquer algoritmo de agrupamento, precisamos conhecer a "matéria-prima" do nosso estudo. A análise exploratória nos ajuda a entender a dimensão dos dados, identificar [valores atípicos]{.termo v="valor-atipico"} (outliers) e observar como as variáveis de consumo se relacionam entre si.
 
 Primeiro, verificamos o tamanho da nossa base para garantir que temos volume suficiente para uma segmentação estatisticamente relevante.
 
@@ -188,7 +188,7 @@ amostra = df.sample(10, random_state=42).reset_index(drop=True)
 tabela(py$amostra, rolagem = TRUE)
 ```
 
-A função describe() é fundamental para entender a distribuição de cada variável. Note os percentis extremos (1% e 99%): eles revelam a presença de clientes com comportamento muito fora da média, o que pode influenciar a posição dos centroides no K-Means. Observe também se as variáveis de gasto por categoria têm muitos zeros: nem todo cliente compra em todas as categorias, o que torna as distribuições assimétricas, algo que o K-Means, baseado em distâncias, não trata bem.
+A função describe() é fundamental para entender a distribuição de cada variável. Note os [percentis]{.termo v="percentil"} extremos (1% e 99%): eles revelam a presença de clientes com comportamento muito fora da média, o que pode influenciar a posição dos [centroides]{.termo v="centroide"} no K-Means. Observe também se as variáveis de gasto por categoria têm muitos zeros: nem todo cliente compra em todas as categorias, o que torna as distribuições [assimétricas]{.termo v="assimetria"}, algo que o K-Means, baseado em distâncias, não trata bem.
 
 ```{python}
 desc = df.describe(percentiles = [.01, .1, .25, .5, .75, .9, .99]).T.round(2)
@@ -200,7 +200,7 @@ desc = desc.drop(columns="count").reset_index().rename(columns={"index": "Variá
 tabela(py$desc, rolagem = TRUE)
 ```
 
-A matriz de correlação (@fig-clientes-correlacao) nos permite identificar quais variáveis "caminham juntas". No contexto de um mercado, é comum observarmos correlações positivas entre categorias complementares (ex: Vinho e Queijo).
+A matriz de [correlação]{.termo} (@fig-clientes-correlacao) nos permite identificar quais variáveis "caminham juntas". No contexto de um mercado, é comum observarmos correlações positivas entre categorias complementares (ex: Vinho e Queijo).
 
 Variáveis com altíssima correlação (acima de 0.9) podem indicar redundância, enquanto variáveis com baixa correlação entre si são excelentes candidatas para diferenciar grupos de clientes (clusters) distintos.
 
@@ -319,7 +319,7 @@ plt.show()
 
 Nesta etapa, aplicamos o K-Means aos clientes. Antes, padronizamos as variáveis (@sec-padronizar). Aqui, isso é ainda mais importante do que no capítulo anterior, porque as escalas são muito diferentes: sem padronização, a renda (na casa dos milhares) dominaria o `interesse` (de 0 a 1) apenas pela magnitude dos números.
 
-Guardamos a média e o desvio padrão de cada variável, pois serão necessários para classificar novos clientes no futuro. Mantemos **duas versões** dos dados: `df` (valores originais, usados para interpretar os grupos) e `df_norm` (valores padronizados, usados pelo K-Means, pelo cotovelo, pela silhouette e pelo PCA).
+Guardamos a média e o desvio padrão de cada variável, pois serão necessários para classificar novos clientes no futuro. Mantemos **duas versões** dos dados: `df` (valores originais, usados para interpretar os grupos) e `df_norm` (valores padronizados, usados pelo K-Means, pelo [cotovelo]{.termo v="metodo-do-cotovelo"}, pela [silhouette]{.termo} e pelo PCA).
 
 ```{python}
 media = df.mean()
@@ -347,7 +347,7 @@ df_cluster = df.copy()
 df_cluster["cluster"] = [mapa[k] for k in rotulos_brutos]
 ```
 
-Após a convergência do algoritmo, precisamos "dar nome aos bois". Para isso, usamos os valores originais (não padronizados) para observar as medianas reais de cada grupo e entender o volume de clientes em cada um.
+Após a convergência do algoritmo, precisamos "dar nome aos bois". Para isso, usamos os valores originais (não padronizados) para observar as [medianas]{.termo v="mediana"} reais de cada grupo e entender o volume de clientes em cada um.
 
 ::: {.callout-tip title="Dica Analítica"}
 Observe a linha Clientes. Clusters muito pequenos (ex: menos de 5% da base) podem indicar nichos muito específicos ou até mesmo outliers que o algoritmo isolou.
@@ -484,7 +484,7 @@ Com base na tabela e na @fig-clientes-radar, podemos desenhar o perfil comportam
     - **Perfil:** Menor renda (R\$ `r py$num$D_renda`) e menor score Serasa (`r py$num$D_score_serasa`) da base.
     - **Comportamento:** A mediana de recência é de `r py$num$D_dias_ult_compra` dias, bem além da janela de 6 meses: `r py$num$D_pct_sem_compra` dos clientes do grupo não compraram nada no período, e os demais fizeram poucas compras no início da janela (em geral, há mais de quatro meses) e pararam. O gasto mediano no semestre é zero. A foto da base não permite afirmar se são ex-clientes perdidos para a concorrência ou clientes ocasionais (de compra única, por exemplo).
     - **Estratégia:** Reativação seletiva e de baixo custo (evitando subsidiar clientes sem potencial de retorno).
-    - **Ação:** Testar uma campanha automatizada de reativação (e-mail/push) com grupo de controle antes de investir em cupons agressivos.
+    - **Ação:** Testar uma campanha automatizada de reativação (e-mail/push) com [grupo de controle]{.termo} antes de investir em cupons agressivos.
 
 ```{python include=FALSE}
 # <!-- Interpretação dos grupos -->
@@ -737,7 +737,7 @@ A última etapa do CRISP-DM é a **implantação**: transformar os grupos em aç
 
 **Para que serve.** A segmentação organiza a base em quatro públicos com ações distintas: fidelizar o A, aumentar a participação no orçamento do B, criar hábito no C e reativar o D. Ela ajuda a definir a mensagem, o canal e a verba de cada campanha.
 
-**Para que não serve.** Os grupos descrevem o comportamento passado e não preveem a resposta a uma oferta: saber que um cliente está no Cluster D não diz se ele vai voltar com um cupom. Também não devem ser usados para negar crédito ou condições a um cliente com base em renda ou score (veja o aviso sobre a LGPD).
+**Para que não serve.** Os grupos descrevem o comportamento passado e não preveem a resposta a uma oferta: saber que um cliente está no Cluster D não diz se ele vai voltar com um cupom. Também não devem ser usados para negar crédito ou condições a um cliente com base em renda ou score (veja o aviso sobre a [LGPD]{.termo}).
 
 **Como usar em produção.** Em vez de refazer o agrupamento, guardamos o modelo, a média, o desvio padrão e o mapa de rótulos, e usamos a mesma padronização para atribuir novos clientes a um dos grupos. As variáveis do novo cliente precisam ser calculadas da mesma forma: janela de 6 meses e recência contada até a data de referência.
 
