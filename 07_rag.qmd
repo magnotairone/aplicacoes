@@ -36,6 +36,14 @@ warnings.filterwarnings("ignore")
 
 ```{python}
 #| include: false
+# estilo dos gráficos do livro (cores e fonte)
+import sys
+sys.path.insert(0, "estilo")
+import estilo_livro
+```
+
+```{python}
+#| include: false
 # As chamadas à API (embeddings, modelo de chat e agente) devolvem os resultados
 # salvos em data/rag/: o código mostrado é o real, mas a renderização não chama
 # a API. Veja scripts/saidas_salvas_rag.py.
@@ -69,7 +77,10 @@ O processo tem duas fases. A **indexação** é feita uma vez (ou quando o docum
 
 ```{mermaid}
 %%| eval: true
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Schibsted Grotesk, system-ui, sans-serif", "primaryColor": "#E2EEEC", "primaryBorderColor": "#006666", "primaryTextColor": "#1c2434", "lineColor": "#5b6170", "clusterBkg": "#FFFFFF", "clusterBorder": "#A9AEB8", "titleColor": "#1c2434", "edgeLabelBackground": "#FFFFFF"}}}%%
 flowchart TB
+  accTitle: Como o RAG funciona
+  accDescr: Diagrama com as duas fases do RAG. Na indexação, feita uma vez, o documento em PDF é dividido em pedaços, os pedaços viram embeddings e os embeddings são guardados em um banco vetorial. Na consulta, feita a cada pergunta, a pergunta vira um embedding, a busca por similaridade no banco vetorial devolve os trechos relevantes, e o modelo de linguagem usa a pergunta e os trechos para gerar a resposta com fontes.
   subgraph IND["Indexação (feita uma vez)"]
     direction LR
     A["Documento<br/>PDF"] --> B["Pedaços<br/>(chunks)"] --> C["Embeddings<br/>dos pedaços"] --> D[("Banco<br/>vetorial")]

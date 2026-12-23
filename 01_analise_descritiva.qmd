@@ -14,7 +14,8 @@ library(skimr)
 library(ggrepel)
 library(kableExtra)
 
-theme_set(theme_bw())
+# estilo dos gráficos do livro (cores, fonte e tema)
+source("estilo/estilo.R")
 
 # tabelas no mesmo padrão dos demais capítulos
 tabela <- function(df, caption = NULL, rolagem = FALSE, align = NULL) {
@@ -103,6 +104,12 @@ O mapa abaixo mostra a malha de rotas, com um painel para cada aeroporto de orig
 ```{r}
 #| fig-height: 9.5
 #| out-width: "100%"
+#| grade: mapa
+#| fig-alt: >-
+#|   Três mapas dos Estados Unidos continentais, um para cada aeroporto de origem, com
+#|   linhas que ligam o aeroporto aos destinos e espessura proporcional ao número de voos
+#|   no ano. Newark tem rotas para todo o país. O JFK concentra rotas espessas para a costa
+#|   oeste. As rotas do LaGuardia ficam na metade leste, e a mais longa vai até Denver.
 malha <- voos |>
   count(origin, dest, name = "voos") |>
   inner_join(select(airports, faa, lat_o = lat, lon_o = lon), by = c("origin" = "faa")) |>
@@ -130,11 +137,7 @@ ggplot() +
                              labels = scales::label_number(big.mark = ".")) +
   coord_quickmap() +
   guides(color = "none") +
-  labs(linewidth = "Voos no ano") +
-  theme_void() +
-  theme(legend.position = "bottom",
-        strip.text = element_text(face = "bold", size = 11, margin = margin(b = 4)),
-        panel.spacing = unit(1, "lines"))
+  labs(linewidth = "Voos no ano")
 ```
 
 ```{r}
@@ -212,43 +215,64 @@ skim(select(voos, dep_delay, arr_delay, air_time, distance, hour, origin, carrie
 O **histograma** mostra a distribuição de uma variável quantitativa: ele divide os valores em faixas e conta quantas observações caem em cada uma. O histograma do atraso na partida confirma a assimetria: a grande maioria dos voos está perto de zero, e uma cauda longa se estende para a direita (o gráfico mostra só os atrasos de até 3 horas).
 
 ```{r}
+#| grade: horizontal
+#| fig-alt: >-
+#|   Histograma do atraso na partida, em minutos, até 180. A maior parte dos voos sai entre
+#|   10 minutos antes e 5 minutos depois do horário, com pico de mais de 100 mil voos logo
+#|   antes do zero. A cauda à direita é longa e decrescente.
 voos |>
   filter(dep_delay <= 180) |>
   ggplot(aes(dep_delay)) +
-  geom_histogram(binwidth = 5, fill = "skyblue", color = "white") +
+  geom_histogram(binwidth = 5, color = "white") +
+  scale_y_continuous(labels = scales::label_number(big.mark = ".", decimal.mark = ",")) +
   labs(x = "Atraso na partida (minutos)", y = "Número de voos")
 ```
 
 O **gráfico de densidade** é uma versão suavizada do histograma. Ele é útil para comparar distribuições. O tempo de voo, por exemplo, mostra que os aeroportos têm perfis diferentes: o JFK concentra mais voos longos (para a costa oeste), e o LaGuardia, voos curtos e médios.
 
 ```{r}
+#| fig-alt: >-
+#|   Curvas de densidade do tempo de voo, em minutos, para os três aeroportos de origem. As
+#|   três se concentram abaixo de 250 minutos. JFK e EWR têm um segundo agrupamento perto
+#|   de 330 minutos, mais alto no JFK, que não existe no LGA.
 voos |>
   filter(!is.na(air_time)) |>
   ggplot(aes(air_time, fill = origin)) +
   geom_density(alpha = 0.4) +
+  scale_y_continuous(labels = scales::label_number(decimal.mark = ",")) +
   labs(x = "Tempo de voo (minutos)", y = "Densidade", fill = "Origem")
 ```
 
 O **gráfico de barras** mostra a frequência de cada categoria de uma variável qualitativa. Ordenar as barras pelo tamanho facilita a leitura:
 
 ```{r}
+#| grade: vertical
+#| fig-alt: >-
+#|   Barras horizontais com o número de voos por companhia aérea, em ordem decrescente.
+#|   United, JetBlue e ExpressJet passam de 50 mil voos cada, seguidas pela Delta, com
+#|   quase 50 mil. Alaska, Frontier, Mesa, Hawaiian e SkyWest têm menos de mil voos cada.
 voos |>
   count(companhia) |>
   ggplot(aes(n, fct_reorder(companhia, n))) +
-  geom_col(fill = "lightblue") +
+  geom_col() +
+  scale_x_continuous(labels = scales::label_number(big.mark = ".", decimal.mark = ",")) +
   labs(x = "Número de voos", y = NULL)
 ```
 
 O **gráfico de setores** (pizza) mostra a proporção de cada categoria no total. Ele é popular, mas deve ser usado com cuidado: o olho humano compara mal ângulos e áreas, e com mais de três ou quatro categorias as fatias ficam difíceis de distinguir. Aqui, com apenas três aeroportos, ele funciona razoavelmente; ainda assim, o gráfico de barras costuma ser mais claro.
 
 ```{r}
+#| grade: mapa
+#| fig-alt: >-
+#|   Gráfico de pizza com a participação dos três aeroportos de origem nos voos. As fatias
+#|   são parecidas, cada uma com cerca de um terço: a de EWR é a maior, seguida por JFK e
+#|   LGA.
 voos |>
   count(origin) |>
   ggplot(aes(x = "", y = n, fill = origin)) +
   geom_col(width = 1) +
   coord_polar(theta = "y") +
-  labs(x = NULL, y = NULL, fill = "Origem") +
-  theme_void()
+  labs(x = NULL, y = NULL, fill = "Origem")
 ```
 
 ### Gráficos para duas variáveis
@@ -256,10 +280,16 @@ voos |>
 O **boxplot** resume a distribuição de uma variável quantitativa e é ótimo para comparar grupos. A caixa vai do percentil 25 ao 75 (o intervalo interquartil), a linha no meio da caixa é a mediana, e as hastes se estendem até 1,5 intervalo interquartil a partir da caixa. Os pontos além das hastes são valores atípicos (*outliers*). Comparando o atraso na partida entre os aeroportos (o gráfico corta o eixo em 2 horas para mostrar as caixas):
 
 ```{r}
+#| grade: horizontal
+#| fig-alt: >-
+#|   Boxplots do atraso na partida, em minutos, por aeroporto de origem. As medianas ficam
+#|   um pouco abaixo de zero nos três. A caixa de EWR é a mais alta, com terceiro quartil
+#|   perto de 15 minutos, contra cerca de 10 no JFK e 7 no LGA. Os três têm muitos valores
+#|   extremos acima da caixa.
 voos |>
   filter(!is.na(dep_delay)) |>
-  ggplot(aes(origin, dep_delay, fill = origin)) +
-  geom_boxplot(show.legend = FALSE, outlier.alpha = 0.1) +
+  ggplot(aes(origin, dep_delay)) +
+  geom_boxplot(outlier.alpha = 0.1) +
   coord_cartesian(ylim = c(-30, 120)) +
   labs(x = "Origem", y = "Atraso na partida (minutos)")
 ```
@@ -269,6 +299,13 @@ As medianas dos três aeroportos ficam perto de zero, mas as caixas e as hastes 
 As **barras empilhadas em 100%** mostram como uma variável qualitativa se divide dentro de cada categoria de outra. Aqui, a situação de pontualidade de cada voo (uma variável ordinal que criamos a partir do atraso) em cada aeroporto:
 
 ```{r}
+#| grade: horizontal
+#| paleta: petroleo, limao, laranja, cinza
+#| fig-alt: >-
+#|   Barras empilhadas em 100% com a situação dos voos na partida, por aeroporto de origem.
+#|   Saem no horário ou adiantados cerca de 54% dos voos em EWR, 60% no JFK e 65% no LGA. A
+#|   parcela com mais de 15 minutos de atraso é maior em EWR, com cerca de 24%, e os
+#|   cancelados são a menor parcela nos três.
 voos |>
   mutate(situacao = case_when(
     is.na(dep_delay) ~ "Cancelado",
@@ -281,25 +318,35 @@ voos |>
   ggplot(aes(origin, fill = situacao)) +
   geom_bar(position = "fill") +
   scale_y_continuous(labels = scales::percent) +
-  scale_fill_manual(values = c("#66c2a5", "#ffd92f", "#fc8d62", "grey50")) +
   labs(x = "Origem", y = "Proporção dos voos", fill = NULL)
 ```
 
 O **gráfico de dispersão** mostra a relação entre duas variáveis quantitativas. A relação entre distância e tempo de voo é quase uma reta, como esperado. Com mais de 300 mil voos, os pontos se sobreporiam a ponto de virar uma mancha, então o gráfico usa uma amostra de 5 mil voos:
 
 ```{r}
+#| fig-alt: >-
+#|   Gráfico de dispersão da distância, em milhas, pelo tempo de voo, em minutos, para uma
+#|   amostra de 5 mil voos. Os pontos seguem quase uma reta crescente: cerca de 50 minutos
+#|   para as menores distâncias e 350 para 2.500 milhas. Um grupo isolado aparece perto de
+#|   5 mil milhas e 600 minutos.
 set.seed(1)
 voos |>
   filter(!is.na(air_time)) |>
   slice_sample(n = 5000) |>
   ggplot(aes(distance, air_time)) +
-  geom_point(alpha = 0.3, color = "darkorange") +
+  geom_point(alpha = 0.3) +
   labs(x = "Distância (milhas)", y = "Tempo de voo (minutos)")
 ```
 
 Uma relação menos óbvia aparece quando resumimos os voos por destino: a distância média e o atraso médio na chegada de cada destino com pelo menos 50 voos.
 
 ```{r}
+#| fig-alt: >-
+#|   Gráfico de bolhas da distância média pelo atraso médio na chegada, com um ponto por
+#|   destino e tamanho proporcional ao número de voos. Os maiores atrasos médios estão em
+#|   destinos próximos e com poucos voos, como CAE, acima de 40 minutos, TUL e OKC, acima
+#|   de 30. Acima de 2 mil milhas, quase todos os destinos têm atraso médio abaixo de 10
+#|   minutos.
 por_destino <- voos |>
   filter(!is.na(arr_delay)) |>
   group_by(dest) |>
@@ -309,9 +356,10 @@ por_destino <- voos |>
 por_destino |>
   ggplot(aes(distancia, atraso)) +
   geom_hline(yintercept = 0, linetype = "dashed") +
-  geom_point(aes(size = n), alpha = 0.6, color = "steelblue") +
+  geom_point(aes(size = n), alpha = 0.6) +
   geom_text_repel(data = slice_max(por_destino, abs(atraso), n = 6),
                   aes(label = dest), size = 3) +
+  scale_size_continuous(labels = scales::label_number(big.mark = ".")) +
   labs(x = "Distância média (milhas)", y = "Atraso médio na chegada (minutos)",
        size = "Voos")
 ```
@@ -377,6 +425,12 @@ Também vale dimensionar o problema: essas 10 rotas somam `r pct(pct_voos_critic
 A comparação entre as companhias, com o mesmo critério de pelo menos 50 voos, completa o quadro:
 
 ```{r}
+#| grade: vertical
+#| fig-alt: >-
+#|   Barras horizontais com o percentual de voos com mais de 15 minutos de atraso na
+#|   chegada, por companhia, em ordem decrescente. Frontier lidera, com cerca de 37%,
+#|   seguida por AirTran, com 34%. As menores taxas são da Alaska, com cerca de 14%, e da
+#|   Hawaiian, com 13%.
 por_companhia <- voos |>
   filter(!is.na(arr_delay)) |>
   group_by(companhia) |>
@@ -385,7 +439,7 @@ por_companhia <- voos |>
 
 por_companhia |>
   ggplot(aes(pct_15, fct_reorder(companhia, pct_15))) +
-  geom_col(fill = "salmon") +
+  geom_col() +
   scale_x_continuous(labels = scales::percent) +
   labs(x = "Voos com mais de 15 minutos de atraso na chegada", y = NULL)
 ```
@@ -430,18 +484,24 @@ Newark tem o pior desempenho na partida: atraso médio de `r fmt_dec(aer$media[1
 O horário revela o padrão mais forte da base:
 
 ```{r}
+#| grade: horizontal
+#| fig-alt: >-
+#|   Linhas com o percentual de voos com mais de 15 minutos de atraso na partida por hora
+#|   prevista, uma para cada aeroporto de origem. O percentual cresce ao longo do dia nos
+#|   três, de cerca de 5% às 5 horas para mais de 30% às 19 horas. EWR fica acima dos
+#|   outros na maior parte do dia e passa de 40% às 19 horas.
 voos |>
   filter(!is.na(dep_delay)) |>
   group_by(origin, hour) |>
   summarise(pct_15 = mean(dep_delay > 15), voos = n(), .groups = "drop") |>
   filter(voos >= 100) |>
-  ggplot(aes(hour, pct_15, color = origin)) +
+  ggplot(aes(hour, pct_15, color = origin, shape = origin)) +
   geom_line(linewidth = 1) +
-  geom_point() +
+  geom_point(size = 2.5) +
   scale_y_continuous(labels = scales::percent) +
   scale_x_continuous(breaks = seq(5, 23, 2)) +
   labs(x = "Hora prevista de partida", y = "Voos com mais de 15 min de atraso",
-       color = "Origem")
+       color = "Origem", shape = "Origem")
 ```
 
 ```{r}
@@ -462,6 +522,12 @@ Para a gestão, isso indica onde agir: proteger os primeiros voos do dia, prever
 ### Sazonalidade
 
 ```{r}
+#| grade: horizontal
+#| fig-alt: >-
+#|   Barras com o percentual de voos com mais de 15 minutos de atraso na chegada em cada
+#|   mês. Os maiores valores são os de dezembro, com cerca de 33%, julho e junho, acima de
+#|   30%. O menor é o de setembro, com cerca de 13%, seguido por outubro e novembro, com
+#|   cerca de 17%.
 por_mes <- voos |>
   filter(!is.na(arr_delay)) |>
   group_by(month) |>
@@ -469,7 +535,7 @@ por_mes <- voos |>
 
 por_mes |>
   ggplot(aes(factor(month), pct_15)) +
-  geom_col(fill = "lightgreen") +
+  geom_col() +
   scale_y_continuous(labels = scales::percent) +
   labs(x = "Mês", y = "Voos com mais de 15 min de atraso na chegada")
 ```
@@ -485,6 +551,11 @@ melhor_mes <- slice_min(por_mes, pct_15, n = 1)
 Os meses com mais atrasos são `r knitr::combine_words(meses_pt[piores_meses$month], and = " e ", oxford_comma = FALSE)`, períodos de férias e festas de fim de ano nos Estados Unidos, com aeroportos cheios e, no verão, tempestades frequentes. O melhor mês é `r meses_pt[melhor_mes$month]`, com `r pct(melhor_mes$pct_15, 0)` de voos atrasados.
 
 ```{r}
+#| grade: horizontal
+#| fig-alt: >-
+#|   Barras com o percentual de voos com mais de 15 minutos de atraso na chegada em cada
+#|   dia da semana. Quinta tem o maior valor, com cerca de 28%, seguida por sexta e
+#|   segunda. Sábado tem o menor, com cerca de 17%.
 dias_pt <- c("domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado")
 
 por_dia <- voos |>
@@ -495,7 +566,7 @@ por_dia <- voos |>
 
 por_dia |>
   ggplot(aes(dia, pct_15)) +
-  geom_col(fill = "plum") +
+  geom_col() +
   scale_y_continuous(labels = scales::percent) +
   labs(x = NULL, y = "Voos com mais de 15 min de atraso na chegada")
 ```
@@ -577,6 +648,11 @@ O clima tem um efeito forte. Com chuva, o atraso médio na partida é de `r fmt_
 Quanto mais chuva, maior o atraso, o que reforça a associação:
 
 ```{r}
+#| grade: horizontal
+#| fig-alt: >-
+#|   Barras com o percentual de voos com mais de 15 minutos de atraso na partida por faixa
+#|   de precipitação. O percentual cresce com a chuva: cerca de 20% sem chuva, 37% com
+#|   chuva fraca, 42% com moderada e 48% com forte.
 voos_clima |>
   filter(!is.na(dep_delay), !is.na(precip)) |>
   mutate(chuva = cut(precip, breaks = c(-Inf, 0, 0.05, 0.2, Inf),
@@ -584,7 +660,7 @@ voos_clima |>
   group_by(chuva) |>
   summarise(pct_15 = mean(dep_delay > 15)) |>
   ggplot(aes(chuva, pct_15)) +
-  geom_col(fill = "steelblue") +
+  geom_col() +
   scale_y_continuous(labels = scales::percent) +
   labs(x = "Precipitação na hora da partida", y = "Voos com mais de 15 min de atraso")
 ```

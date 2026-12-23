@@ -15,6 +15,9 @@ knitr::opts_chunk$set(
   echo = TRUE
 )
 
+# estilo dos gráficos do livro (cores, fonte e tema)
+source("estilo/estilo.R")
+
 generate_table <- function(df){
   if (knitr::is_html_output()){
     df |>
@@ -169,14 +172,18 @@ n_clientes     <- n_distinct(resumo_notas$id_cliente, na.rm = TRUE)
 O ticket médio é de R\$ `r fmt(ticket_medio)`, bem acima da mediana (R\$ `r fmt(ticket_mediano)`): a maioria das compras é pequena, e algumas compras grandes (a "compra do mês") puxam a média para cima. O faturamento do período foi de R\$ `r fmt(fatur, 0)`. Em `r pct(prop_cpf, 0)` das notas o cliente informou o CPF, o que identifica `r fmt(n_clientes, 0)` clientes distintos. As demais compras são anônimas.
 
 ```{r echo=FALSE}
+#| grade: horizontal
+#| fig-alt: >-
+#|   Barras com o número médio de notas fiscais por dia da semana. Sábado tem o maior
+#|   movimento, com cerca de 260 notas por dia, seguido por sexta e domingo, pouco acima de
+#|   200. De segunda a quinta são cerca de 175.
 resumo_notas |>
   count(dia_semana) |>
   mutate(media_dia = n / 13) |>
   ggplot(aes(x = dia_semana, y = media_dia)) +
-  geom_col(fill = "#3182bd") +
+  geom_col() +
   labs(title = "Número médio de notas por dia da semana",
-       x = NULL, y = "Notas por dia") +
-  theme_bw()
+       x = NULL, y = "Notas por dia")
 ```
 
 O movimento cresce na sexta-feira e chega ao máximo no sábado. Esse padrão semanal será útil mais adiante, quando olharmos o churrasco.
@@ -338,18 +345,21 @@ No negócio, existe um trade-off:
 O gráfico abaixo mostra cada regra como um ponto: o suporte (alcance) no eixo x, a confiança no eixo y e o lift na cor.
 
 ```{r echo=FALSE}
+#| fig-alt: >-
+#|   Gráfico de dispersão do suporte pela confiança das regras de associação, com a cor
+#|   mais escura indicando lift maior. A maioria das regras tem suporte abaixo de 4%, com
+#|   confiança entre 60% e 92%. As poucas regras de suporte maior, até cerca de 15%, têm
+#|   lift baixo.
 qual <- as.data.frame(quality(rules))
 
 ggplot(qual, aes(x = support, y = confidence, fill = lift)) +
-  geom_point(shape = 21, size = 3, color = "grey25", stroke = 0.3, alpha = 0.8) +
+  geom_point(shape = 21, size = 3, color = "white", stroke = 0.3, alpha = 0.9) +
   scale_x_continuous(labels = scales::label_percent(accuracy = 0.1, decimal.mark = ",")) +
   scale_y_continuous(labels = scales::label_percent(accuracy = 1)) +
-  scale_fill_gradient(low = "#9ecae1", high = "#08306b") +
   labs(title = "Regras de associação: alcance, confiança e lift",
        x = "Suporte",
        y = "Confiança",
-       fill = "Lift") +
-  theme_bw()
+       fill = "Lift")
 ```
 
 ```{r include=FALSE}
@@ -540,13 +550,17 @@ diario <- info_cestas |>
 ```
 
 ```{r echo=FALSE}
+#| grade: horizontal
+#| fig-alt: >-
+#|   Linha com a proporção diária de cestas com vela, de setembro a novembro. Na maioria
+#|   dos dias ela é zero ou quase zero, com seis picos isolados entre 8% e 13% e um menor,
+#|   perto de 2,5%.
 ggplot(diario, aes(x = data, y = prop_vela)) +
-  geom_line(color = "grey40") +
-  geom_point(size = 1.2, color = "grey40") +
+  geom_line() +
+  geom_point(size = 1.2) +
   scale_y_continuous(labels = scales::label_percent(accuracy = 1)) +
   labs(title = "Proporção diária de cestas com vela",
-       x = NULL, y = "Cestas com vela") +
-  theme_bw()
+       x = NULL, y = "Cestas com vela")
 ```
 
 ```{r include=FALSE}
@@ -571,12 +585,15 @@ diario_clima |>
 Os seis dias com maior proporção de cestas com vela tiveram mais de 60 mm de chuva. O sétimo dia da lista também teve um temporal, com uma proporção menor de cestas com vela, mas ainda muito acima do normal. A partir do oitavo, a proporção cai para perto de 1% e a chuva desaparece. O gráfico abaixo mostra a relação para todos os dias do período.
 
 ```{r echo=FALSE}
+#| fig-alt: >-
+#|   Gráfico de dispersão da chuva no dia, em milímetros, pela proporção de cestas com
+#|   vela. Nos dias com menos de 30 milímetros, a proporção fica perto de zero. Nos sete
+#|   dias com mais de 60 milímetros, vai de cerca de 2,5% a 13%.
 ggplot(diario_clima, aes(x = chuva_mm, y = prop_vela)) +
-  geom_point(color = "#3182bd", alpha = 0.8, size = 2) +
+  geom_point(alpha = 0.8, size = 2) +
   scale_y_continuous(labels = scales::label_percent(accuracy = 1)) +
   labs(title = "Chuva e proporção de cestas com vela",
-       x = "Chuva no dia (mm)", y = "Cestas com vela") +
-  theme_bw()
+       x = "Chuva no dia (mm)", y = "Cestas com vela")
 ```
 
 Chamaremos de **dias de temporal** aqueles com 40 mm de chuva ou mais. Será que as regras desses dias são diferentes das regras da base inteira?
@@ -651,13 +668,17 @@ lift_semanal <- info_cestas |>
 ```
 
 ```{r echo=FALSE}
+#| grade: horizontal
+#| fig-alt: >-
+#|   Linha com o lift semanal da regra que leva de achocolatado a biscoito recheado, com
+#|   uma linha tracejada no valor 1. O lift passa de 3 em uma única semana, em outubro. Nas
+#|   demais fica quase sempre abaixo de 1, com no máximo cerca de 1,25.
 ggplot(lift_semanal, aes(x = semana, y = lift)) +
-  geom_hline(yintercept = 1, linetype = "dashed", color = "grey50") +
-  geom_line(color = "grey40") +
-  geom_point(size = 2, color = "#08519c") +
+  geom_hline(yintercept = 1, linetype = "dashed") +
+  geom_line() +
+  geom_point(size = 2) +
   labs(title = "Lift semanal de {achocolatado} => {biscoito_recheado}",
-       x = "Semana (início)", y = "Lift") +
-  theme_bw()
+       x = "Semana (início)", y = "Lift")
 ```
 
 ```{r include=FALSE}
