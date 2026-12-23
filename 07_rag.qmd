@@ -73,10 +73,12 @@ O clube e o manual são **fictícios** e foram criados para este capítulo. Há 
 
 ## Como o RAG funciona
 
-O processo tem duas fases. A **indexação** é feita uma vez (ou quando o documento muda): o documento é dividido em pedaços, cada pedaço é transformado em um vetor numérico (embedding) e os vetores são guardados em um banco vetorial. A **consulta** acontece a cada pergunta: a pergunta também vira um vetor, o banco devolve os pedaços mais parecidos, e o modelo de linguagem responde com base neles.
+O processo tem duas fases, mostradas na @fig-rag-fases. A **indexação** é feita uma vez (ou quando o documento muda): o documento é dividido em pedaços, cada pedaço é transformado em um vetor numérico (embedding) e os vetores são guardados em um banco vetorial. A **consulta** acontece a cada pergunta: a pergunta também vira um vetor, o banco devolve os pedaços mais parecidos, e o modelo de linguagem responde com base neles.
 
 ```{mermaid}
 %%| eval: true
+%%| label: fig-rag-fases
+%%| fig-cap: "As duas fases do RAG: indexação e consulta."
 %%{init: {"theme": "base", "themeVariables": {"fontFamily": "Schibsted Grotesk, system-ui, sans-serif", "primaryColor": "#E2EEEC", "primaryBorderColor": "#006666", "primaryTextColor": "#1c2434", "lineColor": "#5b6170", "clusterBkg": "#FFFFFF", "clusterBorder": "#A9AEB8", "titleColor": "#1c2434", "edgeLabelBackground": "#FFFFFF"}}}%%
 flowchart TB
   accTitle: Como o RAG funciona

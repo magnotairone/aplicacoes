@@ -99,9 +99,11 @@ A base tem `r fmt_int(n_voos)` voos. Desses, `r fmt_int(n_cancelados)` (`r pct(n
 
 ### Para onde vão os voos
 
-O mapa abaixo mostra a malha de rotas, com um painel para cada aeroporto de origem: cada linha liga o aeroporto a um destino, com a espessura proporcional ao número de voos no ano. Em cinza, as rotas dos outros dois aeroportos, para comparação. As coordenadas vêm da tabela `airports`.
+A @fig-voos-rotas mostra a malha de rotas, com um painel para cada aeroporto de origem: cada linha liga o aeroporto a um destino, com a espessura proporcional ao número de voos no ano. Em cinza, as rotas dos outros dois aeroportos, para comparação. As coordenadas vêm da tabela `airports`.
 
 ```{r}
+#| label: fig-voos-rotas
+#| fig-cap: "Rotas dos voos que partem de cada aeroporto de Nova York para os Estados Unidos continentais, em 2013."
 #| fig-height: 9.5
 #| out-width: "100%"
 #| grade: mapa
@@ -148,7 +150,7 @@ longos <- voos |> group_by(origin) |> summarise(p = mean(distance > 1500)) |> de
 lga_max <- voos |> filter(origin == "LGA") |> slice_max(distance, n = 1, with_ties = FALSE)
 ```
 
-Os voos vão para `r n_destinos` destinos. O mapa mostra os dos Estados Unidos continentais. Ficam de fora os voos para o Alasca (Anchorage) e o Havaí (Honolulu), fora do continente, e `r length(sem_coordenada)` destinos em Porto Rico e nas Ilhas Virgens Americanas (`r paste(sem_coordenada, collapse = ", ")`), que não têm coordenadas na tabela `airports`. A malha mostra que os aeroportos têm perfis diferentes. O JFK concentra as rotas longas, para a costa oeste: `r pct(longos$JFK, 0)` dos voos de lá passam de 1.500 milhas. No LaGuardia, são só `r pct(longos$LGA, 0)`, e o destino mais distante é Denver (`r lga_max$dest`), a `r fmt_int(lga_max$distance)` milhas: o aeroporto tem uma **regra de perímetro**, que limita os voos a cerca de 1.500 milhas, com exceção de Denver. Essas diferenças de perfil ajudam a entender as diferenças de desempenho que veremos adiante.
+Os voos vão para `r n_destinos` destinos. A @fig-voos-rotas mostra os dos Estados Unidos continentais. Ficam de fora os voos para o Alasca (Anchorage) e o Havaí (Honolulu), fora do continente, e `r length(sem_coordenada)` destinos em Porto Rico e nas Ilhas Virgens Americanas (`r paste(sem_coordenada, collapse = ", ")`), que não têm coordenadas na tabela `airports`. A malha mostra que os aeroportos têm perfis diferentes. O JFK concentra as rotas longas, para a costa oeste: `r pct(longos$JFK, 0)` dos voos de lá passam de 1.500 milhas. No LaGuardia, são só `r pct(longos$LGA, 0)`, e o destino mais distante é Denver (`r lga_max$dest`), a `r fmt_int(lga_max$distance)` milhas: o aeroporto tem uma **regra de perímetro**, que limita os voos a cerca de 1.500 milhas, com exceção de Denver. Essas diferenças de perfil ajudam a entender as diferenças de desempenho que veremos adiante.
 
 
 ## Ferramentas da análise descritiva
@@ -212,9 +214,11 @@ skim(select(voos, dep_delay, arr_delay, air_time, distance, hour, origin, carrie
 
 ### Gráficos para uma variável
 
-O **histograma** mostra a distribuição de uma variável quantitativa: ele divide os valores em faixas e conta quantas observações caem em cada uma. O histograma do atraso na partida confirma a assimetria: a grande maioria dos voos está perto de zero, e uma cauda longa se estende para a direita (o gráfico mostra só os atrasos de até 3 horas).
+O **histograma** mostra a distribuição de uma variável quantitativa: ele divide os valores em faixas e conta quantas observações caem em cada uma. O histograma do atraso na partida (@fig-voos-histograma) confirma a assimetria: a grande maioria dos voos está perto de zero, e uma cauda longa se estende para a direita (a figura mostra só os atrasos de até 3 horas).
 
 ```{r}
+#| label: fig-voos-histograma
+#| fig-cap: "Histograma do atraso na partida, para atrasos de até 3 horas."
 #| grade: horizontal
 #| fig-alt: >-
 #|   Histograma do atraso na partida, em minutos, até 180. A maior parte dos voos sai entre
@@ -228,9 +232,11 @@ voos |>
   labs(x = "Atraso na partida (minutos)", y = "Número de voos")
 ```
 
-O **gráfico de densidade** é uma versão suavizada do histograma. Ele é útil para comparar distribuições. O tempo de voo, por exemplo, mostra que os aeroportos têm perfis diferentes: o JFK concentra mais voos longos (para a costa oeste), e o LaGuardia, voos curtos e médios.
+O **gráfico de densidade** é uma versão suavizada do histograma. Ele é útil para comparar distribuições. O tempo de voo (@fig-voos-densidade), por exemplo, mostra que os aeroportos têm perfis diferentes: o JFK concentra mais voos longos (para a costa oeste), e o LaGuardia, voos curtos e médios.
 
 ```{r}
+#| label: fig-voos-densidade
+#| fig-cap: "Densidade do tempo de voo, por aeroporto de origem."
 #| fig-alt: >-
 #|   Curvas de densidade do tempo de voo, em minutos, para os três aeroportos de origem. As
 #|   três se concentram abaixo de 250 minutos. JFK e EWR têm um segundo agrupamento perto
@@ -243,9 +249,11 @@ voos |>
   labs(x = "Tempo de voo (minutos)", y = "Densidade", fill = "Origem")
 ```
 
-O **gráfico de barras** mostra a frequência de cada categoria de uma variável qualitativa. Ordenar as barras pelo tamanho facilita a leitura:
+O **gráfico de barras** mostra a frequência de cada categoria de uma variável qualitativa. Ordenar as barras pelo tamanho facilita a leitura, como na @fig-voos-companhias.
 
 ```{r}
+#| label: fig-voos-companhias
+#| fig-cap: "Número de voos por companhia aérea."
 #| grade: vertical
 #| fig-alt: >-
 #|   Barras horizontais com o número de voos por companhia aérea, em ordem decrescente.
@@ -259,9 +267,11 @@ voos |>
   labs(x = "Número de voos", y = NULL)
 ```
 
-O **gráfico de setores** (pizza) mostra a proporção de cada categoria no total. Ele é popular, mas deve ser usado com cuidado: o olho humano compara mal ângulos e áreas, e com mais de três ou quatro categorias as fatias ficam difíceis de distinguir. Aqui, com apenas três aeroportos, ele funciona razoavelmente; ainda assim, o gráfico de barras costuma ser mais claro.
+O **gráfico de setores** (pizza) mostra a proporção de cada categoria no total. Ele é popular, mas deve ser usado com cuidado: o olho humano compara mal ângulos e áreas, e com mais de três ou quatro categorias as fatias ficam difíceis de distinguir. Na @fig-voos-setores, com apenas três aeroportos, ele funciona razoavelmente; ainda assim, o gráfico de barras costuma ser mais claro.
 
 ```{r}
+#| label: fig-voos-setores
+#| fig-cap: "Participação de cada aeroporto de origem no total de voos."
 #| grade: mapa
 #| fig-alt: >-
 #|   Gráfico de pizza com a participação dos três aeroportos de origem nos voos. As fatias
@@ -277,9 +287,11 @@ voos |>
 
 ### Gráficos para duas variáveis
 
-O **boxplot** resume a distribuição de uma variável quantitativa e é ótimo para comparar grupos. A caixa vai do percentil 25 ao 75 (o intervalo interquartil), a linha no meio da caixa é a mediana, e as hastes se estendem até 1,5 intervalo interquartil a partir da caixa. Os pontos além das hastes são valores atípicos (*outliers*). Comparando o atraso na partida entre os aeroportos (o gráfico corta o eixo em 2 horas para mostrar as caixas):
+O **boxplot** resume a distribuição de uma variável quantitativa e é ótimo para comparar grupos. A caixa vai do percentil 25 ao 75 (o intervalo interquartil), a linha no meio da caixa é a mediana, e as hastes se estendem até 1,5 intervalo interquartil a partir da caixa. Os pontos além das hastes são valores atípicos (*outliers*). A @fig-voos-boxplot compara o atraso na partida entre os aeroportos (o eixo foi cortado em 2 horas para mostrar as caixas).
 
 ```{r}
+#| label: fig-voos-boxplot
+#| fig-cap: "Atraso na partida por aeroporto de origem. O eixo vertical foi cortado em 2 horas."
 #| grade: horizontal
 #| fig-alt: >-
 #|   Boxplots do atraso na partida, em minutos, por aeroporto de origem. As medianas ficam
@@ -296,9 +308,11 @@ voos |>
 
 As medianas dos três aeroportos ficam perto de zero, mas as caixas e as hastes mostram diferenças no lado dos atrasos, que veremos em detalhe no estudo de caso.
 
-As **barras empilhadas em 100%** mostram como uma variável qualitativa se divide dentro de cada categoria de outra. Aqui, a situação de pontualidade de cada voo (uma variável ordinal que criamos a partir do atraso) em cada aeroporto:
+As **barras empilhadas em 100%** mostram como uma variável qualitativa se divide dentro de cada categoria de outra. A @fig-voos-situacao mostra a situação de pontualidade dos voos (uma variável ordinal que criamos a partir do atraso) em cada aeroporto.
 
 ```{r}
+#| label: fig-voos-situacao
+#| fig-cap: "Situação dos voos na partida, por aeroporto de origem."
 #| grade: horizontal
 #| paleta: petroleo, limao, laranja, cinza
 #| fig-alt: >-
@@ -321,9 +335,11 @@ voos |>
   labs(x = "Origem", y = "Proporção dos voos", fill = NULL)
 ```
 
-O **gráfico de dispersão** mostra a relação entre duas variáveis quantitativas. A relação entre distância e tempo de voo é quase uma reta, como esperado. Com mais de 300 mil voos, os pontos se sobreporiam a ponto de virar uma mancha, então o gráfico usa uma amostra de 5 mil voos:
+O **gráfico de dispersão** mostra a relação entre duas variáveis quantitativas. A relação entre distância e tempo de voo (@fig-voos-dispersao) é quase uma reta, como esperado. Com mais de 300 mil voos, os pontos se sobreporiam a ponto de virar uma mancha, então a figura usa uma amostra de 5 mil voos.
 
 ```{r}
+#| label: fig-voos-dispersao
+#| fig-cap: "Distância e tempo de voo, em uma amostra de 5 mil voos."
 #| fig-alt: >-
 #|   Gráfico de dispersão da distância, em milhas, pelo tempo de voo, em minutos, para uma
 #|   amostra de 5 mil voos. Os pontos seguem quase uma reta crescente: cerca de 50 minutos
@@ -338,9 +354,11 @@ voos |>
   labs(x = "Distância (milhas)", y = "Tempo de voo (minutos)")
 ```
 
-Uma relação menos óbvia aparece quando resumimos os voos por destino: a distância média e o atraso médio na chegada de cada destino com pelo menos 50 voos.
+Uma relação menos óbvia aparece quando resumimos os voos por destino. A @fig-voos-destinos mostra a distância média e o atraso médio na chegada de cada destino com pelo menos 50 voos.
 
 ```{r}
+#| label: fig-voos-destinos
+#| fig-cap: "Distância média e atraso médio na chegada, por destino. O tamanho do ponto indica o número de voos."
 #| fig-alt: >-
 #|   Gráfico de bolhas da distância média pelo atraso médio na chegada, com um ponto por
 #|   destino e tamanho proporcional ao número de voos. Os maiores atrasos médios estão em
@@ -422,9 +440,11 @@ Isso tem uma consequência importante para a interpretação: **não é possíve
 
 Também vale dimensionar o problema: essas 10 rotas somam `r pct(pct_voos_criticos)` dos voos do ano. Resolver os atrasos delas melhora a vida de quem voa nessas rotas, mas não muda o quadro geral. Para isso, é preciso olhar para os aeroportos e os horários.
 
-A comparação entre as companhias, com o mesmo critério de pelo menos 50 voos, completa o quadro:
+A comparação entre as companhias, com o mesmo critério de pelo menos 50 voos, completa o quadro (@fig-voos-atraso-companhia).
 
 ```{r}
+#| label: fig-voos-atraso-companhia
+#| fig-cap: "Percentual de voos com mais de 15 minutos de atraso na chegada, por companhia aérea."
 #| grade: vertical
 #| fig-alt: >-
 #|   Barras horizontais com o percentual de voos com mais de 15 minutos de atraso na
@@ -481,9 +501,11 @@ aer <- voos |>
 
 Newark tem o pior desempenho na partida: atraso médio de `r fmt_dec(aer$media[1])` minutos e `r pct(aer$pct_15[1], 0)` dos voos com mais de 15 minutos de atraso, contra `r fmt_dec(aer$media[3])` minutos e `r pct(aer$pct_15[3], 0)` no `r nomes_origem[aer$origin[3]]`, o melhor dos três. As medianas, porém, são parecidas e próximas de zero: o voo típico parte no horário nos três aeroportos, e a diferença está na frequência e no tamanho dos atrasos.
 
-O horário revela o padrão mais forte da base:
+O horário revela o padrão mais forte da base (@fig-voos-atraso-hora).
 
 ```{r}
+#| label: fig-voos-atraso-hora
+#| fig-cap: "Percentual de voos com mais de 15 minutos de atraso na partida, por hora prevista e aeroporto de origem."
 #| grade: horizontal
 #| fig-alt: >-
 #|   Linhas com o percentual de voos com mais de 15 minutos de atraso na partida por hora
@@ -522,6 +544,8 @@ Para a gestão, isso indica onde agir: proteger os primeiros voos do dia, prever
 ### Sazonalidade
 
 ```{r}
+#| label: fig-voos-atraso-mes
+#| fig-cap: "Percentual de voos com mais de 15 minutos de atraso na chegada, por mês."
 #| grade: horizontal
 #| fig-alt: >-
 #|   Barras com o percentual de voos com mais de 15 minutos de atraso na chegada em cada
@@ -548,9 +572,11 @@ piores_meses <- slice_max(por_mes, pct_15, n = 3) |> arrange(month)
 melhor_mes <- slice_min(por_mes, pct_15, n = 1)
 ```
 
-Os meses com mais atrasos são `r knitr::combine_words(meses_pt[piores_meses$month], and = " e ", oxford_comma = FALSE)`, períodos de férias e festas de fim de ano nos Estados Unidos, com aeroportos cheios e, no verão, tempestades frequentes. O melhor mês é `r meses_pt[melhor_mes$month]`, com `r pct(melhor_mes$pct_15, 0)` de voos atrasados.
+Como mostra a @fig-voos-atraso-mes, os meses com mais atrasos são `r knitr::combine_words(meses_pt[piores_meses$month], and = " e ", oxford_comma = FALSE)`, períodos de férias e festas de fim de ano nos Estados Unidos, com aeroportos cheios e, no verão, tempestades frequentes. O melhor mês é `r meses_pt[melhor_mes$month]`, com `r pct(melhor_mes$pct_15, 0)` de voos atrasados.
 
 ```{r}
+#| label: fig-voos-atraso-dia
+#| fig-cap: "Percentual de voos com mais de 15 minutos de atraso na chegada, por dia da semana."
 #| grade: horizontal
 #| fig-alt: >-
 #|   Barras com o percentual de voos com mais de 15 minutos de atraso na chegada em cada
@@ -577,7 +603,7 @@ pior_dia <- slice_max(por_dia, pct_15, n = 1)
 melhor_dia <- slice_min(por_dia, pct_15, n = 1)
 ```
 
-Na semana, o pior dia é `r pior_dia$dia` (`r pct(pior_dia$pct_15, 0)` dos voos atrasados) e o melhor é `r melhor_dia$dia` (`r pct(melhor_dia$pct_15, 0)`), o dia com menos voos programados. A sazonalidade ajuda a planejar a capacidade: reforçar equipes e reservas nos meses e dias críticos.
+Na semana (@fig-voos-atraso-dia), o pior dia é `r pior_dia$dia` (`r pct(pior_dia$pct_15, 0)` dos voos atrasados) e o melhor é `r melhor_dia$dia` (`r pct(melhor_dia$pct_15, 0)`), o dia com menos voos programados. A sazonalidade ajuda a planejar a capacidade: reforçar equipes e reservas nos meses e dias críticos.
 
 ### Clima
 
@@ -645,9 +671,11 @@ cancel_bom <- cancel$pct_cancelados[!cancel$adverso]
 
 O clima tem um efeito forte. Com chuva, o atraso médio na partida é de `r fmt_dec(chuva_com$"Atraso médio (min)")` minutos, contra `r fmt_dec(chuva_sem$"Atraso médio (min)")` sem chuva, e `r pct(chuva_com$"% com mais de 15 min", 0)` dos voos atrasam mais de 15 minutos, contra `r pct(chuva_sem$"% com mais de 15 min", 0)`. A baixa visibilidade tem um efeito parecido, e o vento forte, um efeito menor. O tempo ruim também multiplica os **cancelamentos**: `r pct(cancel_adv)` dos voos são cancelados em condições adversas, contra `r pct(cancel_bom)` com tempo bom.
 
-Quanto mais chuva, maior o atraso, o que reforça a associação:
+Quanto mais chuva, maior o atraso, o que reforça a associação (@fig-voos-atraso-chuva).
 
 ```{r}
+#| label: fig-voos-atraso-chuva
+#| fig-cap: "Percentual de voos com mais de 15 minutos de atraso na partida, por intensidade da chuva."
 #| grade: horizontal
 #| fig-alt: >-
 #|   Barras com o percentual de voos com mais de 15 minutos de atraso na partida por faixa

@@ -200,11 +200,13 @@ desc = desc.drop(columns="count").reset_index().rename(columns={"index": "Variá
 tabela(py$desc, rolagem = TRUE)
 ```
 
-A matriz de correlação nos permite identificar quais variáveis "caminham juntas". No contexto de um mercado, é comum observarmos correlações positivas entre categorias complementares (ex: Vinho e Queijo).
+A matriz de correlação (@fig-clientes-correlacao) nos permite identificar quais variáveis "caminham juntas". No contexto de um mercado, é comum observarmos correlações positivas entre categorias complementares (ex: Vinho e Queijo).
 
 Variáveis com altíssima correlação (acima de 0.9) podem indicar redundância, enquanto variáveis com baixa correlação entre si são excelentes candidatas para diferenciar grupos de clientes (clusters) distintos.
 
 ```{python}
+#| label: fig-clientes-correlacao
+#| fig-cap: "Matriz de correlação das variáveis dos clientes."
 #| fig-alt: >-
 #|   Mapa de calor da matriz de correlação entre 11 variáveis dos clientes. As correlações
 #|   mais fortes são entre o valor total gasto e os gastos com FLV, 0,90, o interesse,
@@ -217,16 +219,17 @@ plt.figure(figsize=(9, 7))
 chart = sns.heatmap(correlation_matrix, annot=correlation_matrix.map(lambda r: f"{round(r, 2) + 0:.2f}".replace(".", ",")),
                     fmt="", vmin=-1, vmax=1, center=0)
 chart.set_xticklabels(chart.get_xticklabels(), rotation=45, ha="right")
-plt.title("Matriz de correlação")
 plt.tight_layout()
 plt.show()
 ```
 
 Após uma visão geral, vale a pena isolar as variáveis que descrevem a dinâmica de engajamento do cliente: Interesse (frequência), Recência (dias desde a última compra) e Valor (gasto total).
 
-Este "trio" é a base do modelo RFM (Recency, Frequency, Monetary), uma das técnicas de segmentação mais clássicas do varejo. Esperamos ver aqui se clientes que compram com mais frequência (`interesse`) tendem a gastar mais (`vlr_tran_total_6m`) e se o tempo de inatividade (`dias_ult_compra`) tem uma correlação negativa com o valor total gasto.
+Este "trio" é a base do modelo RFM (Recency, Frequency, Monetary), uma das técnicas de segmentação mais clássicas do varejo. Esperamos ver na @fig-clientes-rfm se clientes que compram com mais frequência (`interesse`) tendem a gastar mais (`vlr_tran_total_6m`) e se o tempo de inatividade (`dias_ult_compra`) tem uma correlação negativa com o valor total gasto.
 
 ```{python}
+#| label: fig-clientes-rfm
+#| fig-cap: "Matriz de correlação das variáveis de recência, frequência e valor (RFM)."
 #| fig-alt: >-
 #|   Mapa de calor da matriz de correlação entre três variáveis. Interesse e valor total
 #|   gasto têm correlação de 0,86. Dias desde a última compra tem correlação negativa com
@@ -240,7 +243,6 @@ chart = sns.heatmap(correlation_matrix, annot=correlation_matrix.map(lambda r: f
                     fmt="", vmin=-1, vmax=1, center=0)
 chart.set_xticklabels(chart.get_xticklabels(), rotation=45, ha="right")
 chart.set_yticklabels(chart.get_yticklabels(), rotation=0)
-plt.title("Matriz de correlação (RFM)")
 plt.tight_layout()
 plt.show()
 ```
@@ -444,9 +446,11 @@ def make_spider(df_plot, n_cols = None):
     plt.show()
 ```
 
-Visualização dessas características com o gráfico spider. Cada eixo é escalado pelo maior valor mediano entre os grupos.
+A @fig-clientes-radar mostra essas características em um gráfico de radar (*spider*). Cada eixo é escalado pelo maior valor mediano entre os grupos.
 
 ```{python}
+#| label: fig-clientes-radar
+#| fig-cap: "Perfil de cada cluster. Cada eixo é escalado pelo maior valor mediano entre os grupos."
 #| fig-alt: >-
 #|   Quatro gráficos de radar com o perfil médio de cada cluster em 11 variáveis, em escala
 #|   de 0 a 1. O cluster A é alto em interesse, valor total, cerveja, FLV, mercearia, idade
@@ -456,7 +460,7 @@ Visualização dessas características com o gráfico spider. Cada eixo é escal
 make_spider(df_cluster_info, n_cols=2)
 ```
 
-Com base na tabela e no gráfico acima, podemos desenhar o perfil comportamental de cada grupo. Esta etapa é fundamental para que o time de marketing saiba o que oferecer para quem.
+Com base na tabela e na @fig-clientes-radar, podemos desenhar o perfil comportamental de cada grupo. Esta etapa é fundamental para que o time de marketing saiba o que oferecer para quem.
 
 - **Cluster A: O "Fiel do Dia a Dia" (*Heavy User*) — `r py$num$A_n` clientes (`r py$num$A_pct`)**
     - **Perfil:** Renda moderada (mediana de R\$ `r py$num$A_renda`) e score de crédito intermediário (`r py$num$A_score_serasa`), mas é quem gera o maior gasto no semestre (mediana de R\$ `r py$num$A_vlr_tran_total_6m`).
@@ -571,6 +575,8 @@ Os clusters A e D têm tamanhos parecidos (`r py$num$A_n` e `r py$num$D_n` clien
 Para verificar se $k=4$ é razoável, usamos os dois critérios apresentados no capítulo anterior (@sec-escolha-k): o método do cotovelo (no `scikit-learn`, a soma de quadrados dentro dos grupos se chama *inércia*) e o coeficiente de silhouette, ambos calculados sobre os dados padronizados. Com `r py$num$n_clientes` clientes, a silhouette é calculada em uma amostra de 10.000 clientes, por custo computacional.
 
 ```{python}
+#| label: fig-clientes-k
+#| fig-cap: "Critérios para a escolha do número de clusters."
 #| fig-alt: >-
 #|   Dois gráficos de linha em função do número de clusters, de 2 a 7. À esquerda, a
 #|   inércia cai de cerca de 440 mil para 220 mil, com quedas menores a partir de 4. À
@@ -615,7 +621,7 @@ for k, (ine, sil) in crit.items():
     num[f"sil_{k}"] = fmt_dec(sil, 2)
 ```
 
-Analisando os gráficos gerados para $k$ variando de 2 a 7, observamos que:
+Analisando a @fig-clientes-k, com $k$ variando de 2 a 7, observamos que:
 
 - No **Método do Cotovelo**, a inércia cai bastante de $k=2$ (cerca de `r py$num$inercia_2` mil) para $k=3$ (`r py$num$inercia_3` mil) e $k=4$ (`r py$num$inercia_4` mil), e passa a diminuir de forma mais suave a partir daí (`r py$num$inercia_5` mil com $k=5$). O "cotovelo" não é nítido, o que é comum em dados reais.
 - No **Coeficiente de silhouette**, o maior valor ocorre em **$k=3$** (`r py$num$sil_3`). Com $k=4$, ele cai para `r py$num$sil_4`, ainda acima dos valores de $k=5$ a $k=7$ (de `r py$num$sil_7` a `r py$num$sil_5`). Valores entre 0,2 e 0,4 são comuns em bases de clientes, em que os grupos se tocam nas bordas.
@@ -649,9 +655,11 @@ Por isso, mantemos **$k=4$**: a separação estatística é um pouco menor, mas 
 
 O PCA (Análise de Componentes Principais) é uma técnica de redução de dimensionalidade que nos permite visualizar dados de alta dimensão em um espaço 2D, preservando a maior parte possível da variância dos dados. Ao aplicar o PCA aos nossos dados padronizados, podemos plotar os clientes em um gráfico onde cada ponto representa um cliente e a cor indica a qual cluster ele pertence.
 
-Por que PCA aqui? O K-Means calculou os clusters em um espaço de 11 dimensões, que não conseguimos visualizar. O PCA projeta essas 11 dimensões em 2 novas (PC1 e PC2), que são as combinações das variáveis que capturam a maior variabilidade dos dados. Para que a projeção represente o mesmo espaço em que o K-Means trabalhou, o PCA é aplicado aos dados **padronizados**.
+Por que PCA aqui? O K-Means calculou os clusters em um espaço de 11 dimensões, que não conseguimos visualizar. O PCA projeta essas 11 dimensões em 2 novas (PC1 e PC2), que são as combinações das variáveis que capturam a maior variabilidade dos dados. Para que a projeção represente o mesmo espaço em que o K-Means trabalhou, o PCA é aplicado aos dados **padronizados**. A @fig-clientes-pca mostra o resultado.
 
 ```{python}
+#| label: fig-clientes-pca
+#| fig-cap: "Clientes nos dois primeiros componentes principais, por cluster."
 #| fig-alt: >-
 #|   Gráfico de dispersão dos clientes nos dois primeiros componentes principais, que
 #|   explicam 64,6% da variância, com cor e letra indicando o cluster. O cluster B fica à
@@ -697,7 +705,6 @@ for nome, centro in df_pca.groupby('cluster')[['PC1', 'PC2']].mean().iterrows():
     plt.text(centro['PC1'], centro['PC2'], nome, size=14, weight='bold', ha='center',
              bbox=dict(facecolor='white', edgecolor='none', alpha=0.8, pad=2))
 
-plt.title(f'Visualização dos Clusters em 2D via PCA\n(Variância Total Explicada: {total_var:.1f}%)'.replace('.', ','))
 plt.xlabel(f'Componente Principal 1 ({var_explicada[0]*100:.1f}% var)'.replace('.', ','))
 plt.ylabel(f'Componente Principal 2 ({var_explicada[1]*100:.1f}% var)'.replace('.', ','))
 plt.show()
@@ -715,13 +722,13 @@ tab_loadings = loadings.round(2).reset_index().rename(columns={"index": "Variáv
 tabela(py$tab_loadings)
 ```
 
-Os pesos permitem dar nome aos eixos do gráfico:
+Os pesos permitem dar nome aos eixos da @fig-clientes-pca:
 
 - **PC1 (engajamento):** tem pesos positivos para o gasto total, o `interesse` e os gastos em FLV e mercearia, e negativo para a recência. Da esquerda para a direita, vamos dos clientes inativos (D) aos mais engajados (A).
 - **PC2 (renda e mix gourmet):** tem pesos positivos para renda, score, vinhos e queijos, e negativos para mercearia e cerveja. Ele separa o Alta Renda Seletivo (B, acima) do Fiel do Dia a Dia (A, abaixo), dois grupos que gastam bastante, mas de formas diferentes.
 
 ::: {.callout-note title="Como interpretar o gráfico"}
-Com 11 variáveis, dois componentes dificilmente explicam toda a variabilidade dos dados. A variância explicada (mostrada no título) indica o quanto da informação original foi preservada na projeção. Se ela for baixa, é esperado que alguns grupos pareçam se sobrepor no gráfico, e essa sobreposição visual não significa, por si só, que os clusters estejam mal separados nas 11 dimensões originais.
+Com 11 variáveis, dois componentes dificilmente explicam toda a variabilidade dos dados. A variância explicada (mostrada nos eixos) indica o quanto da informação original foi preservada na projeção. Se ela for baixa, é esperado que alguns grupos pareçam se sobrepor no gráfico, e essa sobreposição visual não significa, por si só, que os clusters estejam mal separados nas 11 dimensões originais.
 :::
 
 ## Uso prático da segmentação

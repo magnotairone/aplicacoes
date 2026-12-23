@@ -105,9 +105,11 @@ A base tem `r n_paises` países. A coluna `porcoes` soma as três bebidas e ser�
 
 ## Análise exploratória
 
-As três bebidas têm distribuições bem assimétricas: muitos países com consumo baixo e poucos com consumo muito alto. O vinho é o caso mais extremo, com consumo próximo de zero na maior parte dos países.
+As três bebidas têm distribuições bem assimétricas (@fig-bebidas-histogramas): muitos países com consumo baixo e poucos com consumo muito alto. O vinho é o caso mais extremo, com consumo próximo de zero na maior parte dos países.
 
 ```{r}
+#| label: fig-bebidas-histogramas
+#| fig-cap: "Distribuição do consumo de cada bebida entre os países."
 #| grade: horizontal
 #| fig-alt: >-
 #|   Três histogramas das porções por pessoa por ano, para cerveja, destilados e vinho. Os
@@ -220,9 +222,11 @@ Por fim, o k-médias numera os grupos de forma arbitrária (o grupo "1" de uma e
 
 ## Segmentação 1: volume (onde o consumo é forte?)
 
-Na primeira segmentação, agrupamos os países pelo **volume** consumido de cada bebida, com as três variáveis padronizadas.
+Na primeira segmentação, agrupamos os países pelo **volume** consumido de cada bebida, com as três variáveis padronizadas. A @fig-bebidas-k-volume mostra os dois critérios.
 
 ```{r}
+#| label: fig-bebidas-k-volume
+#| fig-cap: "Critérios para a escolha do número de grupos na segmentação por volume."
 #| fig-alt: >-
 #|   Dois gráficos de linha em função do número de grupos, de 2 a 8, para o volume
 #|   consumido. À esquerda, o silhouette médio é maior com 4 grupos, cerca de 0,52, quase
@@ -266,7 +270,7 @@ dados <- dados |>
          dist_volume = dist_centroide(x_volume, km_volume))
 ```
 
-A tabela mostra o consumo médio de cada bebida em cada grupo, na escala original, e três exemplos de países: os mais próximos do centroide, ou seja, os mais típicos do grupo.
+A tabela mostra o consumo médio de cada bebida em cada grupo, na escala original, e três exemplos de países: os mais próximos do centroide, ou seja, os mais típicos do grupo. A @fig-bebidas-volume mostra todos os países.
 
 ```{r}
 perfil_volume <- dados |>
@@ -283,6 +287,8 @@ tabela(perfil_volume)
 ```
 
 ```{r}
+#| label: fig-bebidas-volume
+#| fig-cap: "Consumo de cerveja e de vinho dos países, por grupo de volume."
 #| fig-height: 4.5
 #| fig-alt: >-
 #|   Gráfico de dispersão das porções de cerveja pelas de vinho por pessoa por ano, com cor
@@ -316,6 +322,8 @@ Dois cuidados na preparação:
 - As participações **não são padronizadas**: elas já estão na mesma escala (de 0 a 1) e somam 1 em cada país.
 
 ```{r}
+#| label: fig-bebidas-k-mix
+#| fig-cap: "Critérios para a escolha do número de grupos na segmentação por mix."
 #| fig-alt: >-
 #|   Dois gráficos de linha em função do número de grupos, de 2 a 8, para o mix de bebidas.
 #|   À esquerda, o silhouette médio é maior com 3 grupos, cerca de 0,48, e cai para 0,45
@@ -332,7 +340,7 @@ crit_mix <- avalia_k(x_mix)
 grafico_k(crit_mix)
 ```
 
-O silhouette médio com $k=4$ é `r fmt_dec(sil(crit_mix, 4), 2)` (o maior valor testado é `r fmt_dec(sil_max(crit_mix), 2)`, com $k=$ `r k_sil_max(crit_mix)`). Aqui, a escolha de $k$ também é uma decisão de negócio: com três linhas de produto, queremos saber em quais mercados cada uma lidera e em quais duas bebidas dividem o consumo. Ficamos com **4 grupos**.
+Na @fig-bebidas-k-mix, o silhouette médio com $k=4$ é `r fmt_dec(sil(crit_mix, 4), 2)` (o maior valor testado é `r fmt_dec(sil_max(crit_mix), 2)`, com $k=$ `r k_sil_max(crit_mix)`). Aqui, a escolha de $k$ também é uma decisão de negócio: com três linhas de produto, queremos saber em quais mercados cada uma lidera e em quais duas bebidas dividem o consumo. Ficamos com **4 grupos**.
 
 ```{r}
 set.seed(42)
@@ -375,6 +383,8 @@ tabela(perfil_mix)
 ```
 
 ```{r}
+#| label: fig-bebidas-mix
+#| fig-cap: "Participação da cerveja e do vinho no consumo dos países, por grupo de mix."
 #| fig-height: 4.5
 #| fig-alt: >-
 #|   Gráfico de dispersão da participação da cerveja pela participação do vinho no consumo,
@@ -392,7 +402,7 @@ dados_mix |>
        caption = "A participação dos destilados é o que falta para 100%.")
 ```
 
-O nome de cada grupo lista as bebidas que respondem por pelo menos 30% do consumo no centroide, da maior para a menor. Os grupos de mix dizem **qual linha de produto lidera** em cada mercado. Nos grupos com uma só bebida no nome, ela domina o consumo e deve puxar o portfólio. Nos grupos com duas bebidas, elas dividem o consumo, e o portfólio precisa equilibrá-las: é o caso de países conhecidos pela cerveja, como Alemanha e Reino Unido, em que o vinho também tem participação bem acima da média mundial.
+A @fig-bebidas-mix mostra os grupos. O nome de cada um lista as bebidas que respondem por pelo menos 30% do consumo no centroide, da maior para a menor. Os grupos de mix dizem **qual linha de produto lidera** em cada mercado. Nos grupos com uma só bebida no nome, ela domina o consumo e deve puxar o portfólio. Nos grupos com duas bebidas, elas dividem o consumo, e o portfólio precisa equilibrá-las: é o caso de países conhecidos pela cerveja, como Alemanha e Reino Unido, em que o vinho também tem participação bem acima da média mundial.
 
 ### Volume e mix: duas perguntas diferentes
 
@@ -545,9 +555,11 @@ lider_maior_grupo <- com_pop |>
 
 A primeira tabela traz duas informações que a segmentação sozinha escondia. O grupo de maior volume é o "`r maior_grupo$Grupo`", com `r maior_grupo$"% do volume total"` do total, puxado por `r lider_maior_grupo$pais`. E o grupo de **baixo consumo** reúne `r pct(pct_adultos_baixo, 0)` da população adulta dos países com dados e responde por `r pct(pct_volume_baixo, 0)` do volume total de álcool. O maior mercado desse grupo, `r maior_baixo$pais`, consome sozinho cerca de `r fmt_int(maior_baixo$volume_mercado / 1e6)` milhões de litros de álcool puro por ano, mais do que `r n_altos_menores` dos `r nrow(altos)` países dos grupos de consumo alto. Consumo baixo por pessoa não significa, necessariamente, mercado pequeno. Por outro lado, um hábito fraco por pessoa indica um crescimento mais lento e mais caro.
 
-O gráfico abaixo mostra cada país pela população adulta e pela renda, com o tamanho do ponto proporcional ao volume do mercado e a cor indicando o grupo de mix. Os 12 maiores mercados estão identificados.
+A @fig-bebidas-mercados mostra cada país pela população adulta e pela renda, com o tamanho do ponto proporcional ao volume do mercado e a cor indicando o grupo de mix. Os 12 maiores mercados estão identificados.
 
 ```{r}
+#| label: fig-bebidas-mercados
+#| fig-cap: "População adulta e PIB per capita dos países, por grupo de mix. O tamanho do ponto indica o volume do mercado."
 #| fig-height: 5.5
 #| fig-alt: >-
 #|   Gráfico de bolhas da população adulta pelo PIB per capita, ambos em escala
@@ -572,7 +584,7 @@ dados |>
        color = "Grupo (mix)", size = "Volume (milhões de litros)")
 ```
 
-Esse gráfico ajuda a **priorizar dentro de cada grupo**: países grandes e de renda alta (no alto, à direita) combinam volume e potencial para produtos premium; países grandes e de renda baixa têm volume, mas pedem produtos de preço acessível.
+Essa figura ajuda a **priorizar dentro de cada grupo**: países grandes e de renda alta (no alto, à direita) combinam volume e potencial para produtos premium; países grandes e de renda baixa têm volume, mas pedem produtos de preço acessível.
 
 A tabela a seguir lista os 10 maiores mercados e os dois grupos de cada um: o de volume indica a força do hábito, e o de mix indica com qual linha de produto entrar.
 
@@ -593,9 +605,11 @@ tabela(tab_maiores)
 
 ## Os grupos de mix no mapa
 
-O mapa mostra a segmentação por mix, a que orienta o portfólio. Para pintar cada país, cruzamos de novo pelo código ISO, agora com os nomes usados pelo pacote `maps`.
+A @fig-bebidas-mapa mostra a segmentação por mix, a que orienta o portfólio. Para pintar cada país, cruzamos de novo pelo código ISO, agora com os nomes usados pelo pacote `maps`.
 
 ```{r}
+#| label: fig-bebidas-mapa
+#| fig-cap: "Grupo de mix de cada país."
 #| fig-height: 4.5
 #| out-width: "100%"
 #| grade: mapa

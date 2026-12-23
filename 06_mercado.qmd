@@ -172,6 +172,8 @@ n_clientes     <- n_distinct(resumo_notas$id_cliente, na.rm = TRUE)
 O ticket médio é de R\$ `r fmt(ticket_medio)`, bem acima da mediana (R\$ `r fmt(ticket_mediano)`): a maioria das compras é pequena, e algumas compras grandes (a "compra do mês") puxam a média para cima. O faturamento do período foi de R\$ `r fmt(fatur, 0)`. Em `r pct(prop_cpf, 0)` das notas o cliente informou o CPF, o que identifica `r fmt(n_clientes, 0)` clientes distintos. As demais compras são anônimas.
 
 ```{r echo=FALSE}
+#| label: fig-mercado-dias
+#| fig-cap: "Número médio de notas fiscais por dia da semana."
 #| grade: horizontal
 #| fig-alt: >-
 #|   Barras com o número médio de notas fiscais por dia da semana. Sábado tem o maior
@@ -182,11 +184,10 @@ resumo_notas |>
   mutate(media_dia = n / 13) |>
   ggplot(aes(x = dia_semana, y = media_dia)) +
   geom_col() +
-  labs(title = "Número médio de notas por dia da semana",
-       x = NULL, y = "Notas por dia")
+  labs(x = NULL, y = "Notas por dia")
 ```
 
-O movimento cresce na sexta-feira e chega ao máximo no sábado. Esse padrão semanal será útil mais adiante, quando olharmos o churrasco.
+Como mostra a @fig-mercado-dias, o movimento cresce na sexta-feira e chega ao máximo no sábado. Esse padrão semanal será útil mais adiante, quando olharmos o churrasco.
 
 ## Da nota fiscal à cesta
 
@@ -342,9 +343,11 @@ No negócio, existe um trade-off:
 
 - **Regras de Alto Lift**: Mostram associações mais fortes do que o esperado ao acaso. Algumas são surpreendentes, mas costumam alcançar poucas cestas.
 
-O gráfico abaixo mostra cada regra como um ponto: o suporte (alcance) no eixo x, a confiança no eixo y e o lift na cor.
+A @fig-mercado-regras mostra cada regra como um ponto: o suporte (alcance) no eixo x, a confiança no eixo y e o lift na cor.
 
 ```{r echo=FALSE}
+#| label: fig-mercado-regras
+#| fig-cap: "Suporte, confiança e lift das regras de associação."
 #| fig-alt: >-
 #|   Gráfico de dispersão do suporte pela confiança das regras de associação, com a cor
 #|   mais escura indicando lift maior. A maioria das regras tem suporte abaixo de 4%, com
@@ -356,8 +359,7 @@ ggplot(qual, aes(x = support, y = confidence, fill = lift)) +
   geom_point(shape = 21, size = 3, color = "white", stroke = 0.3, alpha = 0.9) +
   scale_x_continuous(labels = scales::label_percent(accuracy = 0.1, decimal.mark = ",")) +
   scale_y_continuous(labels = scales::label_percent(accuracy = 1)) +
-  labs(title = "Regras de associação: alcance, confiança e lift",
-       x = "Suporte",
+  labs(x = "Suporte",
        y = "Confiança",
        fill = "Lift")
 ```
@@ -540,7 +542,7 @@ De segunda a quinta, o carvão aparece em cerca de 2% a 3% das cestas. Na sexta,
 
 ### Vela, pilha e temporal {.unnumbered}
 
-Um padrão menos óbvio aparece quando olhamos, dia a dia, a proporção de cestas com vela:
+Um padrão menos óbvio aparece quando olhamos, dia a dia, a proporção de cestas com vela (@fig-mercado-vela):
 
 ```{r}
 diario <- info_cestas |>
@@ -550,6 +552,8 @@ diario <- info_cestas |>
 ```
 
 ```{r echo=FALSE}
+#| label: fig-mercado-vela
+#| fig-cap: "Proporção diária de cestas com vela."
 #| grade: horizontal
 #| fig-alt: >-
 #|   Linha com a proporção diária de cestas com vela, de setembro a novembro. Na maioria
@@ -559,8 +563,7 @@ ggplot(diario, aes(x = data, y = prop_vela)) +
   geom_line() +
   geom_point(size = 1.2) +
   scale_y_continuous(labels = scales::label_percent(accuracy = 1)) +
-  labs(title = "Proporção diária de cestas com vela",
-       x = NULL, y = "Cestas com vela")
+  labs(x = NULL, y = "Cestas com vela")
 ```
 
 ```{r include=FALSE}
@@ -582,9 +585,11 @@ diario_clima |>
   mutate(prop_vela = round(100 * prop_vela, 1))
 ```
 
-Os seis dias com maior proporção de cestas com vela tiveram mais de 60 mm de chuva. O sétimo dia da lista também teve um temporal, com uma proporção menor de cestas com vela, mas ainda muito acima do normal. A partir do oitavo, a proporção cai para perto de 1% e a chuva desaparece. O gráfico abaixo mostra a relação para todos os dias do período.
+Os seis dias com maior proporção de cestas com vela tiveram mais de 60 mm de chuva. O sétimo dia da lista também teve um temporal, com uma proporção menor de cestas com vela, mas ainda muito acima do normal. A partir do oitavo, a proporção cai para perto de 1% e a chuva desaparece. A @fig-mercado-chuva mostra a relação para todos os dias do período.
 
 ```{r echo=FALSE}
+#| label: fig-mercado-chuva
+#| fig-cap: "Chuva no dia e proporção de cestas com vela."
 #| fig-alt: >-
 #|   Gráfico de dispersão da chuva no dia, em milímetros, pela proporção de cestas com
 #|   vela. Nos dias com menos de 30 milímetros, a proporção fica perto de zero. Nos sete
@@ -592,8 +597,7 @@ Os seis dias com maior proporção de cestas com vela tiveram mais de 60 mm de c
 ggplot(diario_clima, aes(x = chuva_mm, y = prop_vela)) +
   geom_point(alpha = 0.8, size = 2) +
   scale_y_continuous(labels = scales::label_percent(accuracy = 1)) +
-  labs(title = "Chuva e proporção de cestas com vela",
-       x = "Chuva no dia (mm)", y = "Cestas com vela")
+  labs(x = "Chuva no dia (mm)", y = "Cestas com vela")
 ```
 
 Chamaremos de **dias de temporal** aqueles com 40 mm de chuva ou mais. Será que as regras desses dias são diferentes das regras da base inteira?
@@ -668,6 +672,8 @@ lift_semanal <- info_cestas |>
 ```
 
 ```{r echo=FALSE}
+#| label: fig-mercado-lift
+#| fig-cap: "Lift semanal do par achocolatado e biscoito recheado. A linha tracejada indica o valor 1."
 #| grade: horizontal
 #| fig-alt: >-
 #|   Linha com o lift semanal da regra que leva de achocolatado a biscoito recheado, com
@@ -677,8 +683,7 @@ ggplot(lift_semanal, aes(x = semana, y = lift)) +
   geom_hline(yintercept = 1, linetype = "dashed") +
   geom_line() +
   geom_point(size = 2) +
-  labs(title = "Lift semanal de {achocolatado} => {biscoito_recheado}",
-       x = "Semana (início)", y = "Lift")
+  labs(x = "Semana (início)", y = "Lift")
 ```
 
 ```{r include=FALSE}
@@ -688,7 +693,7 @@ n_par_pico <- sum(trans[info_cestas$semana == pico$semana] %ain% c("achocolatado
 n_par_total <- sum(trans %ain% c("achocolatado", "biscoito_recheado"))
 ```
 
-O gráfico conta outra história. Em quase todas as semanas, o lift fica perto de 1 ou abaixo dele (entre `r fmt(min(outras$lift), 1)` e `r fmt(max(outras$lift), 1)`): fora de uma semana, comprar achocolatado não aumenta a chance de comprar biscoito recheado. Na semana que começa em `r format(pico$semana, "%d/%m")`, o lift salta para `r fmt(pico$lift, 1)`, e `r pct(pico$prop_par, 0)` das cestas levam os dois produtos. Sozinha, essa semana responde por `r pct(n_par_pico / n_par_total, 0)` de todas as cestas com o par no período.
+A @fig-mercado-lift conta outra história. Em quase todas as semanas, o lift fica perto de 1 ou abaixo dele (entre `r fmt(min(outras$lift), 1)` e `r fmt(max(outras$lift), 1)`): fora de uma semana, comprar achocolatado não aumenta a chance de comprar biscoito recheado. Na semana que começa em `r format(pico$semana, "%d/%m")`, o lift salta para `r fmt(pico$lift, 1)`, e `r pct(pico$prop_par, 0)` das cestas levam os dois produtos. Sozinha, essa semana responde por `r pct(n_par_pico / n_par_total, 0)` de todas as cestas com o par no período.
 
 Para descobrir o que aconteceu nessa semana, voltamos às notas fiscais, que guardam a **marca** e o **preço** de cada item. Comparamos o preço médio pago por cada biscoito recheado na semana do pico e no restante do período:
 
