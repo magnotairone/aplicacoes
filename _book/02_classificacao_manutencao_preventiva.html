@@ -777,39 +777,45 @@ Name: count, dtype: int64</code></pre>
 </div>
 <section id="relação-das-variáveis-com-a-falha" class="level3" data-number="4.2.1">
 <h3 data-number="4.2.1" class="anchored" data-anchor-id="relação-das-variáveis-com-a-falha"><span class="header-section-number">4.2.1</span> Relação das variáveis com a falha</h3>
-<p>Em vez de uma matriz de correlação, olhamos diretamente a <strong>taxa de falha</strong> em cada faixa de cada variável (dividida em quintis). Isso é mais informativo do que um coeficiente de correlação, porque a relação entre sensores e falha costuma <strong>não ser linear</strong>: falhas podem ocorrer tanto com valores muito baixos quanto muito altos.</p>
+<p>Em vez de uma matriz de correlação, olhamos diretamente a <strong>taxa de falha</strong> em cada faixa de cada variável (dividida em quintis), na <a href="#fig-falha-faixas" class="quarto-xref">Figura&nbsp;<span>4.1</span></a>. Isso é mais informativo do que um coeficiente de correlação, porque a relação entre sensores e falha costuma <strong>não ser linear</strong>: falhas podem ocorrer tanto com valores muito baixos quanto muito altos.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>taxa_geral <span class="op">=</span> data[<span class="st">'Target'</span>].mean() <span class="op">*</span> <span class="dv">100</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">13</span>, <span class="dv">7</span>))</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">6</span>))</span>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>axes <span class="op">=</span> axes.ravel()</span>
 <span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, col <span class="kw">in</span> <span class="bu">zip</span>(axes, num_cols):</span>
 <span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    faixa <span class="op">=</span> pd.qcut(data[col], <span class="dv">5</span>, duplicates<span class="op">=</span><span class="st">'drop'</span>)</span>
 <span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    taxa <span class="op">=</span> data.groupby(faixa, observed<span class="op">=</span><span class="va">True</span>)[<span class="st">'Target'</span>].mean() <span class="op">*</span> <span class="dv">100</span></span>
-<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    ax.bar(<span class="bu">range</span>(<span class="bu">len</span>(taxa)), taxa.values, color<span class="op">=</span><span class="st">'steelblue'</span>)</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    ax.bar(<span class="bu">range</span>(<span class="bu">len</span>(taxa)), taxa.values)</span>
 <span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>    ax.set_xticks(<span class="bu">range</span>(<span class="bu">len</span>(taxa)))</span>
 <span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>    dec <span class="op">=</span> <span class="dv">1</span> <span class="cf">if</span> col.endswith(<span class="st">'[K]'</span>) <span class="kw">or</span> col.startswith(<span class="st">'Torque'</span>) <span class="cf">else</span> <span class="dv">0</span></span>
 <span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>    rotulos <span class="op">=</span> [<span class="ss">f"</span><span class="sc">{</span><span class="bu">max</span>(i.left, data[col].<span class="bu">min</span>())<span class="sc">:.</span>{dec}f<span class="sc">}</span><span class="ss">–</span><span class="sc">{</span>i<span class="sc">.</span>right<span class="sc">:.</span>{dec}f<span class="sc">}</span><span class="ss">"</span>.replace(<span class="st">'.'</span>, <span class="st">','</span>)</span>
 <span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>               <span class="cf">for</span> i <span class="kw">in</span> taxa.index]</span>
 <span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>    ax.set_xticklabels(rotulos, rotation<span class="op">=</span><span class="dv">30</span>, fontsize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>    ax.axhline(taxa_geral, color<span class="op">=</span><span class="st">'red'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>    ax.set_title(col, fontsize<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="st">'</span><span class="sc">% d</span><span class="st">e falhas'</span>)</span>
-<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a>taxa_type <span class="op">=</span> data.groupby(<span class="st">'Type'</span>)[<span class="st">'Target'</span>].mean().reindex([<span class="st">'L'</span>, <span class="st">'M'</span>, <span class="st">'H'</span>]) <span class="op">*</span> <span class="dv">100</span></span>
-<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">5</span>].bar(taxa_type.index, taxa_type.values, color<span class="op">=</span><span class="st">'steelblue'</span>)</span>
-<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">5</span>].axhline(taxa_geral, color<span class="op">=</span><span class="st">'red'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">5</span>].set_title(<span class="st">'Type'</span>, fontsize<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">5</span>].set_ylabel(<span class="st">'</span><span class="sc">% d</span><span class="st">e falhas'</span>)</span>
-<span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-25"><a href="#cb20-25" aria-hidden="true" tabindex="-1"></a>plt.suptitle(<span class="st">'Taxa de falha por faixa de cada variável (linha vermelha = taxa geral)'</span>)</span>
-<span id="cb20-26"><a href="#cb20-26" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb20-27"><a href="#cb20-27" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>    ax.axhline(taxa_geral, color<span class="op">=</span><span class="st">'C1'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>    ax.grid(axis<span class="op">=</span><span class="st">'x'</span>, visible<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>    ax.set_title(col)</span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="st">'</span><span class="sc">% d</span><span class="st">e falhas'</span>)</span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a>taxa_type <span class="op">=</span> data.groupby(<span class="st">'Type'</span>)[<span class="st">'Target'</span>].mean().reindex([<span class="st">'L'</span>, <span class="st">'M'</span>, <span class="st">'H'</span>]) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">5</span>].bar(taxa_type.index, taxa_type.values)</span>
+<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">5</span>].axhline(taxa_geral, color<span class="op">=</span><span class="st">'C1'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">5</span>].grid(axis<span class="op">=</span><span class="st">'x'</span>, visible<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">5</span>].set_title(<span class="st">'Type'</span>)</span>
+<span id="cb20-25"><a href="#cb20-25" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">5</span>].set_ylabel(<span class="st">'</span><span class="sc">% d</span><span class="st">e falhas'</span>)</span>
+<span id="cb20-26"><a href="#cb20-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-27"><a href="#cb20-27" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb20-28"><a href="#cb20-28" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="02_classificacao_manutencao_preventiva_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="1248"></p>
+<div id="fig-falha-faixas" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Seis gráficos de barras com o percentual de falhas por faixa de cada variável e uma linha tracejada na taxa geral, de 3,4%. As falhas se concentram na faixa mais alta de temperatura do ar, com cerca de 7%, na rotação mais baixa, com 12%, no torque mais alto, com 11%, e no maior desgaste da ferramenta, com 8%. No tipo de produto, a taxa cai de L para M e de M para H.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-falha-faixas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="02_classificacao_manutencao_preventiva_files/figure-html/fig-falha-faixas-1.png" class="img-fluid figure-img" alt="Seis gráficos de barras com o percentual de falhas por faixa de cada variável e uma linha tracejada na taxa geral, de 3,4%. As falhas se concentram na faixa mais alta de temperatura do ar, com cerca de 7%, na rotação mais baixa, com 12%, no torque mais alto, com 11%, e no maior desgaste da ferramenta, com 8%. No tipo de produto, a taxa cai de L para M e de M para H." width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-falha-faixas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.1: Taxa de falha por faixa de cada variável. A linha tracejada indica a taxa geral.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -1341,7 +1347,7 @@ Name: count, dtype: int64</code></pre>
 </section>
 <section id="capacidade-de-ordenar-o-risco-decis" class="level3" data-number="4.4.3">
 <h3 data-number="4.4.3" class="anchored" data-anchor-id="capacidade-de-ordenar-o-risco-decis"><span class="header-section-number">4.4.3</span> Capacidade de ordenar o risco (decis)</h3>
-<p>Em manutenção, nem sempre dá para inspecionar tudo: é comum ter uma fila de prioridade. Ordenamos as máquinas da validação da maior para a menor probabilidade, dividimos em 10 grupos (decis) e calculamos a taxa de falha real em cada um. Um bom modelo concentra as falhas nos primeiros decis.</p>
+<p>Em manutenção, nem sempre dá para inspecionar tudo: é comum ter uma fila de prioridade. Ordenamos as máquinas da validação da maior para a menor probabilidade, dividimos em 10 grupos (decis) e calculamos a taxa de falha real em cada um (<a href="#fig-falha-decis" class="quarto-xref">Figura&nbsp;<span>4.2</span></a>). Um bom modelo concentra as falhas nos primeiros decis.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>df_prob <span class="op">=</span> pd.DataFrame({<span class="st">'Target_Real'</span>: y_val})</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nome, m <span class="kw">in</span> modelos.items():</span>
@@ -1361,20 +1367,24 @@ Name: count, dtype: int64</code></pre>
 <span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a>analise_decis <span class="op">=</span> pd.concat([performance_decil(df_prob, <span class="ss">f'Prob_</span><span class="sc">{</span>n<span class="sc">}</span><span class="ss">'</span>, n) <span class="cf">for</span> n <span class="kw">in</span> modelos])</span>
 <span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">6</span>))</span>
-<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a>sns.barplot(data<span class="op">=</span>analise_decis, x<span class="op">=</span><span class="st">'Decil'</span>, y<span class="op">=</span><span class="st">'Taxa_Falha'</span>, hue<span class="op">=</span><span class="st">'Modelo'</span>, palette<span class="op">=</span><span class="st">'Set2'</span>)</span>
-<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a>plt.axhline(y_val.mean(), color<span class="op">=</span><span class="st">'red'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, linewidth<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">'Taxa geral'</span>)</span>
-<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Taxa de falha real por decil de risco'</span>, fontsize<span class="op">=</span><span class="dv">14</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
-<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Taxa de falha real'</span>)</span>
-<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Decil de risco (1 = maior probabilidade de falha)'</span>)</span>
-<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>, axis<span class="op">=</span><span class="st">'y'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
-<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a>plt.legend(title<span class="op">=</span><span class="st">'Modelo'</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">1.02</span>, <span class="dv">1</span>), loc<span class="op">=</span><span class="st">'upper left'</span>)</span>
-<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">5</span>))</span>
+<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a>sns.barplot(data<span class="op">=</span>analise_decis, x<span class="op">=</span><span class="st">'Decil'</span>, y<span class="op">=</span><span class="st">'Taxa_Falha'</span>, hue<span class="op">=</span><span class="st">'Modelo'</span>, saturation<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a>plt.axhline(y_val.mean(), color<span class="op">=</span><span class="st">'black'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, linewidth<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">'Taxa geral'</span>)</span>
+<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Taxa de falha real'</span>)</span>
+<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Decil de risco (1 = maior probabilidade de falha)'</span>)</span>
+<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a>plt.grid(axis<span class="op">=</span><span class="st">'x'</span>, visible<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a>plt.legend(title<span class="op">=</span><span class="st">'Modelo'</span>)</span>
+<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="02_classificacao_manutencao_preventiva_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="1152"></p>
+<div id="fig-falha-decis" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras agrupadas com a taxa de falha real por decil de risco, para quatro modelos. No decil 1, o de maior risco, a taxa fica entre 23% e 30% nos quatro, com Random Forest e Redes Neurais acima de Regressão Logística e KNN. Do decil 3 em diante, as taxas ficam abaixo da taxa geral, marcada por uma linha tracejada em 3,4%.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-falha-decis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="02_classificacao_manutencao_preventiva_files/figure-html/fig-falha-decis-1.png" class="img-fluid figure-img" alt="Barras agrupadas com a taxa de falha real por decil de risco, para quatro modelos. No decil 1, o de maior risco, a taxa fica entre 23% e 30% nos quatro, com Random Forest e Redes Neurais acima de Regressão Logística e KNN. Do decil 3 em diante, as taxas ficam abaixo da taxa geral, marcada por uma linha tracejada em 3,4%." width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-falha-decis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.2: Taxa de falha real por decil de risco, na validação.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -1529,7 +1539,7 @@ Name: count, dtype: int64</code></pre>
 <p><span class="math display">\[
 \frac{c_{FP}}{c_{FP} + c_{FN}} = \frac{500}{500 + 10000} \approx 0{,}048.
 \]</span></p>
-<p>Como as probabilidades dos modelos nem sempre são bem calibradas, procuramos o limiar empiricamente: testamos limiares de 0,01 a 0,99 <strong>na validação</strong> e ficamos com o que minimiza o custo de cada modelo.</p>
+<p>Como as probabilidades dos modelos nem sempre são bem calibradas, procuramos o limiar empiricamente: testamos limiares de 0,01 a 0,99 <strong>na validação</strong> e ficamos com o que minimiza o custo de cada modelo (<a href="#fig-falha-limiar" class="quarto-xref">Figura&nbsp;<span>4.3</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>limiares <span class="op">=</span> np.<span class="bu">round</span>(np.arange(<span class="fl">0.01</span>, <span class="fl">1.00</span>, <span class="fl">0.01</span>), <span class="dv">2</span>)</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1555,18 +1565,22 @@ Name: count, dtype: int64</code></pre>
 <span id="cb31-22"><a href="#cb31-22" aria-hidden="true" tabindex="-1"></a>df_curvas <span class="op">=</span> pd.concat(curvas)</span>
 <span id="cb31-23"><a href="#cb31-23" aria-hidden="true" tabindex="-1"></a>df_limiares <span class="op">=</span> pd.DataFrame(linhas).sort_values(<span class="st">'Custo com limiar ótimo (R$)'</span>).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb31-24"><a href="#cb31-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-25"><a href="#cb31-25" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">5</span>))</span>
-<span id="cb31-26"><a href="#cb31-26" aria-hidden="true" tabindex="-1"></a>sns.lineplot(data<span class="op">=</span>df_curvas, x<span class="op">=</span><span class="st">'Limiar'</span>, y<span class="op">=</span><span class="st">'Custo'</span>, hue<span class="op">=</span><span class="st">'Modelo'</span>)</span>
-<span id="cb31-27"><a href="#cb31-27" aria-hidden="true" tabindex="-1"></a>plt.axvline(CUSTO_FP <span class="op">/</span> (CUSTO_FP <span class="op">+</span> CUSTO_FN), color<span class="op">=</span><span class="st">'gray'</span>, linestyle<span class="op">=</span><span class="st">':'</span>, label<span class="op">=</span><span class="st">'Limiar teórico'</span>)</span>
-<span id="cb31-28"><a href="#cb31-28" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Custo na validação em função do limiar'</span>)</span>
-<span id="cb31-29"><a href="#cb31-29" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Custo total (R$)'</span>)</span>
-<span id="cb31-30"><a href="#cb31-30" aria-hidden="true" tabindex="-1"></a>plt.legend(title<span class="op">=</span><span class="st">'Modelo'</span>)</span>
-<span id="cb31-31"><a href="#cb31-31" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb31-32"><a href="#cb31-32" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb31-25"><a href="#cb31-25" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">5</span>))</span>
+<span id="cb31-26"><a href="#cb31-26" aria-hidden="true" tabindex="-1"></a>sns.lineplot(data<span class="op">=</span>df_curvas, x<span class="op">=</span><span class="st">'Limiar'</span>, y<span class="op">=</span><span class="st">'Custo'</span>, hue<span class="op">=</span><span class="st">'Modelo'</span>, style<span class="op">=</span><span class="st">'Modelo'</span>)</span>
+<span id="cb31-27"><a href="#cb31-27" aria-hidden="true" tabindex="-1"></a>plt.axvline(CUSTO_FP <span class="op">/</span> (CUSTO_FP <span class="op">+</span> CUSTO_FN), color<span class="op">=</span><span class="st">'black'</span>, linestyle<span class="op">=</span><span class="st">':'</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>, label<span class="op">=</span><span class="st">'Limiar teórico'</span>)</span>
+<span id="cb31-28"><a href="#cb31-28" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Custo total (R$)'</span>)</span>
+<span id="cb31-29"><a href="#cb31-29" aria-hidden="true" tabindex="-1"></a>plt.legend(title<span class="op">=</span><span class="st">'Modelo'</span>)</span>
+<span id="cb31-30"><a href="#cb31-30" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb31-31"><a href="#cb31-31" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="02_classificacao_manutencao_preventiva_files/figure-html/unnamed-chunk-27-1.png" class="img-fluid figure-img" width="960"></p>
+<div id="fig-falha-limiar" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Linhas do custo total na validação, em reais, em função do limiar de classificação, uma para cada um de quatro modelos. Os menores custos aparecem com limiares baixos, perto do limiar teórico de 0,05, marcado por uma linha vertical. A partir daí o custo sobe até cerca de 500 mil reais. Random Forest e Redes Neurais têm os menores custos em quase todos os limiares.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-falha-limiar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="02_classificacao_manutencao_preventiva_files/figure-html/fig-falha-limiar-1.png" class="img-fluid figure-img" alt="Linhas do custo total na validação, em reais, em função do limiar de classificação, uma para cada um de quatro modelos. Os menores custos aparecem com limiares baixos, perto do limiar teórico de 0,05, marcado por uma linha vertical. A partir daí o custo sobe até cerca de 500 mil reais. Random Forest e Redes Neurais têm os menores custos em quase todos os limiares." width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-falha-limiar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.3: Custo total na validação em função do limiar de classificação.
+</figcaption>
 </figure>
 </div>
 </div>

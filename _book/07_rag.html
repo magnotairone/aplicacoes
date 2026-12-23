@@ -436,13 +436,17 @@ window.Quarto = {
 </table>
 <section id="como-o-rag-funciona" class="level2" data-number="10.1">
 <h2 data-number="10.1" class="anchored" data-anchor-id="como-o-rag-funciona"><span class="header-section-number">10.1</span> Como o RAG funciona</h2>
-<p>O processo tem duas fases. A <strong>indexação</strong> é feita uma vez (ou quando o documento muda): o documento é dividido em pedaços, cada pedaço é transformado em um vetor numérico (embedding) e os vetores são guardados em um banco vetorial. A <strong>consulta</strong> acontece a cada pergunta: a pergunta também vira um vetor, o banco devolve os pedaços mais parecidos, e o modelo de linguagem responde com base neles.</p>
+<p>O processo tem duas fases, mostradas na <a href="#fig-rag-fases" class="quarto-xref">Figura&nbsp;<span>10.1</span></a>. A <strong>indexação</strong> é feita uma vez (ou quando o documento muda): o documento é dividido em pedaços, cada pedaço é transformado em um vetor numérico (embedding) e os vetores são guardados em um banco vetorial. A <strong>consulta</strong> acontece a cada pergunta: a pergunta também vira um vetor, o banco devolve os pedaços mais parecidos, e o modelo de linguagem responde com base neles.</p>
 <div class="cell" data-eval="true" data-layout-align="default">
 <div class="cell-output-display">
+<div id="fig-rag-fases" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rag-fases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div>
-<p></p><figure class="figure"><p></p>
-<div>
-<pre class="mermaid mermaid-js">flowchart TB
+<pre class="mermaid mermaid-js" data-label="fig-rag-fases">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Schibsted Grotesk, system-ui, sans-serif", "primaryColor": "#E2EEEC", "primaryBorderColor": "#006666", "primaryTextColor": "#1c2434", "lineColor": "#5b6170", "clusterBkg": "#FFFFFF", "clusterBorder": "#A9AEB8", "titleColor": "#1c2434", "edgeLabelBackground": "#FFFFFF"}}}%%
+flowchart TB
+  accTitle: Como o RAG funciona
+  accDescr: Diagrama com as duas fases do RAG. Na indexação, feita uma vez, o documento em PDF é dividido em pedaços, os pedaços viram embeddings e os embeddings são guardados em um banco vetorial. Na consulta, feita a cada pergunta, a pergunta vira um embedding, a busca por similaridade no banco vetorial devolve os trechos relevantes, e o modelo de linguagem usa a pergunta e os trechos para gerar a resposta com fontes.
   subgraph IND["Indexação (feita uma vez)"]
     direction LR
     A["Documento&lt;br/&gt;PDF"] --&gt; B["Pedaços&lt;br/&gt;(chunks)"] --&gt; C["Embeddings&lt;br/&gt;dos pedaços"] --&gt; D[("Banco&lt;br/&gt;vetorial")]
@@ -462,7 +466,11 @@ window.Quarto = {
   IND --&gt;|"a busca usa o banco vetorial"| CON
 </pre>
 </div>
-<p></p></figure><p></p>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rag-fases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;10.1: As duas fases do RAG: indexação e consulta.
+</figcaption>
+</figure>
 </div>
 </div>
 </div>

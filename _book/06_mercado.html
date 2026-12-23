@@ -583,16 +583,21 @@ $ valor_total    &lt;dbl&gt; 6.49, 31.45, 9.98, 1.69, 10.98, 8.79, 6.49, 10.60, 
 </div>
 </div>
 <p>O ticket médio é de R$ 71,12, bem acima da mediana (R$ 51,39): a maioria das compras é pequena, e algumas compras grandes (a “compra do mês”) puxam a média para cima. O faturamento do período foi de R$ 1.282.582. Em 62% das notas o cliente informou o CPF, o que identifica 2.899 clientes distintos. As demais compras são anônimas.</p>
-<div class="cell">
+<div class="cell" data-grade="horizontal">
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="06_mercado_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-mercado-dias" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras com o número médio de notas fiscais por dia da semana. Sábado tem o maior movimento, com cerca de 260 notas por dia, seguido por sexta e domingo, pouco acima de 200. De segunda a quinta são cerca de 175.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mercado-dias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="06_mercado_files/figure-html/fig-mercado-dias-1.png" class="img-fluid figure-img" alt="Barras com o número médio de notas fiscais por dia da semana. Sábado tem o maior movimento, com cerca de 260 notas por dia, seguido por sexta e domingo, pouco acima de 200. De segunda a quinta são cerca de 175." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mercado-dias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;9.1: Número médio de notas fiscais por dia da semana.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>O movimento cresce na sexta-feira e chega ao máximo no sábado. Esse padrão semanal será útil mais adiante, quando olharmos o churrasco.</p>
+<p>Como mostra a <a href="#fig-mercado-dias" class="quarto-xref">Figura&nbsp;<span>9.1</span></a>, o movimento cresce na sexta-feira e chega ao máximo no sábado. Esse padrão semanal será útil mais adiante, quando olharmos o churrasco.</p>
 </section>
 </section>
 <section id="da-nota-fiscal-à-cesta" class="level2" data-number="9.3">
@@ -738,7 +743,7 @@ set item appearances ...[0 item(s)] done [0.00s].
 set transactions ...[77 item(s), 18034 transaction(s)] done [0.01s].
 sorting and recoding items ... [73 item(s)] done [0.00s].
 creating transaction tree ... done [0.01s].
-checking subsets of size 1 2 3 4 5 6 done [0.02s].
+checking subsets of size 1 2 3 4 5 6 done [0.04s].
 writing ... [2958 rule(s)] done [0.00s].
 creating S4 object  ... done [0.00s].</code></pre>
 </div>
@@ -793,12 +798,17 @@ creating S4 object  ... done [0.00s].</code></pre>
 <li><p><strong>Regras de Alta Confiança</strong>: São óbvias (ex: quem compra arroz, compra feijão). O risco de errar é baixo, mas o valor agregado da sugestão também pode ser baixo.</p></li>
 <li><p><strong>Regras de Alto Lift</strong>: Mostram associações mais fortes do que o esperado ao acaso. Algumas são surpreendentes, mas costumam alcançar poucas cestas.</p></li>
 </ul>
-<p>O gráfico abaixo mostra cada regra como um ponto: o suporte (alcance) no eixo x, a confiança no eixo y e o lift na cor.</p>
+<p>A <a href="#fig-mercado-regras" class="quarto-xref">Figura&nbsp;<span>9.2</span></a> mostra cada regra como um ponto: o suporte (alcance) no eixo x, a confiança no eixo y e o lift na cor.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="06_mercado_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-mercado-regras" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de dispersão do suporte pela confiança das regras de associação, com a cor mais escura indicando lift maior. A maioria das regras tem suporte abaixo de 4%, com confiança entre 60% e 92%. As poucas regras de suporte maior, até cerca de 15%, têm lift baixo.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mercado-regras-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="06_mercado_files/figure-html/fig-mercado-regras-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão do suporte pela confiança das regras de associação, com a cor mais escura indicando lift maior. A maioria das regras tem suporte abaixo de 4%, com confiança entre 60% e 92%. As poucas regras de suporte maior, até cerca de 15%, têm lift baixo." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mercado-regras-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;9.2: Suporte, confiança e lift das regras de associação.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -1195,18 +1205,23 @@ creating S4 object  ... done [0.00s].</code></pre>
 <p>De segunda a quinta, o carvão aparece em cerca de 2% a 3% das cestas. Na sexta, a proporção mais que dobra, e no sábado e no domingo chega a cerca de 11%. As regras do churrasco que encontramos (como <code>{carvao} =&gt; {cerveja}</code>) misturam os dois períodos: a associação é a mesma, mas o seu <strong>alcance</strong> é muito maior no fim de semana. Para quem decide quando montar o kit churrasco, essa diferença importa.</p>
 <section id="vela-pilha-e-temporal" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="vela-pilha-e-temporal">Vela, pilha e temporal</h3>
-<p>Um padrão menos óbvio aparece quando olhamos, dia a dia, a proporção de cestas com vela:</p>
+<p>Um padrão menos óbvio aparece quando olhamos, dia a dia, a proporção de cestas com vela (<a href="#fig-mercado-vela" class="quarto-xref">Figura&nbsp;<span>9.3</span></a>):</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>diario <span class="ot">&lt;-</span> info_cestas <span class="sc">|&gt;</span></span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">vela =</span> <span class="fu">cesta_tem</span>(<span class="st">"vela"</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(data) <span class="sc">|&gt;</span></span>
 <span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">prop_vela =</span> <span class="fu">mean</span>(vela), <span class="at">cestas =</span> <span class="fu">n</span>())</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="cell">
+<div class="cell" data-grade="horizontal">
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="06_mercado_files/figure-html/unnamed-chunk-41-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-mercado-vela" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Linha com a proporção diária de cestas com vela, de setembro a novembro. Na maioria dos dias ela é zero ou quase zero, com seis picos isolados entre 8% e 13% e um menor, perto de 2,5%.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mercado-vela-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="06_mercado_files/figure-html/fig-mercado-vela-1.png" class="img-fluid figure-img" alt="Linha com a proporção diária de cestas com vela, de setembro a novembro. Na maioria dos dias ela é zero ou quase zero, com seis picos isolados entre 8% e 13% e um menor, perto de 2,5%." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mercado-vela-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;9.3: Proporção diária de cestas com vela.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -1235,12 +1250,17 @@ creating S4 object  ... done [0.00s].</code></pre>
 8 2025-09-23       1.1    176      0  </code></pre>
 </div>
 </div>
-<p>Os seis dias com maior proporção de cestas com vela tiveram mais de 60 mm de chuva. O sétimo dia da lista também teve um temporal, com uma proporção menor de cestas com vela, mas ainda muito acima do normal. A partir do oitavo, a proporção cai para perto de 1% e a chuva desaparece. O gráfico abaixo mostra a relação para todos os dias do período.</p>
+<p>Os seis dias com maior proporção de cestas com vela tiveram mais de 60 mm de chuva. O sétimo dia da lista também teve um temporal, com uma proporção menor de cestas com vela, mas ainda muito acima do normal. A partir do oitavo, a proporção cai para perto de 1% e a chuva desaparece. A <a href="#fig-mercado-chuva" class="quarto-xref">Figura&nbsp;<span>9.4</span></a> mostra a relação para todos os dias do período.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="06_mercado_files/figure-html/unnamed-chunk-44-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-mercado-chuva" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de dispersão da chuva no dia, em milímetros, pela proporção de cestas com vela. Nos dias com menos de 30 milímetros, a proporção fica perto de zero. Nos sete dias com mais de 60 milímetros, vai de cerca de 2,5% a 13%.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mercado-chuva-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="06_mercado_files/figure-html/fig-mercado-chuva-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão da chuva no dia, em milímetros, pela proporção de cestas com vela. Nos dias com menos de 30 milímetros, a proporção fica perto de zero. Nos sete dias com mais de 60 milímetros, vai de cerca de 2,5% a 13%." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mercado-chuva-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;9.4: Chuva no dia e proporção de cestas com vela.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -1323,16 +1343,21 @@ creating S4 object  ... done [0.00s].</code></pre>
 <span id="cb43-20"><a href="#cb43-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
 <span id="cb43-21"><a href="#cb43-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>t)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="cell">
+<div class="cell" data-grade="horizontal">
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="06_mercado_files/figure-html/unnamed-chunk-49-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-mercado-lift" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Linha com o lift semanal da regra que leva de achocolatado a biscoito recheado, com uma linha tracejada no valor 1. O lift passa de 3 em uma única semana, em outubro. Nas demais fica quase sempre abaixo de 1, com no máximo cerca de 1,25.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mercado-lift-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="06_mercado_files/figure-html/fig-mercado-lift-1.png" class="img-fluid figure-img" alt="Linha com o lift semanal da regra que leva de achocolatado a biscoito recheado, com uma linha tracejada no valor 1. O lift passa de 3 em uma única semana, em outubro. Nas demais fica quase sempre abaixo de 1, com no máximo cerca de 1,25." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mercado-lift-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;9.5: Lift semanal do par achocolatado e biscoito recheado. A linha tracejada indica o valor 1.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>O gráfico conta outra história. Em quase todas as semanas, o lift fica perto de 1 ou abaixo dele (entre 0,3 e 1,2): fora de uma semana, comprar achocolatado não aumenta a chance de comprar biscoito recheado. Na semana que começa em 20/10, o lift salta para 3,0, e 22% das cestas levam os dois produtos. Sozinha, essa semana responde por 83% de todas as cestas com o par no período.</p>
+<p>A <a href="#fig-mercado-lift" class="quarto-xref">Figura&nbsp;<span>9.5</span></a> conta outra história. Em quase todas as semanas, o lift fica perto de 1 ou abaixo dele (entre 0,3 e 1,2): fora de uma semana, comprar achocolatado não aumenta a chance de comprar biscoito recheado. Na semana que começa em 20/10, o lift salta para 3,0, e 22% das cestas levam os dois produtos. Sozinha, essa semana responde por 83% de todas as cestas com o par no período.</p>
 <p>Para descobrir o que aconteceu nessa semana, voltamos às notas fiscais, que guardam a <strong>marca</strong> e o <strong>preço</strong> de cada item. Comparamos o preço médio pago por cada biscoito recheado na semana do pico e no restante do período:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>semana_pico <span class="ot">&lt;-</span> lift_semanal <span class="sc">|&gt;</span> <span class="fu">slice_max</span>(lift, <span class="at">n =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">pull</span>(semana)</span>

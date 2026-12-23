@@ -92,7 +92,8 @@ library(tidyverse)
 library(kableExtra)
 library(janitor)
 
-theme_set(theme_bw())
+# estilo dos gráficos do livro (cores, fonte e tema)
+source("estilo/estilo.R")
 
 dados <- read_csv("data/sao-paulo-properties-april-2019.csv") |> 
   clean_names() |> 
@@ -228,7 +229,7 @@ n_removidos <- n_antes_filtro - nrow(dados_aluguel)
 
 Dos `r n_antes_filtro` anúncios de aluguel, `r n_removidos` (`r round(100 * n_removidos / n_antes_filtro, 1)`%) foram removidos por terem coordenadas fora do município. Em uma aplicação real, vale investigar se esses registros podem ser recuperados (por exemplo, coordenadas com latitude e longitude trocadas, ou geocodificação a partir do bairro) antes de descartá-los.
 
-Agora, vamos construir um gráfico que mostra o mapa da cidade e a localização dos imóveis considerados nesta análise.
+Agora, vamos construir um mapa da cidade com a localização dos imóveis considerados nesta análise (@fig-aluguel-mapa).
 
 Para isso, temos que representar o dataframe no formato `sf`.
 
@@ -237,22 +238,37 @@ Essa classe é usada para representar dados geográficos, especificamente aquele
 A classe faz parte do pacote sf (Simple Features), que oferece uma maneira simples e eficiente de lidar com dados espaciais no R.
 
 ```{r}
+#| label: fig-aluguel-mapa
+#| fig-cap: "Localização dos imóveis para aluguel na cidade de São Paulo."
+#| grade: mapa
+#| fig-alt: >-
+#|   Mapa do contorno da cidade de São Paulo com um ponto transparente para cada imóvel
+#|   anunciado para aluguel. Os pontos se concentram na região central da cidade e ficam
+#|   mais esparsos nas bordas, sobretudo no extremo sul.
 dados_aluguel_sf <- sf::st_as_sf(x = dados_aluguel, 
                                  coords = c("longitude", "latitude"), 
                                  crs = "+proj=longlat +datum=WGS84 +no_defs +ellps=WGS84 +towgs84=0,0,0")
 
 ggplot(dados_aluguel_sf) + 
   geom_sf(data = municipio_sp)+
-  geom_sf(alpha = .05) +
-  ggthemes::theme_map() +
-  ggtitle("Localização dos Imóveis na Cidade de São Paulo")  
+  geom_sf(alpha = .05)
 ```
 
 ### Aluguel por região
 
-Como a localização é o principal fator de preço no mercado imobiliário, vale olhar para os bairros (distritos) antes de modelar. O gráfico abaixo mostra os 10 distritos com maior e os 10 com menor mediana de aluguel por metro quadrado, considerando apenas distritos com pelo menos 30 anúncios de aluguel.
+Como a localização é o principal fator de preço no mercado imobiliário, vale olhar para os bairros (distritos) antes de modelar. A @fig-aluguel-distritos mostra os 10 distritos com maior e os 10 com menor mediana de aluguel por metro quadrado, considerando apenas distritos com pelo menos 30 anúncios de aluguel.
 
 ```{r}
+#| label: fig-aluguel-distritos
+#| fig-cap: "Mediana do aluguel por metro quadrado nos dez distritos mais caros e nos dez mais baratos, entre os que têm pelo menos 30 anúncios."
+#| fig-height: 5.6
+#| grade: nenhuma
+#| fig-alt: >-
+#|   Barras horizontais com a mediana do aluguel por metro quadrado nos dez distritos mais
+#|   caros e nos dez mais baratos. Vila Olímpia lidera, com 79,4 reais por metro quadrado,
+#|   seguida por Itaim Bibi, com 67,4. Cidade Tiradentes tem o menor valor, 15,8. O décimo
+#|   mais caro, Jardim Paulista, com 41,9, custa o dobro do mais caro entre os baratos, com
+#|   21.
 ranking_distritos <- dados |> 
   filter(negotiation_type == "rent", size > 0) |> 
   mutate(distrito = str_remove(district, "/.*$"),
@@ -265,141 +281,135 @@ ranking_distritos <- dados |>
   arrange(desc(mediana_preco_m2))
 
 bind_rows(
-  ranking_distritos |> slice_head(n = 10) |> mutate(grupo = "Mais caros"),
-  ranking_distritos |> slice_tail(n = 10) |> mutate(grupo = "Mais baratos")
+  "10 mais caros"   = slice_head(ranking_distritos, n = 10),
+  "10 mais baratos" = slice_tail(ranking_distritos, n = 10),
+  .id = "grupo"
 ) |> 
-  ggplot(aes(x = reorder(distrito, mediana_preco_m2), 
-             y = mediana_preco_m2, 
+  mutate(grupo = fct_inorder(grupo)) |> 
+  ggplot(aes(x = mediana_preco_m2, 
+             y = reorder(distrito, mediana_preco_m2), 
              fill = grupo)) +
-  geom_col() +
-  coord_flip() +
-  labs(title = "Mediana do aluguel por m² nos distritos mais caros e mais baratos",
-       x = NULL,
-       y = "Mediana do aluguel por m² (R$)",
-       fill = NULL)
+  geom_col(width = 0.75) +
+  geom_text(aes(label = scales::number(mediana_preco_m2, accuracy = 0.1, 
+                                       decimal.mark = ",")),
+            hjust = -0.2, size = 3.3) +
+  scale_x_continuous(breaks = NULL, expand = expansion(mult = c(0, 0.1))) +
+  labs(x = "Mediana do aluguel (R$ por m²)", y = NULL, fill = NULL)
 ```
 
 Note que a diferença entre regiões é grande, o que justifica incluir a localização (latitude e longitude) no modelo.
 
 ### Relação do aluguel com as características do imóvel
 
-Abaixo apresentamos a análise gráfica dos dados, com o objetivo de investigar a relação entre as preditoras e o valor de aluguel (variável price).
+A seguir, apresentamos a análise gráfica dos dados, com o objetivo de investigar a relação entre as preditoras e o valor de aluguel (variável price).
 
-Nos gráficos de barras, categorias com menos de 30 anúncios foram omitidas (veja as tabelas de frequência logo após cada gráfico), pois a média de pouquíssimos anúncios é pouco confiável.
-
-```{r}
-dados_aluguel |> 
-  group_by(rooms) |> 
-  summarise(price = mean(price), n = n()) |> 
-  filter(n >= 30) |> 
-  ggplot(aes(rooms, price)) +
-  geom_col() +
-  scale_y_continuous(expand = expansion(mult = c(0, .05))) +
-  scale_x_continuous(breaks = c(1:10)) +
-  labs(title = "Preço médio de aluguel por quantidade de quartos",
-       x = "Quartos",
-       y = "Preço médio")
-```
-
-```{r eval=FALSE}
-dados_aluguel |> 
-  group_by(rooms) |> 
-  summarise(perc = 100 * n()/nrow(dados_aluguel))
-```
-
-```{r echo=FALSE}
-generate_table(dados_aluguel |> 
-  group_by(rooms) |> 
-  summarise(perc = 100 * n()/nrow(dados_aluguel)))
-```
+As quatro características a seguir são contagens: quartos, banheiros, suítes e vagas. Para cada uma, comparamos a média e a mediana do aluguel e mostramos o percentual de anúncios em cada categoria. Como o gráfico é o mesmo, escrevemos uma função, usada da @fig-aluguel-quartos à @fig-aluguel-vagas:
 
 ```{r}
-dados_aluguel |> 
-  group_by(toilets) |> 
-  summarise(price = mean(price), n = n()) |> 
-  filter(n >= 30) |> 
-  ggplot(aes(x = toilets, y = price)) +
-  geom_col() +
-  labs(title = "Preço médio de aluguel por quantidade de banheiros",
-       x = "Banheiros",
-       y = "Preço médio") +
-  scale_y_continuous(expand = expansion(mult = c(0, .05))) +
-  scale_x_continuous(breaks = c(1:10))
+grafico_preco <- function(dados, variavel, nome) {
+  dados |>
+    group_by(categoria = {{ variavel }}) |>
+    summarise(n = n(),
+              `Média` = mean(price),
+              `Mediana` = median(price)) |>
+    mutate(`Percentual` = 100 * n / sum(n)) |>
+    filter(n >= 30) |>
+    pivot_longer(c(`Média`, `Mediana`, `Percentual`),
+                 names_to = "medida", values_to = "valor") |>
+    mutate(medida = fct_inorder(medida),
+           painel = if_else(medida == "Percentual",
+                            "Percentual dos anúncios", "Preço do aluguel (R$)"),
+           painel = fct_rev(painel),
+           rotulo = if_else(medida == "Percentual",
+                            scales::number(valor, accuracy = 0.1, decimal.mark = ",", suffix = "%"),
+                            scales::number(valor, accuracy = 1, big.mark = "."))) |>
+    ggplot(aes(x = valor, y = fct_rev(factor(categoria)), fill = medida)) +
+    geom_col(position = position_dodge(width = 0.8, reverse = TRUE), width = 0.75) +
+    geom_text(aes(label = rotulo), hjust = -0.15,
+              position = position_dodge(width = 0.8, reverse = TRUE)) +
+    facet_wrap(~ painel, scales = "free_x") +
+    scale_x_continuous(breaks = NULL, expand = expansion(mult = c(0, 0.25))) +
+    scale_fill_discrete(breaks = c("Média", "Mediana")) +
+    labs(x = NULL, y = nome, fill = NULL)
+}
 ```
 
-```{r eval=FALSE}
-dados_aluguel |> 
-  group_by(toilets) |> 
-  summarise(perc = 100 * n()/nrow(dados_aluguel))
-```
+Categorias com menos de 30 anúncios foram omitidas, pois a média de pouquíssimos anúncios é pouco confiável. Os percentuais são calculados sobre o total de anúncios, e por isso podem não somar 100%.
 
-```{r echo=FALSE}
-generate_table(dados_aluguel |> 
-  group_by(toilets) |> 
-  summarise(perc = 100 * n()/nrow(dados_aluguel)))
+```{r}
+#| label: fig-aluguel-quartos
+#| fig-cap: "Preço de aluguel e percentual de anúncios por quantidade de quartos."
+#| fig-height: 4.5
+#| grade: nenhuma
+#| paleta: petroleo, laranja, cinza
+#| fig-alt: >-
+#|   Dois painéis de barras por quantidade de quartos. No primeiro, média e mediana do
+#|   aluguel: 2.341 e 1.900 reais com 1 quarto, 2.040 e 1.500 com 2, 3.736 e 2.500 com 3,
+#|   8.561 e 6.000 com 4. A média supera a mediana em todos os casos. No segundo, o
+#|   percentual dos anúncios: 15,4% com 1 quarto, 45,3% com 2, 32,2% com 3 e 6,9% com 4.
+grafico_preco(dados_aluguel, rooms, "Quartos")
 ```
 
 ```{r}
-dados_aluguel |> 
-  group_by(suites) |> 
-  summarise(price = mean(price), n = n()) |> 
-  filter(n >= 30) |> 
-  ggplot(aes(x = suites, y = price)) +
-  geom_bar(stat="identity", width=0.5) + 
-  labs(title = "Preço médio de aluguel por quantidade de suítes",
-       x = "Suítes",
-       y = "Preço médio") +
-  scale_y_continuous(expand = expansion(mult = c(0, .05))) +
-  scale_x_continuous(breaks = c(0:10))
-```
-
-```{r eval=FALSE}
-dados_aluguel |> 
-  group_by(suites) |> 
-  summarise(perc = 100 * n()/nrow(dados_aluguel))
-```
-
-```{r echo=FALSE}
-generate_table(dados_aluguel |> 
-  group_by(suites) |> 
-  summarise(perc = 100 * n()/nrow(dados_aluguel)))
+#| label: fig-aluguel-banheiros
+#| fig-cap: "Preço de aluguel e percentual de anúncios por quantidade de banheiros."
+#| fig-height: 5.8
+#| grade: nenhuma
+#| paleta: petroleo, laranja, cinza
+#| fig-alt: >-
+#|   Dois painéis de barras por quantidade de banheiros. No primeiro, média e mediana do
+#|   aluguel crescem com o número de banheiros, de 1.808 e 1.500 reais com 1 até 12.308 e
+#|   11.000 com 6, com o maior salto relativo de 2 para 3. A média supera a mediana em
+#|   todos os casos. No segundo, o percentual dos anúncios: 20,7% com 1 banheiro, 61,1%
+#|   com 2, 6,9% com 3, 7,0% com 4, 3,6% com 5 e 0,6% com 6.
+grafico_preco(dados_aluguel, toilets, "Banheiros")
 ```
 
 ```{r}
-dados_aluguel |> 
-  group_by(parking) |> 
-  summarise(price = mean(price), n = n()) |> 
-  filter(n >= 30) |> 
-  ggplot(aes(parking, price)) +
-  geom_bar(stat="identity", width=0.5) + 
-  labs(title = "Preço médio de aluguel por quantidade de vagas de estacionamento",
-       x = "Vagas de estacionamento",
-       y = "Preço médio") +
-  scale_y_continuous(expand = expansion(mult = c(0, .05))) +
-  scale_x_continuous(breaks = c(0:10))
-```
-
-```{r eval=FALSE}
-dados_aluguel |> 
-  group_by(parking) |> 
-  summarise(perc = 100 * n()/nrow(dados_aluguel))
-```
-
-```{r echo=FALSE}
-generate_table(dados_aluguel |> 
-  group_by(parking) |> 
-  summarise(perc = 100 * n()/nrow(dados_aluguel)))
+#| label: fig-aluguel-suites
+#| fig-cap: "Preço de aluguel e percentual de anúncios por quantidade de suítes."
+#| fig-height: 5
+#| grade: nenhuma
+#| paleta: petroleo, laranja, cinza
+#| fig-alt: >-
+#|   Dois painéis de barras por quantidade de suítes. No primeiro, média e mediana do
+#|   aluguel crescem com o número de suítes: 1.781 e 1.500 reais sem suíte, 2.394 e 1.855
+#|   com 1, 6.523 e 5.000 com 2, 7.780 e 6.000 com 3, 12.634 e 10.000 com 4. No segundo, o
+#|   percentual dos anúncios: 21,1% sem suíte, 64,3% com 1, 5,0% com 2, 7,4% com 3 e 2,3%
+#|   com 4.
+grafico_preco(dados_aluguel, suites, "Suítes")
 ```
 
 ```{r}
+#| label: fig-aluguel-vagas
+#| fig-cap: "Preço de aluguel e percentual de anúncios por quantidade de vagas de estacionamento."
+#| fig-height: 5.8
+#| grade: nenhuma
+#| paleta: petroleo, laranja, cinza
+#| fig-alt: >-
+#|   Dois painéis de barras por quantidade de vagas de estacionamento. No primeiro, média
+#|   e mediana do aluguel são parecidas com 0 vaga, 1.897 e 1.400 reais, e com 1, 1.932 e
+#|   1.600, e crescem a partir de 2 vagas até 16.717 e 15.500 com 5. No segundo, o
+#|   percentual dos anúncios: 3,6% sem vaga, 62,8% com 1, 22,4% com 2, 7,4% com 3, 3,0%
+#|   com 4 e 0,7% com 5.
+grafico_preco(dados_aluguel, parking, "Vagas de estacionamento")
+```
+
+```{r}
+#| label: fig-aluguel-piscina
+#| fig-cap: "Distribuição do preço de aluguel de imóveis sem piscina (0) e com piscina (1)."
+#| grade: horizontal
+#| fig-alt: >-
+#|   Boxplots do preço de aluguel, em escala logarítmica, para imóveis sem piscina (0) e
+#|   com piscina (1). A mediana é maior com piscina, cerca de 2.500 reais contra 1.500. As
+#|   distribuições se sobrepõem, e as duas têm valores extremos acima de 30 mil reais.
 ggplot(dados_aluguel, 
        aes(x=swimming_pool, y=price, group=swimming_pool)) +
   geom_boxplot() + 
-  labs(title = "Distribuição do preço de aluguel por existência de piscina",
-       x = "Piscina",
+  labs(x = "Piscina",
        y = "Preço de aluguel (escala logarítmica)") +
   scale_x_continuous(breaks = c(0:1)) +
-  scale_y_log10()
+  scale_y_log10(labels = scales::label_number(big.mark = ".", decimal.mark = ","))
 ```
 
 ```{r eval=FALSE}
@@ -415,14 +425,20 @@ generate_table(dados_aluguel |>
 ```
 
 ```{r}
+#| label: fig-aluguel-mobiliado
+#| fig-cap: "Distribuição do preço de aluguel de imóveis não mobiliados (0) e mobiliados (1)."
+#| grade: horizontal
+#| fig-alt: >-
+#|   Boxplots do preço de aluguel, em escala logarítmica, para imóveis não mobiliados (0) e
+#|   mobiliados (1). A mediana é maior nos mobiliados, cerca de 3 mil reais contra 1.800.
+#|   As duas distribuições têm valores extremos acima de 30 mil reais.
 ggplot(dados_aluguel, 
        aes(x=furnished, y=price, group=furnished)) +
   geom_boxplot() + 
-  labs(title = "Distribuição do preço de aluguel por status de mobiliado",
-       x = "Mobiliado",
+  labs(x = "Mobiliado",
        y = "Preço de aluguel (escala logarítmica)") +
   scale_x_continuous(breaks = c(0:1)) +
-  scale_y_log10()
+  scale_y_log10(labels = scales::label_number(big.mark = ".", decimal.mark = ","))
 ```
 
 ```{r eval=FALSE}
@@ -438,7 +454,7 @@ generate_table(dados_aluguel |>
 ```
 
 ::: {.callout-warning title="Atenção" collapse="false"}
-Os dois últimos gráficos de boxplot apresentam o eixo y na escala logarítmica. Essa abordagem é útil especialmente quando os valores discrepantes (outliers) estão muito acima (ou abaixo) dos valores que estão próximos à mediana e ao intervalo interquartílico. Lembre-se também de que o boxplot mostra a mediana, e não a média.
+Os boxplots da @fig-aluguel-piscina e da @fig-aluguel-mobiliado apresentam o eixo y na escala logarítmica. Essa abordagem é útil especialmente quando os valores discrepantes (outliers) estão muito acima (ou abaixo) dos valores que estão próximos à mediana e ao intervalo interquartílico. Lembre-se também de que o boxplot mostra a mediana, e não a média.
 :::
 
 ::: {.callout-warning title="Atenção aos dados" collapse="false"}
@@ -513,15 +529,23 @@ df_pred <- tibble(id = dados_validacao$id,
                   modelo = "linear")
 ```
 
-O gráfico abaixo apresenta o resultado do modelo de regressão linear aplicado aos dados. Cada ponto no gráfico representa uma observação do valor do aluguel, sendo o eixo x o valor observado e o eixo y o valor predito pelo modelo. A linha vermelha indica a linha de igualdade, onde os valores observados são iguais aos valores preditos. Idealmente, os pontos devem estar alinhados ao longo dessa linha, indicando uma boa predição do modelo.
+A @fig-aluguel-linear apresenta o resultado do modelo de regressão linear aplicado aos dados. Cada ponto no gráfico representa uma observação do valor do aluguel, sendo o eixo x o valor observado e o eixo y o valor predito pelo modelo. A linha laranja indica a linha de igualdade, onde os valores observados são iguais aos valores preditos. Idealmente, os pontos devem estar alinhados ao longo dessa linha, indicando uma boa predição do modelo.
 
 ```{r}
+#| label: fig-aluguel-linear
+#| fig-cap: "Valores observados e preditos pela regressão linear, na validação."
+#| fig-alt: >-
+#|   Gráfico de dispersão do aluguel observado pelo aluguel predito pela regressão linear,
+#|   com a reta em que os dois são iguais. Os pontos se concentram perto da reta até cerca
+#|   de 5 mil reais e se espalham bastante acima disso. Acima de 20 mil reais observados,
+#|   as predições ficam abaixo da reta.
 df_pred |> 
   ggplot(aes(y_obs, y_pred)) +
-  geom_abline(slope = 1, intercept = 0, color = "salmon", linewidth = 2) +
   geom_point(alpha = 0.1) +
-  labs(title = "Modelo de Regressão Linear - Resultado",
-       x = "Valor do Aluguel Observado",
+  geom_abline(slope = 1, intercept = 0) +
+  scale_x_continuous(labels = scales::label_number(big.mark = ".", decimal.mark = ",")) +
+  scale_y_continuous(labels = scales::label_number(big.mark = ".", decimal.mark = ",")) +
+  labs(x = "Valor do Aluguel Observado",
        y = "Valor do Aluguel Predito")
 ```
 
@@ -559,7 +583,24 @@ Vamos aplicar o modelo de árvore de decisão ao conjunto de treinamento e avali
 library(rpart)
 mod_arvore <- rpart(price ~ ., data = treino)
 
+```
+
+```{r}
+#| eval: false
 rpart.plot::rpart.plot(mod_arvore)
+```
+
+```{r}
+#| label: fig-aluguel-arvore
+#| fig-cap: "Árvore de decisão para o preço do aluguel."
+#| echo: false
+#| fig-alt: >-
+#|   Diagrama da árvore de decisão para o preço do aluguel, com 11 folhas. A primeira
+#|   divisão é por tamanho, abaixo ou não de 202 metros quadrados. No lado dos menores, com
+#|   94% dos imóveis, as divisões seguintes usam tamanho, condomínio e suítes, e os preços
+#|   previstos vão de 1.747 a 6.072 reais. No lado dos maiores, usam condomínio,
+#|   localização, tamanho e vagas, com previsões entre 5.590 e cerca de 24 mil reais.
+do.call(rpart.plot::rpart.plot, c(list(mod_arvore), estilo_arvore))
 ```
 
 ```{r include=FALSE}
@@ -568,7 +609,7 @@ raiz_corte <- mod_arvore$splits[1, "index"]
 n_folhas   <- sum(mod_arvore$frame$var == "<leaf>")
 ```
 
-A árvore de decisão gerada para prever o valor do aluguel (`price`), utilizando os dados de treinamento, é visualizada acima. Cada nó na árvore representa uma decisão baseada em uma característica do imóvel, e os ramos indicam o resultado dessa decisão, levando a novas decisões ou a um valor de aluguel previsto (nós folha). A porcentagem em cada nó indica a proporção de observações do conjunto de treinamento que se enquadram naquele critério, e o número em destaque é o aluguel médio previsto para esse grupo de imóveis.
+A árvore de decisão gerada para prever o valor do aluguel (`price`), utilizando os dados de treinamento, aparece na @fig-aluguel-arvore. Cada nó na árvore representa uma decisão baseada em uma característica do imóvel, e os ramos indicam o resultado dessa decisão, levando a novas decisões ou a um valor de aluguel previsto (nós folha). A porcentagem em cada nó indica a proporção de observações do conjunto de treinamento que se enquadram naquele critério, e o número em destaque é o aluguel médio previsto para esse grupo de imóveis.
 
 Neste ajuste, a árvore foi construída com `r nrow(treino)` imóveis, tem `r n_folhas` nós folha e a primeira divisão é feita pela variável `r raiz_var` (corte em `r round(raiz_corte)`).
 
@@ -587,6 +628,12 @@ Neste ajuste, a árvore foi construída com `r nrow(treino)` imóveis, tem `r n_
 **Para praticar:** escolha um imóvel do conjunto de validação e percorra a árvore até a folha correspondente. Confira se o valor encontrado é o mesmo obtido com `predict(mod_arvore, dados_validacao[1, ])`.
 
 ```{r}
+#| label: fig-aluguel-arvore-pred
+#| fig-cap: "Valores observados e preditos pela árvore de decisão, na validação."
+#| fig-alt: >-
+#|   Gráfico de dispersão do aluguel observado pelo aluguel predito pela árvore de decisão,
+#|   com a reta em que os dois são iguais. Os pontos formam faixas horizontais, porque a
+#|   árvore prevê poucos valores distintos, um para cada folha.
 pred_arvore <- predict(mod_arvore, dados_validacao)
 
 df_pred <- df_pred |> 
@@ -598,22 +645,30 @@ df_pred <- df_pred |>
 df_pred |> 
   filter(modelo == "árvore") |> 
   ggplot(aes(y_obs, y_pred)) +
-  geom_abline(slope = 1, intercept = 0, color = "lightgreen", linewidth = 2) +
   geom_point(alpha = 0.1) +
-  labs(title = "Modelo de Árvore de Decisão - Resultado",
-       x = "Valor do Aluguel Observado",
+  geom_abline(slope = 1, intercept = 0) +
+  scale_x_continuous(labels = scales::label_number(big.mark = ".", decimal.mark = ",")) +
+  scale_y_continuous(labels = scales::label_number(big.mark = ".", decimal.mark = ",")) +
+  labs(x = "Valor do Aluguel Observado",
        y = "Valor do Aluguel Predito")
 ```
 
 ::: {.callout-tip title="Dica" collapse="false"}
-Observe que os valores preditos pela árvore de decisão apresentam um padrão (linhas horizontais) por conta da forma como o modelo é construído!
+Observe na @fig-aluguel-arvore-pred que os valores preditos pela árvore de decisão apresentam um padrão (linhas horizontais) por conta da forma como o modelo é construído!
 :::
 
 ### Modelo de Floresta Aleatória
 
-Vamos aplicar o modelo de floresta aleatória ao conjunto de treinamento e avaliá-lo utilizando o conjunto de validação.
+Vamos aplicar o modelo de floresta aleatória ao conjunto de treinamento e avaliá-lo utilizando o conjunto de validação (@fig-aluguel-floresta).
 
 ```{r}
+#| label: fig-aluguel-floresta
+#| fig-cap: "Valores observados e preditos pela floresta aleatória, na validação."
+#| fig-alt: >-
+#|   Gráfico de dispersão do aluguel observado pelo aluguel predito pela floresta
+#|   aleatória, com a reta em que os dois são iguais. Os pontos ficam mais próximos da reta
+#|   do que na regressão linear e na árvore. Nos aluguéis mais altos, a maioria das
+#|   predições fica abaixo da reta.
 library(randomForest)
 
 set.seed(123)
@@ -630,10 +685,11 @@ df_pred <- df_pred |>
 df_pred |> 
   filter(modelo == "floresta aleatória") |> 
   ggplot(aes(y_obs, y_pred)) +
-  geom_abline(slope = 1, intercept = 0, color = "lightblue", linewidth = 2) +
   geom_point(alpha = 0.1) +
-  labs(title = "Modelo de Floresta Aleatória - Resultado",
-       x = "Valor do Aluguel Observado",
+  geom_abline(slope = 1, intercept = 0) +
+  scale_x_continuous(labels = scales::label_number(big.mark = ".", decimal.mark = ",")) +
+  scale_y_continuous(labels = scales::label_number(big.mark = ".", decimal.mark = ",")) +
+  labs(x = "Valor do Aluguel Observado",
        y = "Valor do Aluguel Predito")
 ```
 
@@ -715,20 +771,26 @@ base_val <- tabela_metricas_val |> filter(modelo == "baseline (média)")
 
 O modelo com menor erro no conjunto de validação foi a **`r melhor_modelo`**, com REQM de `r fmt_brl(rf_val$reqm)` e MAE de `r fmt_brl(rf_val$MAE)`. Para comparação, o baseline, que prevê sempre a média, tem REQM de `r fmt_brl(base_val$reqm)` e MAE de `r fmt_brl(base_val$MAE)`.
 
-Veja de forma gráfica os valores da REQM.
+A @fig-aluguel-reqm compara os valores da REQM.
 
 ```{r}
+#| label: fig-aluguel-reqm
+#| fig-cap: "Raiz do erro quadrático médio (REQM) de cada modelo, na validação."
+#| grade: horizontal
+#| paleta: petroleo, cinza
+#| fig-alt: >-
+#|   Barras com a raiz do erro quadrático médio na validação, em reais, por modelo. A
+#|   floresta aleatória tem o menor erro, perto de 1.850, seguida pela árvore e pela
+#|   regressão linear, próximas uma da outra, perto de 2.400. Os três ficam abaixo do
+#|   baseline que prevê a média, em cinza, com cerca de 3.600.
 tabela_metricas_val |> 
-  ggplot(aes(x = factor(modelo, levels = modelo), y = reqm, fill = modelo)) +
+  ggplot(aes(x = factor(modelo, levels = modelo), y = reqm, 
+             fill = modelo == "baseline (média)")) +
   geom_col(show.legend = FALSE) +
-  geom_text(aes(label = round(reqm)), vjust = -0.4) +
-  scale_fill_manual(values = c("floresta aleatória" = "lightblue",
-                               "árvore" = "lightgreen",
-                               "linear" = "salmon",
-                               "baseline (média)" = "gray80")) +
-  scale_y_continuous(expand = expansion(mult = c(0, .1))) +
-  labs(x = NULL, y = "Raiz do Erro Quadrático Médio (R$)",
-       title = "Erro no Conjunto de Validação")
+  geom_text(aes(label = scales::number(reqm, accuracy = 1, big.mark = ".")), vjust = -0.4) +
+  scale_y_continuous(labels = scales::label_number(big.mark = ".", decimal.mark = ","),
+                     expand = expansion(mult = c(0, .1))) +
+  labs(x = NULL, y = "Raiz do Erro Quadrático Médio (R$)")
 ```
 
 ::: {.callout-note title="Limitações desta comparação" collapse="false"}
@@ -794,6 +856,14 @@ Isso é fundamental para entender o comportamento do modelo e validar se as vari
 Aqui usamos a **importância por permutação**: para cada variável, embaralhamos seus valores e medimos o quanto o erro do modelo aumenta. Quanto maior o aumento, mais o modelo depende da variável. Todas as variáveis do modelo são exibidas.
 
 ```{r}
+#| label: fig-aluguel-importancia
+#| fig-cap: "Importância das variáveis na floresta aleatória, por permutação."
+#| grade: vertical
+#| fig-alt: >-
+#|   Barras horizontais com a importância das variáveis na floresta aleatória, medida pelo
+#|   aumento do erro quadrático médio ao permutar cada uma. O tamanho do imóvel é a mais
+#|   importante, com cerca do dobro da segunda, o número de quartos. Longitude e condomínio
+#|   vêm em seguida. Elevador e imóvel novo têm importância quase nula.
 imp <- randomForest::importance(mod_floresta_final, type = 1, scale = FALSE)
 
 imp_df <- tibble(variavel = rownames(imp), importancia = imp[, 1]) |> 
@@ -801,12 +871,13 @@ imp_df <- tibble(variavel = rownames(imp), importancia = imp[, 1]) |>
 
 ggplot(imp_df, aes(x = importancia, y = reorder(variavel, importancia))) +
   geom_col() +
-  labs(x = "Aumento do EQM ao permutar a variável (R$²)", y = NULL)
+  scale_x_continuous(labels = scales::label_number(scale = 1e-6)) +
+  labs(x = "Aumento do EQM ao permutar a variável (milhões de R$²)", y = NULL)
 ```
 
 <!-- Neste ajuste, as variáveis de maior importância foram `r paste(imp_df$variavel[1:3], collapse = ", ")`, e a de menor importância foi `r imp_df$variavel[nrow(imp_df)]`. -->
 
-O gráfico mostra que o modelo depende, acima de tudo, do **tamanho do imóvel**: a importância de `size` é mais que o dobro da da segunda colocada, `rooms`. Na sequência aparecem `longitude` e `condo`, praticamente empatadas, depois `latitude`, `suites` e `parking`. Por fim, `toilets`, `furnished`, `swimming_pool`, `elevator` e `new` contribuem pouco ou quase nada. Como o eixo está em unidades de EQM (R$²), o que importa é a comparação entre as barras, e não o valor absoluto de cada uma.
+A @fig-aluguel-importancia mostra que o modelo depende, acima de tudo, do **tamanho do imóvel**: a importância de `size` é mais que o dobro da da segunda colocada, `rooms`. Na sequência aparecem `longitude` e `condo`, praticamente empatadas, depois `latitude`, `suites` e `parking`. Por fim, `toilets`, `furnished`, `swimming_pool`, `elevator` e `new` contribuem pouco ou quase nada. Como o eixo está em unidades de EQM (R$²), o que importa é a comparação entre as barras, e não o valor absoluto de cada uma.
 
 Relacionando com o que se espera do mercado imobiliário:
 
@@ -824,9 +895,27 @@ Do ponto de vista prático, o resultado indica que, para estimar bem um aluguel,
 * Variáveis correlacionadas (como `size`, `suites`, `toilets`, `parking` e `condo`) tendem a dividir a importância entre si, o que pode subestimar cada uma individualmente.
 * `condo` e `size` funcionam, em parte, como indicadores do padrão do imóvel. A localização é capturada por `latitude` e `longitude` em conjunto, e não por cada uma isoladamente.
 
-Os gráficos de Dependência Parcial (PDP) permitem visualizar como a predição média do aluguel varia em função de uma variável, mantendo-se os valores observados das demais. Abaixo estão os gráficos para `size`, `condo`, `parking` e `rooms`.
+Os gráficos de Dependência Parcial (PDP) permitem visualizar como a predição média do aluguel varia em função de uma variável, mantendo-se os valores observados das demais. A @fig-aluguel-pdp traz os gráficos para `size`, `condo`, `parking` e `rooms`.
 
 ```{r}
+#| label: fig-aluguel-pdp
+#| fig-cap: "Dependência parcial do preço previsto do aluguel."
+#| fig-subcap:
+#|   - "Tamanho e condomínio."
+#|   - "Vagas e quartos."
+#| grade: horizontal
+#| fig-alt:
+#|   - >-
+#|     Dois gráficos de linha de dependência parcial do preço previsto do aluguel. À
+#|     esquerda, por tamanho: o preço sobe de cerca de 2.500 reais nos menores imóveis
+#|     para perto de 15 mil em 450 metros quadrados e depois se estabiliza. À direita,
+#|     por condomínio: o preço sobe de cerca de 3 mil para mais de 7 mil reais em torno
+#|     de 6 mil de condomínio e depois se estabiliza perto de 7 mil.
+#|   - >-
+#|     Dois gráficos de barras de dependência parcial do preço previsto do aluguel. À
+#|     esquerda, por vagas: o preço sobe de cerca de 3 mil reais sem vaga para 4.300 com
+#|     7 vagas ou mais. À direita, por quartos: fica pouco acima de 3 mil com 1 a 3
+#|     quartos, chega a cerca de 4.400 com 4 e cai para 3.500 com 5 ou mais.
 library(pdp)
 
 g1 <- mod_floresta_final |> 
@@ -857,9 +946,9 @@ g4 <- mod_floresta_final |>
 
 library(patchwork)
 
-g1 + g2
+(g1 + g2) & scale_y_continuous(labels = scales::label_number(big.mark = "."))
 
-g3 + g4
+(g3 + g4) & scale_y_continuous(labels = scales::label_number(big.mark = "."))
 ```
 
 Os quatro gráficos mostram o preço predito médio quando apenas a variável em questão varia (valores aproximados, lidos do gráfico):
@@ -913,7 +1002,7 @@ predict(modelo, novo_imovel)
 
 ## Conclusão
 
-Neste estudo, percorremos as etapas de construção de um modelo preditivo para o aluguel de apartamentos na cidade de São Paulo, a partir de `r nrow(dados_aluguel)` anúncios de abril de 2019. Comparamos três modelos (regressão linear, árvore de decisão e floresta aleatória), e a floresta aleatória apresentou o melhor desempenho no conjunto de validação, com REQM de `r fmt_brl(rf_val$reqm)` contra `r fmt_brl(base_val$reqm)` do baseline que prevê sempre a média. No conjunto de teste, o erro absoluto médio estimado é de `r fmt_brl(rf_teste$eam)`, cerca de `r round(100 * rf_teste$eam / mediana_aluguel)`% do aluguel mediano.
+Neste estudo, percorremos as etapas de construção de um modelo preditivo para o aluguel de apartamentos na cidade de São Paulo, a partir de `r nrow(dados_aluguel)` anúncios de abril de 2019. Comparamos três modelos (regressão linear, árvore de decisão e floresta aleatória), e a floresta aleatória apresentou o melhor desempenho no conjunto de validação, com REQM de `r fmt_brl(rf_val$reqm)` contra `r fmt_brl(base_val$reqm)` do baseline que prevê sempre a média. No conjunto de teste, o erro absoluto médio estimado é de `r fmt_brl(rf_teste$MAE)`, cerca de `r round(100 * rf_teste$MAE / mediana_aluguel)`% do aluguel mediano.
 
 A análise de importância e os gráficos de dependência parcial indicam que o tamanho do imóvel é o principal determinante do aluguel, seguido pela localização e pelo condomínio.
 

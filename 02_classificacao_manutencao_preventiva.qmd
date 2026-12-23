@@ -64,6 +64,14 @@ data.head(10)
 ```
 
 ```{python}
+#| include: false
+# estilo dos gráficos do livro (cores e fonte)
+import sys
+sys.path.insert(0, "estilo")
+import estilo_livro
+```
+
+```{python}
 #| echo: false
 import pandas as pd
 import numpy as np
@@ -146,34 +154,43 @@ tabela(py$desc)
 
 ### Relação das variáveis com a falha
 
-Em vez de uma matriz de correlação, olhamos diretamente a **taxa de falha** em cada faixa de cada variável (dividida em quintis). Isso é mais informativo do que um coeficiente de correlação, porque a relação entre sensores e falha costuma **não ser linear**: falhas podem ocorrer tanto com valores muito baixos quanto muito altos.
+Em vez de uma matriz de correlação, olhamos diretamente a **taxa de falha** em cada faixa de cada variável (dividida em quintis), na @fig-falha-faixas. Isso é mais informativo do que um coeficiente de correlação, porque a relação entre sensores e falha costuma **não ser linear**: falhas podem ocorrer tanto com valores muito baixos quanto muito altos.
 
 ```{python}
+#| label: fig-falha-faixas
+#| fig-cap: "Taxa de falha por faixa de cada variável. A linha tracejada indica a taxa geral."
+#| fig-alt: >-
+#|   Seis gráficos de barras com o percentual de falhas por faixa de cada variável e uma
+#|   linha tracejada na taxa geral, de 3,4%. As falhas se concentram na faixa mais alta de
+#|   temperatura do ar, com cerca de 7%, na rotação mais baixa, com 12%, no torque mais
+#|   alto, com 11%, e no maior desgaste da ferramenta, com 8%. No tipo de produto, a taxa
+#|   cai de L para M e de M para H.
 taxa_geral = data['Target'].mean() * 100
 
-fig, axes = plt.subplots(2, 3, figsize=(13, 7))
+fig, axes = plt.subplots(2, 3, figsize=(9, 6))
 axes = axes.ravel()
 
 for ax, col in zip(axes, num_cols):
     faixa = pd.qcut(data[col], 5, duplicates='drop')
     taxa = data.groupby(faixa, observed=True)['Target'].mean() * 100
-    ax.bar(range(len(taxa)), taxa.values, color='steelblue')
+    ax.bar(range(len(taxa)), taxa.values)
     ax.set_xticks(range(len(taxa)))
     dec = 1 if col.endswith('[K]') or col.startswith('Torque') else 0
     rotulos = [f"{max(i.left, data[col].min()):.{dec}f}–{i.right:.{dec}f}".replace('.', ',')
                for i in taxa.index]
     ax.set_xticklabels(rotulos, rotation=30, fontsize=8)
-    ax.axhline(taxa_geral, color='red', linestyle='--', linewidth=1)
-    ax.set_title(col, fontsize=10)
+    ax.axhline(taxa_geral, color='C1', linestyle='--', linewidth=1.5)
+    ax.grid(axis='x', visible=False)
+    ax.set_title(col)
     ax.set_ylabel('% de falhas')
 
 taxa_type = data.groupby('Type')['Target'].mean().reindex(['L', 'M', 'H']) * 100
-axes[5].bar(taxa_type.index, taxa_type.values, color='steelblue')
-axes[5].axhline(taxa_geral, color='red', linestyle='--', linewidth=1)
-axes[5].set_title('Type', fontsize=10)
+axes[5].bar(taxa_type.index, taxa_type.values)
+axes[5].axhline(taxa_geral, color='C1', linestyle='--', linewidth=1.5)
+axes[5].grid(axis='x', visible=False)
+axes[5].set_title('Type')
 axes[5].set_ylabel('% de falhas')
 
-plt.suptitle('Taxa de falha por faixa de cada variável (linha vermelha = taxa geral)')
 plt.tight_layout()
 plt.show()
 ```
@@ -411,9 +428,16 @@ Modelos diferentes atribuem probabilidades diferentes à mesma máquina. Definir
 
 ### Capacidade de ordenar o risco (decis)
 
-Em manutenção, nem sempre dá para inspecionar tudo: é comum ter uma fila de prioridade. Ordenamos as máquinas da validação da maior para a menor probabilidade, dividimos em 10 grupos (decis) e calculamos a taxa de falha real em cada um. Um bom modelo concentra as falhas nos primeiros decis.
+Em manutenção, nem sempre dá para inspecionar tudo: é comum ter uma fila de prioridade. Ordenamos as máquinas da validação da maior para a menor probabilidade, dividimos em 10 grupos (decis) e calculamos a taxa de falha real em cada um (@fig-falha-decis). Um bom modelo concentra as falhas nos primeiros decis.
 
 ```{python}
+#| label: fig-falha-decis
+#| fig-cap: "Taxa de falha real por decil de risco, na validação."
+#| fig-alt: >-
+#|   Barras agrupadas com a taxa de falha real por decil de risco, para quatro modelos. No
+#|   decil 1, o de maior risco, a taxa fica entre 23% e 30% nos quatro, com Random Forest e
+#|   Redes Neurais acima de Regressão Logística e KNN. Do decil 3 em diante, as taxas ficam
+#|   abaixo da taxa geral, marcada por uma linha tracejada em 3,4%.
 df_prob = pd.DataFrame({'Target_Real': y_val})
 for nome, m in modelos.items():
     df_prob[f'Prob_{nome}'] = m.predict_proba(X_val)[:, 1]
@@ -432,14 +456,13 @@ def performance_decil(df, col_prob, nome):
 
 analise_decis = pd.concat([performance_decil(df_prob, f'Prob_{n}', n) for n in modelos])
 
-plt.figure(figsize=(12, 6))
-sns.barplot(data=analise_decis, x='Decil', y='Taxa_Falha', hue='Modelo', palette='Set2')
-plt.axhline(y_val.mean(), color='red', linestyle='--', linewidth=1, label='Taxa geral')
-plt.title('Taxa de falha real por decil de risco', fontsize=14, fontweight='bold')
+plt.figure(figsize=(9, 5))
+sns.barplot(data=analise_decis, x='Decil', y='Taxa_Falha', hue='Modelo', saturation=1)
+plt.axhline(y_val.mean(), color='black', linestyle='--', linewidth=1, label='Taxa geral')
 plt.ylabel('Taxa de falha real')
 plt.xlabel('Decil de risco (1 = maior probabilidade de falha)')
-plt.grid(True, axis='y', linestyle='--', alpha=0.5)
-plt.legend(title='Modelo', bbox_to_anchor=(1.02, 1), loc='upper left')
+plt.grid(axis='x', visible=False)
+plt.legend(title='Modelo')
 plt.tight_layout()
 plt.show()
 
@@ -525,9 +548,17 @@ $$
 \frac{c_{FP}}{c_{FP} + c_{FN}} = \frac{500}{500 + 10000} \approx 0{,}048.
 $$
 
-Como as probabilidades dos modelos nem sempre são bem calibradas, procuramos o limiar empiricamente: testamos limiares de 0,01 a 0,99 **na validação** e ficamos com o que minimiza o custo de cada modelo.
+Como as probabilidades dos modelos nem sempre são bem calibradas, procuramos o limiar empiricamente: testamos limiares de 0,01 a 0,99 **na validação** e ficamos com o que minimiza o custo de cada modelo (@fig-falha-limiar).
 
 ```{python}
+#| label: fig-falha-limiar
+#| fig-cap: "Custo total na validação em função do limiar de classificação."
+#| fig-alt: >-
+#|   Linhas do custo total na validação, em reais, em função do limiar de classificação,
+#|   uma para cada um de quatro modelos. Os menores custos aparecem com limiares baixos,
+#|   perto do limiar teórico de 0,05, marcado por uma linha vertical. A partir daí o custo
+#|   sobe até cerca de 500 mil reais. Random Forest e Redes Neurais têm os menores custos
+#|   em quase todos os limiares.
 limiares = np.round(np.arange(0.01, 1.00, 0.01), 2)
 
 curvas, linhas = [], []
@@ -552,10 +583,9 @@ for nome in modelos:
 df_curvas = pd.concat(curvas)
 df_limiares = pd.DataFrame(linhas).sort_values('Custo com limiar ótimo (R$)').reset_index(drop=True)
 
-plt.figure(figsize=(10, 5))
-sns.lineplot(data=df_curvas, x='Limiar', y='Custo', hue='Modelo')
-plt.axvline(CUSTO_FP / (CUSTO_FP + CUSTO_FN), color='gray', linestyle=':', label='Limiar teórico')
-plt.title('Custo na validação em função do limiar')
+plt.figure(figsize=(9, 5))
+sns.lineplot(data=df_curvas, x='Limiar', y='Custo', hue='Modelo', style='Modelo')
+plt.axvline(CUSTO_FP / (CUSTO_FP + CUSTO_FN), color='black', linestyle=':', linewidth=1.5, label='Limiar teórico')
 plt.ylabel('Custo total (R$)')
 plt.legend(title='Modelo')
 plt.tight_layout()
