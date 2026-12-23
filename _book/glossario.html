@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Glossário – Ciência de Dados Aplicada</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./references.html" rel="next">
+<link href="./07_rag.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./glossario.html">Glossário</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Ciência de Dados Aplicada</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Procurar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introdução</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00_preciso_de_um_modelo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Eu preciso de um modelo?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01_analise_descritiva.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de Nova York</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01a_problemas_de_negocio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Dos problemas de negócio aos modelos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Classificação</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02_classificacao_manutencao_preventiva.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Análise de Manutenção Preditiva</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Regressão</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03_regressao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Aluguel de apartamentos na cidade de São Paulo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03a_anexo_regressao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Um modelo otimizado para sugerir o aluguel</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Agrupamento</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04_cluster_538.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Segmentação de mercados de bebidas no mundo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05_cluster_pda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Análise de agrupamento de clientes do mercado</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Regras de associação</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06_mercado.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Estratégias de Cross-Selling em Mercado</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Modelos de linguagem</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07_rag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Conversando com seus documentos: RAG</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossario.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Glossário</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referências</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Índice</h2>
+   
+  <ul>
+  <li><a href="#a" id="toc-a" class="nav-link active" data-scroll-target="#a">A</a></li>
+  <li><a href="#b" id="toc-b" class="nav-link" data-scroll-target="#b">B</a></li>
+  <li><a href="#c" id="toc-c" class="nav-link" data-scroll-target="#c">C</a></li>
+  <li><a href="#d" id="toc-d" class="nav-link" data-scroll-target="#d">D</a></li>
+  <li><a href="#e" id="toc-e" class="nav-link" data-scroll-target="#e">E</a></li>
+  <li><a href="#f" id="toc-f" class="nav-link" data-scroll-target="#f">F</a></li>
+  <li><a href="#g" id="toc-g" class="nav-link" data-scroll-target="#g">G</a></li>
+  <li><a href="#h" id="toc-h" class="nav-link" data-scroll-target="#h">H</a></li>
+  <li><a href="#i" id="toc-i" class="nav-link" data-scroll-target="#i">I</a></li>
+  <li><a href="#j" id="toc-j" class="nav-link" data-scroll-target="#j">J</a></li>
+  <li><a href="#k" id="toc-k" class="nav-link" data-scroll-target="#k">K</a></li>
+  <li><a href="#l" id="toc-l" class="nav-link" data-scroll-target="#l">L</a></li>
+  <li><a href="#m" id="toc-m" class="nav-link" data-scroll-target="#m">M</a></li>
+  <li><a href="#o" id="toc-o" class="nav-link" data-scroll-target="#o">O</a></li>
+  <li><a href="#p" id="toc-p" class="nav-link" data-scroll-target="#p">P</a></li>
+  <li><a href="#r" id="toc-r" class="nav-link" data-scroll-target="#r">R</a></li>
+  <li><a href="#s" id="toc-s" class="nav-link" data-scroll-target="#s">S</a></li>
+  <li><a href="#t" id="toc-t" class="nav-link" data-scroll-target="#t">T</a></li>
+  <li><a href="#u" id="toc-u" class="nav-link" data-scroll-target="#u">U</a></li>
+  <li><a href="#v" id="toc-v" class="nav-link" data-scroll-target="#v">V</a></li>
+  <li><a href="#x" id="toc-x" class="nav-link" data-scroll-target="#x">X</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Glossário</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Este glossário reúne, em ordem alfabética, os termos técnicos usados no livro. Cada verbete indica o capítulo que trata do assunto. Em parte dos capítulos, um termo aparece sublinhado com uma linha pontilhada na primeira vez em que é usado no capítulo. O link leva ao verbete, e a definição aparece ao passar o mouse sobre ele.</p>
+<section id="a" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="a">A</h2>
+<div id="gl-acuracia" class="verbete">
+<p><strong>Acurácia.</strong> Proporção de previsões corretas de um modelo de classificação. Engana quando uma das classes é rara, porque um modelo que nunca prevê essa classe já acerta quase sempre.</p>
+<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#avaliação-na-validação">Manutenção preditiva</a>.</p>
+</div>
+<div id="gl-agente" class="verbete">
+<p><strong>Agente.</strong> Sistema em que um modelo de linguagem decide que ferramentas usar para cumprir uma tarefa, como escrever a consulta de uma busca e repeti-la se for preciso.</p>
+<p><em>Ver</em> <a href="./07_rag.html#rag-com-agente-e-memória">Conversando com seus documentos</a>.</p>
+</div>
+<div id="gl-agrupamento" class="verbete">
+<p><strong>Agrupamento (<em>clustering</em>).</strong> Técnica não supervisionada que divide observações em grupos, de modo que as do mesmo grupo sejam parecidas entre si e diferentes das demais.</p>
+<p><em>Ver</em> <a href="./04_cluster_538.html#sec-kmeans">Mercados de bebidas</a>; <a href="./05_cluster_pda.html#algoritmo-k-médias">Clientes de um mercado</a>.</p>
+</div>
+<div id="gl-alvo" class="verbete">
+<p><strong>Alvo (variável alvo).</strong> Variável que o modelo aprende a prever, com uma definição precisa e um prazo, como a adesão a um programa nos 60 dias seguintes.</p>
+<p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#o-alvo">Dos problemas de negócio aos modelos</a>.</p>
+</div>
+<div id="gl-antecedente-e-consequente" class="verbete">
+<p><strong>Antecedente e consequente.</strong> As duas partes de uma regra de associação. Em “quem compra carvão também compra cerveja”, o carvão é o antecedente e a cerveja é o consequente.</p>
+<p><em>Ver</em> <a href="./06_mercado.html#conceitos-básicos">Venda cruzada</a>.</p>
+</div>
+<div id="gl-aprendizado-nao-supervisionado" class="verbete">
+<p><strong>Aprendizado não supervisionado.</strong> Conjunto de técnicas que procuram estrutura nos dados sem uma resposta conhecida a prever, como grupos de clientes ou produtos comprados juntos.</p>
+<p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#tipos-de-problema">Dos problemas de negócio aos modelos</a>.</p>
+</div>
+<div id="gl-aprendizado-supervisionado" class="verbete">
+<p><strong>Aprendizado supervisionado.</strong> Conjunto de técnicas em que o modelo aprende com um histórico no qual a resposta já é conhecida e depois a prevê para casos novos.</p>
+<p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#tipos-de-problema">Dos problemas de negócio aos modelos</a>.</p>
+</div>
+<div id="gl-apriori" class="verbete">
+<p><strong><em>Apriori</em>.</strong> Algoritmo que encontra regras de associação. Primeiro identifica os conjuntos de itens que aparecem juntos com frequência suficiente e depois gera as regras a partir deles.</p>
+<p><em>Ver</em> <a href="./06_mercado.html#o-algoritmo-apriori">Venda cruzada</a>.</p>
+</div>
+<div id="gl-arvore-de-decisao" class="verbete">
+<p><strong>Árvore de decisão.</strong> Modelo que chega à previsão por uma sequência de perguntas sobre as variáveis, como “a metragem é maior que 100 m²?”. É fácil de explicar, mas costuma ser menos preciso que uma floresta aleatória.</p>
+<p><em>Ver</em> <a href="./03_regressao.html#modelo-de-árvore-de-decisão">Aluguel de apartamentos</a>.</p>
+</div>
+<div id="gl-assimetria" class="verbete">
+<p><strong>Assimetria.</strong> Característica de uma distribuição em que os valores se estendem mais para um dos lados. Nos atrasos de voos, poucos valores muito altos puxam a média para cima.</p>
+<p><em>Ver</em> <a href="./01_analise_descritiva.html#gráficos-para-uma-variável">Atrasos de voos</a>.</p>
+</div>
+<div id="gl-auc" class="verbete">
+<p><strong>AUC-ROC e AUC-PR.</strong> Medidas de quanto um modelo de classificação ordena bem os casos por risco, sem depender de um limiar. A AUC-PR é mais informativa quando o evento é raro.</p>
+<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#avaliação-na-validação">Manutenção preditiva</a>.</p>
+</div>
+</section>
+<section id="b" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="b">B</h2>
+<div id="gl-banco-vetorial" class="verbete">
+<p><strong>Banco vetorial.</strong> Banco de dados que guarda <em>embeddings</em> e devolve os mais próximos de uma consulta.</p>
+<p><em>Ver</em> <a href="./07_rag.html#o-banco-vetorial">Conversando com seus documentos</a>.</p>
+</div>
+<div class="remissao">
+<p><strong><em>Baseline</em>.</strong> Ver <a href="#gl-modelo-de-referencia">Modelo de referência</a>.</p>
+</div>
+</section>
+<section id="c" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="c">C</h2>
+<div id="gl-calibracao" class="verbete">
+<p><strong>Calibração.</strong> Correspondência entre a probabilidade prevista e a frequência observada. Em um modelo calibrado, o evento ocorre em cerca de 10% dos casos que recebem probabilidade de 10%.</p>
+<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#escolha-do-limiar">Manutenção preditiva</a>.</p>
+</div>
+<div id="gl-centroide" class="verbete">
+<p><strong>Centroide.</strong> Ponto central de um grupo no k-médias, calculado como a média das observações que pertencem a ele.</p>
+<p><em>Ver</em> <a href="./04_cluster_538.html#sec-kmeans">Mercados de bebidas</a>.</p>
+</div>
+<div class="remissao">
+<p><strong><em>Chunk</em>.</strong> Ver <a href="#gl-pedaco">Pedaço</a>.</p>
+</div>
+<div id="gl-classificacao" class="verbete">
+<p><strong>Classificação.</strong> Tarefa supervisionada em que se prevê uma categoria, como se uma máquina vai falhar ou não.</p>
+<p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#tipos-de-problema">Dos problemas de negócio aos modelos</a>; <a href="./02_classificacao_manutencao_preventiva.html#modelos">Manutenção preditiva</a>.</p>
+</div>
+<div class="remissao">
+<p><strong><em>Clustering</em>.</strong> Ver <a href="#gl-agrupamento">Agrupamento</a>.</p>
+</div>
+<div id="gl-confianca" class="verbete">
+<p><strong>Confiança (de uma regra).</strong> Entre as cestas que contêm o antecedente de uma regra de associação, a proporção que também contém o consequente. Não tem relação com o intervalo de confiança.</p>
+<p><em>Ver</em> <a href="./06_mercado.html#conceitos-básicos">Venda cruzada</a>.</p>
+</div>
+<div id="gl-correlacao" class="verbete">
+<p><strong>Correlação.</strong> Medida, de -1 a 1, de quanto duas variáveis variam juntas em linha reta. Uma correlação alta não prova que uma causa a outra.</p>
+<p><em>Ver</em> <a href="./01_analise_descritiva.html#gráficos-para-duas-variáveis">Atrasos de voos</a>.</p>
+</div>
+<div id="gl-crisp-dm" class="verbete">
+<p><strong>CRISP-DM.</strong> Processo que organiza um projeto de dados em seis fases, do entendimento do negócio à implantação, com idas e vindas entre elas.</p>
+<p><em>Ver</em> <a href="./index.html#o-processo-que-guia-as-análises-crisp-dm">Introdução</a>.</p>
+</div>
+</section>
+<section id="d" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="d">D</h2>
+<div class="remissao">
+<p><strong><em>Data leakage</em>.</strong> Ver <a href="#gl-vazamento-de-informacao">Vazamento de informação</a>.</p>
+</div>
+<div id="gl-decil" class="verbete">
+<p><strong>Decil.</strong> Cada um dos dez grupos de mesmo tamanho obtidos ao ordenar as observações, por exemplo do maior para o menor risco previsto.</p>
+<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#capacidade-de-ordenar-o-risco-decis">Manutenção preditiva</a>.</p>
+</div>
+<div id="gl-dependencia-parcial" class="verbete">
+<p><strong>Dependência parcial.</strong> Gráfico que mostra como a previsão média de um modelo muda quando uma variável muda e as demais mantêm os valores observados.</p>
+<p><em>Ver</em> <a href="./03_regressao.html#importância-das-variáveis">Aluguel de apartamentos</a>.</p>
+</div>
+<div id="gl-drift" class="verbete">
+<p><strong><em>Drift</em>.</strong> Mudança, ao longo do tempo, nos dados que o modelo recebe ou na relação entre eles e o resultado. Faz o modelo perder qualidade depois de implantado.</p>
+<p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#riscos-e-cuidados">Dos problemas de negócio aos modelos</a>.</p>
+</div>
+</section>
+<section id="e" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="e">E</h2>
+<div id="gl-embedding" class="verbete">
+<p><strong><em>Embedding</em>.</strong> Vetor de números que representa o significado de um texto. Textos de sentido parecido têm vetores próximos, mesmo quando usam palavras diferentes.</p>
+<p><em>Ver</em> <a href="./07_rag.html#embeddings">Conversando com seus documentos</a>.</p>
+</div>
+<div id="gl-erro-de-generalizacao" class="verbete">
+<p><strong>Erro de generalização.</strong> Erro que se espera do modelo em dados que ele nunca viu. É estimado no conjunto de teste, separado desde o início.</p>
+<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#erro-de-generalização">Manutenção preditiva</a>; <a href="./03_regressao.html#cálculo-do-erro-de-generalização">Aluguel de apartamentos</a>.</p>
+</div>
+</section>
+<section id="f" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="f">F</h2>
+<div id="gl-f1" class="verbete">
+<p><strong>F1.</strong> Medida única que combina precisão e <em>recall</em> pela média harmônica e só é alta quando as duas são altas.</p>
+<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#avaliação-na-validação">Manutenção preditiva</a>.</p>
+</div>
+<div id="gl-falso-positivo-e-falso-negativo" class="verbete">
+<p><strong>Falso positivo e falso negativo.</strong> Os dois erros possíveis em uma classificação com duas classes. O falso positivo é um alarme sem evento, e o falso negativo é um evento que passou sem alarme. Os custos dos dois costumam ser diferentes.</p>
+<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#impacto-financeiro-e-escolha-do-limiar">Manutenção preditiva</a>.</p>
+</div>
+<div id="gl-floresta-aleatoria" class="verbete">
+<p><strong>Floresta aleatória (<em>random forest</em>).</strong> Modelo que combina as previsões de muitas árvores de decisão, cada uma treinada com uma parte sorteada dos dados e das variáveis.</p>
+<p><em>Ver</em> <a href="./03_regressao.html#modelo-de-floresta-aleatória">Aluguel de apartamentos</a>.</p>
+</div>
+</section>
+<section id="g" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="g">G</h2>
+<div id="gl-grupo-de-controle" class="verbete">
+<p><strong>Grupo de controle.</strong> Parte do público, de preferência sorteada, que não recebe a ação testada. A comparação com quem recebeu mostra o efeito da ação.</p>
+<p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#provar-o-valor-em-campo">Dos problemas de negócio aos modelos</a>.</p>
+</div>
+</section>
+<section id="h" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="h">H</h2>
+<div id="gl-hiperparametro" class="verbete">
+<p><strong>Hiperparâmetro.</strong> Configuração do modelo definida antes do treinamento, como a profundidade máxima de uma árvore. Costuma ser escolhida por validação cruzada.</p>
+<p><em>Ver</em> <a href="./03a_anexo_regressao.html#modelos-e-ajuste-de-hiperparâmetros">Um modelo otimizado para o aluguel</a>.</p>
+</div>
+</section>
+<section id="i" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="i">I</h2>
+<div id="gl-importancia-de-variaveis" class="verbete">
+<p><strong>Importância de variáveis.</strong> Medida de quanto um modelo depende de cada variável. Na importância por permutação, os valores da variável são embaralhados e observa-se quanto o erro aumenta. Não indica causa.</p>
+<p><em>Ver</em> <a href="./03_regressao.html#importância-das-variáveis">Aluguel de apartamentos</a>.</p>
+</div>
+<div id="gl-injecao-indireta-de-comandos" class="verbete">
+<p><strong>Injeção indireta de comandos.</strong> Falha de segurança em que um documento consultado por um modelo de linguagem contém instruções, e o modelo as segue como se viessem de quem o usa.</p>
+<p><em>Ver</em> <a href="./07_rag.html#uso-prático-e-implantação">Conversando com seus documentos</a>.</p>
+</div>
+<div id="gl-intervalo-de-confianca" class="verbete">
+<p><strong>Intervalo de confiança.</strong> Faixa de valores plausíveis para uma medida calculada em uma amostra. Quanto menor a amostra, mais larga a faixa.</p>
+<p><em>Ver</em> <a href="./07_rag.html#a-busca-traz-o-que-é-preciso">Conversando com seus documentos</a>.</p>
+</div>
+</section>
+<section id="j" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="j">J</h2>
+<div id="gl-janela-de-contexto" class="verbete">
+<p><strong>Janela de contexto.</strong> Quantidade máxima de texto, contada em tokens, que um modelo de linguagem consegue considerar de uma vez.</p>
+<p><em>Ver</em> <a href="./07_rag.html#modelos-não-leem-palavras-leem-números">Conversando com seus documentos</a>.</p>
+</div>
+</section>
+<section id="k" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="k">K</h2>
+<div id="gl-k-medias" class="verbete">
+<p><strong>K-médias (<em>k-means</em>).</strong> Algoritmo de agrupamento que divide as observações em <em>k</em> grupos, atribuindo cada uma ao centroide mais próximo e recalculando os centroides até os grupos pararem de mudar.</p>
+<p><em>Ver</em> <a href="./04_cluster_538.html#sec-kmeans">Mercados de bebidas</a>.</p>
+</div>
+<div id="gl-knn" class="verbete">
+<p><strong>KNN (<em>k</em> vizinhos mais próximos).</strong> Modelo que prevê um caso novo a partir dos <em>k</em> casos mais parecidos do histórico. Na classificação, a probabilidade prevista é a proporção desses vizinhos em que o evento ocorreu.</p>
+<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#modelos">Manutenção preditiva</a>.</p>
+</div>
+</section>
+<section id="l" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="l">L</h2>
+<div id="gl-lgpd" class="verbete">
+<p><strong>LGPD.</strong> Lei Geral de Proteção de Dados (Lei nº 13.709/2018), que define as regras para o uso de dados pessoais no Brasil.</p>
+<p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#riscos-e-cuidados">Dos problemas de negócio aos modelos</a>; <a href="./05_cluster_pda.html#dados-disponíveis">Clientes de um mercado</a>.</p>
+</div>
+<div id="gl-lift" class="verbete">
+<p><strong><em>Lift</em>.</strong> Quantas vezes um resultado é mais frequente em um grupo do que na média. Um <em>lift</em> de 4 na lista de clientes indica quatro vezes mais adesões do que na escolha ao acaso. Nas regras de associação, compara a confiança da regra com a frequência do consequente.</p>
+<p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#comparar-com-uma-referência">Dos problemas de negócio aos modelos</a>; <a href="./06_mercado.html#conceitos-básicos">Venda cruzada</a>.</p>
+</div>
+<div id="gl-limiar" class="verbete">
+<p><strong>Limiar (ponto de corte).</strong> Probabilidade a partir da qual a previsão vira ação, como inspecionar uma máquina. Deve levar em conta o custo de cada tipo de erro.</p>
+<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#escolha-do-limiar">Manutenção preditiva</a>.</p>
+</div>
+</section>
+<section id="m" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="m">M</h2>
+<div id="gl-machine-learning-canvas" class="verbete">
+<p><strong>Machine Learning Canvas.</strong> Quadro de uma página para planejar um projeto de aprendizado de máquina, que reúne a decisão, a previsão, os dados e a forma de medir o resultado.</p>
+<p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#um-roteiro-em-uma-página">Dos problemas de negócio aos modelos</a>.</p>
+</div>
+<div id="gl-mae" class="verbete">
+<p><strong>MAE (erro absoluto médio).</strong> Média dos erros de previsão, sem considerar o sinal. Está na mesma unidade da variável prevista, como reais.</p>
+<p><em>Ver</em> <a href="./03_regressao.html#comparativo-da-performance-dos-modelos-na-validação">Aluguel de apartamentos</a>.</p>
+</div>
+<div id="gl-mediana" class="verbete">
+<p><strong>Mediana.</strong> Valor que divide os dados ordenados ao meio. É pouco afetada por valores muito altos ou muito baixos, ao contrário da média.</p>
+<p><em>Ver</em> <a href="./01_analise_descritiva.html#medidas-resumo">Atrasos de voos</a>.</p>
+</div>
+<div id="gl-metodo-do-cotovelo" class="verbete">
+<p><strong>Método do cotovelo.</strong> Critério visual para escolher o número de grupos no k-médias. Procura-se o ponto em que acrescentar um grupo deixa de reduzir muito a distância entre as observações e seus centroides.</p>
+<p><em>Ver</em> <a href="./04_cluster_538.html#sec-escolha-k">Mercados de bebidas</a>.</p>
+</div>
+<div id="gl-modelo-de-linguagem" class="verbete">
+<p><strong>Modelo de linguagem.</strong> Modelo treinado com grandes volumes de texto para prever a continuação de uma sequência de tokens. Essa capacidade permite responder perguntas, resumir e classificar textos.</p>
+<p><em>Ver</em> <a href="./07_rag.html#o-modelo-sozinho">Conversando com seus documentos</a>.</p>
+</div>
+<div id="gl-modelo-de-referencia" class="verbete">
+<p><strong>Modelo de referência (<em>baseline</em>).</strong> Alternativa simples contra a qual um modelo é comparado, como prever sempre a média ou aplicar a regra que a empresa já usa.</p>
+<p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#comparar-com-uma-referência">Dos problemas de negócio aos modelos</a>; <a href="./02_classificacao_manutencao_preventiva.html#modelos">Manutenção preditiva</a>.</p>
+</div>
+</section>
+<section id="o" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="o">O</h2>
+<div class="remissao">
+<p><strong><em>Outlier</em>.</strong> Ver <a href="#gl-valor-atipico">Valor atípico</a>.</p>
+</div>
+</section>
+<section id="p" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="p">P</h2>
+<div id="gl-padronizacao" class="verbete">
+<p><strong>Padronização.</strong> Transformação que subtrai a média de cada variável e divide pelo desvio padrão, para que variáveis em escalas diferentes tenham peso comparável.</p>
+<p><em>Ver</em> <a href="./04_cluster_538.html#sec-padronizar">Mercados de bebidas</a>.</p>
+</div>
+<div id="gl-pca" class="verbete">
+<p><strong>PCA (análise de componentes principais).</strong> Técnica que resume muitas variáveis em poucas combinações delas, preservando o máximo possível da variação dos dados. É usada, por exemplo, para desenhar em duas dimensões.</p>
+<p><em>Ver</em> <a href="./05_cluster_pda.html#visualização-dos-clusters-através-do-pca">Clientes de um mercado</a>.</p>
+</div>
+<div id="gl-pedaco" class="verbete">
+<p><strong>Pedaço (<em>chunk</em>).</strong> Trecho em que um documento é dividido antes da indexação em um sistema de RAG. O tamanho e o ponto de corte influenciam a qualidade da busca.</p>
+<p><em>Ver</em> <a href="./07_rag.html#dividindo-em-pedaços">Conversando com seus documentos</a>.</p>
+</div>
+<div id="gl-percentil" class="verbete">
+<p><strong>Percentil.</strong> Valor abaixo do qual está uma dada porcentagem dos dados. O percentil 90 é o valor que separa os 90% menores dos 10% maiores.</p>
+<p><em>Ver</em> <a href="./01_analise_descritiva.html#medidas-resumo">Atrasos de voos</a>.</p>
+</div>
+<div class="remissao">
+<p><strong>Ponto de corte.</strong> Ver <a href="#gl-limiar">Limiar</a>.</p>
+</div>
+<div id="gl-precisao" class="verbete">
+<p><strong>Precisão.</strong> Entre os casos que o modelo apontou como positivos, a proporção que de fato era. Fora da classificação, o livro usa a palavra no sentido comum, de exatidão.</p>
+<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#avaliação-na-validação">Manutenção preditiva</a>.</p>
+</div>
+<div id="gl-prompt" class="verbete">
+<p><strong><em>Prompt</em>.</strong> Texto enviado a um modelo de linguagem, com a instrução, o contexto e a pergunta.</p>
+<p><em>Ver</em> <a href="./07_rag.html#o-rag-em-poucas-linhas">Conversando com seus documentos</a>.</p>
+</div>
+</section>
+<section id="r" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="r">R</h2>
+<div id="gl-rag" class="verbete">
+<p><strong>RAG (geração aumentada por recuperação).</strong> Técnica que busca em documentos os trechos relacionados a uma pergunta e os entrega a um modelo de linguagem, que responde com base neles.</p>
+<p><em>Ver</em> <a href="./07_rag.html#como-o-rag-funciona">Conversando com seus documentos</a>.</p>
+</div>
+<div class="remissao">
+<p><strong><em>Random forest</em>.</strong> Ver <a href="#gl-floresta-aleatoria">Floresta aleatória</a>.</p>
+</div>
+<div id="gl-recall" class="verbete">
+<p><strong><em>Recall</em> (sensibilidade).</strong> Entre os casos em que o evento de fato ocorreu, a proporção que o modelo detectou.</p>
+<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#avaliação-na-validação">Manutenção preditiva</a>.</p>
+</div>
+<div id="gl-rede-neural" class="verbete">
+<p><strong>Rede neural.</strong> Modelo formado por camadas de operações simples, cujos pesos são ajustados aos poucos durante o treinamento. Capta relações complexas, mas é difícil de interpretar.</p>
+<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#modelos">Manutenção preditiva</a>.</p>
+</div>
+<div id="gl-regra-de-associacao" class="verbete">
+<p><strong>Regra de associação.</strong> Afirmação do tipo “quem compra X também compra Y”, extraída da frequência com que itens aparecem juntos. Descreve o que acontece junto, sem indicar causa.</p>
+<p><em>Ver</em> <a href="./06_mercado.html#conceitos-básicos">Venda cruzada</a>.</p>
+</div>
+<div id="gl-regressao" class="verbete">
+<p><strong>Regressão.</strong> Tarefa supervisionada em que se prevê um número, como o valor de um aluguel.</p>
+<p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#tipos-de-problema">Dos problemas de negócio aos modelos</a>; <a href="./03_regressao.html#treinamento-de-modelos">Aluguel de apartamentos</a>.</p>
+</div>
+<div id="gl-regressao-linear" class="verbete">
+<p><strong>Regressão linear.</strong> Modelo que prevê um número pela soma das variáveis, cada uma multiplicada por um coeficiente. O coeficiente indica quanto a previsão muda quando a variável aumenta uma unidade e as demais ficam constantes.</p>
+<p><em>Ver</em> <a href="./03_regressao.html#modelo-de-regressão-linear">Aluguel de apartamentos</a>.</p>
+</div>
+<div id="gl-regressao-logistica" class="verbete">
+<p><strong>Regressão logística.</strong> Modelo de classificação que combina as variáveis em uma soma ponderada, como a regressão linear, e a converte em uma probabilidade entre 0 e 1.</p>
+<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#modelos">Manutenção preditiva</a>.</p>
+</div>
+<div id="gl-reqm" class="verbete">
+<p><strong>REQM (RMSE).</strong> Raiz do erro quadrático médio, uma medida do erro de previsão na mesma unidade da variável prevista. Penaliza mais os erros grandes do que o MAE.</p>
+<p><em>Ver</em> <a href="./03_regressao.html#comparativo-da-performance-dos-modelos-na-validação">Aluguel de apartamentos</a>.</p>
+</div>
+<div id="gl-rfm" class="verbete">
+<p><strong>RFM.</strong> Forma de descrever clientes por recência, frequência e valor das compras (<em>recency, frequency, monetary</em>).</p>
+<p><em>Ver</em> <a href="./05_cluster_pda.html#dados-disponíveis">Clientes de um mercado</a>.</p>
+</div>
+<div class="remissao">
+<p><strong>RMSE.</strong> Ver <a href="#gl-reqm">REQM</a>.</p>
+</div>
+</section>
+<section id="s" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s">S</h2>
+<div class="remissao">
+<p><strong>Sensibilidade.</strong> Ver <a href="#gl-recall"><em>Recall</em></a>.</p>
+</div>
+<div id="gl-silhouette" class="verbete">
+<p><strong><em>Silhouette</em>.</strong> Medida, de -1 a 1, de quanto cada observação está mais próxima do seu grupo do que do grupo vizinho. A média resume a qualidade de um agrupamento.</p>
+<p><em>Ver</em> <a href="./04_cluster_538.html#sec-escolha-k">Mercados de bebidas</a>.</p>
+</div>
+<div id="gl-similaridade-do-cosseno" class="verbete">
+<p><strong>Similaridade do cosseno.</strong> Medida de proximidade entre dois vetores que compara a direção deles. É usada para encontrar textos de sentido parecido a partir dos <em>embeddings</em>.</p>
+<p><em>Ver</em> <a href="./07_rag.html#do-texto-ao-vetor">Conversando com seus documentos</a>.</p>
+</div>
+<div id="gl-sku" class="verbete">
+<p><strong>SKU.</strong> Código que identifica um produto no nível mais detalhado do catálogo, com marca e embalagem. Vem de <em>stock keeping unit</em>.</p>
+<p><em>Ver</em> <a href="./06_mercado.html#escolher-o-nível-do-item">Venda cruzada</a>.</p>
+</div>
+<div id="gl-suporte" class="verbete">
+<p><strong>Suporte.</strong> Proporção de todas as cestas que contêm, juntos, os itens de uma regra de associação. Mede o alcance da regra.</p>
+<p><em>Ver</em> <a href="./06_mercado.html#conceitos-básicos">Venda cruzada</a>.</p>
+</div>
+</section>
+<section id="t" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="t">T</h2>
+<div id="gl-teste-ab" class="verbete">
+<p><strong>Teste A/B.</strong> Experimento que sorteia o público entre duas versões de uma ação e compara os resultados, para medir o efeito da diferença entre elas.</p>
+<p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#provar-o-valor-em-campo">Dos problemas de negócio aos modelos</a>.</p>
+</div>
+<div id="gl-token" class="verbete">
+<p><strong>Token.</strong> Unidade em que um modelo de linguagem divide o texto, que pode ser uma palavra, parte dela ou um caractere. O custo de uso costuma ser cobrado por token.</p>
+<p><em>Ver</em> <a href="./07_rag.html#modelos-não-leem-palavras-leem-números">Conversando com seus documentos</a>.</p>
+</div>
+<div id="gl-treinamento-validacao-e-teste" class="verbete">
+<p><strong>Treinamento, validação e teste.</strong> As três partes em que os dados são divididos. O modelo aprende na primeira, as escolhas são feitas na segunda e o desempenho final é medido uma única vez na terceira.</p>
+<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#separação-dos-dados">Manutenção preditiva</a>; <a href="./03_regressao.html#separação-dos-dados">Aluguel de apartamentos</a>.</p>
+</div>
+</section>
+<section id="u" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="u">U</h2>
+<div id="gl-unidade-de-analise" class="verbete">
+<p><strong>Unidade de análise.</strong> Aquilo a que cada previsão se refere, como um cliente, uma compra ou uma máquina em determinado dia.</p>
+<p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#a-unidade-de-análise">Dos problemas de negócio aos modelos</a>.</p>
+</div>
+<div id="gl-uplift" class="verbete">
+<p><strong><em>Uplift</em>.</strong> Aumento na chance de um resultado causado por uma ação. A modelagem de <em>uplift</em> procura em quem a ação faz diferença, e não em quem o resultado é mais provável.</p>
+<p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#prever-não-é-saber-o-efeito-de-uma-ação">Dos problemas de negócio aos modelos</a>.</p>
+</div>
+</section>
+<section id="v" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="v">V</h2>
+<div id="gl-validacao-cruzada" class="verbete">
+<p><strong>Validação cruzada.</strong> Procedimento que divide os dados em partes e treina o modelo várias vezes, avaliando-o a cada vez em uma parte que ficou de fora. Dá uma estimativa de erro mais estável do que uma única divisão.</p>
+<p><em>Ver</em> <a href="./03a_anexo_regressao.html#divisão-dos-dados-e-validação-cruzada">Um modelo otimizado para o aluguel</a>.</p>
+</div>
+<div id="gl-valor-atipico" class="verbete">
+<p><strong>Valor atípico (<em>outlier</em>).</strong> Observação muito distante das demais. Pode ser um erro de registro ou um caso real e raro, e a origem deve ser investigada antes de removê-la.</p>
+<p><em>Ver</em> <a href="./01_analise_descritiva.html#gráficos-para-duas-variáveis">Atrasos de voos</a>; <a href="./05_cluster_pda.html#análise-exploratória-de-dados">Clientes de um mercado</a>.</p>
+</div>
+<div id="gl-valor-p" class="verbete">
+<p><strong>Valor-p.</strong> Probabilidade de observar uma diferença ao menos tão grande quanto a encontrada se não houvesse diferença real. Um valor alto não prova que as opções são equivalentes.</p>
+<p><em>Ver</em> <a href="./07_rag.html#a-busca-traz-o-que-é-preciso">Conversando com seus documentos</a>.</p>
+</div>
+<div id="gl-vazamento-de-informacao" class="verbete">
+<p><strong>Vazamento de informação (<em>data leakage</em>).</strong> Uso, no treinamento, de uma informação que não estaria disponível no momento da previsão. O modelo parece excelente na avaliação e falha na prática.</p>
+<p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#o-momento-da-previsão">Dos problemas de negócio aos modelos</a>; <a href="./02_classificacao_manutencao_preventiva.html#por-que-failure-type-fica-de-fora">Manutenção preditiva</a>.</p>
+</div>
+</section>
+<section id="x" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="x">X</h2>
+<div id="gl-xgboost" class="verbete">
+<p><strong>XGBoost.</strong> Modelo que constrói árvores de decisão em sequência, cada uma corrigindo parte dos erros das anteriores. Costuma ser muito preciso em dados organizados em tabelas.</p>
+<p><em>Ver</em> <a href="./03a_anexo_regressao.html#modelos-e-ajuste-de-hiperparâmetros">Um modelo otimizado para o aluguel</a>.</p>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+
+// Mostra a definição do glossário ao passar o mouse ou focar um termo.
+
+// Usa o tippy, que o Quarto já carrega. Em telas de toque, o link leva ao verbete.
+
+window.addEventListener("load", function () {
+
+  if (!window.tippy) return;
+
+  window.tippy("a.termo[data-definicao]", {
+
+    content: function (el) { return el.dataset.definicao; },
+
+    allowHTML: false,
+
+    theme: "quarto",
+
+    placement: "bottom-start",
+
+    maxWidth: 380,
+
+    delay: [150, 0],
+
+    touch: false
+
+  });
+
+});
+
+</script>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./07_rag.html" class="pagination-link" aria-label="Conversando com seus documentos: RAG">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Conversando com seus documentos: RAG</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./references.html" class="pagination-link" aria-label="Referências">
+        <span class="nav-page-text">Referências</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Magno Severino · Texto sob licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a> · Código sob licença <a href="https://github.com/magnotairone/aplicacoes/blob/main/LICENSE.md">MIT</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

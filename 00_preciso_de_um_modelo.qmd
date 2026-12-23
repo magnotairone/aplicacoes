@@ -10,7 +10,7 @@ Uma rede de lojas de material de construção criou um **programa para profissio
 
 A equipe de marketing quer **identificar, entre os clientes cadastrados, quem tem perfil de profissional** e ainda não aderiu ao programa, para direcionar a essas pessoas uma campanha específica (convite ao programa, uma condição especial na próxima compra grande e o contato da equipe de atendimento). O objetivo é que elas passem a comprar como profissionais **o quanto antes**, em vez de levarem meses para descobrir o programa sozinhas, ou de comprarem na concorrência.
 
-A pergunta parece pedir um modelo de classificação: a partir do histórico de clientes, prever quem vai aderir ao programa nos próximos 60 dias.
+A pergunta parece pedir um modelo de [classificação]{.termo}: a partir do histórico de clientes, prever quem vai aderir ao programa nos próximos 60 dias.
 
 ## A primeira tentação
 

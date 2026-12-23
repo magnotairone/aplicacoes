@@ -254,6 +254,12 @@ div.csl-indent {
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./glossario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossário</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Referências</span></a>
   </div>
@@ -307,7 +313,7 @@ div.csl-indent {
 <h2 data-number="1.1" class="anchored" data-anchor-id="o-caso-da-loja-de-material-de-construção"><span class="header-section-number">1.1</span> O caso da loja de material de construção</h2>
 <p>Uma rede de lojas de material de construção criou um <strong>programa para profissionais</strong>: pedreiros, eletricistas, encanadores e arquitetos que se cadastram têm preço diferenciado, prazo maior de pagamento e atendimento dedicado. Para a loja, esses clientes valem muito: compram com frequência, em volume e para várias obras ao longo do ano.</p>
 <p>A equipe de marketing quer <strong>identificar, entre os clientes cadastrados, quem tem perfil de profissional</strong> e ainda não aderiu ao programa, para direcionar a essas pessoas uma campanha específica (convite ao programa, uma condição especial na próxima compra grande e o contato da equipe de atendimento). O objetivo é que elas passem a comprar como profissionais <strong>o quanto antes</strong>, em vez de levarem meses para descobrir o programa sozinhas, ou de comprarem na concorrência.</p>
-<p>A pergunta parece pedir um modelo de classificação: a partir do histórico de clientes, prever quem vai aderir ao programa nos próximos 60 dias.</p>
+<p>A pergunta parece pedir um modelo de <a href="./glossario.html#gl-classificacao" class="termo" data-definicao="Classificação. Tarefa supervisionada em que se prevê uma categoria, como se uma máquina vai falhar ou não.">classificação</a>: a partir do histórico de clientes, prever quem vai aderir ao programa nos próximos 60 dias.</p>
 </section>
 <section id="a-primeira-tentação" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="a-primeira-tentação"><span class="header-section-number">1.2</span> A primeira tentação</h2>
@@ -405,6 +411,38 @@ Lustig, Irv, Brenda Dietrich, Christer Johnson, e Christopher Dziekan. 2010. <sp
 </section>
 
 </main> <!-- /main -->
+<script>
+
+// Mostra a definição do glossário ao passar o mouse ou focar um termo.
+
+// Usa o tippy, que o Quarto já carrega. Em telas de toque, o link leva ao verbete.
+
+window.addEventListener("load", function () {
+
+  if (!window.tippy) return;
+
+  window.tippy("a.termo[data-definicao]", {
+
+    content: function (el) { return el.dataset.definicao; },
+
+    allowHTML: false,
+
+    theme: "quarto",
+
+    placement: "bottom-start",
+
+    maxWidth: 380,
+
+    delay: [150, 0],
+
+    touch: false
+
+  });
+
+});
+
+</script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

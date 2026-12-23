@@ -1,0 +1,16 @@
+<script>
+// Mostra a definição do glossário ao passar o mouse ou focar um termo.
+// Usa o tippy, que o Quarto já carrega. Em telas de toque, o link leva ao verbete.
+window.addEventListener("load", function () {
+  if (!window.tippy) return;
+  window.tippy("a.termo[data-definicao]", {
+    content: function (el) { return el.dataset.definicao; },
+    allowHTML: false,
+    theme: "quarto",
+    placement: "bottom-start",
+    maxWidth: 380,
+    delay: [150, 0],
+    touch: false
+  });
+});
+</script>

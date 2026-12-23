@@ -302,6 +302,12 @@ window.Quarto = {
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./glossario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossário</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Referências</span></a>
   </div>
@@ -352,15 +358,15 @@ window.Quarto = {
 </header>
 
 
-<p>No cenário atual do varejo, tratar todos os clientes de forma idêntica é uma estratégia ineficiente e dispendiosa. Cada consumidor possui hábitos de compra, preferências e frequências distintas. A Análise de Agrupamento (Clustering) surge como uma ferramenta estatística para transformar bases de dados brutas em inteligência de negócio, permitindo a identificação de padrões ocultos sem a necessidade de rótulos prévios (Aprendizado Não Supervisionado).</p>
-<p>O objetivo deste capítulo é aplicar o algoritmo K-Means para segmentar uma base de clientes de um mercado, permitindo que a equipe de marketing responda a perguntas como:</p>
+<p>No cenário atual do varejo, tratar todos os clientes de forma idêntica é uma estratégia ineficiente e dispendiosa. Cada consumidor possui hábitos de compra, preferências e frequências distintas. A Análise de <a href="./glossario.html#gl-agrupamento" class="termo" data-definicao="Agrupamento (clustering). Técnica não supervisionada que divide observações em grupos, de modo que as do mesmo grupo sejam parecidas entre si e diferentes das demais.">Agrupamento</a> (Clustering) surge como uma ferramenta estatística para transformar bases de dados brutas em inteligência de negócio, permitindo a identificação de padrões ocultos sem a necessidade de rótulos prévios (<a href="./glossario.html#gl-aprendizado-nao-supervisionado" class="termo" data-definicao="Aprendizado não supervisionado. Conjunto de técnicas que procuram estrutura nos dados sem uma resposta conhecida a prever, como grupos de clientes ou produtos comprados juntos.">Aprendizado Não Supervisionado</a>).</p>
+<p>O objetivo deste capítulo é aplicar o algoritmo <a href="./glossario.html#gl-k-medias" class="termo" data-definicao="K-médias (k-means). Algoritmo de agrupamento que divide as observações em k grupos, atribuindo cada uma ao centroide mais próximo e recalculando os centroides até os grupos pararem de mudar.">K-Means</a> para segmentar uma base de clientes de um mercado, permitindo que a equipe de marketing responda a perguntas como:</p>
 <ul>
 <li><p>Quem são os nossos clientes “Premium” e como retê-los?</p></li>
 <li><p>Quais clientes estão pouco ativos e talvez precisem de uma oferta de reativação?</p></li>
 <li><p>Como otimizar o orçamento de marketing focando nos grupos com maior potencial de retorno?</p></li>
 </ul>
-<p>O funcionamento do k-médias, a padronização das variáveis e os critérios para escolher o número de grupos foram apresentados no capítulo anterior (<a href="04_cluster_538.html#sec-kmeans" class="quarto-xref"><span>Seção 7.3</span></a>). Aqui, o foco é o que muda em uma base de clientes real: muitas variáveis, a visualização dos grupos com o PCA, o valor de cada grupo para o negócio e a implantação da segmentação.</p>
-<p>Seguimos as etapas do CRISP-DM apresentadas na introdução do livro. Todo o trabalho é feito em <strong>Python</strong>.</p>
+<p>O funcionamento do k-médias, a <a href="./glossario.html#gl-padronizacao" class="termo" data-definicao="Padronização. Transformação que subtrai a média de cada variável e divide pelo desvio padrão, para que variáveis em escalas diferentes tenham peso comparável.">padronização</a> das variáveis e os critérios para escolher o número de grupos foram apresentados no capítulo anterior (<a href="04_cluster_538.html#sec-kmeans" class="quarto-xref"><span>Seção 7.3</span></a>). Aqui, o foco é o que muda em uma base de clientes real: muitas variáveis, a visualização dos grupos com o <a href="./glossario.html#gl-pca" class="termo" data-definicao="PCA (análise de componentes principais). Técnica que resume muitas variáveis em poucas combinações delas, preservando o máximo possível da variação dos dados. É usada, por exemplo, para desenhar em duas dimensões.">PCA</a>, o valor de cada grupo para o negócio e a implantação da segmentação.</p>
+<p>Seguimos as etapas do <a href="./glossario.html#gl-crisp-dm" class="termo" data-definicao="CRISP-DM. Processo que organiza um projeto de dados em seis fases, do entendimento do negócio à implantação, com idas e vindas entre elas.">CRISP-DM</a> apresentadas na introdução do livro. Todo o trabalho é feito em <strong>Python</strong>.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -497,7 +503,7 @@ window.Quarto = {
 </section>
 <section id="análise-exploratória-de-dados" class="level2" data-number="8.2">
 <h2 data-number="8.2" class="anchored" data-anchor-id="análise-exploratória-de-dados"><span class="header-section-number">8.2</span> Análise Exploratória de Dados</h2>
-<p>Antes de aplicarmos qualquer algoritmo de agrupamento, precisamos conhecer a “matéria-prima” do nosso estudo. A análise exploratória nos ajuda a entender a dimensão dos dados, identificar valores atípicos (outliers) e observar como as variáveis de consumo se relacionam entre si.</p>
+<p>Antes de aplicarmos qualquer algoritmo de agrupamento, precisamos conhecer a “matéria-prima” do nosso estudo. A análise exploratória nos ajuda a entender a dimensão dos dados, identificar <a href="./glossario.html#gl-valor-atipico" class="termo" data-definicao="Valor atípico (outlier). Observação muito distante das demais. Pode ser um erro de registro ou um caso real e raro, e a origem deve ser investigada antes de removê-la.">valores atípicos</a> (outliers) e observar como as variáveis de consumo se relacionam entre si.</p>
 <p>Primeiro, verificamos o tamanho da nossa base para garantir que temos volume suficiente para uma segmentação estatisticamente relevante.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>n_linhas <span class="op">=</span> df.shape[<span class="dv">0</span>]</span>
@@ -665,7 +671,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>A função describe() é fundamental para entender a distribuição de cada variável. Note os percentis extremos (1% e 99%): eles revelam a presença de clientes com comportamento muito fora da média, o que pode influenciar a posição dos centroides no K-Means. Observe também se as variáveis de gasto por categoria têm muitos zeros: nem todo cliente compra em todas as categorias, o que torna as distribuições assimétricas, algo que o K-Means, baseado em distâncias, não trata bem.</p>
+<p>A função describe() é fundamental para entender a distribuição de cada variável. Note os <a href="./glossario.html#gl-percentil" class="termo" data-definicao="Percentil. Valor abaixo do qual está uma dada porcentagem dos dados. O percentil 90 é o valor que separa os 90% menores dos 10% maiores.">percentis</a> extremos (1% e 99%): eles revelam a presença de clientes com comportamento muito fora da média, o que pode influenciar a posição dos <a href="./glossario.html#gl-centroide" class="termo" data-definicao="Centroide. Ponto central de um grupo no k-médias, calculado como a média das observações que pertencem a ele.">centroides</a> no K-Means. Observe também se as variáveis de gasto por categoria têm muitos zeros: nem todo cliente compra em todas as categorias, o que torna as distribuições <a href="./glossario.html#gl-assimetria" class="termo" data-definicao="Assimetria. Característica de uma distribuição em que os valores se estendem mais para um dos lados. Nos atrasos de voos, poucos valores muito altos puxam a média para cima.">assimétricas</a>, algo que o K-Means, baseado em distâncias, não trata bem.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>desc <span class="op">=</span> df.describe(percentiles <span class="op">=</span> [<span class="fl">.01</span>, <span class="fl">.1</span>, <span class="fl">.25</span>, <span class="fl">.5</span>, <span class="fl">.75</span>, <span class="fl">.9</span>, <span class="fl">.99</span>]).T.<span class="bu">round</span>(<span class="dv">2</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>desc <span class="op">=</span> desc.drop(columns<span class="op">=</span><span class="st">"count"</span>).reset_index().rename(columns<span class="op">=</span>{<span class="st">"index"</span>: <span class="st">"Variável"</span>})</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
@@ -850,7 +856,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>A matriz de correlação (<a href="#fig-clientes-correlacao" class="quarto-xref">Figura&nbsp;<span>8.1</span></a>) nos permite identificar quais variáveis “caminham juntas”. No contexto de um mercado, é comum observarmos correlações positivas entre categorias complementares (ex: Vinho e Queijo).</p>
+<p>A matriz de <a href="./glossario.html#gl-correlacao" class="termo" data-definicao="Correlação. Medida, de -1 a 1, de quanto duas variáveis variam juntas em linha reta. Uma correlação alta não prova que uma causa a outra.">correlação</a> (<a href="#fig-clientes-correlacao" class="quarto-xref">Figura&nbsp;<span>8.1</span></a>) nos permite identificar quais variáveis “caminham juntas”. No contexto de um mercado, é comum observarmos correlações positivas entre categorias complementares (ex: Vinho e Queijo).</p>
 <p>Variáveis com altíssima correlação (acima de 0.9) podem indicar redundância, enquanto variáveis com baixa correlação entre si são excelentes candidatas para diferenciar grupos de clientes (clusters) distintos.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>correlation_matrix <span class="op">=</span> df.corr()</span>
@@ -977,7 +983,7 @@ Figura&nbsp;8.2: Matriz de correlação das variáveis de recência, frequência
 <section id="algoritmo-k-médias" class="level2" data-number="8.3">
 <h2 data-number="8.3" class="anchored" data-anchor-id="algoritmo-k-médias"><span class="header-section-number">8.3</span> Algoritmo k-médias</h2>
 <p>Nesta etapa, aplicamos o K-Means aos clientes. Antes, padronizamos as variáveis (<a href="04_cluster_538.html#sec-padronizar" class="quarto-xref"><span>Seção 7.3.1</span></a>). Aqui, isso é ainda mais importante do que no capítulo anterior, porque as escalas são muito diferentes: sem padronização, a renda (na casa dos milhares) dominaria o <code>interesse</code> (de 0 a 1) apenas pela magnitude dos números.</p>
-<p>Guardamos a média e o desvio padrão de cada variável, pois serão necessários para classificar novos clientes no futuro. Mantemos <strong>duas versões</strong> dos dados: <code>df</code> (valores originais, usados para interpretar os grupos) e <code>df_norm</code> (valores padronizados, usados pelo K-Means, pelo cotovelo, pela silhouette e pelo PCA).</p>
+<p>Guardamos a média e o desvio padrão de cada variável, pois serão necessários para classificar novos clientes no futuro. Mantemos <strong>duas versões</strong> dos dados: <code>df</code> (valores originais, usados para interpretar os grupos) e <code>df_norm</code> (valores padronizados, usados pelo K-Means, pelo <a href="./glossario.html#gl-metodo-do-cotovelo" class="termo" data-definicao="Método do cotovelo. Critério visual para escolher o número de grupos no k-médias. Procura-se o ponto em que acrescentar um grupo deixa de reduzir muito a distância entre as observações e seus centroides.">cotovelo</a>, pela <a href="./glossario.html#gl-silhouette" class="termo" data-definicao="Silhouette. Medida, de -1 a 1, de quanto cada observação está mais próxima do seu grupo do que do grupo vizinho. A média resume a qualidade de um agrupamento.">silhouette</a> e pelo PCA).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>media <span class="op">=</span> df.mean()</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>desvio <span class="op">=</span> df.std()</span>
@@ -1010,7 +1016,7 @@ Figura&nbsp;8.2: Matriz de correlação das variáveis de recência, frequência
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>df_cluster <span class="op">=</span> df.copy()</span>
 <span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>df_cluster[<span class="st">"cluster"</span>] <span class="op">=</span> [mapa[k] <span class="cf">for</span> k <span class="kw">in</span> rotulos_brutos]</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Após a convergência do algoritmo, precisamos “dar nome aos bois”. Para isso, usamos os valores originais (não padronizados) para observar as medianas reais de cada grupo e entender o volume de clientes em cada um.</p>
+<p>Após a convergência do algoritmo, precisamos “dar nome aos bois”. Para isso, usamos os valores originais (não padronizados) para observar as <a href="./glossario.html#gl-mediana" class="termo" data-definicao="Mediana. Valor que divide os dados ordenados ao meio. É pouco afetada por valores muito altos ou muito baixos, ao contrário da média.">medianas</a> reais de cada grupo e entender o volume de clientes em cada um.</p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Dica Analítica">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1241,7 +1247,7 @@ Figura&nbsp;8.3: Perfil de cada cluster. Cada eixo é escalado pelo maior valor 
 <li><strong>Perfil:</strong> Menor renda (R$ 2.745) e menor score Serasa (544) da base.</li>
 <li><strong>Comportamento:</strong> A mediana de recência é de 194 dias, bem além da janela de 6 meses: 53% dos clientes do grupo não compraram nada no período, e os demais fizeram poucas compras no início da janela (em geral, há mais de quatro meses) e pararam. O gasto mediano no semestre é zero. A foto da base não permite afirmar se são ex-clientes perdidos para a concorrência ou clientes ocasionais (de compra única, por exemplo).</li>
 <li><strong>Estratégia:</strong> Reativação seletiva e de baixo custo (evitando subsidiar clientes sem potencial de retorno).</li>
-<li><strong>Ação:</strong> Testar uma campanha automatizada de reativação (e-mail/push) com grupo de controle antes de investir em cupons agressivos.</li>
+<li><strong>Ação:</strong> Testar uma campanha automatizada de reativação (e-mail/push) com <a href="./glossario.html#gl-grupo-de-controle" class="termo" data-definicao="Grupo de controle. Parte do público, de preferência sorteada, que não recebe a ação testada. A comparação com quem recebeu mostra o efeito da ação.">grupo de controle</a> antes de investir em cupons agressivos.</li>
 </ul></li>
 </ul>
 <section id="quanto-vale-cada-grupo" class="level3" data-number="8.3.1">
@@ -1604,7 +1610,7 @@ Figura&nbsp;8.5: Clientes nos dois primeiros componentes principais, por cluster
 <h2 data-number="8.5" class="anchored" data-anchor-id="uso-prático-da-segmentação"><span class="header-section-number">8.5</span> Uso prático da segmentação</h2>
 <p>A última etapa do CRISP-DM é a <strong>implantação</strong>: transformar os grupos em ações.</p>
 <p><strong>Para que serve.</strong> A segmentação organiza a base em quatro públicos com ações distintas: fidelizar o A, aumentar a participação no orçamento do B, criar hábito no C e reativar o D. Ela ajuda a definir a mensagem, o canal e a verba de cada campanha.</p>
-<p><strong>Para que não serve.</strong> Os grupos descrevem o comportamento passado e não preveem a resposta a uma oferta: saber que um cliente está no Cluster D não diz se ele vai voltar com um cupom. Também não devem ser usados para negar crédito ou condições a um cliente com base em renda ou score (veja o aviso sobre a LGPD).</p>
+<p><strong>Para que não serve.</strong> Os grupos descrevem o comportamento passado e não preveem a resposta a uma oferta: saber que um cliente está no Cluster D não diz se ele vai voltar com um cupom. Também não devem ser usados para negar crédito ou condições a um cliente com base em renda ou score (veja o aviso sobre a <a href="./glossario.html#gl-lgpd" class="termo" data-definicao="LGPD. Lei Geral de Proteção de Dados (Lei nº 13.709/2018), que define as regras para o uso de dados pessoais no Brasil.">LGPD</a>).</p>
 <p><strong>Como usar em produção.</strong> Em vez de refazer o agrupamento, guardamos o modelo, a média, o desvio padrão e o mapa de rótulos, e usamos a mesma padronização para atribuir novos clientes a um dos grupos. As variáveis do novo cliente precisam ser calculadas da mesma forma: janela de 6 meses e recência contada até a data de referência.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> joblib</span>
@@ -1673,6 +1679,38 @@ Figura&nbsp;8.5: Clientes nos dois primeiros componentes principais, por cluster
 </section>
 
 </main> <!-- /main -->
+<script>
+
+// Mostra a definição do glossário ao passar o mouse ou focar um termo.
+
+// Usa o tippy, que o Quarto já carrega. Em telas de toque, o link leva ao verbete.
+
+window.addEventListener("load", function () {
+
+  if (!window.tippy) return;
+
+  window.tippy("a.termo[data-definicao]", {
+
+    content: function (el) { return el.dataset.definicao; },
+
+    allowHTML: false,
+
+    theme: "quarto",
+
+    placement: "bottom-start",
+
+    maxWidth: 380,
+
+    delay: [150, 0],
+
+    touch: false
+
+  });
+
+});
+
+</script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

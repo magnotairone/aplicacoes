@@ -65,7 +65,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./references.html" rel="next">
+<link href="./glossario.html" rel="next">
 <link href="./06_mercado.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -306,6 +306,12 @@ window.Quarto = {
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./glossario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossário</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Referências</span></a>
   </div>
@@ -392,8 +398,8 @@ window.Quarto = {
 
 
 <p>Em muitas empresas, a resposta para a dúvida de uma pessoa já existe em algum documento (um manual, uma política, um contrato), mas encontrá-la leva tempo, e o resultado depende de quem procura. Um assistente que responde perguntas com base nesses documentos, indicando de qual página tirou a informação, pode reduzir esse tempo e padronizar as respostas.</p>
-<p>Modelos de linguagem, sozinhos, não conhecem os documentos internos de uma empresa e podem inventar respostas plausíveis, mas erradas. A técnica de <strong>RAG</strong> (<em>Retrieval-Augmented Generation</em>, ou geração aumentada por recuperação) reduz esse risco em duas etapas: primeiro <strong>recupera</strong> os trechos do documento relacionados à pergunta e depois pede ao modelo que <strong>gere</strong> a resposta usando apenas esses trechos.</p>
-<p>Neste capítulo construímos um assistente de RAG do início ao fim, seguindo as etapas do CRISP-DM apresentadas na introdução do livro. Antes de usar as ferramentas prontas, explicamos com exemplos pequenos dois conceitos que sustentam tudo: a <strong>tokenização</strong> e os <strong>embeddings</strong>. Todo o trabalho é feito em <strong>Python</strong>, com a biblioteca LangChain.</p>
+<p><a href="./glossario.html#gl-modelo-de-linguagem" class="termo" data-definicao="Modelo de linguagem. Modelo treinado com grandes volumes de texto para prever a continuação de uma sequência de tokens. Essa capacidade permite responder perguntas, resumir e classificar textos.">Modelos de linguagem</a>, sozinhos, não conhecem os documentos internos de uma empresa e podem inventar respostas plausíveis, mas erradas. A técnica de <strong>RAG</strong> (<em>Retrieval-Augmented Generation</em>, ou geração aumentada por recuperação) reduz esse risco em duas etapas: primeiro <strong>recupera</strong> os trechos do documento relacionados à pergunta e depois pede ao modelo que <strong>gere</strong> a resposta usando apenas esses trechos.</p>
+<p>Neste capítulo construímos um assistente de RAG do início ao fim, seguindo as etapas do <a href="./glossario.html#gl-crisp-dm" class="termo" data-definicao="CRISP-DM. Processo que organiza um projeto de dados em seis fases, do entendimento do negócio à implantação, com idas e vindas entre elas.">CRISP-DM</a> apresentadas na introdução do livro. Antes de usar as ferramentas prontas, explicamos com exemplos pequenos dois conceitos que sustentam tudo: a <strong><a href="./glossario.html#gl-token" class="termo" data-definicao="Token. Unidade em que um modelo de linguagem divide o texto, que pode ser uma palavra, parte dela ou um caractere. O custo de uso costuma ser cobrado por token.">tokenização</a></strong> e os <strong><a href="./glossario.html#gl-embedding" class="termo" data-definicao="Embedding. Vetor de números que representa o significado de um texto. Textos de sentido parecido têm vetores próximos, mesmo quando usam palavras diferentes.">embeddings</a></strong>. Todo o trabalho é feito em <strong>Python</strong>, com a biblioteca LangChain.</p>
 <p>O estudo de caso é um <strong>clube de assinatura de cafés</strong>, o Clube Vereda Café. A equipe de atendimento recebe perguntas sobre planos, entregas, pausas, trocas e reembolsos, e as regras estão em um manual de 6 páginas e 45 seções. O problema é conhecido de quem já trabalhou com atendimento: quem está há pouco tempo na equipe demora a achar a regra, duas pessoas respondem de formas diferentes, e as exceções são esquecidas. Queremos um assistente que encontre a regra e diga em que seção ela está, para a pessoa conferir antes de responder ao cliente.</p>
 <p>O clube e o manual são <strong>fictícios</strong> e foram criados para este capítulo. Há uma razão para isso: se usássemos um documento público, o modelo de linguagem poderia já conhecê-lo, e não saberíamos se ele acertou por causa do documento ou do que viu no treinamento. Com regras inventadas, essa dúvida desaparece, e a situação fica parecida com a de um documento interno de empresa. Nas seções de tokenização e embeddings, usamos frases curtas sobre o mesmo tema.</p>
 <table class="caption-top table">
@@ -436,7 +442,7 @@ window.Quarto = {
 </table>
 <section id="como-o-rag-funciona" class="level2" data-number="10.1">
 <h2 data-number="10.1" class="anchored" data-anchor-id="como-o-rag-funciona"><span class="header-section-number">10.1</span> Como o RAG funciona</h2>
-<p>O processo tem duas fases, mostradas na <a href="#fig-rag-fases" class="quarto-xref">Figura&nbsp;<span>10.1</span></a>. A <strong>indexação</strong> é feita uma vez (ou quando o documento muda): o documento é dividido em pedaços, cada pedaço é transformado em um vetor numérico (embedding) e os vetores são guardados em um banco vetorial. A <strong>consulta</strong> acontece a cada pergunta: a pergunta também vira um vetor, o banco devolve os pedaços mais parecidos, e o modelo de linguagem responde com base neles.</p>
+<p>O processo tem duas fases, mostradas na <a href="#fig-rag-fases" class="quarto-xref">Figura&nbsp;<span>10.1</span></a>. A <strong>indexação</strong> é feita uma vez (ou quando o documento muda): o documento é dividido em <a href="./glossario.html#gl-pedaco" class="termo" data-definicao="Pedaço (chunk). Trecho em que um documento é dividido antes da indexação em um sistema de RAG. O tamanho e o ponto de corte influenciam a qualidade da busca.">pedaços</a>, cada pedaço é transformado em um vetor numérico (embedding) e os vetores são guardados em um <a href="./glossario.html#gl-banco-vetorial" class="termo" data-definicao="Banco vetorial. Banco de dados que guarda embeddings e devolve os mais próximos de uma consulta.">banco vetorial</a>. A <strong>consulta</strong> acontece a cada pergunta: a pergunta também vira um vetor, o banco devolve os pedaços mais parecidos, e o modelo de linguagem responde com base neles.</p>
 <div class="cell" data-eval="true" data-layout-align="default">
 <div class="cell-output-display">
 <div id="fig-rag-fases" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -486,7 +492,7 @@ Figura&nbsp;10.1: As duas fases do RAG: indexação e consulta.
 <div class="callout-body-container callout-body">
 <p>O LangChain mudou bastante desde as primeiras versões. Neste capítulo usamos a API atual (série 1.x):</p>
 <ul>
-<li>as cadeias <code>RetrievalQA</code>, <code>create_retrieval_chain</code> e <code>create_history_aware_retriever</code> deram lugar a <strong>agentes</strong> criados com <code>create_agent</code>, que recebem uma ferramenta de busca (as cadeias antigas foram para um pacote de legado, o <code>langchain-classic</code>; confira o guia de migração da documentação);</li>
+<li>as cadeias <code>RetrievalQA</code>, <code>create_retrieval_chain</code> e <code>create_history_aware_retriever</code> deram lugar a <strong><a href="./glossario.html#gl-agente" class="termo" data-definicao="Agente. Sistema em que um modelo de linguagem decide que ferramentas usar para cumprir uma tarefa, como escrever a consulta de uma busca e repeti-la se for preciso.">agentes</a></strong> criados com <code>create_agent</code>, que recebem uma ferramenta de busca (as cadeias antigas foram para um pacote de legado, o <code>langchain-classic</code>; confira o guia de migração da documentação);</li>
 <li>o histórico de conversa passa a ser guardado por um <strong>checkpointer</strong> (<code>InMemorySaver</code>) e identificado por <code>thread_id</code>, em vez de <code>RunnableWithMessageHistory</code>;</li>
 <li>os divisores de texto ficam no pacote <code>langchain-text-splitters</code>, e o recomendado é o <code>RecursiveCharacterTextSplitter</code>;</li>
 <li>o modelo de embeddings <code>text-embedding-ada-002</code> deu lugar à família <code>text-embedding-3</code>;</li>
@@ -534,7 +540,7 @@ Figura&nbsp;10.1: As duas fases do RAG: indexação e consulta.
 <section id="modelos-não-leem-palavras-leem-números" class="level3" data-number="10.3.1">
 <h3 data-number="10.3.1" class="anchored" data-anchor-id="modelos-não-leem-palavras-leem-números"><span class="header-section-number">10.3.1</span> Modelos não leem palavras, leem números</h3>
 <p>Um modelo de linguagem não recebe texto: recebe uma sequência de números inteiros. O <strong>tokenizador</strong> é quem faz a conversão. Ele divide o texto em pedaços (os <em>tokens</em>) que podem ser uma palavra inteira, parte de uma palavra ou até um único caractere, e troca cada pedaço pelo seu número em um vocabulário fixo.</p>
-<p>Isso importa na prática por três motivos: o <strong>custo</strong> é cobrado por token, a <strong>janela de contexto</strong> do modelo é limitada em tokens, e o tamanho dos pedaços em que dividimos o documento deve levar isso em conta.</p>
+<p>Isso importa na prática por três motivos: o <strong>custo</strong> é cobrado por token, a <strong><a href="./glossario.html#gl-janela-de-contexto" class="termo" data-definicao="Janela de contexto. Quantidade máxima de texto, contada em tokens, que um modelo de linguagem consegue considerar de uma vez.">janela de contexto</a></strong> do modelo é limitada em tokens, e o tamanho dos pedaços em que dividimos o documento deve levar isso em conta.</p>
 </section>
 <section id="construindo-um-tokenizador-do-zero" class="level3" data-number="10.3.2">
 <h3 data-number="10.3.2" class="anchored" data-anchor-id="construindo-um-tokenizador-do-zero"><span class="header-section-number">10.3.2</span> Construindo um tokenizador do zero</h3>
@@ -761,7 +767,7 @@ pix             ['p', 'i', 'x', '_']</code></pre>
 <pre><code>Cada trecho vira um vetor com 40 posições (uma por palavra do vocabulário).</code></pre>
 </div>
 </div>
-<p>Para buscar, transformamos a pergunta no mesmo tipo de vetor e comparamos com cada trecho pela similaridade do cosseno.</p>
+<p>Para buscar, transformamos a pergunta no mesmo tipo de vetor e comparamos com cada trecho pela <a href="./glossario.html#gl-similaridade-do-cosseno" class="termo" data-definicao="Similaridade do cosseno. Medida de proximidade entre dois vetores que compara a direção deles. É usada para encontrar textos de sentido parecido a partir dos embeddings.">similaridade do cosseno</a>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cos(a, b):</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    na, nb <span class="op">=</span> np.linalg.norm(a), np.linalg.norm(b)</span>
@@ -802,7 +808,7 @@ PERGUNTA: Vou viajar e prefiro pausar por um mês
 </section>
 <section id="o-rag-em-poucas-linhas" class="level3" data-number="10.4.3">
 <h3 data-number="10.4.3" class="anchored" data-anchor-id="o-rag-em-poucas-linhas"><span class="header-section-number">10.4.3</span> O RAG em poucas linhas</h3>
-<p>Com a busca por similaridade já temos a etapa de recuperação. Falta só a etapa de geração: montar um <em>prompt</em> que junta os trechos encontrados e a pergunta e entregá-lo a um modelo de linguagem.</p>
+<p>Com a busca por similaridade já temos a etapa de recuperação. Falta só a etapa de geração: montar um <em><a href="./glossario.html#gl-prompt" class="termo" data-definicao="Prompt. Texto enviado a um modelo de linguagem, com a instrução, o contexto e a pergunta.">prompt</a></em> que junta os trechos encontrados e a pergunta e entregá-lo a um modelo de linguagem.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> montar_prompt(pergunta, k<span class="op">=</span><span class="dv">2</span>):</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    contexto <span class="op">=</span> <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>.join(<span class="ss">f"- </span><span class="sc">{</span>t<span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> s, t <span class="kw">in</span> buscar(pergunta, k) <span class="cf">if</span> s <span class="op">&gt;</span> <span class="dv">0</span>)</span>
@@ -877,7 +883,7 @@ Onde encontro a segunda via da fatura?   0.46  0.31  0.27  0.25  1.00</code></pr
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Vetores de 1536 dimensões não podem ser desenhados, mas podemos projetá-los em duas dimensões com o <strong>PCA</strong>, como no capítulo de agrupamento. Frases de assuntos parecidos tendem a formar grupos no gráfico.</p>
+<p>Vetores de 1536 dimensões não podem ser desenhados, mas podemos projetá-los em duas dimensões com o <strong><a href="./glossario.html#gl-pca" class="termo" data-definicao="PCA (análise de componentes principais). Técnica que resume muitas variáveis em poucas combinações delas, preservando o máximo possível da variação dos dados. É usada, por exemplo, para desenhar em duas dimensões.">PCA</a></strong>, como no capítulo de agrupamento. Frases de assuntos parecidos tendem a formar grupos no gráfico.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.decomposition <span class="im">import</span> PCA</span>
@@ -1491,7 +1497,7 @@ Seções recuperadas: ['1.1', '3.1', '6.2', '6.3']</code></pre>
 </section>
 <section id="a-busca-traz-o-que-é-preciso" class="level3" data-number="10.8.2">
 <h3 data-number="10.8.2" class="anchored" data-anchor-id="a-busca-traz-o-que-é-preciso"><span class="header-section-number">10.8.2</span> A busca traz o que é preciso?</h3>
-<p>A medida é a <strong>taxa de recuperação completa</strong>: a proporção de perguntas em que <strong>todas</strong> as evidências estão entre os <span class="math inline">\(k\)</span> trechos recuperados. Como o conjunto é pequeno, reportamos o intervalo de confiança de Wilson para proporções. Comparamos as duas formas de dividir o manual, por tamanho fixo e por seção, com a busca direta (a pergunta como foi escrita).</p>
+<p>A medida é a <strong>taxa de recuperação completa</strong>: a proporção de perguntas em que <strong>todas</strong> as evidências estão entre os <span class="math inline">\(k\)</span> trechos recuperados. Como o conjunto é pequeno, reportamos o <a href="./glossario.html#gl-intervalo-de-confianca" class="termo" data-definicao="Intervalo de confiança. Faixa de valores plausíveis para uma medida calculada em uma amostra. Quanto menor a amostra, mais larga a faixa.">intervalo de confiança</a> de Wilson para proporções. Comparamos as duas formas de dividir o manual, por tamanho fixo e por seção, com a busca direta (a pergunta como foi escrita).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> normalizar_espacos(texto):</span>
 <span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> re.sub(<span class="vs">r"</span><span class="dv">\s</span><span class="op">+</span><span class="vs">"</span>, <span class="st">" "</span>, texto.replace(<span class="st">"&nbsp;"</span>, <span class="st">" "</span>))</span>
@@ -1936,11 +1942,11 @@ Seções recuperadas: ['1.1', '3.1', '6.2', '6.3']</code></pre>
 <li><strong>Interface:</strong> o assistente pode ser exposto em um aplicativo web (por exemplo, com Shiny ou Streamlit) ou na ferramenta que a equipe já usa, como Slack ou Teams. Mostre sempre as seções recuperadas, para que a resposta possa ser conferida.</li>
 <li><strong>Pessoa no circuito:</strong> o assistente apoia quem atende e não fala diretamente com o cliente. Em respostas de impacto (valores, prazos, alçadas, saúde), a pessoa deve conferir a regra na fonte.</li>
 <li><strong>Custos e latência:</strong> os embeddings do documento são pagos uma vez. A cada pergunta, paga-se o modelo de linguagem pelos tokens da pergunta, dos trechos e da resposta. O agente faz mais de uma chamada por pergunta e, por isso, custa mais e demora mais.</li>
-<li><strong>Dados pessoais e LGPD:</strong> as perguntas e os trechos são enviados ao provedor do modelo. Oriente a equipe a não incluir dados pessoais de clientes, verifique os termos de uso e de tratamento de dados do provedor e registre a base legal para o tratamento.</li>
+<li><strong>Dados pessoais e <a href="./glossario.html#gl-lgpd" class="termo" data-definicao="LGPD. Lei Geral de Proteção de Dados (Lei nº 13.709/2018), que define as regras para o uso de dados pessoais no Brasil.">LGPD</a>:</strong> as perguntas e os trechos são enviados ao provedor do modelo. Oriente a equipe a não incluir dados pessoais de clientes, verifique os termos de uso e de tratamento de dados do provedor e registre a base legal para o tratamento.</li>
 <li><strong>Segurança:</strong> documentos recuperados podem conter textos que parecem instruções, e o modelo pode segui-las (<em>injeção indireta de comandos</em>). Não existe defesa completa; trate o conteúdo recuperado como dado, valide as respostas antes de agir sobre elas e limite o que o assistente é capaz de fazer.</li>
 <li><strong>Manutenção:</strong> quando o manual muda, o índice precisa ser refeito. Guarde a versão do documento e a data da indexação, e repita a avaliação a cada mudança de documento, de modelo ou de parâmetros. Uma resposta baseada em uma versão antiga é um erro difícil de perceber.</li>
 <li><strong>O manual também melhora:</strong> perguntas em que o assistente se abstém mostram o que falta no manual, e erros recorrentes mostram regras mal escritas ou espalhadas demais.</li>
-<li><strong>Medir o impacto:</strong> se o objetivo é reduzir o tempo de busca por informação, meça isso (por exemplo, o tempo médio de atendimento e a consistência das respostas) comparando um grupo que usa o assistente com um grupo de controle.</li>
+<li><strong>Medir o impacto:</strong> se o objetivo é reduzir o tempo de busca por informação, meça isso (por exemplo, o tempo médio de atendimento e a consistência das respostas) comparando um grupo que usa o assistente com um <a href="./glossario.html#gl-grupo-de-controle" class="termo" data-definicao="Grupo de controle. Parte do público, de preferência sorteada, que não recebe a ação testada. A comparação com quem recebeu mostra o efeito da ação.">grupo de controle</a>.</li>
 </ul>
 </section>
 <section id="conclusão" class="level2" data-number="10.10">
@@ -2330,6 +2336,38 @@ Seções recuperadas: ['1.1', '3.1', '6.2', '6.3']</code></pre>
 </section>
 
 </main> <!-- /main -->
+<script>
+
+// Mostra a definição do glossário ao passar o mouse ou focar um termo.
+
+// Usa o tippy, que o Quarto já carrega. Em telas de toque, o link leva ao verbete.
+
+window.addEventListener("load", function () {
+
+  if (!window.tippy) return;
+
+  window.tippy("a.termo[data-definicao]", {
+
+    content: function (el) { return el.dataset.definicao; },
+
+    allowHTML: false,
+
+    theme: "quarto",
+
+    placement: "bottom-start",
+
+    maxWidth: 380,
+
+    delay: [150, 0],
+
+    touch: false
+
+  });
+
+});
+
+</script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -2737,8 +2775,8 @@ Seções recuperadas: ['1.1', '3.1', '6.2', '6.3']</code></pre>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./references.html" class="pagination-link" aria-label="Referências">
-        <span class="nav-page-text">Referências</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./glossario.html" class="pagination-link" aria-label="Glossário">
+        <span class="nav-page-text">Glossário</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

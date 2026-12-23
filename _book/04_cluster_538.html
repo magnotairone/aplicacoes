@@ -302,6 +302,12 @@ window.Quarto = {
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./glossario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossário</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Referências</span></a>
   </div>
@@ -1415,6 +1421,38 @@ Figura&nbsp;7.7: Grupo de mix de cada país.
 </section>
 
 </main> <!-- /main -->
+<script>
+
+// Mostra a definição do glossário ao passar o mouse ou focar um termo.
+
+// Usa o tippy, que o Quarto já carrega. Em telas de toque, o link leva ao verbete.
+
+window.addEventListener("load", function () {
+
+  if (!window.tippy) return;
+
+  window.tippy("a.termo[data-definicao]", {
+
+    content: function (el) { return el.dataset.definicao; },
+
+    allowHTML: false,
+
+    theme: "quarto",
+
+    placement: "bottom-start",
+
+    maxWidth: 380,
+
+    delay: [150, 0],
+
+    touch: false
+
+  });
+
+});
+
+</script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

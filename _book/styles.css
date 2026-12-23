@@ -39,3 +39,30 @@ svg.mermaid-js foreignObject * {
 svg.mermaid-js foreignObject {
   overflow: visible;
 }
+
+/* Glossário: termos marcados no texto e verbetes */
+a.termo {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+a.termo:hover,
+a.termo:focus {
+  text-decoration-style: solid;
+}
+.verbete,
+.remissao {
+  margin-bottom: 1.25rem;
+  scroll-margin-top: 5rem;
+}
+.verbete p {
+  margin-bottom: 0.15rem;
+}
+.verbete p + p {
+  font-size: 0.9em;
+}
+.verbete:target {
+  background: rgba(127, 127, 127, 0.12);
+  box-shadow: 0 0 0 0.5rem rgba(127, 127, 127, 0.12);
+  border-radius: 2px;
+}

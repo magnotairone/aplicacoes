@@ -254,6 +254,12 @@ div.csl-indent {
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./glossario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossário</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Referências</span></a>
   </div>
@@ -367,7 +373,7 @@ Figura&nbsp;1: Fases do processo CRISP-DM. Adaptado (traduzido e redesenhado) de
 </section>
 <section id="o-que-você-vai-encontrar" class="level2">
 <h2 class="anchored" data-anchor-id="o-que-você-vai-encontrar">O que você vai encontrar</h2>
-<p>Os capítulos são estudos de caso <strong>inspirados em situações reais</strong>. Eles usam bases de dados públicas ou simuladas e, no último caso, um manual de atendimento fictício. Cada capítulo indica a origem dos dados e suas limitações. Os resultados, portanto, ilustram o uso das técnicas e não devem ser tomados como conclusões sobre os mercados ou setores retratados.</p>
+<p>Os capítulos são estudos de caso <strong>inspirados em situações reais</strong>. Eles usam bases de dados públicas ou simuladas e, no último caso, um manual de atendimento fictício. Cada capítulo indica a origem dos dados e suas limitações. Os resultados, portanto, ilustram o uso das técnicas e não devem ser tomados como conclusões sobre os mercados ou setores retratados. Os termos técnicos estão reunidos em um <a href="./glossario.html">glossário</a>, no fim do livro.</p>
 <p>A maior parte dos casos usa técnicas de <strong>aprendizado de máquina</strong>, divididas entre o <strong>aprendizado supervisionado</strong>, em que há uma variável a prever e um histórico em que ela já é conhecida, e o <strong>aprendizado não supervisionado</strong>, em que o objetivo é descobrir estrutura nos próprios dados. Antes desses dois blocos, o livro traz três capítulos que formam a base de qualquer projeto: dois capítulos conceituais, sem código, sobre quando e como usar um modelo, e entre eles um capítulo de análise descritiva. O livro termina com um caso de modelos de linguagem, que combina várias dessas ideias.</p>
 <section id="ponto-de-partida" class="level3">
 <h3 class="anchored" data-anchor-id="ponto-de-partida">Ponto de partida</h3>
@@ -508,6 +514,38 @@ Wirth, Rüdiger, e Jochen Hipp. 2000. <span>“<span>CRISP-DM</span>: Towards a 
 </section>
 
 </main> <!-- /main -->
+<script>
+
+// Mostra a definição do glossário ao passar o mouse ou focar um termo.
+
+// Usa o tippy, que o Quarto já carrega. Em telas de toque, o link leva ao verbete.
+
+window.addEventListener("load", function () {
+
+  if (!window.tippy) return;
+
+  window.tippy("a.termo[data-definicao]", {
+
+    content: function (el) { return el.dataset.definicao; },
+
+    allowHTML: false,
+
+    theme: "quarto",
+
+    placement: "bottom-start",
+
+    maxWidth: 380,
+
+    delay: [150, 0],
+
+    touch: false
+
+  });
+
+});
+
+</script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
