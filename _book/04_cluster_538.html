@@ -374,8 +374,8 @@ window.Quarto = {
 <li><strong>O quê:</strong> em cada grupo de países, qual linha de produto deve liderar?</li>
 <li><strong>Quanto vale:</strong> qual é o tamanho de cada grupo de mercados, e por onde começar?</li>
 </ol>
-<p>Para responder às duas primeiras, usamos o <strong>k-médias</strong> (<em>k-means</em>), o algoritmo de agrupamento mais usado na prática. Este capítulo apresenta a técnica em detalhes, com uma base pequena em que é possível ver o que o algoritmo faz. O capítulo seguinte aplica a mesma técnica a uma base de clientes, com mais variáveis e foco na implantação. Para a terceira pergunta, <strong>enriquecemos</strong> a base com dados externos de população e renda.</p>
-<p>Seguimos as etapas do CRISP-DM apresentadas na introdução do livro. Todo o trabalho é feito em <strong>R</strong>.</p>
+<p>Para responder às duas primeiras, usamos o <strong>k-médias</strong> (<em>k-means</em>), o algoritmo de <a href="./glossario.html#gl-agrupamento" class="termo" data-definicao="Agrupamento (clustering). Técnica não supervisionada que divide observações em grupos, de modo que as do mesmo grupo sejam parecidas entre si e diferentes das demais.">agrupamento</a> mais usado na prática. Este capítulo apresenta a técnica em detalhes, com uma base pequena em que é possível ver o que o algoritmo faz. O capítulo seguinte aplica a mesma técnica a uma base de clientes, com mais variáveis e foco na implantação. Para a terceira pergunta, <strong>enriquecemos</strong> a base com dados externos de população e renda.</p>
+<p>Seguimos as etapas do <a href="./glossario.html#gl-crisp-dm" class="termo" data-definicao="CRISP-DM. Processo que organiza um projeto de dados em seis fases, do entendimento do negócio à implantação, com idas e vindas entre elas.">CRISP-DM</a> apresentadas na introdução do livro. Todo o trabalho é feito em <strong>R</strong>.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -514,7 +514,7 @@ window.Quarto = {
 </section>
 <section id="análise-exploratória" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="análise-exploratória"><span class="header-section-number">7.2</span> Análise exploratória</h2>
-<p>As três bebidas têm distribuições bem assimétricas (<a href="#fig-bebidas-histogramas" class="quarto-xref">Figura&nbsp;<span>7.1</span></a>): muitos países com consumo baixo e poucos com consumo muito alto. O vinho é o caso mais extremo, com consumo próximo de zero na maior parte dos países.</p>
+<p>As três bebidas têm distribuições bem <a href="./glossario.html#gl-assimetria" class="termo" data-definicao="Assimetria. Característica de uma distribuição em que os valores se estendem mais para um dos lados. Nos atrasos de voos, poucos valores muito altos puxam a média para cima.">assimétricas</a> (<a href="#fig-bebidas-histogramas" class="quarto-xref">Figura&nbsp;<span>7.1</span></a>): muitos países com consumo baixo e poucos com consumo muito alto. O vinho é o caso mais extremo, com consumo próximo de zero na maior parte dos países.</p>
 <div class="cell" data-grade="horizontal">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>dados <span class="sc">|&gt;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">all_of</span>(bebidas), <span class="at">names_to =</span> <span class="st">"bebida"</span>, <span class="at">values_to =</span> <span class="st">"porcoes_ano"</span>) <span class="sc">|&gt;</span></span>
@@ -591,7 +591,7 @@ Figura&nbsp;7.1: Distribuição do consumo de cada bebida entre os países.
 </table>
 </div>
 </div>
-<p>E a correlação entre as variáveis:</p>
+<p>E a <a href="./glossario.html#gl-correlacao" class="termo" data-definicao="Correlação. Medida, de -1 a 1, de quanto duas variáveis variam juntas em linha reta. Uma correlação alta não prova que uma causa a outra.">correlação</a> entre as variáveis:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>tab_cor <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">all_of</span>(bebidas), litros_alcool) <span class="sc">|&gt;</span></span>
