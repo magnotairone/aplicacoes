@@ -1,6 +1,6 @@
 # Glossário {.unnumbered}
 
-Este glossário reúne, em ordem alfabética, os termos técnicos usados no livro. Cada verbete indica o capítulo que trata do assunto. Em parte dos capítulos, os termos sublinhados com uma linha pontilhada levam ao verbete, e a definição aparece ao passar o mouse sobre eles.
+Este glossário reúne, em ordem alfabética, os termos técnicos usados no livro. Cada verbete indica o capítulo que trata do assunto. Em parte dos capítulos, um termo aparece sublinhado com uma linha pontilhada na primeira vez em que é usado no livro. O link leva ao verbete, e a definição aparece ao passar o mouse sobre ele.
 
 ## A {.unnumbered}
 
