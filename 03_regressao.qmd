@@ -361,18 +361,6 @@ grafico_preco(dados_aluguel, rooms, "Quartos")
 grafico_preco(dados_aluguel, toilets, "Banheiros")
 ```
 
-```{r eval=FALSE}
-dados_aluguel |> 
-  group_by(toilets) |> 
-  summarise(perc = 100 * n()/nrow(dados_aluguel))
-```
-
-```{r echo=FALSE}
-generate_table(dados_aluguel |> 
-  group_by(toilets) |> 
-  summarise(perc = 100 * n()/nrow(dados_aluguel)))
-```
-
 ```{r}
 #| fig-height: 5
 #| grade: nenhuma
@@ -386,18 +374,6 @@ generate_table(dados_aluguel |>
 grafico_preco(dados_aluguel, suites, "Suítes")
 ```
 
-```{r eval=FALSE}
-dados_aluguel |> 
-  group_by(suites) |> 
-  summarise(perc = 100 * n()/nrow(dados_aluguel))
-```
-
-```{r echo=FALSE}
-generate_table(dados_aluguel |> 
-  group_by(suites) |> 
-  summarise(perc = 100 * n()/nrow(dados_aluguel)))
-```
-
 ```{r}
 #| fig-height: 5.8
 #| grade: nenhuma
@@ -409,18 +385,6 @@ generate_table(dados_aluguel |>
 #|   percentual dos anúncios: 3,6% sem vaga, 62,8% com 1, 22,4% com 2, 7,4% com 3, 3,0%
 #|   com 4 e 0,7% com 5.
 grafico_preco(dados_aluguel, parking, "Vagas de estacionamento")
-```
-
-```{r eval=FALSE}
-dados_aluguel |> 
-  group_by(parking) |> 
-  summarise(perc = 100 * n()/nrow(dados_aluguel))
-```
-
-```{r echo=FALSE}
-generate_table(dados_aluguel |> 
-  group_by(parking) |> 
-  summarise(perc = 100 * n()/nrow(dados_aluguel)))
 ```
 
 ```{r}
