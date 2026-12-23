@@ -442,7 +442,10 @@ window.Quarto = {
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
-<pre class="mermaid mermaid-js">flowchart TB
+<pre class="mermaid mermaid-js">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Schibsted Grotesk, system-ui, sans-serif", "primaryColor": "#E2EEEC", "primaryBorderColor": "#006666", "primaryTextColor": "#1c2434", "lineColor": "#5b6170", "clusterBkg": "#FFFFFF", "clusterBorder": "#A9AEB8", "titleColor": "#1c2434", "edgeLabelBackground": "#FFFFFF"}}}%%
+flowchart TB
+  accTitle: Como o RAG funciona
+  accDescr: Diagrama com as duas fases do RAG. Na indexação, feita uma vez, o documento em PDF é dividido em pedaços, os pedaços viram embeddings e os embeddings são guardados em um banco vetorial. Na consulta, feita a cada pergunta, a pergunta vira um embedding, a busca por similaridade no banco vetorial devolve os trechos relevantes, e o modelo de linguagem usa a pergunta e os trechos para gerar a resposta com fontes.
   subgraph IND["Indexação (feita uma vez)"]
     direction LR
     A["Documento&lt;br/&gt;PDF"] --&gt; B["Pedaços&lt;br/&gt;(chunks)"] --&gt; C["Embeddings&lt;br/&gt;dos pedaços"] --&gt; D[("Banco&lt;br/&gt;vetorial")]

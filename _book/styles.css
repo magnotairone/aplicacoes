@@ -30,3 +30,12 @@
     margin: 0 auto 1.25rem;
   }
 }
+
+/* diagramas Mermaid: mesma fonte dos gráficos, sem cortar o fim dos rótulos */
+svg.mermaid-js,
+svg.mermaid-js foreignObject * {
+  font-family: "Schibsted Grotesk", system-ui, sans-serif !important;
+}
+svg.mermaid-js foreignObject {
+  overflow: visible;
+}

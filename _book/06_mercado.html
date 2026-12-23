@@ -583,11 +583,11 @@ $ valor_total    &lt;dbl&gt; 6.49, 31.45, 9.98, 1.69, 10.98, 8.79, 6.49, 10.60, 
 </div>
 </div>
 <p>O ticket médio é de R$ 71,12, bem acima da mediana (R$ 51,39): a maioria das compras é pequena, e algumas compras grandes (a “compra do mês”) puxam a média para cima. O faturamento do período foi de R$ 1.282.582. Em 62% das notas o cliente informou o CPF, o que identifica 2.899 clientes distintos. As demais compras são anônimas.</p>
-<div class="cell">
+<div class="cell" data-grade="horizontal">
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="06_mercado_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="06_mercado_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" alt="Barras com o número médio de notas fiscais por dia da semana. Sábado tem o maior movimento, com cerca de 260 notas por dia, seguido por sexta e domingo, pouco acima de 200. De segunda a quinta são cerca de 175." width="672"></p>
 </figure>
 </div>
 </div>
@@ -735,10 +735,10 @@ Algorithmic control:
 Absolute minimum support count: 180 
 
 set item appearances ...[0 item(s)] done [0.00s].
-set transactions ...[77 item(s), 18034 transaction(s)] done [0.01s].
+set transactions ...[77 item(s), 18034 transaction(s)] done [0.00s].
 sorting and recoding items ... [73 item(s)] done [0.00s].
 creating transaction tree ... done [0.01s].
-checking subsets of size 1 2 3 4 5 6 done [0.02s].
+checking subsets of size 1 2 3 4 5 6 done [0.04s].
 writing ... [2958 rule(s)] done [0.00s].
 creating S4 object  ... done [0.00s].</code></pre>
 </div>
@@ -798,7 +798,7 @@ creating S4 object  ... done [0.00s].</code></pre>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="06_mercado_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="06_mercado_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão do suporte pela confiança das regras de associação, com a cor mais escura indicando lift maior. A maioria das regras tem suporte abaixo de 4%, com confiança entre 60% e 92%. As poucas regras de suporte maior, até cerca de 15%, têm lift baixo." width="672"></p>
 </figure>
 </div>
 </div>
@@ -1202,11 +1202,11 @@ creating S4 object  ... done [0.00s].</code></pre>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(data) <span class="sc">|&gt;</span></span>
 <span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">prop_vela =</span> <span class="fu">mean</span>(vela), <span class="at">cestas =</span> <span class="fu">n</span>())</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="cell">
+<div class="cell" data-grade="horizontal">
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="06_mercado_files/figure-html/unnamed-chunk-41-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="06_mercado_files/figure-html/unnamed-chunk-41-1.png" class="img-fluid figure-img" alt="Linha com a proporção diária de cestas com vela, de setembro a novembro. Na maioria dos dias ela é zero ou quase zero, com seis picos isolados entre 8% e 13% e um menor, perto de 2,5%." width="672"></p>
 </figure>
 </div>
 </div>
@@ -1240,7 +1240,7 @@ creating S4 object  ... done [0.00s].</code></pre>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="06_mercado_files/figure-html/unnamed-chunk-44-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="06_mercado_files/figure-html/unnamed-chunk-44-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão da chuva no dia, em milímetros, pela proporção de cestas com vela. Nos dias com menos de 30 milímetros, a proporção fica perto de zero. Nos sete dias com mais de 60 milímetros, vai de cerca de 2,5% a 13%." width="672"></p>
 </figure>
 </div>
 </div>
@@ -1323,11 +1323,11 @@ creating S4 object  ... done [0.00s].</code></pre>
 <span id="cb43-20"><a href="#cb43-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
 <span id="cb43-21"><a href="#cb43-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>t)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="cell">
+<div class="cell" data-grade="horizontal">
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="06_mercado_files/figure-html/unnamed-chunk-49-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="06_mercado_files/figure-html/unnamed-chunk-49-1.png" class="img-fluid figure-img" alt="Linha com o lift semanal da regra que leva de achocolatado a biscoito recheado, com uma linha tracejada no valor 1. O lift passa de 3 em uma única semana, em outubro. Nas demais fica quase sempre abaixo de 1, com no máximo cerca de 1,25." width="672"></p>
 </figure>
 </div>
 </div>
