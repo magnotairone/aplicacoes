@@ -850,7 +850,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>A matriz de correlação nos permite identificar quais variáveis “caminham juntas”. No contexto de um mercado, é comum observarmos correlações positivas entre categorias complementares (ex: Vinho e Queijo).</p>
+<p>A matriz de correlação (<a href="#fig-clientes-correlacao" class="quarto-xref">Figura&nbsp;<span>8.1</span></a>) nos permite identificar quais variáveis “caminham juntas”. No contexto de um mercado, é comum observarmos correlações positivas entre categorias complementares (ex: Vinho e Queijo).</p>
 <p>Variáveis com altíssima correlação (acima de 0.9) podem indicar redundância, enquanto variáveis com baixa correlação entre si são excelentes candidatas para diferenciar grupos de clientes (clusters) distintos.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>correlation_matrix <span class="op">=</span> df.corr()</span>
@@ -859,19 +859,23 @@ window.Quarto = {
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>chart <span class="op">=</span> sns.heatmap(correlation_matrix, annot<span class="op">=</span>correlation_matrix.<span class="bu">map</span>(<span class="kw">lambda</span> r: <span class="ss">f"</span><span class="sc">{</span><span class="bu">round</span>(r, <span class="dv">2</span>) <span class="op">+</span> <span class="dv">0</span><span class="sc">:.2f}</span><span class="ss">"</span>.replace(<span class="st">"."</span>, <span class="st">","</span>)),</span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>                    fmt<span class="op">=</span><span class="st">""</span>, vmin<span class="op">=-</span><span class="dv">1</span>, vmax<span class="op">=</span><span class="dv">1</span>, center<span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>chart.set_xticklabels(chart.get_xticklabels(), rotation<span class="op">=</span><span class="dv">45</span>, ha<span class="op">=</span><span class="st">"right"</span>)</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Matriz de correlação"</span>)</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="05_cluster_pda_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" alt="Mapa de calor da matriz de correlação entre 11 variáveis dos clientes. As correlações mais fortes são entre o valor total gasto e os gastos com FLV, 0,90, o interesse, 0,86, e a mercearia, 0,78. Renda se correlaciona com vinho, 0,70, e queijo, 0,66. Dias desde a última compra tem correlação negativa com todas as outras, a mais forte com interesse, -0,63." width="864"></p>
+<div id="fig-clientes-correlacao" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Mapa de calor da matriz de correlação entre 11 variáveis dos clientes. As correlações mais fortes são entre o valor total gasto e os gastos com FLV, 0,90, o interesse, 0,86, e a mercearia, 0,78. Renda se correlaciona com vinho, 0,70, e queijo, 0,66. Dias desde a última compra tem correlação negativa com todas as outras, a mais forte com interesse, -0,63.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-clientes-correlacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="05_cluster_pda_files/figure-html/fig-clientes-correlacao-1.png" class="img-fluid figure-img" alt="Mapa de calor da matriz de correlação entre 11 variáveis dos clientes. As correlações mais fortes são entre o valor total gasto e os gastos com FLV, 0,90, o interesse, 0,86, e a mercearia, 0,78. Renda se correlaciona com vinho, 0,70, e queijo, 0,66. Dias desde a última compra tem correlação negativa com todas as outras, a mais forte com interesse, -0,63." width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clientes-correlacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;8.1: Matriz de correlação das variáveis dos clientes.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>Após uma visão geral, vale a pena isolar as variáveis que descrevem a dinâmica de engajamento do cliente: Interesse (frequência), Recência (dias desde a última compra) e Valor (gasto total).</p>
-<p>Este “trio” é a base do modelo RFM (Recency, Frequency, Monetary), uma das técnicas de segmentação mais clássicas do varejo. Esperamos ver aqui se clientes que compram com mais frequência (<code>interesse</code>) tendem a gastar mais (<code>vlr_tran_total_6m</code>) e se o tempo de inatividade (<code>dias_ult_compra</code>) tem uma correlação negativa com o valor total gasto.</p>
+<p>Este “trio” é a base do modelo RFM (Recency, Frequency, Monetary), uma das técnicas de segmentação mais clássicas do varejo. Esperamos ver na <a href="#fig-clientes-rfm" class="quarto-xref">Figura&nbsp;<span>8.2</span></a> se clientes que compram com mais frequência (<code>interesse</code>) tendem a gastar mais (<code>vlr_tran_total_6m</code>) e se o tempo de inatividade (<code>dias_ult_compra</code>) tem uma correlação negativa com o valor total gasto.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>cols_correlation <span class="op">=</span> [<span class="st">'interesse'</span>, <span class="st">'dias_ult_compra'</span>, <span class="st">'vlr_tran_total_6m'</span>]</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -882,13 +886,17 @@ window.Quarto = {
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>                    fmt<span class="op">=</span><span class="st">""</span>, vmin<span class="op">=-</span><span class="dv">1</span>, vmax<span class="op">=</span><span class="dv">1</span>, center<span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>chart.set_xticklabels(chart.get_xticklabels(), rotation<span class="op">=</span><span class="dv">45</span>, ha<span class="op">=</span><span class="st">"right"</span>)</span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>chart.set_yticklabels(chart.get_yticklabels(), rotation<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Matriz de correlação (RFM)"</span>)</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="05_cluster_pda_files/figure-html/unnamed-chunk-12-3.png" class="img-fluid figure-img" alt="Mapa de calor da matriz de correlação entre três variáveis. Interesse e valor total gasto têm correlação de 0,86. Dias desde a última compra tem correlação negativa com interesse, -0,63, e com valor total gasto, -0,54." width="576"></p>
+<div id="fig-clientes-rfm" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Mapa de calor da matriz de correlação entre três variáveis. Interesse e valor total gasto têm correlação de 0,86. Dias desde a última compra tem correlação negativa com interesse, -0,63, e com valor total gasto, -0,54.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-clientes-rfm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="05_cluster_pda_files/figure-html/fig-clientes-rfm-3.png" class="img-fluid figure-img" alt="Mapa de calor da matriz de correlação entre três variáveis. Interesse e valor total gasto têm correlação de 0,86. Dias desde a última compra tem correlação negativa com interesse, -0,63, e com valor total gasto, -0,54." width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clientes-rfm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;8.2: Matriz de correlação das variáveis de recência, frequência e valor (RFM).
+</figcaption>
 </figure>
 </div>
 </div>
@@ -1189,18 +1197,23 @@ window.Quarto = {
 <span id="cb14-53"><a href="#cb14-53" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
 <span id="cb14-54"><a href="#cb14-54" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Visualização dessas características com o gráfico spider. Cada eixo é escalado pelo maior valor mediano entre os grupos.</p>
+<p>A <a href="#fig-clientes-radar" class="quarto-xref">Figura&nbsp;<span>8.3</span></a> mostra essas características em um gráfico de radar (<em>spider</em>). Cada eixo é escalado pelo maior valor mediano entre os grupos.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>make_spider(df_cluster_info, n_cols<span class="op">=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="05_cluster_pda_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" alt="Quatro gráficos de radar com o perfil médio de cada cluster em 11 variáveis, em escala de 0 a 1. O cluster A é alto em interesse, valor total, cerveja, FLV, mercearia, idade e score. O B é alto em idade, renda, score, vinho e queijo. O C fica entre médio e alto em idade e score e baixo nas demais. O D é baixo em quase tudo, menos em idade, score e dias desde a última compra, em que tem o maior valor." width="864"></p>
+<div id="fig-clientes-radar" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Quatro gráficos de radar com o perfil médio de cada cluster em 11 variáveis, em escala de 0 a 1. O cluster A é alto em interesse, valor total, cerveja, FLV, mercearia, idade e score. O B é alto em idade, renda, score, vinho e queijo. O C fica entre médio e alto em idade e score e baixo nas demais. O D é baixo em quase tudo, menos em idade, score e dias desde a última compra, em que tem o maior valor.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-clientes-radar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="05_cluster_pda_files/figure-html/fig-clientes-radar-1.png" class="img-fluid figure-img" alt="Quatro gráficos de radar com o perfil médio de cada cluster em 11 variáveis, em escala de 0 a 1. O cluster A é alto em interesse, valor total, cerveja, FLV, mercearia, idade e score. O B é alto em idade, renda, score, vinho e queijo. O C fica entre médio e alto em idade e score e baixo nas demais. O D é baixo em quase tudo, menos em idade, score e dias desde a última compra, em que tem o maior valor." width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clientes-radar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;8.3: Perfil de cada cluster. Cada eixo é escalado pelo maior valor mediano entre os grupos.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Com base na tabela e no gráfico acima, podemos desenhar o perfil comportamental de cada grupo. Esta etapa é fundamental para que o time de marketing saiba o que oferecer para quem.</p>
+<p>Com base na tabela e na <a href="#fig-clientes-radar" class="quarto-xref">Figura&nbsp;<span>8.3</span></a>, podemos desenhar o perfil comportamental de cada grupo. Esta etapa é fundamental para que o time de marketing saiba o que oferecer para quem.</p>
 <ul>
 <li><strong>Cluster A: O “Fiel do Dia a Dia” (<em>Heavy User</em>) — 10.441 clientes (17,4%)</strong>
 <ul>
@@ -1346,9 +1359,14 @@ window.Quarto = {
 <span id="cb17-25"><a href="#cb17-25" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
 <span id="cb17-26"><a href="#cb17-26" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="05_cluster_pda_files/figure-html/unnamed-chunk-26-1.png" class="img-fluid figure-img" alt="Dois gráficos de linha em função do número de clusters, de 2 a 7. À esquerda, a inércia cai de cerca de 440 mil para 220 mil, com quedas menores a partir de 4. À direita, o silhouette médio é maior com 3 clusters, cerca de 0,40, e cai para 0,30 com 4 e menos de 0,24 com 7." width="864"></p>
+<div id="fig-clientes-k" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dois gráficos de linha em função do número de clusters, de 2 a 7. À esquerda, a inércia cai de cerca de 440 mil para 220 mil, com quedas menores a partir de 4. À direita, o silhouette médio é maior com 3 clusters, cerca de 0,40, e cai para 0,30 com 4 e menos de 0,24 com 7.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-clientes-k-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="05_cluster_pda_files/figure-html/fig-clientes-k-1.png" class="img-fluid figure-img" alt="Dois gráficos de linha em função do número de clusters, de 2 a 7. À esquerda, a inércia cai de cerca de 440 mil para 220 mil, com quedas menores a partir de 4. À direita, o silhouette médio é maior com 3 clusters, cerca de 0,40, e cai para 0,30 com 4 e menos de 0,24 com 7." width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clientes-k-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;8.4: Critérios para a escolha do número de clusters.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -1358,7 +1376,7 @@ window.Quarto = {
 <pre><code>Maior silhouette: k = 3</code></pre>
 </div>
 </div>
-<p>Analisando os gráficos gerados para <span class="math inline">\(k\)</span> variando de 2 a 7, observamos que:</p>
+<p>Analisando a <a href="#fig-clientes-k" class="quarto-xref">Figura&nbsp;<span>8.4</span></a>, com <span class="math inline">\(k\)</span> variando de 2 a 7, observamos que:</p>
 <ul>
 <li>No <strong>Método do Cotovelo</strong>, a inércia cai bastante de <span class="math inline">\(k=2\)</span> (cerca de 442 mil) para <span class="math inline">\(k=3\)</span> (330 mil) e <span class="math inline">\(k=4\)</span> (274 mil), e passa a diminuir de forma mais suave a partir daí (252 mil com <span class="math inline">\(k=5\)</span>). O “cotovelo” não é nítido, o que é comum em dados reais.</li>
 <li>No <strong>Coeficiente de silhouette</strong>, o maior valor ocorre em <strong><span class="math inline">\(k=3\)</span></strong> (0,40). Com <span class="math inline">\(k=4\)</span>, ele cai para 0,30, ainda acima dos valores de <span class="math inline">\(k=5\)</span> a <span class="math inline">\(k=7\)</span> (de 0,23 a 0,29). Valores entre 0,2 e 0,4 são comuns em bases de clientes, em que os grupos se tocam nas bordas.</li>
@@ -1422,7 +1440,7 @@ window.Quarto = {
 <section id="visualização-dos-clusters-através-do-pca" class="level2" data-number="8.4">
 <h2 data-number="8.4" class="anchored" data-anchor-id="visualização-dos-clusters-através-do-pca"><span class="header-section-number">8.4</span> Visualização dos Clusters através do PCA</h2>
 <p>O PCA (Análise de Componentes Principais) é uma técnica de redução de dimensionalidade que nos permite visualizar dados de alta dimensão em um espaço 2D, preservando a maior parte possível da variância dos dados. Ao aplicar o PCA aos nossos dados padronizados, podemos plotar os clientes em um gráfico onde cada ponto representa um cliente e a cor indica a qual cluster ele pertence.</p>
-<p>Por que PCA aqui? O K-Means calculou os clusters em um espaço de 11 dimensões, que não conseguimos visualizar. O PCA projeta essas 11 dimensões em 2 novas (PC1 e PC2), que são as combinações das variáveis que capturam a maior variabilidade dos dados. Para que a projeção represente o mesmo espaço em que o K-Means trabalhou, o PCA é aplicado aos dados <strong>padronizados</strong>.</p>
+<p>Por que PCA aqui? O K-Means calculou os clusters em um espaço de 11 dimensões, que não conseguimos visualizar. O PCA projeta essas 11 dimensões em 2 novas (PC1 e PC2), que são as combinações das variáveis que capturam a maior variabilidade dos dados. Para que a projeção represente o mesmo espaço em que o K-Means trabalhou, o PCA é aplicado aos dados <strong>padronizados</strong>. A <a href="#fig-clientes-pca" class="quarto-xref">Figura&nbsp;<span>8.5</span></a> mostra o resultado.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Dados padronizados, os mesmos usados pelo K-Means (sem a coluna 'cluster')</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> df_norm</span>
@@ -1472,14 +1490,18 @@ window.Quarto = {
 <span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a>    plt.text(centro[<span class="st">'PC1'</span>], centro[<span class="st">'PC2'</span>], nome, size<span class="op">=</span><span class="dv">14</span>, weight<span class="op">=</span><span class="st">'bold'</span>, ha<span class="op">=</span><span class="st">'center'</span>,</span>
 <span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a>             bbox<span class="op">=</span><span class="bu">dict</span>(facecolor<span class="op">=</span><span class="st">'white'</span>, edgecolor<span class="op">=</span><span class="st">'none'</span>, alpha<span class="op">=</span><span class="fl">0.8</span>, pad<span class="op">=</span><span class="dv">2</span>))</span>
 <span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="ss">f'Visualização dos Clusters em 2D via PCA</span><span class="ch">\n</span><span class="ss">(Variância Total Explicada: </span><span class="sc">{</span>total_var<span class="sc">:.1f}</span><span class="ss">%)'</span>.replace(<span class="st">'.'</span>, <span class="st">','</span>))</span>
-<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="ss">f'Componente Principal 1 (</span><span class="sc">{</span>var_explicada[<span class="dv">0</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">% var)'</span>.replace(<span class="st">'.'</span>, <span class="st">','</span>))</span>
-<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="ss">f'Componente Principal 2 (</span><span class="sc">{</span>var_explicada[<span class="dv">1</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">% var)'</span>.replace(<span class="st">'.'</span>, <span class="st">','</span>))</span>
-<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="ss">f'Componente Principal 1 (</span><span class="sc">{</span>var_explicada[<span class="dv">0</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">% var)'</span>.replace(<span class="st">'.'</span>, <span class="st">','</span>))</span>
+<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="ss">f'Componente Principal 2 (</span><span class="sc">{</span>var_explicada[<span class="dv">1</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">% var)'</span>.replace(<span class="st">'.'</span>, <span class="st">','</span>))</span>
+<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="05_cluster_pda_files/figure-html/unnamed-chunk-30-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão dos clientes nos dois primeiros componentes principais, que explicam 64,6% da variância, com cor e letra indicando o cluster. O cluster B fica à direita no alto, o A à direita embaixo, o C no centro à esquerda e o D no extremo esquerdo. C e D são vizinhos e se tocam na borda." width="864"></p>
+<div id="fig-clientes-pca" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de dispersão dos clientes nos dois primeiros componentes principais, que explicam 64,6% da variância, com cor e letra indicando o cluster. O cluster B fica à direita no alto, o A à direita embaixo, o C no centro à esquerda e o D no extremo esquerdo. C e D são vizinhos e se tocam na borda.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-clientes-pca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="05_cluster_pda_files/figure-html/fig-clientes-pca-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão dos clientes nos dois primeiros componentes principais, que explicam 64,6% da variância, com cor e letra indicando o cluster. O cluster B fica à direita no alto, o A à direita embaixo, o C no centro à esquerda e o D no extremo esquerdo. C e D são vizinhos e se tocam na borda." width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clientes-pca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;8.5: Clientes nos dois primeiros componentes principais, por cluster.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -1559,7 +1581,7 @@ window.Quarto = {
 </table>
 </div>
 </div>
-<p>Os pesos permitem dar nome aos eixos do gráfico:</p>
+<p>Os pesos permitem dar nome aos eixos da <a href="#fig-clientes-pca" class="quarto-xref">Figura&nbsp;<span>8.5</span></a>:</p>
 <ul>
 <li><strong>PC1 (engajamento):</strong> tem pesos positivos para o gasto total, o <code>interesse</code> e os gastos em FLV e mercearia, e negativo para a recência. Da esquerda para a direita, vamos dos clientes inativos (D) aos mais engajados (A).</li>
 <li><strong>PC2 (renda e mix gourmet):</strong> tem pesos positivos para renda, score, vinhos e queijos, e negativos para mercearia e cerveja. Ele separa o Alta Renda Seletivo (B, acima) do Fiel do Dia a Dia (A, abaixo), dois grupos que gastam bastante, mas de formas diferentes.</li>
@@ -1574,7 +1596,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Com 11 variáveis, dois componentes dificilmente explicam toda a variabilidade dos dados. A variância explicada (mostrada no título) indica o quanto da informação original foi preservada na projeção. Se ela for baixa, é esperado que alguns grupos pareçam se sobrepor no gráfico, e essa sobreposição visual não significa, por si só, que os clusters estejam mal separados nas 11 dimensões originais.</p>
+<p>Com 11 variáveis, dois componentes dificilmente explicam toda a variabilidade dos dados. A variância explicada (mostrada nos eixos) indica o quanto da informação original foi preservada na projeção. Se ela for baixa, é esperado que alguns grupos pareçam se sobrepor no gráfico, e essa sobreposição visual não significa, por si só, que os clusters estejam mal separados nas 11 dimensões originais.</p>
 </div>
 </div>
 </section>

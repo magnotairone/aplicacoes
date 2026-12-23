@@ -508,7 +508,7 @@ window.Quarto = {
 </section>
 <section id="análise-exploratória" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="análise-exploratória"><span class="header-section-number">7.2</span> Análise exploratória</h2>
-<p>As três bebidas têm distribuições bem assimétricas: muitos países com consumo baixo e poucos com consumo muito alto. O vinho é o caso mais extremo, com consumo próximo de zero na maior parte dos países.</p>
+<p>As três bebidas têm distribuições bem assimétricas (<a href="#fig-bebidas-histogramas" class="quarto-xref">Figura&nbsp;<span>7.1</span></a>): muitos países com consumo baixo e poucos com consumo muito alto. O vinho é o caso mais extremo, com consumo próximo de zero na maior parte dos países.</p>
 <div class="cell" data-grade="horizontal">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>dados <span class="sc">|&gt;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">all_of</span>(bebidas), <span class="at">names_to =</span> <span class="st">"bebida"</span>, <span class="at">values_to =</span> <span class="st">"porcoes_ano"</span>) <span class="sc">|&gt;</span></span>
@@ -517,9 +517,14 @@ window.Quarto = {
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> bebida) <span class="sc">+</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Porções por pessoa por ano"</span>, <span class="at">y =</span> <span class="st">"Número de países"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="04_cluster_538_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" alt="Três histogramas das porções por pessoa por ano, para cerveja, destilados e vinho. Os três são assimétricos, com pico perto de zero e cauda longa à direita. No vinho a concentração é a maior: mais de 100 países ficam na primeira barra." width="672"></p>
+<div id="fig-bebidas-histogramas" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Três histogramas das porções por pessoa por ano, para cerveja, destilados e vinho. Os três são assimétricos, com pico perto de zero e cauda longa à direita. No vinho a concentração é a maior: mais de 100 países ficam na primeira barra.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bebidas-histogramas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04_cluster_538_files/figure-html/fig-bebidas-histogramas-1.png" class="img-fluid figure-img" alt="Três histogramas das porções por pessoa por ano, para cerveja, destilados e vinho. Os três são assimétricos, com pico perto de zero e cauda longa à direita. No vinho a concentração é a maior: mais de 100 países ficam na primeira barra." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bebidas-histogramas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;7.1: Distribuição do consumo de cada bebida entre os países.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -693,16 +698,21 @@ s = \frac{b - a}{\max(a, b)}.
 </section>
 <section id="segmentação-1-volume-onde-o-consumo-é-forte" class="level2" data-number="7.4">
 <h2 data-number="7.4" class="anchored" data-anchor-id="segmentação-1-volume-onde-o-consumo-é-forte"><span class="header-section-number">7.4</span> Segmentação 1: volume (onde o consumo é forte?)</h2>
-<p>Na primeira segmentação, agrupamos os países pelo <strong>volume</strong> consumido de cada bebida, com as três variáveis padronizadas.</p>
+<p>Na primeira segmentação, agrupamos os países pelo <strong>volume</strong> consumido de cada bebida, com as três variáveis padronizadas. A <a href="#fig-bebidas-k-volume" class="quarto-xref">Figura&nbsp;<span>7.2</span></a> mostra os dois critérios.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>x_volume <span class="ot">&lt;-</span> <span class="fu">scale</span>(dados[bebidas])</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>crit_volume <span class="ot">&lt;-</span> <span class="fu">avalia_k</span>(x_volume)</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">grafico_k</span>(crit_volume)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="04_cluster_538_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" alt="Dois gráficos de linha em função do número de grupos, de 2 a 8, para o volume consumido. À esquerda, o silhouette médio é maior com 4 grupos, cerca de 0,52, quase igual ao de 3, e cai para 0,46 com 5. À direita, a soma de quadrados cai de cerca de 300 para 80, cada vez mais devagar." width="672"></p>
+<div id="fig-bebidas-k-volume" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dois gráficos de linha em função do número de grupos, de 2 a 8, para o volume consumido. À esquerda, o silhouette médio é maior com 4 grupos, cerca de 0,52, quase igual ao de 3, e cai para 0,46 com 5. À direita, a soma de quadrados cai de cerca de 300 para 80, cada vez mais devagar.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bebidas-k-volume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04_cluster_538_files/figure-html/fig-bebidas-k-volume-1.png" class="img-fluid figure-img" alt="Dois gráficos de linha em função do número de grupos, de 2 a 8, para o volume consumido. À esquerda, o silhouette médio é maior com 4 grupos, cerca de 0,52, quase igual ao de 3, e cai para 0,46 com 5. À direita, a soma de quadrados cai de cerca de 300 para 80, cada vez mais devagar." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bebidas-k-volume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;7.2: Critérios para a escolha do número de grupos na segmentação por volume.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -730,7 +740,7 @@ s = \frac{b - a}{\max(a, b)}.
 <span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">grupo_volume =</span> nome_volume<span class="sc">$</span>nome[km_volume<span class="sc">$</span>cluster],</span>
 <span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>         <span class="at">dist_volume =</span> <span class="fu">dist_centroide</span>(x_volume, km_volume))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>A tabela mostra o consumo médio de cada bebida em cada grupo, na escala original, e três exemplos de países: os mais próximos do centroide, ou seja, os mais típicos do grupo.</p>
+<p>A tabela mostra o consumo médio de cada bebida em cada grupo, na escala original, e três exemplos de países: os mais próximos do centroide, ou seja, os mais típicos do grupo. A <a href="#fig-bebidas-volume" class="quarto-xref">Figura&nbsp;<span>7.3</span></a> mostra todos os países.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>perfil_volume <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="at">Grupo =</span> grupo_volume) <span class="sc">|&gt;</span></span>
@@ -797,9 +807,14 @@ s = \frac{b - a}{\max(a, b)}.
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Cerveja (porções por pessoa/ano)"</span>, <span class="at">y =</span> <span class="st">"Vinho (porções por pessoa/ano)"</span>,</span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">shape =</span> <span class="cn">NULL</span>, <span class="at">size =</span> <span class="st">"Destilados"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="04_cluster_538_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão das porções de cerveja pelas de vinho por pessoa por ano, com cor e forma indicando o grupo de volume e tamanho proporcional aos destilados. Alto consumo de vinho fica na parte de cima, alto consumo de cerveja à direita embaixo, alto consumo de destilados na parte de baixo, ao centro, e baixo consumo se concentra perto da origem." width="672"></p>
+<div id="fig-bebidas-volume" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de dispersão das porções de cerveja pelas de vinho por pessoa por ano, com cor e forma indicando o grupo de volume e tamanho proporcional aos destilados. Alto consumo de vinho fica na parte de cima, alto consumo de cerveja à direita embaixo, alto consumo de destilados na parte de baixo, ao centro, e baixo consumo se concentra perto da origem.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bebidas-volume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04_cluster_538_files/figure-html/fig-bebidas-volume-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão das porções de cerveja pelas de vinho por pessoa por ano, com cor e forma indicando o grupo de volume e tamanho proporcional aos destilados. Alto consumo de vinho fica na parte de cima, alto consumo de cerveja à direita embaixo, alto consumo de destilados na parte de baixo, ao centro, e baixo consumo se concentra perto da origem." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bebidas-volume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;7.3: Consumo de cerveja e de vinho dos países, por grupo de volume.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -825,14 +840,19 @@ s = \frac{b - a}{\max(a, b)}.
 <span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>crit_mix <span class="ot">&lt;-</span> <span class="fu">avalia_k</span>(x_mix)</span>
 <span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="fu">grafico_k</span>(crit_mix)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="04_cluster_538_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" alt="Dois gráficos de linha em função do número de grupos, de 2 a 8, para o mix de bebidas. À esquerda, o silhouette médio é maior com 3 grupos, cerca de 0,48, e cai para 0,45 com 4 e para 0,38 com 8. À direita, a soma de quadrados cai de cerca de 12 para 2, cada vez mais devagar." width="672"></p>
+<div id="fig-bebidas-k-mix" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dois gráficos de linha em função do número de grupos, de 2 a 8, para o mix de bebidas. À esquerda, o silhouette médio é maior com 3 grupos, cerca de 0,48, e cai para 0,45 com 4 e para 0,38 com 8. À direita, a soma de quadrados cai de cerca de 12 para 2, cada vez mais devagar.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bebidas-k-mix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04_cluster_538_files/figure-html/fig-bebidas-k-mix-1.png" class="img-fluid figure-img" alt="Dois gráficos de linha em função do número de grupos, de 2 a 8, para o mix de bebidas. À esquerda, o silhouette médio é maior com 3 grupos, cerca de 0,48, e cai para 0,45 com 4 e para 0,38 com 8. À direita, a soma de quadrados cai de cerca de 12 para 2, cada vez mais devagar." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bebidas-k-mix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;7.4: Critérios para a escolha do número de grupos na segmentação por mix.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>O silhouette médio com <span class="math inline">\(k=4\)</span> é 0,45 (o maior valor testado é 0,48, com <span class="math inline">\(k=\)</span> 3). Aqui, a escolha de <span class="math inline">\(k\)</span> também é uma decisão de negócio: com três linhas de produto, queremos saber em quais mercados cada uma lidera e em quais duas bebidas dividem o consumo. Ficamos com <strong>4 grupos</strong>.</p>
+<p>Na <a href="#fig-bebidas-k-mix" class="quarto-xref">Figura&nbsp;<span>7.4</span></a>, o silhouette médio com <span class="math inline">\(k=4\)</span> é 0,45 (o maior valor testado é 0,48, com <span class="math inline">\(k=\)</span> 3). Aqui, a escolha de <span class="math inline">\(k\)</span> também é uma decisão de negócio: com três linhas de produto, queremos saber em quais mercados cada uma lidera e em quais duas bebidas dividem o consumo. Ficamos com <strong>4 grupos</strong>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>km_mix <span class="ot">&lt;-</span> <span class="fu">kmeans</span>(x_mix, <span class="at">centers =</span> <span class="dv">4</span>, <span class="at">nstart =</span> <span class="dv">25</span>)</span>
@@ -926,14 +946,19 @@ s = \frac{b - a}{\max(a, b)}.
 <span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">"Grupo (mix)"</span>, <span class="at">shape =</span> <span class="st">"Grupo (mix)"</span>,</span>
 <span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"A participação dos destilados é o que falta para 100%."</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="04_cluster_538_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão da participação da cerveja pela participação do vinho no consumo, com cor e forma indicando o grupo de mix. O grupo Cerveja fica à direita, com cerca de 60% ou mais de cerveja. Vinho e cerveja fica no alto, com mais de 25% de vinho. Destilados fica embaixo à esquerda, e Cerveja e destilados entre ele e o grupo Cerveja." width="672"></p>
+<div id="fig-bebidas-mix" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de dispersão da participação da cerveja pela participação do vinho no consumo, com cor e forma indicando o grupo de mix. O grupo Cerveja fica à direita, com cerca de 60% ou mais de cerveja. Vinho e cerveja fica no alto, com mais de 25% de vinho. Destilados fica embaixo à esquerda, e Cerveja e destilados entre ele e o grupo Cerveja.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bebidas-mix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04_cluster_538_files/figure-html/fig-bebidas-mix-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão da participação da cerveja pela participação do vinho no consumo, com cor e forma indicando o grupo de mix. O grupo Cerveja fica à direita, com cerca de 60% ou mais de cerveja. Vinho e cerveja fica no alto, com mais de 25% de vinho. Destilados fica embaixo à esquerda, e Cerveja e destilados entre ele e o grupo Cerveja." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bebidas-mix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;7.5: Participação da cerveja e do vinho no consumo dos países, por grupo de mix.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>O nome de cada grupo lista as bebidas que respondem por pelo menos 30% do consumo no centroide, da maior para a menor. Os grupos de mix dizem <strong>qual linha de produto lidera</strong> em cada mercado. Nos grupos com uma só bebida no nome, ela domina o consumo e deve puxar o portfólio. Nos grupos com duas bebidas, elas dividem o consumo, e o portfólio precisa equilibrá-las: é o caso de países conhecidos pela cerveja, como Alemanha e Reino Unido, em que o vinho também tem participação bem acima da média mundial.</p>
+<p>A <a href="#fig-bebidas-mix" class="quarto-xref">Figura&nbsp;<span>7.5</span></a> mostra os grupos. O nome de cada um lista as bebidas que respondem por pelo menos 30% do consumo no centroide, da maior para a menor. Os grupos de mix dizem <strong>qual linha de produto lidera</strong> em cada mercado. Nos grupos com uma só bebida no nome, ela domina o consumo e deve puxar o portfólio. Nos grupos com duas bebidas, elas dividem o consumo, e o portfólio precisa equilibrá-las: é o caso de países conhecidos pela cerveja, como Alemanha e Reino Unido, em que o vinho também tem participação bem acima da média mundial.</p>
 <section id="volume-e-mix-duas-perguntas-diferentes" class="level3" data-number="7.5.1">
 <h3 data-number="7.5.1" class="anchored" data-anchor-id="volume-e-mix-duas-perguntas-diferentes"><span class="header-section-number">7.5.1</span> Volume e mix: duas perguntas diferentes</h3>
 <p>A tabela abaixo cruza as duas segmentações. Cada célula é o número de países que estão naquele grupo de volume (linha) e naquele grupo de mix (coluna).</p>
@@ -1203,7 +1228,7 @@ s = \frac{b - a}{\max(a, b)}.
 </div>
 </div>
 <p>A primeira tabela traz duas informações que a segmentação sozinha escondia. O grupo de maior volume é o “Alto consumo: destilados”, com 39,1% do total, puxado por China. E o grupo de <strong>baixo consumo</strong> reúne 46% da população adulta dos países com dados e responde por 20% do volume total de álcool. O maior mercado desse grupo, India, consome sozinho cerca de 1.878 milhões de litros de álcool puro por ano, mais do que 84 dos 86 países dos grupos de consumo alto. Consumo baixo por pessoa não significa, necessariamente, mercado pequeno. Por outro lado, um hábito fraco por pessoa indica um crescimento mais lento e mais caro.</p>
-<p>O gráfico abaixo mostra cada país pela população adulta e pela renda, com o tamanho do ponto proporcional ao volume do mercado e a cor indicando o grupo de mix. Os 12 maiores mercados estão identificados.</p>
+<p>A <a href="#fig-bebidas-mercados" class="quarto-xref">Figura&nbsp;<span>7.6</span></a> mostra cada país pela população adulta e pela renda, com o tamanho do ponto proporcional ao volume do mercado e a cor indicando o grupo de mix. Os 12 maiores mercados estão identificados.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>maiores <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span> <span class="fu">slice_max</span>(volume_mercado, <span class="at">n =</span> <span class="dv">12</span>)</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1221,14 +1246,19 @@ s = \frac{b - a}{\max(a, b)}.
 <span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Adultos (milhões, escala log)"</span>, <span class="at">y =</span> <span class="st">"PIB per capita, US$ PPC (escala log)"</span>,</span>
 <span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">"Grupo (mix)"</span>, <span class="at">size =</span> <span class="st">"Volume (milhões de litros)"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="04_cluster_538_files/figure-html/unnamed-chunk-35-1.png" class="img-fluid figure-img" alt="Gráfico de bolhas da população adulta pelo PIB per capita, ambos em escala logarítmica, com tamanho proporcional ao volume do mercado e cor indicando o grupo de mix. Os 12 maiores mercados têm o nome escrito. China e Índia são os mais populosos, no grupo Destilados. Estados Unidos, Rússia e Brasil são do grupo Cerveja e destilados, e França e Alemanha, do grupo Vinho e cerveja." width="672"></p>
+<div id="fig-bebidas-mercados" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de bolhas da população adulta pelo PIB per capita, ambos em escala logarítmica, com tamanho proporcional ao volume do mercado e cor indicando o grupo de mix. Os 12 maiores mercados têm o nome escrito. China e Índia são os mais populosos, no grupo Destilados. Estados Unidos, Rússia e Brasil são do grupo Cerveja e destilados, e França e Alemanha, do grupo Vinho e cerveja.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bebidas-mercados-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04_cluster_538_files/figure-html/fig-bebidas-mercados-1.png" class="img-fluid figure-img" alt="Gráfico de bolhas da população adulta pelo PIB per capita, ambos em escala logarítmica, com tamanho proporcional ao volume do mercado e cor indicando o grupo de mix. Os 12 maiores mercados têm o nome escrito. China e Índia são os mais populosos, no grupo Destilados. Estados Unidos, Rússia e Brasil são do grupo Cerveja e destilados, e França e Alemanha, do grupo Vinho e cerveja." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bebidas-mercados-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;7.6: População adulta e PIB per capita dos países, por grupo de mix. O tamanho do ponto indica o volume do mercado.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Esse gráfico ajuda a <strong>priorizar dentro de cada grupo</strong>: países grandes e de renda alta (no alto, à direita) combinam volume e potencial para produtos premium; países grandes e de renda baixa têm volume, mas pedem produtos de preço acessível.</p>
+<p>Essa figura ajuda a <strong>priorizar dentro de cada grupo</strong>: países grandes e de renda alta (no alto, à direita) combinam volume e potencial para produtos premium; países grandes e de renda baixa têm volume, mas pedem produtos de preço acessível.</p>
 <p>A tabela a seguir lista os 10 maiores mercados e os dois grupos de cada um: o de volume indica a força do hábito, e o de mix indica com qual linha de produto entrar.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>tab_maiores <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span></span>
@@ -1329,7 +1359,7 @@ s = \frac{b - a}{\max(a, b)}.
 </section>
 <section id="os-grupos-de-mix-no-mapa" class="level2" data-number="7.8">
 <h2 data-number="7.8" class="anchored" data-anchor-id="os-grupos-de-mix-no-mapa"><span class="header-section-number">7.8</span> Os grupos de mix no mapa</h2>
-<p>O mapa mostra a segmentação por mix, a que orienta o portfólio. Para pintar cada país, cruzamos de novo pelo código ISO, agora com os nomes usados pelo pacote <code>maps</code>.</p>
+<p>A <a href="#fig-bebidas-mapa" class="quarto-xref">Figura&nbsp;<span>7.7</span></a> mostra a segmentação por mix, a que orienta o portfólio. Para pintar cada país, cruzamos de novo pelo código ISO, agora com os nomes usados pelo pacote <code>maps</code>.</p>
 <div class="cell" data-grade="mapa">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>mapa <span class="ot">&lt;-</span> <span class="fu">map_data</span>(<span class="st">"world"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">iso3 =</span> <span class="fu">countrycode</span>(region, <span class="at">origin =</span> <span class="st">"country.name"</span>, <span class="at">destination =</span> <span class="st">"iso3c"</span>,</span>
@@ -1342,9 +1372,14 @@ s = \frac{b - a}{\max(a, b)}.
 <span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_quickmap</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">55</span>, <span class="dv">85</span>)) <span class="sc">+</span></span>
 <span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">fill =</span> <span class="st">"Grupo (mix)"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="04_cluster_538_files/figure-html/unnamed-chunk-38-1.png" class="img-fluid figure-img" style="width:100.0%" alt="Mapa-múndi com os países coloridos pelo grupo de mix. Cerveja predomina na África subsaariana, no México e na Colômbia. Cerveja e destilados cobre Estados Unidos, Canadá, Brasil e Rússia. Destilados cobre China, Índia e Ásia Central. Vinho e cerveja aparece em boa parte da Europa Ocidental, na Argentina, no Chile e na Austrália. Os países fora do escopo se concentram no norte da África e no Oriente Médio."></p>
+<div id="fig-bebidas-mapa" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Mapa-múndi com os países coloridos pelo grupo de mix. Cerveja predomina na África subsaariana, no México e na Colômbia. Cerveja e destilados cobre Estados Unidos, Canadá, Brasil e Rússia. Destilados cobre China, Índia e Ásia Central. Vinho e cerveja aparece em boa parte da Europa Ocidental, na Argentina, no Chile e na Austrália. Os países fora do escopo se concentram no norte da África e no Oriente Médio.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bebidas-mapa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04_cluster_538_files/figure-html/fig-bebidas-mapa-1.png" class="img-fluid figure-img" style="width:100.0%" alt="Mapa-múndi com os países coloridos pelo grupo de mix. Cerveja predomina na África subsaariana, no México e na Colômbia. Cerveja e destilados cobre Estados Unidos, Canadá, Brasil e Rússia. Destilados cobre China, Índia e Ásia Central. Vinho e cerveja aparece em boa parte da Europa Ocidental, na Argentina, no Chile e na Austrália. Os países fora do escopo se concentram no norte da África e no Oriente Médio.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bebidas-mapa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;7.7: Grupo de mix de cada país.
+</figcaption>
 </figure>
 </div>
 </div>

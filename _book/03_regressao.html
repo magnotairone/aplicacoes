@@ -686,7 +686,7 @@ Geodetic CRS:  SIRGAS 2000
 <span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>n_removidos <span class="ot">&lt;-</span> n_antes_filtro <span class="sc">-</span> <span class="fu">nrow</span>(dados_aluguel)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Dos 7228 anúncios de aluguel, 518 (7.2%) foram removidos por terem coordenadas fora do município. Em uma aplicação real, vale investigar se esses registros podem ser recuperados (por exemplo, coordenadas com latitude e longitude trocadas, ou geocodificação a partir do bairro) antes de descartá-los.</p>
-<p>Agora, vamos construir um gráfico que mostra o mapa da cidade e a localização dos imóveis considerados nesta análise.</p>
+<p>Agora, vamos construir um mapa da cidade com a localização dos imóveis considerados nesta análise (<a href="#fig-aluguel-mapa" class="quarto-xref">Figura&nbsp;<span>5.1</span></a>).</p>
 <p>Para isso, temos que representar o dataframe no formato <code>sf</code>.</p>
 <p>Essa classe é usada para representar dados geográficos, especificamente aqueles que contêm informações espaciais (como coordenadas latitude e longitude).</p>
 <p>A classe faz parte do pacote sf (Simple Features), que oferece uma maneira simples e eficiente de lidar com dados espaciais no R.</p>
@@ -697,19 +697,23 @@ Geodetic CRS:  SIRGAS 2000
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(dados_aluguel_sf) <span class="sc">+</span> </span>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> municipio_sp)<span class="sc">+</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">alpha =</span> .<span class="dv">05</span>) <span class="sc">+</span></span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">"Localização dos Imóveis na Cidade de São Paulo"</span>)  </span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">alpha =</span> .<span class="dv">05</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="03_regressao_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" alt="Mapa do contorno da cidade de São Paulo com um ponto transparente para cada imóvel anunciado para aluguel. Os pontos se concentram na região central da cidade e ficam mais esparsos nas bordas, sobretudo no extremo sul." width="672"></p>
+<div id="fig-aluguel-mapa" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Mapa do contorno da cidade de São Paulo com um ponto transparente para cada imóvel anunciado para aluguel. Os pontos se concentram na região central da cidade e ficam mais esparsos nas bordas, sobretudo no extremo sul.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-aluguel-mapa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="03_regressao_files/figure-html/fig-aluguel-mapa-1.png" class="img-fluid figure-img" alt="Mapa do contorno da cidade de São Paulo com um ponto transparente para cada imóvel anunciado para aluguel. Os pontos se concentram na região central da cidade e ficam mais esparsos nas bordas, sobretudo no extremo sul." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-aluguel-mapa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.1: Localização dos imóveis para aluguel na cidade de São Paulo.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <section id="aluguel-por-região" class="level3" data-number="5.1.1">
 <h3 data-number="5.1.1" class="anchored" data-anchor-id="aluguel-por-região"><span class="header-section-number">5.1.1</span> Aluguel por região</h3>
-<p>Como a localização é o principal fator de preço no mercado imobiliário, vale olhar para os bairros (distritos) antes de modelar. O gráfico abaixo mostra os 10 distritos com maior e os 10 com menor mediana de aluguel por metro quadrado, considerando apenas distritos com pelo menos 30 anúncios de aluguel.</p>
+<p>Como a localização é o principal fator de preço no mercado imobiliário, vale olhar para os bairros (distritos) antes de modelar. A <a href="#fig-aluguel-distritos" class="quarto-xref">Figura&nbsp;<span>5.2</span></a> mostra os 10 distritos com maior e os 10 com menor mediana de aluguel por metro quadrado, considerando apenas distritos com pelo menos 30 anúncios de aluguel.</p>
 <div class="cell" data-grade="nenhuma">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>ranking_distritos <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span> </span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(negotiation_type <span class="sc">==</span> <span class="st">"rent"</span>, size <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">|&gt;</span> </span>
@@ -736,13 +740,16 @@ Geodetic CRS:  SIRGAS 2000
 <span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>                                       <span class="at">decimal.mark =</span> <span class="st">","</span>)),</span>
 <span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>            <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.2</span>, <span class="at">size =</span> <span class="fl">3.3</span>) <span class="sc">+</span></span>
 <span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="cn">NULL</span>, <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.1</span>))) <span class="sc">+</span></span>
-<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Aluguel por m² nos distritos mais caros e mais baratos"</span>,</span>
-<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Mediana em R$ por m², distritos com pelo menos 30 anúncios"</span>,</span>
-<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">fill =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Mediana do aluguel (R$ por m²)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">fill =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="03_regressao_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" alt="Barras horizontais com a mediana do aluguel por metro quadrado nos dez distritos mais caros e nos dez mais baratos. Vila Olímpia lidera, com 79,4 reais por metro quadrado, seguida por Itaim Bibi, com 67,4. Cidade Tiradentes tem o menor valor, 15,8. O décimo mais caro, Jardim Paulista, com 41,9, custa o dobro do mais caro entre os baratos, com 21." width="672"></p>
+<div id="fig-aluguel-distritos" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras horizontais com a mediana do aluguel por metro quadrado nos dez distritos mais caros e nos dez mais baratos. Vila Olímpia lidera, com 79,4 reais por metro quadrado, seguida por Itaim Bibi, com 67,4. Cidade Tiradentes tem o menor valor, 15,8. O décimo mais caro, Jardim Paulista, com 41,9, custa o dobro do mais caro entre os baratos, com 21.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-aluguel-distritos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="03_regressao_files/figure-html/fig-aluguel-distritos-1.png" class="img-fluid figure-img" alt="Barras horizontais com a mediana do aluguel por metro quadrado nos dez distritos mais caros e nos dez mais baratos. Vila Olímpia lidera, com 79,4 reais por metro quadrado, seguida por Itaim Bibi, com 67,4. Cidade Tiradentes tem o menor valor, 15,8. O décimo mais caro, Jardim Paulista, com 41,9, custa o dobro do mais caro entre os baratos, com 21." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-aluguel-distritos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.2: Mediana do aluguel por metro quadrado nos dez distritos mais caros e nos dez mais baratos, entre os que têm pelo menos 30 anúncios.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -751,8 +758,8 @@ Geodetic CRS:  SIRGAS 2000
 </section>
 <section id="relação-do-aluguel-com-as-características-do-imóvel" class="level3" data-number="5.1.2">
 <h3 data-number="5.1.2" class="anchored" data-anchor-id="relação-do-aluguel-com-as-características-do-imóvel"><span class="header-section-number">5.1.2</span> Relação do aluguel com as características do imóvel</h3>
-<p>Abaixo apresentamos a análise gráfica dos dados, com o objetivo de investigar a relação entre as preditoras e o valor de aluguel (variável price).</p>
-<p>As quatro características a seguir são contagens: quartos, banheiros, suítes e vagas. Para cada uma, comparamos a média e a mediana do aluguel e mostramos o percentual de anúncios em cada categoria. Como o gráfico é o mesmo, escrevemos uma função:</p>
+<p>A seguir, apresentamos a análise gráfica dos dados, com o objetivo de investigar a relação entre as preditoras e o valor de aluguel (variável price).</p>
+<p>As quatro características a seguir são contagens: quartos, banheiros, suítes e vagas. Para cada uma, comparamos a média e a mediana do aluguel e mostramos o percentual de anúncios em cada categoria. Como o gráfico é o mesmo, escrevemos uma função, usada da <a href="#fig-aluguel-quartos" class="quarto-xref">Figura&nbsp;<span>5.3</span></a> à <a href="#fig-aluguel-vagas" class="quarto-xref">Figura&nbsp;<span>5.6</span></a>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>grafico_preco <span class="ot">&lt;-</span> <span class="cf">function</span>(dados, variavel, nome) {</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  dados <span class="sc">|&gt;</span></span>
@@ -778,17 +785,21 @@ Geodetic CRS:  SIRGAS 2000
 <span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span> painel, <span class="at">scales =</span> <span class="st">"free_x"</span>) <span class="sc">+</span></span>
 <span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="cn">NULL</span>, <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.25</span>))) <span class="sc">+</span></span>
 <span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_fill_discrete</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="st">"Média"</span>, <span class="st">"Mediana"</span>)) <span class="sc">+</span></span>
-<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="fu">paste</span>(<span class="st">"Preço de aluguel por quantidade de"</span>, <span class="fu">tolower</span>(nome)),</span>
-<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>         <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> nome, <span class="at">fill =</span> <span class="cn">NULL</span>)</span>
-<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> nome, <span class="at">fill =</span> <span class="cn">NULL</span>)</span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Categorias com menos de 30 anúncios foram omitidas, pois a média de pouquíssimos anúncios é pouco confiável. Os percentuais são calculados sobre o total de anúncios, e por isso podem não somar 100%.</p>
 <div class="cell" data-grade="nenhuma" data-paleta="petroleo, laranja, cinza">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grafico_preco</span>(dados_aluguel, rooms, <span class="st">"Quartos"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="03_regressao_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" alt="Dois painéis de barras por quantidade de quartos. No primeiro, média e mediana do aluguel: 2.341 e 1.900 reais com 1 quarto, 2.040 e 1.500 com 2, 3.736 e 2.500 com 3, 8.561 e 6.000 com 4. A média supera a mediana em todos os casos. No segundo, o percentual dos anúncios: 15,4% com 1 quarto, 45,3% com 2, 32,2% com 3 e 6,9% com 4." width="672"></p>
+<div id="fig-aluguel-quartos" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dois painéis de barras por quantidade de quartos. No primeiro, média e mediana do aluguel: 2.341 e 1.900 reais com 1 quarto, 2.040 e 1.500 com 2, 3.736 e 2.500 com 3, 8.561 e 6.000 com 4. A média supera a mediana em todos os casos. No segundo, o percentual dos anúncios: 15,4% com 1 quarto, 45,3% com 2, 32,2% com 3 e 6,9% com 4.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-aluguel-quartos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="03_regressao_files/figure-html/fig-aluguel-quartos-1.png" class="img-fluid figure-img" alt="Dois painéis de barras por quantidade de quartos. No primeiro, média e mediana do aluguel: 2.341 e 1.900 reais com 1 quarto, 2.040 e 1.500 com 2, 3.736 e 2.500 com 3, 8.561 e 6.000 com 4. A média supera a mediana em todos os casos. No segundo, o percentual dos anúncios: 15,4% com 1 quarto, 45,3% com 2, 32,2% com 3 e 6,9% com 4." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-aluguel-quartos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.3: Preço de aluguel e percentual de anúncios por quantidade de quartos.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -796,9 +807,14 @@ Geodetic CRS:  SIRGAS 2000
 <div class="cell" data-grade="nenhuma" data-paleta="petroleo, laranja, cinza">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grafico_preco</span>(dados_aluguel, toilets, <span class="st">"Banheiros"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="03_regressao_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" alt="Dois painéis de barras por quantidade de banheiros. No primeiro, média e mediana do aluguel crescem com o número de banheiros, de 1.808 e 1.500 reais com 1 até 12.308 e 11.000 com 6, com o maior salto relativo de 2 para 3. A média supera a mediana em todos os casos. No segundo, o percentual dos anúncios: 20,7% com 1 banheiro, 61,1% com 2, 6,9% com 3, 7,0% com 4, 3,6% com 5 e 0,6% com 6." width="672"></p>
+<div id="fig-aluguel-banheiros" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dois painéis de barras por quantidade de banheiros. No primeiro, média e mediana do aluguel crescem com o número de banheiros, de 1.808 e 1.500 reais com 1 até 12.308 e 11.000 com 6, com o maior salto relativo de 2 para 3. A média supera a mediana em todos os casos. No segundo, o percentual dos anúncios: 20,7% com 1 banheiro, 61,1% com 2, 6,9% com 3, 7,0% com 4, 3,6% com 5 e 0,6% com 6.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-aluguel-banheiros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="03_regressao_files/figure-html/fig-aluguel-banheiros-1.png" class="img-fluid figure-img" alt="Dois painéis de barras por quantidade de banheiros. No primeiro, média e mediana do aluguel crescem com o número de banheiros, de 1.808 e 1.500 reais com 1 até 12.308 e 11.000 com 6, com o maior salto relativo de 2 para 3. A média supera a mediana em todos os casos. No segundo, o percentual dos anúncios: 20,7% com 1 banheiro, 61,1% com 2, 6,9% com 3, 7,0% com 4, 3,6% com 5 e 0,6% com 6." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-aluguel-banheiros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.4: Preço de aluguel e percentual de anúncios por quantidade de banheiros.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -806,9 +822,14 @@ Geodetic CRS:  SIRGAS 2000
 <div class="cell" data-grade="nenhuma" data-paleta="petroleo, laranja, cinza">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grafico_preco</span>(dados_aluguel, suites, <span class="st">"Suítes"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="03_regressao_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" alt="Dois painéis de barras por quantidade de suítes. No primeiro, média e mediana do aluguel crescem com o número de suítes: 1.781 e 1.500 reais sem suíte, 2.394 e 1.855 com 1, 6.523 e 5.000 com 2, 7.780 e 6.000 com 3, 12.634 e 10.000 com 4. No segundo, o percentual dos anúncios: 21,1% sem suíte, 64,3% com 1, 5,0% com 2, 7,4% com 3 e 2,3% com 4." width="672"></p>
+<div id="fig-aluguel-suites" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dois painéis de barras por quantidade de suítes. No primeiro, média e mediana do aluguel crescem com o número de suítes: 1.781 e 1.500 reais sem suíte, 2.394 e 1.855 com 1, 6.523 e 5.000 com 2, 7.780 e 6.000 com 3, 12.634 e 10.000 com 4. No segundo, o percentual dos anúncios: 21,1% sem suíte, 64,3% com 1, 5,0% com 2, 7,4% com 3 e 2,3% com 4.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-aluguel-suites-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="03_regressao_files/figure-html/fig-aluguel-suites-1.png" class="img-fluid figure-img" alt="Dois painéis de barras por quantidade de suítes. No primeiro, média e mediana do aluguel crescem com o número de suítes: 1.781 e 1.500 reais sem suíte, 2.394 e 1.855 com 1, 6.523 e 5.000 com 2, 7.780 e 6.000 com 3, 12.634 e 10.000 com 4. No segundo, o percentual dos anúncios: 21,1% sem suíte, 64,3% com 1, 5,0% com 2, 7,4% com 3 e 2,3% com 4." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-aluguel-suites-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.5: Preço de aluguel e percentual de anúncios por quantidade de suítes.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -816,9 +837,14 @@ Geodetic CRS:  SIRGAS 2000
 <div class="cell" data-grade="nenhuma" data-paleta="petroleo, laranja, cinza">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grafico_preco</span>(dados_aluguel, parking, <span class="st">"Vagas de estacionamento"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="03_regressao_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" alt="Dois painéis de barras por quantidade de vagas de estacionamento. No primeiro, média e mediana do aluguel são parecidas com 0 vaga, 1.897 e 1.400 reais, e com 1, 1.932 e 1.600, e crescem a partir de 2 vagas até 16.717 e 15.500 com 5. No segundo, o percentual dos anúncios: 3,6% sem vaga, 62,8% com 1, 22,4% com 2, 7,4% com 3, 3,0% com 4 e 0,7% com 5." width="672"></p>
+<div id="fig-aluguel-vagas" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dois painéis de barras por quantidade de vagas de estacionamento. No primeiro, média e mediana do aluguel são parecidas com 0 vaga, 1.897 e 1.400 reais, e com 1, 1.932 e 1.600, e crescem a partir de 2 vagas até 16.717 e 15.500 com 5. No segundo, o percentual dos anúncios: 3,6% sem vaga, 62,8% com 1, 22,4% com 2, 7,4% com 3, 3,0% com 4 e 0,7% com 5.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-aluguel-vagas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="03_regressao_files/figure-html/fig-aluguel-vagas-1.png" class="img-fluid figure-img" alt="Dois painéis de barras por quantidade de vagas de estacionamento. No primeiro, média e mediana do aluguel são parecidas com 0 vaga, 1.897 e 1.400 reais, e com 1, 1.932 e 1.600, e crescem a partir de 2 vagas até 16.717 e 15.500 com 5. No segundo, o percentual dos anúncios: 3,6% sem vaga, 62,8% com 1, 22,4% com 2, 7,4% com 3, 3,0% com 4 e 0,7% com 5." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-aluguel-vagas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.6: Preço de aluguel e percentual de anúncios por quantidade de vagas de estacionamento.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -827,15 +853,19 @@ Geodetic CRS:  SIRGAS 2000
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(dados_aluguel, </span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x=</span>swimming_pool, <span class="at">y=</span>price, <span class="at">group=</span>swimming_pool)) <span class="sc">+</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span> </span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Distribuição do preço de aluguel por existência de piscina"</span>,</span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Piscina"</span>,</span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Preço de aluguel (escala logarítmica)"</span>) <span class="sc">+</span></span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>)) <span class="sc">+</span></span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_log10</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Piscina"</span>,</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Preço de aluguel (escala logarítmica)"</span>) <span class="sc">+</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_log10</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="03_regressao_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" alt="Boxplots do preço de aluguel, em escala logarítmica, para imóveis sem piscina (0) e com piscina (1). A mediana é maior com piscina, cerca de 2.500 reais contra 1.500. As distribuições se sobrepõem, e as duas têm valores extremos acima de 30 mil reais." width="672"></p>
+<div id="fig-aluguel-piscina" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Boxplots do preço de aluguel, em escala logarítmica, para imóveis sem piscina (0) e com piscina (1). A mediana é maior com piscina, cerca de 2.500 reais contra 1.500. As distribuições se sobrepõem, e as duas têm valores extremos acima de 30 mil reais.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-aluguel-piscina-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="03_regressao_files/figure-html/fig-aluguel-piscina-1.png" class="img-fluid figure-img" alt="Boxplots do preço de aluguel, em escala logarítmica, para imóveis sem piscina (0) e com piscina (1). A mediana é maior com piscina, cerca de 2.500 reais contra 1.500. As distribuições se sobrepõem, e as duas têm valores extremos acima de 30 mil reais." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-aluguel-piscina-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.7: Distribuição do preço de aluguel de imóveis sem piscina (0) e com piscina (1).
+</figcaption>
 </figure>
 </div>
 </div>
@@ -871,15 +901,19 @@ Geodetic CRS:  SIRGAS 2000
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(dados_aluguel, </span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x=</span>furnished, <span class="at">y=</span>price, <span class="at">group=</span>furnished)) <span class="sc">+</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span> </span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Distribuição do preço de aluguel por status de mobiliado"</span>,</span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Mobiliado"</span>,</span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Preço de aluguel (escala logarítmica)"</span>) <span class="sc">+</span></span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>)) <span class="sc">+</span></span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_log10</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Mobiliado"</span>,</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Preço de aluguel (escala logarítmica)"</span>) <span class="sc">+</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_log10</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="03_regressao_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" alt="Boxplots do preço de aluguel, em escala logarítmica, para imóveis não mobiliados (0) e mobiliados (1). A mediana é maior nos mobiliados, cerca de 3 mil reais contra 1.800. As duas distribuições têm valores extremos acima de 30 mil reais." width="672"></p>
+<div id="fig-aluguel-mobiliado" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Boxplots do preço de aluguel, em escala logarítmica, para imóveis não mobiliados (0) e mobiliados (1). A mediana é maior nos mobiliados, cerca de 3 mil reais contra 1.800. As duas distribuições têm valores extremos acima de 30 mil reais.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-aluguel-mobiliado-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="03_regressao_files/figure-html/fig-aluguel-mobiliado-1.png" class="img-fluid figure-img" alt="Boxplots do preço de aluguel, em escala logarítmica, para imóveis não mobiliados (0) e mobiliados (1). A mediana é maior nos mobiliados, cerca de 3 mil reais contra 1.800. As duas distribuições têm valores extremos acima de 30 mil reais." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-aluguel-mobiliado-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.8: Distribuição do preço de aluguel de imóveis não mobiliados (0) e mobiliados (1).
+</figcaption>
 </figure>
 </div>
 </div>
@@ -923,7 +957,7 @@ Geodetic CRS:  SIRGAS 2000
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<p>Os dois últimos gráficos de boxplot apresentam o eixo y na escala logarítmica. Essa abordagem é útil especialmente quando os valores discrepantes (outliers) estão muito acima (ou abaixo) dos valores que estão próximos à mediana e ao intervalo interquartílico. Lembre-se também de que o boxplot mostra a mediana, e não a média.</p>
+<p>Os boxplots da <a href="#fig-aluguel-piscina" class="quarto-xref">Figura&nbsp;<span>5.7</span></a> e da <a href="#fig-aluguel-mobiliado" class="quarto-xref">Figura&nbsp;<span>5.8</span></a> apresentam o eixo y na escala logarítmica. Essa abordagem é útil especialmente quando os valores discrepantes (outliers) estão muito acima (ou abaixo) dos valores que estão próximos à mediana e ao intervalo interquartílico. Lembre-se também de que o boxplot mostra a mediana, e não a média.</p>
 </div>
 </div>
 </div>
@@ -1016,7 +1050,7 @@ Geodetic CRS:  SIRGAS 2000
 <span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>                  <span class="at">y_pred =</span> pred_linear,</span>
 <span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>                  <span class="at">modelo =</span> <span class="st">"linear"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>O gráfico abaixo apresenta o resultado do modelo de regressão linear aplicado aos dados. Cada ponto no gráfico representa uma observação do valor do aluguel, sendo o eixo x o valor observado e o eixo y o valor predito pelo modelo. A linha laranja indica a linha de igualdade, onde os valores observados são iguais aos valores preditos. Idealmente, os pontos devem estar alinhados ao longo dessa linha, indicando uma boa predição do modelo.</p>
+<p>A <a href="#fig-aluguel-linear" class="quarto-xref">Figura&nbsp;<span>5.9</span></a> apresenta o resultado do modelo de regressão linear aplicado aos dados. Cada ponto no gráfico representa uma observação do valor do aluguel, sendo o eixo x o valor observado e o eixo y o valor predito pelo modelo. A linha laranja indica a linha de igualdade, onde os valores observados são iguais aos valores preditos. Idealmente, os pontos devem estar alinhados ao longo dessa linha, indicando uma boa predição do modelo.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>df_pred <span class="sc">|&gt;</span> </span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(y_obs, y_pred)) <span class="sc">+</span></span>
@@ -1024,13 +1058,17 @@ Geodetic CRS:  SIRGAS 2000
 <span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">slope =</span> <span class="dv">1</span>, <span class="at">intercept =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
 <span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>)) <span class="sc">+</span></span>
 <span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>)) <span class="sc">+</span></span>
-<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Modelo de Regressão Linear - Resultado"</span>,</span>
-<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Valor do Aluguel Observado"</span>,</span>
-<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Valor do Aluguel Predito"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Valor do Aluguel Observado"</span>,</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Valor do Aluguel Predito"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="03_regressao_files/figure-html/unnamed-chunk-29-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão do aluguel observado pelo aluguel predito pela regressão linear, com a reta em que os dois são iguais. Os pontos se concentram perto da reta até cerca de 5 mil reais e se espalham bastante acima disso. Acima de 20 mil reais observados, as predições ficam abaixo da reta." width="672"></p>
+<div id="fig-aluguel-linear" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de dispersão do aluguel observado pelo aluguel predito pela regressão linear, com a reta em que os dois são iguais. Os pontos se concentram perto da reta até cerca de 5 mil reais e se espalham bastante acima disso. Acima de 20 mil reais observados, as predições ficam abaixo da reta.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-aluguel-linear-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="03_regressao_files/figure-html/fig-aluguel-linear-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão do aluguel observado pelo aluguel predito pela regressão linear, com a reta em que os dois são iguais. Os pontos se concentram perto da reta até cerca de 5 mil reais e se espalham bastante acima disso. Acima de 20 mil reais observados, as predições ficam abaixo da reta." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-aluguel-linear-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.9: Valores observados e preditos pela regressão linear, na validação.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -1143,14 +1181,19 @@ Geodetic CRS:  SIRGAS 2000
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="03_regressao_files/figure-html/unnamed-chunk-34-1.png" class="img-fluid figure-img" alt="Diagrama da árvore de decisão para o preço do aluguel, com 11 folhas. A primeira divisão é por tamanho, abaixo ou não de 202 metros quadrados. No lado dos menores, com 94% dos imóveis, as divisões seguintes usam tamanho, condomínio e suítes, e os preços previstos vão de 1.747 a 6.072 reais. No lado dos maiores, usam condomínio, localização, tamanho e vagas, com previsões entre 5.590 e cerca de 24 mil reais." width="672"></p>
+<div id="fig-aluguel-arvore" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagrama da árvore de decisão para o preço do aluguel, com 11 folhas. A primeira divisão é por tamanho, abaixo ou não de 202 metros quadrados. No lado dos menores, com 94% dos imóveis, as divisões seguintes usam tamanho, condomínio e suítes, e os preços previstos vão de 1.747 a 6.072 reais. No lado dos maiores, usam condomínio, localização, tamanho e vagas, com previsões entre 5.590 e cerca de 24 mil reais.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-aluguel-arvore-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="03_regressao_files/figure-html/fig-aluguel-arvore-1.png" class="img-fluid figure-img" alt="Diagrama da árvore de decisão para o preço do aluguel, com 11 folhas. A primeira divisão é por tamanho, abaixo ou não de 202 metros quadrados. No lado dos menores, com 94% dos imóveis, as divisões seguintes usam tamanho, condomínio e suítes, e os preços previstos vão de 1.747 a 6.072 reais. No lado dos maiores, usam condomínio, localização, tamanho e vagas, com previsões entre 5.590 e cerca de 24 mil reais." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-aluguel-arvore-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.10: Árvore de decisão para o preço do aluguel.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>A árvore de decisão gerada para prever o valor do aluguel (<code>price</code>), utilizando os dados de treinamento, é visualizada acima. Cada nó na árvore representa uma decisão baseada em uma característica do imóvel, e os ramos indicam o resultado dessa decisão, levando a novas decisões ou a um valor de aluguel previsto (nós folha). A porcentagem em cada nó indica a proporção de observações do conjunto de treinamento que se enquadram naquele critério, e o número em destaque é o aluguel médio previsto para esse grupo de imóveis.</p>
+<p>A árvore de decisão gerada para prever o valor do aluguel (<code>price</code>), utilizando os dados de treinamento, aparece na <a href="#fig-aluguel-arvore" class="quarto-xref">Figura&nbsp;<span>5.10</span></a>. Cada nó na árvore representa uma decisão baseada em uma característica do imóvel, e os ramos indicam o resultado dessa decisão, levando a novas decisões ou a um valor de aluguel previsto (nós folha). A porcentagem em cada nó indica a proporção de observações do conjunto de treinamento que se enquadram naquele critério, e o número em destaque é o aluguel médio previsto para esse grupo de imóveis.</p>
 <p>Neste ajuste, a árvore foi construída com 4293 imóveis, tem 11 nós folha e a primeira divisão é feita pela variável size (corte em 202).</p>
 <p><strong>Como ler a árvore:</strong></p>
 <ul>
@@ -1181,13 +1224,17 @@ Geodetic CRS:  SIRGAS 2000
 <span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">slope =</span> <span class="dv">1</span>, <span class="at">intercept =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
 <span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>)) <span class="sc">+</span></span>
 <span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>)) <span class="sc">+</span></span>
-<span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Modelo de Árvore de Decisão - Resultado"</span>,</span>
-<span id="cb32-17"><a href="#cb32-17" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Valor do Aluguel Observado"</span>,</span>
-<span id="cb32-18"><a href="#cb32-18" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Valor do Aluguel Predito"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Valor do Aluguel Observado"</span>,</span>
+<span id="cb32-17"><a href="#cb32-17" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Valor do Aluguel Predito"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="03_regressao_files/figure-html/unnamed-chunk-36-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão do aluguel observado pelo aluguel predito pela árvore de decisão, com a reta em que os dois são iguais. Os pontos formam faixas horizontais, porque a árvore prevê poucos valores distintos, um para cada folha." width="672"></p>
+<div id="fig-aluguel-arvore-pred" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de dispersão do aluguel observado pelo aluguel predito pela árvore de decisão, com a reta em que os dois são iguais. Os pontos formam faixas horizontais, porque a árvore prevê poucos valores distintos, um para cada folha.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-aluguel-arvore-pred-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="03_regressao_files/figure-html/fig-aluguel-arvore-pred-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão do aluguel observado pelo aluguel predito pela árvore de decisão, com a reta em que os dois são iguais. Os pontos formam faixas horizontais, porque a árvore prevê poucos valores distintos, um para cada folha." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-aluguel-arvore-pred-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.11: Valores observados e preditos pela árvore de decisão, na validação.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -1204,14 +1251,14 @@ Geodetic CRS:  SIRGAS 2000
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<p>Observe que os valores preditos pela árvore de decisão apresentam um padrão (linhas horizontais) por conta da forma como o modelo é construído!</p>
+<p>Observe na <a href="#fig-aluguel-arvore-pred" class="quarto-xref">Figura&nbsp;<span>5.11</span></a> que os valores preditos pela árvore de decisão apresentam um padrão (linhas horizontais) por conta da forma como o modelo é construído!</p>
 </div>
 </div>
 </div>
 </section>
 <section id="modelo-de-floresta-aleatória" class="level3" data-number="5.3.3">
 <h3 data-number="5.3.3" class="anchored" data-anchor-id="modelo-de-floresta-aleatória"><span class="header-section-number">5.3.3</span> Modelo de Floresta Aleatória</h3>
-<p>Vamos aplicar o modelo de floresta aleatória ao conjunto de treinamento e avaliá-lo utilizando o conjunto de validação.</p>
+<p>Vamos aplicar o modelo de floresta aleatória ao conjunto de treinamento e avaliá-lo utilizando o conjunto de validação (<a href="#fig-aluguel-floresta" class="quarto-xref">Figura&nbsp;<span>5.12</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(randomForest)</span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1233,13 +1280,17 @@ Geodetic CRS:  SIRGAS 2000
 <span id="cb33-18"><a href="#cb33-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">slope =</span> <span class="dv">1</span>, <span class="at">intercept =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
 <span id="cb33-19"><a href="#cb33-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>)) <span class="sc">+</span></span>
 <span id="cb33-20"><a href="#cb33-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>)) <span class="sc">+</span></span>
-<span id="cb33-21"><a href="#cb33-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Modelo de Floresta Aleatória - Resultado"</span>,</span>
-<span id="cb33-22"><a href="#cb33-22" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Valor do Aluguel Observado"</span>,</span>
-<span id="cb33-23"><a href="#cb33-23" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Valor do Aluguel Predito"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb33-21"><a href="#cb33-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Valor do Aluguel Observado"</span>,</span>
+<span id="cb33-22"><a href="#cb33-22" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Valor do Aluguel Predito"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="03_regressao_files/figure-html/unnamed-chunk-37-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão do aluguel observado pelo aluguel predito pela floresta aleatória, com a reta em que os dois são iguais. Os pontos ficam mais próximos da reta do que na regressão linear e na árvore. Nos aluguéis mais altos, a maioria das predições fica abaixo da reta." width="672"></p>
+<div id="fig-aluguel-floresta" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de dispersão do aluguel observado pelo aluguel predito pela floresta aleatória, com a reta em que os dois são iguais. Os pontos ficam mais próximos da reta do que na regressão linear e na árvore. Nos aluguéis mais altos, a maioria das predições fica abaixo da reta.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-aluguel-floresta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="03_regressao_files/figure-html/fig-aluguel-floresta-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão do aluguel observado pelo aluguel predito pela floresta aleatória, com a reta em que os dois são iguais. Os pontos ficam mais próximos da reta do que na regressão linear e na árvore. Nos aluguéis mais altos, a maioria das predições fica abaixo da reta." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-aluguel-floresta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.12: Valores observados e preditos pela floresta aleatória, na validação.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -1474,7 +1525,7 @@ Geodetic CRS:  SIRGAS 2000
 </div>
 </div>
 <p>O modelo com menor erro no conjunto de validação foi a <strong>floresta aleatória</strong>, com REQM de R$ 1.850 e MAE de R$ 782. Para comparação, o baseline, que prevê sempre a média, tem REQM de R$ 3.636 e MAE de R$ 2.036.</p>
-<p>Veja de forma gráfica os valores da REQM.</p>
+<p>A <a href="#fig-aluguel-reqm" class="quarto-xref">Figura&nbsp;<span>5.13</span></a> compara os valores da REQM.</p>
 <div class="cell" data-grade="horizontal" data-paleta="petroleo, cinza">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>tabela_metricas_val <span class="sc">|&gt;</span> </span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(modelo, <span class="at">levels =</span> modelo), <span class="at">y =</span> reqm, </span>
@@ -1483,12 +1534,16 @@ Geodetic CRS:  SIRGAS 2000
 <span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> scales<span class="sc">::</span><span class="fu">number</span>(reqm, <span class="at">accuracy =</span> <span class="dv">1</span>, <span class="at">big.mark =</span> <span class="st">"."</span>)), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.4</span>) <span class="sc">+</span></span>
 <span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>),</span>
 <span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>                     <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, .<span class="dv">1</span>))) <span class="sc">+</span></span>
-<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Raiz do Erro Quadrático Médio (R$)"</span>,</span>
-<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Erro no Conjunto de Validação"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Raiz do Erro Quadrático Médio (R$)"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="03_regressao_files/figure-html/unnamed-chunk-43-1.png" class="img-fluid figure-img" alt="Barras com a raiz do erro quadrático médio na validação, em reais, por modelo. A floresta aleatória tem o menor erro, perto de 1.850, seguida pela árvore e pela regressão linear, próximas uma da outra, perto de 2.400. Os três ficam abaixo do baseline que prevê a média, em cinza, com cerca de 3.600." width="672"></p>
+<div id="fig-aluguel-reqm" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras com a raiz do erro quadrático médio na validação, em reais, por modelo. A floresta aleatória tem o menor erro, perto de 1.850, seguida pela árvore e pela regressão linear, próximas uma da outra, perto de 2.400. Os três ficam abaixo do baseline que prevê a média, em cinza, com cerca de 3.600.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-aluguel-reqm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="03_regressao_files/figure-html/fig-aluguel-reqm-1.png" class="img-fluid figure-img" alt="Barras com a raiz do erro quadrático médio na validação, em reais, por modelo. A floresta aleatória tem o menor erro, perto de 1.850, seguida pela árvore e pela regressão linear, próximas uma da outra, perto de 2.400. Os três ficam abaixo do baseline que prevê a média, em cinza, com cerca de 3.600." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-aluguel-reqm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.13: Raiz do erro quadrático médio (REQM) de cada modelo, na validação.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -1589,15 +1644,20 @@ Geodetic CRS:  SIRGAS 2000
 <span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">scale =</span> <span class="fl">1e-6</span>)) <span class="sc">+</span></span>
 <span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Aumento do EQM ao permutar a variável (milhões de R$²)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="03_regressao_files/figure-html/unnamed-chunk-47-1.png" class="img-fluid figure-img" alt="Barras horizontais com a importância das variáveis na floresta aleatória, medida pelo aumento do erro quadrático médio ao permutar cada uma. O tamanho do imóvel é a mais importante, com cerca do dobro da segunda, o número de quartos. Longitude e condomínio vêm em seguida. Elevador e imóvel novo têm importância quase nula." width="672"></p>
+<div id="fig-aluguel-importancia" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras horizontais com a importância das variáveis na floresta aleatória, medida pelo aumento do erro quadrático médio ao permutar cada uma. O tamanho do imóvel é a mais importante, com cerca do dobro da segunda, o número de quartos. Longitude e condomínio vêm em seguida. Elevador e imóvel novo têm importância quase nula.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-aluguel-importancia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="03_regressao_files/figure-html/fig-aluguel-importancia-1.png" class="img-fluid figure-img" alt="Barras horizontais com a importância das variáveis na floresta aleatória, medida pelo aumento do erro quadrático médio ao permutar cada uma. O tamanho do imóvel é a mais importante, com cerca do dobro da segunda, o número de quartos. Longitude e condomínio vêm em seguida. Elevador e imóvel novo têm importância quase nula." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-aluguel-importancia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.14: Importância das variáveis na floresta aleatória, por permutação.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <!-- Neste ajuste, as variáveis de maior importância foram size, rooms, longitude, e a de menor importância foi new. -->
-<p>O gráfico mostra que o modelo depende, acima de tudo, do <strong>tamanho do imóvel</strong>: a importância de <code>size</code> é mais que o dobro da da segunda colocada, <code>rooms</code>. Na sequência aparecem <code>longitude</code> e <code>condo</code>, praticamente empatadas, depois <code>latitude</code>, <code>suites</code> e <code>parking</code>. Por fim, <code>toilets</code>, <code>furnished</code>, <code>swimming_pool</code>, <code>elevator</code> e <code>new</code> contribuem pouco ou quase nada. Como o eixo está em unidades de EQM (R$²), o que importa é a comparação entre as barras, e não o valor absoluto de cada uma.</p>
+<p>A <a href="#fig-aluguel-importancia" class="quarto-xref">Figura&nbsp;<span>5.14</span></a> mostra que o modelo depende, acima de tudo, do <strong>tamanho do imóvel</strong>: a importância de <code>size</code> é mais que o dobro da da segunda colocada, <code>rooms</code>. Na sequência aparecem <code>longitude</code> e <code>condo</code>, praticamente empatadas, depois <code>latitude</code>, <code>suites</code> e <code>parking</code>. Por fim, <code>toilets</code>, <code>furnished</code>, <code>swimming_pool</code>, <code>elevator</code> e <code>new</code> contribuem pouco ou quase nada. Como o eixo está em unidades de EQM (R$²), o que importa é a comparação entre as barras, e não o valor absoluto de cada uma.</p>
 <p>Relacionando com o que se espera do mercado imobiliário:</p>
 <ul>
 <li><strong>Metragem:</strong> é coerente que o tamanho seja o principal determinante do aluguel, já que ele define diretamente o espaço que está sendo alugado.</li>
@@ -1613,7 +1673,7 @@ Geodetic CRS:  SIRGAS 2000
 <li>Variáveis correlacionadas (como <code>size</code>, <code>suites</code>, <code>toilets</code>, <code>parking</code> e <code>condo</code>) tendem a dividir a importância entre si, o que pode subestimar cada uma individualmente.</li>
 <li><code>condo</code> e <code>size</code> funcionam, em parte, como indicadores do padrão do imóvel. A localização é capturada por <code>latitude</code> e <code>longitude</code> em conjunto, e não por cada uma isoladamente.</li>
 </ul>
-<p>Os gráficos de Dependência Parcial (PDP) permitem visualizar como a predição média do aluguel varia em função de uma variável, mantendo-se os valores observados das demais. Abaixo estão os gráficos para <code>size</code>, <code>condo</code>, <code>parking</code> e <code>rooms</code>.</p>
+<p>Os gráficos de Dependência Parcial (PDP) permitem visualizar como a predição média do aluguel varia em função de uma variável, mantendo-se os valores observados das demais. A <a href="#fig-aluguel-pdp" class="quarto-xref">Figura&nbsp;<span>5.15</span></a> traz os gráficos para <code>size</code>, <code>condo</code>, <code>parking</code> e <code>rooms</code>.</p>
 <div class="cell" data-grade="horizontal">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pdp)</span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1645,21 +1705,41 @@ Geodetic CRS:  SIRGAS 2000
 <span id="cb39-28"><a href="#cb39-28" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb39-29"><a href="#cb39-29" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
 <span id="cb39-30"><a href="#cb39-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-31"><a href="#cb39-31" aria-hidden="true" tabindex="-1"></a>(g1 <span class="sc">+</span> g2) <span class="sc">&amp;</span> <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb39-31"><a href="#cb39-31" aria-hidden="true" tabindex="-1"></a>(g1 <span class="sc">+</span> g2) <span class="sc">&amp;</span> <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>))</span>
+<span id="cb39-32"><a href="#cb39-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-33"><a href="#cb39-33" aria-hidden="true" tabindex="-1"></a>(g3 <span class="sc">+</span> g4) <span class="sc">&amp;</span> <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fig-aluguel-pdp" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-grade="horizontal">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-aluguel-pdp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="03_regressao_files/figure-html/unnamed-chunk-48-1.png" class="img-fluid figure-img" alt="Dois gráficos de linha de dependência parcial do preço previsto do aluguel. À esquerda, por tamanho: o preço sobe de cerca de 2.500 reais nos menores imóveis para perto de 15 mil em 450 metros quadrados e depois se estabiliza. À direita, por condomínio: o preço sobe de cerca de 3 mil para mais de 7 mil reais em torno de 6 mil de condomínio e depois se estabiliza perto de 7 mil." width="672"></p>
+<div id="fig-aluguel-pdp-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dois gráficos de linha de dependência parcial do preço previsto do aluguel. À esquerda, por tamanho: o preço sobe de cerca de 2.500 reais nos menores imóveis para perto de 15 mil em 450 metros quadrados e depois se estabiliza. À direita, por condomínio: o preço sobe de cerca de 3 mil para mais de 7 mil reais em torno de 6 mil de condomínio e depois se estabiliza perto de 7 mil.">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-aluguel-pdp-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="03_regressao_files/figure-html/fig-aluguel-pdp-1.png" class="img-fluid figure-img" data-ref-parent="fig-aluguel-pdp" alt="Dois gráficos de linha de dependência parcial do preço previsto do aluguel. À esquerda, por tamanho: o preço sobe de cerca de 2.500 reais nos menores imóveis para perto de 15 mil em 450 metros quadrados e depois se estabiliza. À direita, por condomínio: o preço sobe de cerca de 3 mil para mais de 7 mil reais em torno de 6 mil de condomínio e depois se estabiliza perto de 7 mil." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-aluguel-pdp-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Tamanho e condomínio.
+</figcaption>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>(g3 <span class="sc">+</span> g4) <span class="sc">&amp;</span> <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="03_regressao_files/figure-html/unnamed-chunk-48-2.png" class="img-fluid figure-img" alt="Dois gráficos de barras de dependência parcial do preço previsto do aluguel. À esquerda, por vagas: o preço sobe de cerca de 3 mil reais sem vaga para 4.300 com 7 vagas ou mais. À direita, por quartos: fica pouco acima de 3 mil com 1 a 3 quartos, chega a cerca de 4.400 com 4 e cai para 3.500 com 5 ou mais." width="672"></p>
+<div id="fig-aluguel-pdp-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dois gráficos de barras de dependência parcial do preço previsto do aluguel. À esquerda, por vagas: o preço sobe de cerca de 3 mil reais sem vaga para 4.300 com 7 vagas ou mais. À direita, por quartos: fica pouco acima de 3 mil com 1 a 3 quartos, chega a cerca de 4.400 com 4 e cai para 3.500 com 5 ou mais.">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-aluguel-pdp-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="03_regressao_files/figure-html/fig-aluguel-pdp-2.png" class="img-fluid figure-img" data-ref-parent="fig-aluguel-pdp" alt="Dois gráficos de barras de dependência parcial do preço previsto do aluguel. À esquerda, por vagas: o preço sobe de cerca de 3 mil reais sem vaga para 4.300 com 7 vagas ou mais. À direita, por quartos: fica pouco acima de 3 mil com 1 a 3 quartos, chega a cerca de 4.400 com 4 e cai para 3.500 com 5 ou mais." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-aluguel-pdp-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) Vagas e quartos.
+</figcaption>
 </figure>
 </div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-aluguel-pdp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.15: Dependência parcial do preço previsto do aluguel.
+</figcaption>
+</figure>
 </div>
 </div>
 <p>Os quatro gráficos mostram o preço predito médio quando apenas a variável em questão varia (valores aproximados, lidos do gráfico):</p>
@@ -1685,29 +1765,29 @@ Geodetic CRS:  SIRGAS 2000
 <p><strong>Qual modelo usar.</strong> A floresta aleatória foi a mais precisa, mas é a menos transparente. Quando é preciso justificar o valor a um cliente (por exemplo, “quanto vale cada vaga ou cada m² adicional”), a regressão linear, mais simples e interpretável, pode ser preferível, mesmo com erro maior. A escolha depende do que importa mais para o negócio: precisão ou transparência.</p>
 <p><strong>Como seria o uso em R.</strong> O modelo final pode ser salvo e carregado para gerar previsões para novos imóveis. O novo imóvel precisa ter as mesmas variáveis do treinamento, com as categorias nos mesmos níveis.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># salvar o modelo treinado</span></span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(mod_floresta_final, <span class="st">"modelo_aluguel_rf.rds"</span>)</span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="co"># em outra sessão: carregar e prever para um novo imóvel</span></span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>modelo <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"modelo_aluguel_rf.rds"</span>)</span>
-<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>novo_imovel <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">condo =</span> <span class="dv">700</span>, <span class="at">size =</span> <span class="dv">65</span>, <span class="at">suites =</span> <span class="dv">1</span>, <span class="at">parking =</span> <span class="dv">1</span>,</span>
-<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">elevator =</span> <span class="dv">1</span>, <span class="at">new =</span> <span class="dv">0</span>,</span>
-<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">latitude =</span> <span class="sc">-</span><span class="fl">23.56</span>, <span class="at">longitude =</span> <span class="sc">-</span><span class="fl">46.65</span>,</span>
-<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">rooms =</span> <span class="fu">factor</span>(<span class="st">"2"</span>, <span class="at">levels =</span> <span class="fu">levels</span>(treino_final<span class="sc">$</span>rooms)),</span>
-<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">toilets =</span> <span class="fu">factor</span>(<span class="st">"2"</span>, <span class="at">levels =</span> <span class="fu">levels</span>(treino_final<span class="sc">$</span>toilets)),</span>
-<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">furnished =</span> <span class="fu">factor</span>(<span class="st">"0"</span>, <span class="at">levels =</span> <span class="fu">levels</span>(treino_final<span class="sc">$</span>furnished)),</span>
-<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">swimming_pool =</span> <span class="fu">factor</span>(<span class="st">"0"</span>, <span class="at">levels =</span> <span class="fu">levels</span>(treino_final<span class="sc">$</span>swimming_pool))</span>
-<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb41-16"><a href="#cb41-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-17"><a href="#cb41-17" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(modelo, novo_imovel)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># salvar o modelo treinado</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(mod_floresta_final, <span class="st">"modelo_aluguel_rf.rds"</span>)</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="co"># em outra sessão: carregar e prever para um novo imóvel</span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>modelo <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"modelo_aluguel_rf.rds"</span>)</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>novo_imovel <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">condo =</span> <span class="dv">700</span>, <span class="at">size =</span> <span class="dv">65</span>, <span class="at">suites =</span> <span class="dv">1</span>, <span class="at">parking =</span> <span class="dv">1</span>,</span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">elevator =</span> <span class="dv">1</span>, <span class="at">new =</span> <span class="dv">0</span>,</span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">latitude =</span> <span class="sc">-</span><span class="fl">23.56</span>, <span class="at">longitude =</span> <span class="sc">-</span><span class="fl">46.65</span>,</span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">rooms =</span> <span class="fu">factor</span>(<span class="st">"2"</span>, <span class="at">levels =</span> <span class="fu">levels</span>(treino_final<span class="sc">$</span>rooms)),</span>
+<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">toilets =</span> <span class="fu">factor</span>(<span class="st">"2"</span>, <span class="at">levels =</span> <span class="fu">levels</span>(treino_final<span class="sc">$</span>toilets)),</span>
+<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">furnished =</span> <span class="fu">factor</span>(<span class="st">"0"</span>, <span class="at">levels =</span> <span class="fu">levels</span>(treino_final<span class="sc">$</span>furnished)),</span>
+<span id="cb40-14"><a href="#cb40-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">swimming_pool =</span> <span class="fu">factor</span>(<span class="st">"0"</span>, <span class="at">levels =</span> <span class="fu">levels</span>(treino_final<span class="sc">$</span>swimming_pool))</span>
+<span id="cb40-15"><a href="#cb40-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb40-16"><a href="#cb40-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-17"><a href="#cb40-17" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(modelo, novo_imovel)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Manutenção do modelo.</strong> O mercado imobiliário muda, e um modelo treinado com dados de abril de 2019 perde precisão com o tempo. Em produção, seria preciso monitorar o erro do modelo comparando previsões com aluguéis efetivamente praticados, e retreiná-lo periodicamente com dados atualizados.</p>
 </section>
 <section id="conclusão" class="level2" data-number="5.7">
 <h2 data-number="5.7" class="anchored" data-anchor-id="conclusão"><span class="header-section-number">5.7</span> Conclusão</h2>
-<p>Neste estudo, percorremos as etapas de construção de um modelo preditivo para o aluguel de apartamentos na cidade de São Paulo, a partir de 6710 anúncios de abril de 2019. Comparamos três modelos (regressão linear, árvore de decisão e floresta aleatória), e a floresta aleatória apresentou o melhor desempenho no conjunto de validação, com REQM de R$ 1.850 contra R$ 3.636 do baseline que prevê sempre a média. No conjunto de teste, o erro absoluto médio estimado é de R$ , cerca de % do aluguel mediano.</p>
+<p>Neste estudo, percorremos as etapas de construção de um modelo preditivo para o aluguel de apartamentos na cidade de São Paulo, a partir de 6710 anúncios de abril de 2019. Comparamos três modelos (regressão linear, árvore de decisão e floresta aleatória), e a floresta aleatória apresentou o melhor desempenho no conjunto de validação, com REQM de R$ 1.850 contra R$ 3.636 do baseline que prevê sempre a média. No conjunto de teste, o erro absoluto médio estimado é de R$ 693, cerca de 35% do aluguel mediano.</p>
 <p>A análise de importância e os gráficos de dependência parcial indicam que o tamanho do imóvel é o principal determinante do aluguel, seguido pela localização e pelo condomínio.</p>
 <p><strong>Limitações:</strong></p>
 <ul>
