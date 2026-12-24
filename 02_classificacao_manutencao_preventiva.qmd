@@ -26,7 +26,7 @@ tabela <- function(df, caption = NULL) {
 
 Uma fábrica de embalagens plásticas produz potes, tampas e baldes em 200 injetoras, as máquinas que derretem o plástico e o injetam em um molde. Quando uma delas quebra no meio da produção, a fábrica perde horas de trabalho, desperdiça material e paga mais caro por um conserto de urgência. Toda segunda-feira, a equipe de manutenção precisa decidir quais máquinas inspecionar na semana.
 
-Hoje, cada injetora passa por uma manutenção preventiva a cada 90 dias, esteja ou não com problemas. Este capítulo constrói modelos de [classificação]{.termo} que usam as leituras dos sensores e o histórico de manutenção para estimar a probabilidade de cada máquina quebrar nos próximos sete dias, e transforma essa probabilidade em uma lista de máquinas a inspecionar.
+Hoje, cada injetora passa por uma manutenção preventiva a cada 90 dias, esteja ou não com problemas. Este capítulo constrói modelos de [classificação]{.termo} que usam as leituras dos sensores e o histórico de manutenção para estimar a probabilidade de cada máquina quebrar nos sete dias seguintes. A partir dessa probabilidade, a equipe recebe uma lista de máquinas a inspecionar.
 
 Três perguntas guiam a análise:
 
@@ -34,7 +34,7 @@ Três perguntas guiam a análise:
 2. **Preditiva:** é possível antecipar uma quebra com uma semana de antecedência? Quanto um modelo acrescenta a uma regra simples?
 3. **Decisão:** sabendo que uma quebra custa muito mais do que uma inspeção, a partir de qual probabilidade vale a pena inspecionar?
 
-Seguimos as etapas do **[CRISP-DM]{.termo}**, como nos demais capítulos de modelagem:
+O capítulo segue as etapas do [CRISP-DM]{.termo}, como os demais capítulos de modelagem.
 
 | Etapa do CRISP-DM | Onde aparece no capítulo |
 |---|---|
@@ -45,7 +45,7 @@ Seguimos as etapas do **[CRISP-DM]{.termo}**, como nos demais capítulos de mode
 | Avaliação | Avaliação na validação, Impacto financeiro, Escolha do limiar e Erro de generalização |
 | Implantação | Uso prático e implantação |
 
-O trabalho é feito em **Python** (`pandas`, `scikit-learn`, `seaborn`), com R apenas para formatar as tabelas.
+O trabalho é feito em Python (`pandas`, `scikit-learn`, `seaborn`), com R apenas para formatar as tabelas.
 
 ## Dados
 
@@ -74,9 +74,9 @@ def pct(x, d=1):
     return fmt_dec(100 * x, d) + "%"
 ```
 
-A base é **simulada** para fins didáticos. A fábrica é fictícia, mas a história de cada máquina foi gerada dia a dia, com uso, desgaste, manutenções e quebras coerentes entre si. O script está em `scripts/gera_dados_manutencao.py`, e o que ficou de fora das tabelas é revelado no fim do capítulo.
+A base é **simulada** para fins didáticos. A fábrica é fictícia, mas a história de cada máquina foi gerada dia a dia, de modo que uso, desgaste, manutenções e quebras são coerentes entre si. O código está em `scripts/gera_dados_manutencao.py`, e o fim do capítulo mostra o que ficou de fora das tabelas.
 
-Os dados vêm de três sistemas da fábrica:
+Os dados vêm de três sistemas da fábrica, cada um com seu arquivo:
 
 - `injetoras_maquinas.csv` é o cadastro, com o porte, o setor e o ano de fabricação de cada máquina.
 - `injetoras_leituras.csv` tem uma linha por máquina e por dia de operação, com as horas de uso e a média diária dos sensores: temperatura do óleo (°C), pressão de injeção (bar), tempo de ciclo (segundos para produzir uma peça) e vibração da bomba (mm/s). O ciclo padrão é o tempo previsto para o molde que está na máquina.
@@ -118,14 +118,12 @@ tabela(py$ver_ordens, "Exemplo de ordens de serviço")
 As leituras vão do fim de novembro de 2022 a junho de 2024 (`r py$num$n_leituras` linhas). As ordens começam antes, em julho de 2022 (`r py$num$n_ordens` linhas), porque o sistema de manutenção é mais antigo do que os sensores.
 
 ::: {.callout-warning title="Dados e limitações"}
-- A base é **simulada**. Os padrões encontrados valem para a forma como ela foi gerada e não necessariamente para uma fábrica real.
-- Os custos usados na decisão são **hipotéticos**. Em um projeto real, devem vir da área de manutenção.
-- O histórico foi gerado com a preventiva a cada 90 dias em vigor. As quebras observadas são as que aconteceram apesar dela.
+Como a base é simulada, os padrões encontrados valem para a forma como ela foi gerada e não necessariamente para uma fábrica real. Os custos usados na decisão são hipotéticos e, em um projeto real, devem vir da área de manutenção. O histórico foi gerado com a preventiva a cada 90 dias em vigor, e por isso as quebras observadas são as que aconteceram apesar dela.
 :::
 
 ### Problemas encontrados nos registros
 
-Antes de usar as tabelas, procuramos registros que não fazem sentido.
+As ordens repetidas e as leituras em branco são os primeiros problemas a procurar.
 
 ```{python}
 repetidas = ordens.duplicated(['id_maquina', 'tipo', 'data_ocorrencia'])
@@ -161,18 +159,17 @@ sensores = ['temp_oleo', 'pressao', 'atraso_ciclo', 'vibracao']
 print("Leituras de sensores travados:", travadas)
 ```
 
-O tempo de ciclo muda sempre que a máquina recebe um molde diferente, porque um balde demora mais do que uma tampa. Por isso, usamos o **atraso do ciclo**, que mede em porcentagem quanto a máquina demora além do padrão do molde.
+O tempo de ciclo muda sempre que a máquina recebe um molde diferente, porque um balde demora mais do que uma tampa. Por isso, usamos o atraso do ciclo, que mede em porcentagem quanto a máquina demora além do padrão do molde.
 
 ## Das leituras à decisão semanal {#sec-semanal}
 
-As tabelas descrevem dias e ordens de serviço, mas a decisão é semanal. A [unidade de análise]{.termo v="unidade-de-analise"} será, portanto, **uma máquina em uma segunda-feira**. O [alvo]{.termo} vale 1 se a máquina quebrar entre essa segunda-feira e o domingo seguinte, e 0 caso contrário. Uma mesma injetora aparece na base uma vez por semana, como acontece na rotina da equipe.
+Embora as tabelas descrevam dias e ordens de serviço, a decisão é semanal, e a [unidade de análise]{.termo v="unidade-de-analise"} será uma máquina em uma segunda-feira. O [alvo]{.termo} vale 1 se a máquina quebrar entre essa segunda-feira e o domingo seguinte, e 0 caso contrário. Uma mesma injetora aparece na base uma vez por semana, como acontece na rotina da equipe.
 
 ### O que se sabia na segunda-feira?
 
-O modelo só pode usar informações que já existiam no momento da decisão. Usar algo que só se conhece depois é um caso de [vazamento de informação]{.termo}, e aqui há dois riscos:
+O modelo só pode usar informações que já existiam no momento da decisão, e recorrer a algo que só se conhece depois é um caso de [vazamento de informação]{.termo}. O componente que falhou e as horas paradas, por exemplo, são registrados depois da quebra. Eles ajudam a entender o passado, mas não podem descrever a semana que se quer prever.
 
-- **Dados que nascem com a quebra.** O componente que falhou e as horas paradas só existem depois da quebra. Eles ajudam a entender o passado, mas não podem descrever a semana que se quer prever.
-- **Ordens registradas com atraso.** Parte das quebras só entra no sistema dias depois. Se calcularmos o histórico pela data de ocorrência, o modelo saberá, em uma segunda-feira, de uma quebra que ainda não constava no sistema.
+Um risco menos evidente está nas ordens registradas com atraso, já que parte das quebras só entra no sistema dias depois de acontecer. Se o histórico fosse calculado pela data de ocorrência, o modelo saberia, em uma segunda-feira, de uma quebra que ainda não constava no sistema.
 
 ```{python}
 quebras = ordens[ordens['tipo'] == 'quebra']
@@ -183,11 +180,11 @@ num['max_atraso'] = str(atraso.max())
 print(f"Quebras registradas com atraso: {num['pct_atraso']} (até {num['max_atraso']} dias)")
 ```
 
-Para evitar o segundo problema, uma manutenção só passa a contar no histórico quando está concluída **e** registrada.
+Para evitar esse problema, uma manutenção só passa a contar no histórico quando está concluída e registrada.
 
 ### As variáveis {#sec-variaveis}
 
-O estado de uma máquina aparece melhor na evolução das leituras do que em um único dia. Para cada segunda-feira, resumimos as semanas anteriores em `r py$num$n_var_txt` variáveis:
+A evolução das leituras descreve o estado de uma máquina melhor do que um único dia. Para cada segunda-feira, resumimos as semanas anteriores nas `r py$num$n_var_txt` variáveis da tabela abaixo.
 
 | Grupo | Variáveis | O que captam |
 |---|---|---|
@@ -199,9 +196,9 @@ O estado de uma máquina aparece melhor na evolução das leituras do que em um 
 | Histórico | dias desde a última manutenção, quebras em 180 dias | recorrência de problemas |
 | Qualidade do dado | dias com sensor sem leitura | falhas na coleta |
 
-A tendência compara a máquina com ela mesma. Uma vibração de 3 mm/s pode ser normal em uma injetora antiga e um sinal de problema em uma nova, e a média de 7 dias sozinha não distingue os dois casos.
+A tendência compara a máquina com ela mesma. Uma vibração de 3 mm/s pode ser normal em uma injetora antiga e indicar um problema em uma nova, e a média de 7 dias sozinha não distingue os dois casos.
 
-O cálculo começa por um calendário com uma linha por máquina e dia. As janelas são reiniciadas a cada manutenção, porque a máquina consertada volta a um estado próximo do normal, e comparar as leituras de antes e de depois confundiria o efeito do conserto com uma melhora espontânea.
+O cálculo começa por um calendário com uma linha por máquina e dia. As janelas são reiniciadas a cada manutenção, porque a máquina consertada volta a um estado próximo do normal e uma média que misturasse leituras de antes e de depois do conserto não descreveria nenhum dos dois períodos.
 
 ```{python}
 segundas = pd.date_range('2023-01-02', '2024-06-24', freq='W-MON')
@@ -306,7 +303,7 @@ num['top20_maq'] = pct(por_maq.sort_values(ascending=False).head(40).sum() / por
 
 ## Análise descritiva
 
-A tabela semanal tem `r py$num$n_semanas` linhas, já sem os casos em que a máquina estava em conserto na segunda-feira. Em `r py$num$taxa` delas (`r py$num$n_quebras` casos), a máquina quebrou nos sete dias seguintes, o que equivale a cerca de `r py$num$por_ano` quebras por máquina ao ano. Um "modelo" que sempre respondesse "não vai quebrar" acertaria `r py$num$sem_quebra` das vezes sem ajudar em nada, e por isso a **[acurácia]{.termo}** sozinha não serve para avaliar os modelos deste capítulo.
+A tabela semanal tem `r py$num$n_semanas` linhas, já sem os casos em que a máquina estava em conserto na segunda-feira. Em `r py$num$taxa` delas (`r py$num$n_quebras` casos), a máquina quebrou nos sete dias seguintes, o que equivale a cerca de `r py$num$por_ano` quebras por máquina ao ano. Como um modelo que sempre respondesse "não vai quebrar" acertaria `r py$num$sem_quebra` das vezes sem apontar nenhuma quebra, a [acurácia]{.termo} sozinha não serve para avaliar os modelos deste capítulo.
 
 As quebras não se distribuem igualmente. Os 20% de máquinas com mais quebras concentram `r py$num$top20_maq` delas, enquanto `r py$num$maq_sem` máquinas não quebraram nenhuma vez em um ano e meio.
 
@@ -339,7 +336,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-A linha cinza traz a leitura de cada dia e a linha mais grossa, a média de 7 dias. A vibração permanece estável por quase dois meses e começa a subir cerca de cinco semanas antes da quebra. A pressão cai no mesmo período, embora oscile bastante de um dia para o outro. Escolhemos esse caso porque o sinal é visível, e em muitas quebras ele é bem mais fraco.
+A linha cinza traz a leitura de cada dia, e a linha mais grossa, a média de 7 dias. A vibração permanece estável por quase dois meses e começa a subir cerca de cinco semanas antes da quebra. A pressão cai no mesmo período, embora oscile bastante de um dia para o outro. Escolhemos esse caso porque o sinal é visível, e em muitas quebras ele é bem mais fraco.
 
 Para saber se esse comportamento é comum, juntamos todas as quebras e medimos quanto cada sensor se afastou do nível normal da própria máquina, definido como a média entre 60 e 41 dias antes da quebra (@fig-manut-antes).
 
@@ -383,11 +380,11 @@ dp = leituras.groupby('id_maquina')[sensores].std().mean()
 num['dp_temp'], num['dp_pres'] = fmt_dec(dp['temp_oleo']), fmt_dec(dp['pressao'])
 ```
 
-Na média, a temperatura, o atraso do ciclo e a vibração sobem nas últimas semanas, e a pressão cai. O aviso, porém, é discreto. Na última semana, a temperatura está `r py$num$d_temp` °C acima do normal e a pressão, `r py$num$d_pres` bar abaixo, enquanto a oscilação habitual de uma máquina (o desvio padrão das leituras) é de `r py$num$dp_temp` °C e `r py$num$dp_pres` bar. Um dia isolado diz pouco, o que justifica o uso de médias e tendências.
+Na média, a temperatura, o atraso do ciclo e a vibração sobem nas últimas semanas, enquanto a pressão cai. O desvio é pequeno em comparação com a oscilação habitual das máquinas. Na última semana, a temperatura está `r py$num$d_temp` °C acima do normal e a pressão, `r py$num$d_pres` bar abaixo, ao passo que o desvio padrão das leituras de uma máquina é de `r py$num$dp_temp` °C e `r py$num$dp_pres` bar. Como a leitura de um dia isolado se confunde com essa oscilação, usamos médias e tendências.
 
 ### Relação das variáveis com a quebra
 
-Em vez de calcular a [correlação]{.termo} de cada variável com o alvo, olhamos a **taxa de quebra** em cada faixa, porque a relação pode não ser uma linha reta (@fig-manut-faixas).
+Em vez de calcular a [correlação]{.termo} de cada variável com o alvo, comparamos a taxa de quebra em cada faixa de valores, porque a relação pode não ser uma linha reta (@fig-manut-faixas).
 
 ```{python}
 #| label: fig-manut-faixas
@@ -439,16 +436,13 @@ for col in taxas:
 num['manut_min'] = fmt_dec(taxas['dias_desde_manut'].min()) + "%"
 ```
 
-O risco aparece em vários lugares, sem que uma variável resolva o problema sozinha:
+As máquinas em que a vibração mais subiu quebram em `r py$num$vibracao_tend_ult` das semanas, e aquelas em que a pressão mais caiu, em `r py$num$pressao_tend_pri`. No atraso do ciclo, a taxa passa de `r py$num$atraso_ciclo_7d_pri` entre as mais rápidas para `r py$num$atraso_ciclo_7d_ult` entre as mais lentas. O cadastro e o histórico também informam o risco, já que as máquinas com 16 anos ou mais quebram em `r py$num$idade_ult` das semanas, contra `r py$num$idade_pri` das mais novas, e a taxa chega a `r py$num$quebras_180d_ult` entre as que quebraram três ou mais vezes em seis meses.
 
-- **Tendência dos sensores:** as máquinas em que a vibração mais subiu quebram em `r py$num$vibracao_tend_ult` das semanas, e aquelas em que a pressão mais caiu, em `r py$num$pressao_tend_pri`.
-- **Atraso do ciclo:** a taxa passa de `r py$num$atraso_ciclo_7d_pri` entre as mais rápidas para `r py$num$atraso_ciclo_7d_ult` entre as mais lentas.
-- **Tempo desde a manutenção:** a taxa cai para `r py$num$manut_min` na faixa mais segura e volta a subir perto da data da preventiva. A primeira quinzena tem risco mais alto do que as seguintes porque reúne máquinas que acabaram de quebrar, e parte delas volta a ter problemas.
-- **Idade e histórico:** as máquinas com 16 anos ou mais quebram em `r py$num$idade_ult` das semanas, contra `r py$num$idade_pri` das mais novas. Entre as que quebraram três ou mais vezes em seis meses, a taxa chega a `r py$num$quebras_180d_ult`.
+O tempo desde a manutenção tem um comportamento diferente. A taxa cai para `r py$num$manut_min` na faixa mais segura e volta a subir perto da data da preventiva. A primeira quinzena tem risco mais alto do que as seguintes porque inclui as máquinas que acabaram de quebrar, e parte delas volta a ter problemas em poucos dias. Nenhuma das variáveis separa sozinha as máquinas que vão quebrar, e mesmo nas faixas de maior risco mais de 90% das semanas terminam sem quebra.
 
 ## Separação pelo tempo {#sec-separacao-tempo}
 
-Dividimos os dados em [treinamento, validação e teste]{.termo v="treinamento-validacao-e-teste"} pela ordem do calendário, como o modelo seria usado na prática, em que aprende com o passado e é aplicado ao futuro.
+Dividimos os dados em [treinamento, validação e teste]{.termo v="treinamento-validacao-e-teste"} pela ordem do calendário, porque na prática o modelo aprende com o passado e é aplicado ao futuro.
 
 ```{python}
 periodos = {'Treino': ('2023-01-02', '2023-12-25'),
@@ -472,13 +466,13 @@ tabela(py$tab_split)
 num['q_val'], num['q_teste'] = fmt_int(validacao['quebra_7d'].sum()), fmt_int(teste['quebra_7d'].sum())
 ```
 
-Um sorteio de linhas daria um resultado otimista. A semana 10 de uma máquina poderia ficar no treino e a semana 11 no teste, e as duas são quase iguais, já que compartilham boa parte das leituras. As mesmas máquinas aparecem nos três conjuntos, o que corresponde ao uso previsto, pois o modelo será aplicado a essas mesmas 200 injetoras. O identificador da máquina fica fora das variáveis para que o modelo não decore quais delas quebram mais.
+Um sorteio de linhas daria um resultado otimista. A semana 10 de uma máquina poderia ficar no treino e a semana 11 no teste, embora as duas compartilhem boa parte das leituras. As mesmas máquinas aparecem nos três conjuntos, o que corresponde ao uso previsto, pois o modelo será aplicado a essas mesmas 200 injetoras. O identificador da máquina fica fora das variáveis para que o modelo não decore quais delas quebram mais.
 
 A validação tem `r py$num$q_val` quebras e o teste, `r py$num$q_teste`. Com esse número de casos, diferenças pequenas entre modelos podem ser fruto do acaso.
 
 ## Modelos
 
-Comparamos quatro algoritmos: [regressão logística]{.termo}, [floresta aleatória]{.termo}, [KNN]{.termo} e [rede neural]{.termo}. Todos entram em um pipeline que preenche os valores faltantes com a [mediana]{.termo} e faz a [padronização]{.termo} das variáveis. Como o pipeline é ajustado apenas com o treino, nenhuma informação da validação passa para o modelo.
+Comparamos quatro algoritmos, que são a [regressão logística]{.termo}, a [floresta aleatória]{.termo} (*Random Forest* nas tabelas e nos gráficos), o [KNN]{.termo} e a [rede neural]{.termo}. Todos entram em um pipeline que preenche os valores faltantes com a [mediana]{.termo} e faz a [padronização]{.termo} das variáveis. Como o pipeline é ajustado apenas com o treino, nenhuma informação da validação passa para o modelo.
 
 ```{python}
 from sklearn.base import clone
@@ -519,7 +513,7 @@ Regressão logística, KNN e redes neurais são sensíveis à escala das variáv
 
 ### Regras simples para comparar {#sec-regras}
 
-Um modelo só se justifica se superar o que a equipe poderia fazer sem ele. Usamos três [referências]{.termo v="modelo-de-referencia"}:
+O modelo precisa superar o que a equipe poderia fazer sem ele, e por isso definimos três [referências]{.termo v="modelo-de-referencia"}:
 
 - **Só a preventiva:** manter a rotina atual e não fazer nenhuma inspeção extra.
 - **Regra do calendário:** inspecionar as máquinas que passaram de certo número de dias desde a última manutenção.
@@ -529,12 +523,12 @@ Os limites das duas regras são escolhidos no treino, pelo mesmo critério de cu
 
 ### Avaliação na validação
 
-Todos os modelos estimam a **probabilidade de quebra**. Para virar uma previsão, é preciso um ponto de corte, e começamos com o valor usual de 0,50. Como as quebras são raras, usamos métricas que olham para elas:
+Todos os modelos estimam a probabilidade de quebra, que só se transforma em previsão com um ponto de corte. Começamos com o valor usual de 0,50. Como as quebras são raras, usamos métricas voltadas para elas:
 
 - **Precisão:** das máquinas apontadas pelo modelo, quantas quebraram.
 - **Recall (sensibilidade):** das máquinas que quebraram, quantas o modelo apontou.
 - **F1:** média harmônica entre precisão e recall.
-- **AUC-ROC e AUC-PR:** medem a qualidade do **ranqueamento** das probabilidades, sem depender do corte. A AUC-PR é a mais informativa com eventos raros, e um sorteio teria AUC-PR igual à proporção de quebras.
+- **AUC-ROC e AUC-PR:** medem a qualidade da ordenação das probabilidades, sem depender do corte. A AUC-PR é a mais informativa com eventos raros, e um sorteio teria AUC-PR próxima da proporção de quebras.
 
 ```{python}
 from sklearn.metrics import (accuracy_score, average_precision_score, f1_score,
@@ -574,7 +568,7 @@ num['ap_base'] = fmt_dec(m_.iloc[0]['AUC-PR'], 2)
 num['ap_knn'] = fmt_dec(m_.loc['KNN', 'AUC-PR'], 2)
 ```
 
-Com o corte de 0,50, os modelos quase não apontam máquinas. O maior recall é de apenas `r py$num$rec_max`, e a acurácia (até `r py$num$acc_max`) praticamente repete a de quem nunca prevê uma quebra (`r py$num$acc_base`). O ranqueamento conta outra história. A maior AUC-PR é a de **`r py$num$ap_nome`** (`r py$num$ap_max`, contra `r py$num$ap_base` de um sorteio), com regressão logística e rede neural logo atrás e o KNN mais distante (`r py$num$ap_knn`). Os modelos ordenam bem as máquinas, mas o corte precisa ser outro.
+Com o corte de 0,50, os modelos quase não apontam máquinas. O maior recall é de `r py$num$rec_max`, e a acurácia (até `r py$num$acc_max`) praticamente repete a de quem nunca prevê uma quebra (`r py$num$acc_base`). A ordenação das máquinas, por outro lado, é bem melhor do que a de um sorteio. A maior AUC-PR é a de `r py$num$ap_nome`, com `r py$num$ap_max`, enquanto um sorteio teria `r py$num$ap_base`. A regressão logística e a rede neural ficam logo atrás, e o KNN, mais distante (`r py$num$ap_knn`). O problema está, portanto, no corte de 0,50, que será revisto na @sec-custos.
 
 ### Quanto vale preparar as variáveis
 
@@ -619,11 +613,11 @@ num['et1'], num['et2'], num['et3'] = [fmt_dec(v, 2) for v in tab_etapas['AUC-PR'
 num['t20_1'], num['t20_3'] = [pct(tab_etapas.iloc[i, 2] / 100, 0) for i in (0, 2)]
 ```
 
-Com o cadastro e a última leitura, a AUC-PR é de `r py$num$et1`. As médias de 7 dias a levam a `r py$num$et2`, e o conjunto completo, a `r py$num$et3`. Em termos práticos, uma lista com as 20 máquinas de maior risco por semana passa a conter `r py$num$t20_3` das quebras, em vez de `r py$num$t20_1`. O algoritmo é o mesmo nas três linhas, e a diferença se deve apenas às variáveis.
+Com o cadastro e a última leitura, a AUC-PR é de `r py$num$et1`. As médias de 7 dias a levam a `r py$num$et2`, e o conjunto completo, a `r py$num$et3`. Uma lista com as 20 máquinas de maior risco por semana passa a conter `r py$num$t20_3` das quebras, em vez de `r py$num$t20_1`. Como o algoritmo é o mesmo nas três linhas, a diferença se deve apenas às variáveis.
 
 ### Capacidade de ordenar o risco (decis)
 
-A equipe não consegue inspecionar todas as máquinas e precisa de uma fila de prioridade. Ordenamos as observações da validação da maior para a menor probabilidade, dividimos em 10 grupos ([decis]{.termo v="decil"}) e calculamos a taxa de quebra real em cada um (@fig-manut-decis). Um bom modelo concentra as quebras nos primeiros decis.
+Como a equipe não consegue inspecionar todas as máquinas, precisa de uma ordem de prioridade. Ordenamos as observações da validação da maior para a menor probabilidade, dividimos em 10 grupos ([decis]{.termo v="decil"}) e calculamos a taxa de quebra real em cada um (@fig-manut-decis). Um bom modelo concentra as quebras nos primeiros decis.
 
 ```{python}
 #| label: fig-manut-decis
@@ -679,13 +673,9 @@ Se a equipe só puder inspecionar 20 máquinas por semana, 10% do total, a lista
 
 ## Impacto financeiro e escolha do limiar {#sec-custos}
 
-Quando não há um número fixo de inspeções, a quantidade de máquinas a inspecionar depende dos custos. Vamos supor, de forma ilustrativa, que:
+Quando não há um número fixo de inspeções, a quantidade de máquinas a inspecionar depende dos custos. Para ilustrar, vamos supor que uma inspeção custa R$ 500, encontre ou não um problema, e que o reparo planejado, feito quando ela encontra o problema, custa R$ 2.000. Uma quebra custa R$ 10.000, valor que soma o conserto de urgência, a produção perdida e o material desperdiçado.
 
-- uma **inspeção** custa **R$ 500**, encontre ou não um problema;
-- um **reparo planejado**, feito quando a inspeção encontra o problema, custa **R$ 2.000**;
-- uma **quebra** custa **R$ 10.000**, somando o conserto de urgência, a produção perdida e o material desperdiçado.
-
-Um alerta certo, portanto, custa R$ 2.500 e evita uma quebra de R$ 10.000. Um alarme falso ([falso positivo]{.termo v="falso-positivo-e-falso-negativo"}) custa R$ 500, e uma quebra não detectada (falso negativo), R$ 10.000.
+Com esses valores, um alerta certo custa R$ 2.500 e evita uma quebra de R$ 10.000. Um alarme falso ([falso positivo]{.termo v="falso-positivo-e-falso-negativo"}) custa R$ 500, e uma quebra não detectada (falso negativo), R$ 10.000.
 
 ```{python}
 INSPECAO, REPARO, QUEBRA = 500, 2_000, 10_000
@@ -698,7 +688,7 @@ def custo(y, inspeciona):
 ```
 
 ::: {.callout-note title="Uma suposição a verificar"}
-Essa conta supõe que a inspeção sempre encontra o problema e evita a quebra. Algumas quebras são repentinas e não deixam sinal para a inspeção encontrar. A @sec-revelacao mede quanto essa suposição pesa no resultado.
+Essa conta supõe que a inspeção sempre encontra o problema e evita a quebra, mas algumas quebras são repentinas e não deixam sinal para a inspeção encontrar. A @sec-revelacao mede quanto essa suposição pesa no resultado.
 :::
 
 ### Escolha do limiar
@@ -709,7 +699,7 @@ $$
 p = \frac{500}{10.000 - 2.000} = 0{,}0625.
 $$
 
-Se as probabilidades fossem bem [calibradas]{.termo v="calibracao"}, bastaria inspecionar todas as máquinas com mais de 6,25% de chance de quebrar. Como isso nem sempre acontece, procuramos o [limiar]{.termo} empiricamente, testando valores de 0,01 a 0,60 **na validação** e ficando com o de menor custo para cada modelo (@fig-manut-limiar). As duas regras simples entram na comparação com os limites escolhidos no treino.
+Se as probabilidades fossem bem [calibradas]{.termo v="calibracao"}, bastaria inspecionar todas as máquinas com mais de 6,25% de chance de quebrar. Como isso nem sempre acontece, testamos [limiares]{.termo v="limiar"} de 0,01 a 0,60 na validação e ficamos com o de menor custo para cada modelo (@fig-manut-limiar). As duas regras simples entram na comparação com os limites escolhidos no treino.
 
 ```{python}
 #| label: fig-manut-limiar
@@ -804,18 +794,17 @@ num['lim_dias'] = str(lim_dias)
 num['cv_teorico'] = mil(custo(y_val, prob_val[melhor] >= 0.0625) / 1000)
 ```
 
-O menor custo é o de **`r py$num$melhor`** com limiar de `r py$num$limiar_final`: `r py$num$cv_melhor` em três meses, `r py$num$ev_melhor` a menos do que manter só a preventiva (`r py$num$cv_nunca`). São cerca de `r py$num$iv_melhor` inspeções por semana, que alcançam `r py$num$rv_melhor` das quebras. Com o limiar de 0,50, o mesmo modelo custaria `r py$num$cv_050`, quase o mesmo que não usar modelo algum. O limiar teórico de 0,0625 daria `r py$num$cv_teorico`, também perto do mínimo.
+O menor custo é o de `r py$num$melhor` com limiar de `r py$num$limiar_final`, que soma `r py$num$cv_melhor` em três meses, `r py$num$ev_melhor` a menos do que manter só a preventiva (`r py$num$cv_nunca`). São cerca de `r py$num$iv_melhor` inspeções por semana, que alcançam `r py$num$rv_melhor` das quebras. Com o limiar de 0,50, o mesmo modelo custaria `r py$num$cv_050`, quase o mesmo que não usar modelo algum. O limiar teórico de 0,0625 daria `r py$num$cv_teorico`, também perto do mínimo.
 
 A vantagem sobre o segundo colocado, `r py$num$segundo` (`r py$num$cv_segundo`), equivale a cerca de `r py$num$dif_quebras` quebras evitadas em três meses, uma diferença que pode mudar em outro trimestre. Se a equipe precisasse explicar cada indicação, a regressão logística seria uma escolha defensável, por ter desempenho próximo e ser mais simples de interpretar.
 
-As duas regras simples tiveram destinos diferentes:
+Entre as regras simples, a de dois limites reduz o custo para `r py$num$cv_regra`, mas pede `r py$num$iv_regra` inspeções por semana e encontra menos quebras do que o modelo. Por usar os mesmos valores para todas as máquinas, ela não percebe quando uma delas se afasta do próprio normal.
 
-- **A regra de dois limites ajuda**, com custo de `r py$num$cv_regra`, mas pede `r py$num$iv_regra` inspeções por semana para encontrar menos quebras do que o modelo. Ela trata todas as máquinas da mesma forma e não percebe quando uma delas se afasta do próprio normal.
-- **A regra do calendário não compensa.** O limite escolhido no treino foi de `r py$num$lim_dias` dias, que nenhuma máquina atinge na validação, e o resultado é igual ao de não inspecionar. Mesmo no fim do ciclo da preventiva, a taxa de quebra (`r py$num$tx_fim`) fica abaixo dos 6,25% que justificariam uma inspeção.
+A regra do calendário não compensa. O limite escolhido no treino foi de `r py$num$lim_dias` dias, que nenhuma máquina atinge na validação, e o resultado é igual ao de não inspecionar. Mesmo no fim do ciclo da preventiva, a taxa de quebra (`r py$num$tx_fim`) fica abaixo dos 6,25% que justificariam uma inspeção.
 
 ## Erro de generalização
 
-O [erro de generalização]{.termo} é o erro esperado em dados que o modelo nunca viu. Treinamos de novo o modelo escolhido com o treino e a validação juntos e o avaliamos **uma única vez** nos três meses de teste, com o limiar definido na validação.
+O [erro de generalização]{.termo} é o erro esperado em dados que o modelo nunca viu. Para estimá-lo, treinamos de novo o modelo escolhido com o treino e a validação juntos e o avaliamos uma única vez nos três meses de teste, com o limiar definido na validação.
 
 ```{python}
 modelo_final = montar_pipeline(algoritmos[melhor]).fit(
@@ -835,7 +824,7 @@ tab_teste = pd.DataFrame(
 tabela(py$tab_teste, "Desempenho nos três meses de teste")
 ```
 
-Para saber quanto essa diferença depende das máquinas observadas, sorteamos 200 máquinas com reposição mil vezes e refazemos a conta. O sorteio é de máquinas, e não de linhas, porque as semanas de uma mesma injetora não são independentes.
+Para saber quanto essa diferença depende das máquinas observadas, sorteamos 200 máquinas com reposição mil vezes e refazemos a conta. Sorteamos máquinas inteiras, com todas as suas semanas, porque as semanas de uma mesma injetora não são independentes.
 
 ```{python}
 def custo_por_maquina(inspeciona):
@@ -875,11 +864,11 @@ num['inv_pt'] = fmt_int(100 / tt.loc['modelo', 'Precisão (%)'])
 
 No teste, o modelo custa `r py$num$ct` em três meses, contra `r py$num$ct_nunca` de manter só a preventiva. A economia é de `r py$num$et_nunca`, ou `r py$num$ct_mes` por mês, com [intervalo de confiança]{.termo v="intervalo-de-confianca"} de 95% entre `r py$num$ic_n1` e `r py$num$ic_n2`. Em relação à regra de dois limites (`r py$num$ct_regra`), a economia é de `r py$num$et_regra` (de `r py$num$ic_r1` a `r py$num$ic_r2`).
 
-O resultado é pior do que o da validação, em que a economia era de `r py$num$ev_melhor`. Isso é esperado, porque o modelo e o limiar foram escolhidos justamente por terem ido bem naquele período. No teste, a equipe faria cerca de `r py$num$it` inspeções por semana. Aproximadamente uma em cada `r py$num$inv_pt` encontraria uma máquina prestes a quebrar, e `r py$num$rt` das quebras seriam alcançadas. As demais continuariam acontecendo.
+O resultado é pior do que o da validação, em que a economia era de `r py$num$ev_melhor`. Parte dessa queda é esperada, porque o modelo e o limiar foram escolhidos por terem ido bem naquele período. No teste, a equipe faria cerca de `r py$num$it` inspeções por semana. Aproximadamente uma em cada `r py$num$inv_pt` encontraria uma máquina prestes a quebrar, e `r py$num$rt` das quebras seriam alcançadas.
 
-### E uma injetora nova?
+### Desempenho em injetoras novas
 
-O teste acima mede o desempenho nas máquinas que o modelo já conhece. Se a fábrica comprar uma injetora, não haverá histórico dela no treino. Para simular essa situação, dividimos as máquinas em cinco grupos e, para cada grupo, treinamos o modelo sem ele e prevemos a sua validação, uma forma de [validação cruzada]{.termo} por máquina.
+O teste acima mede o desempenho em máquinas que o modelo já conhece. Se a fábrica comprar uma injetora, não haverá histórico dela no treino. Para simular essa situação, dividimos as máquinas em cinco grupos e calculamos as previsões de cada grupo na validação com um modelo treinado apenas com os outros quatro, uma forma de [validação cruzada]{.termo} por máquina.
 
 ```{python}
 from sklearn.model_selection import GroupKFold
@@ -909,15 +898,15 @@ num['nova1'], num['nova2'] = [mil(v) for v in comparacao['Custo (R$ mil)']]
 num['novap1'], num['novap2'] = [fmt_dec(v, 2) for v in comparacao['AUC-PR']]
 ```
 
-O desempenho cai pouco nas máquinas que o modelo nunca viu. A AUC-PR passa de `r py$num$novap1` para `r py$num$novap2`, e o custo, de `r py$num$nova1` para `r py$num$nova2`. O modelo aprendeu padrões que valem para outras injetoras do mesmo tipo e não depende de reconhecer cada uma. Uma máquina recém-instalada teria, ainda assim, a dificuldade adicional de não possuir semanas anteriores para calcular as tendências.
+O desempenho cai pouco nas máquinas que o modelo nunca viu. A AUC-PR passa de `r py$num$novap1` para `r py$num$novap2`, e o custo, de `r py$num$nova1` para `r py$num$nova2`, o que indica que os padrões aprendidos valem também para outras injetoras da fábrica. Uma máquina recém-instalada teria ainda a dificuldade de não possuir semanas anteriores para calcular as tendências.
 
 ## O que ficou de fora dos dados {#sec-revelacao}
 
-Como a base é simulada, podemos fazer algo impossível em um projeto real, que é consultar a verdadeira causa de cada quebra. Duas informações ficaram fora das tabelas de propósito.
+Como a base é simulada, podemos consultar a verdadeira causa de cada quebra, o que não seria possível em um projeto real. Esta seção apresenta duas informações que ficaram fora das tabelas de propósito.
 
 ### Quebras que não avisam
 
-A simulação tem dois tipos de quebra. As **graduais** vêm do desgaste da bomba hidráulica, da resistência ou da vedação e aparecem nos sensores algumas semanas antes. As **súbitas** vêm do comando elétrico e acontecem sem aviso. O arquivo `injetoras_gabarito.csv` guarda essa informação.
+A simulação tem dois tipos de quebra. As graduais vêm do desgaste da bomba hidráulica, da resistência ou da vedação e aparecem nos sensores algumas semanas antes. As súbitas vêm do comando elétrico e acontecem sem aviso. O arquivo `injetoras_gabarito.csv` guarda essa informação.
 
 ```{python}
 gabarito = pd.read_csv('data/injetoras_gabarito.csv', parse_dates=['data_ocorrencia'])
@@ -957,15 +946,15 @@ num['e_ideal'] = pct(1 - ideal / nunca_t, 0)
 num['parte'] = pct((nunca_t - custo_real) / (nunca_t - ideal), 0)
 ```
 
-O modelo aponta `r py$num$rg` das quebras graduais e `r py$num$rs` das súbitas, percentual próximo ao que se obteria por acaso, já que ele inspeciona `r py$num$pct_alertas` das máquinas a cada semana e há apenas `r py$num$nsub` quebras súbitas no teste. Nenhum algoritmo resolveria isso com esses dados, porque não há sinal a aprender.
+O modelo aponta `r py$num$rg` das quebras graduais e `r py$num$rs` das súbitas. Este último percentual é próximo do que se obteria por acaso, já que o modelo inspeciona `r py$num$pct_alertas` das máquinas a cada semana e há apenas `r py$num$nsub` quebras súbitas no teste. Outro algoritmo não resolveria o problema com esses dados, porque os sensores não trazem sinal dessas quebras.
 
-Agora podemos corrigir a suposição feita na @sec-custos. Uma inspeção não encontra nada em uma máquina que terá uma quebra súbita, e a fábrica paga pela inspeção e também pela quebra. Com essa correção, o custo no teste sobe de `r py$num$ct` para `r py$num$c_real`, e a economia passa de `r py$num$et_nunca` para `r py$num$e_real`.
+Com essa informação, podemos corrigir a suposição feita na @sec-custos. Uma inspeção não encontra nada em uma máquina que terá uma quebra súbita, e a fábrica paga pela inspeção e também pela quebra. Feita a correção, o custo no teste sobe de `r py$num$ct` para `r py$num$c_real`, e a economia passa de `r py$num$et_nunca` para `r py$num$e_real`.
 
-Também é possível calcular o melhor resultado imaginável. Quem soubesse de antemão todas as quebras graduais gastaria `r py$num$ideal`, uma economia de `r py$num$e_ideal`. O modelo captura cerca de `r py$num$parte` do que seria possível economizar. O restante se deve a sinais fracos, que se confundem com a oscilação normal dos sensores.
+Também podemos calcular o menor custo possível. Quem soubesse de antemão todas as quebras graduais gastaria `r py$num$ideal`, uma economia de `r py$num$e_ideal`. O modelo captura cerca de `r py$num$parte` dessa economia. A diferença vem das quebras graduais que ele não aponta e das inspeções que não encontram problema.
 
 ### O plástico reciclado
 
-A segunda informação está em outra área da empresa. Cada setor da fábrica recebe lotes de matéria-prima com proporções diferentes de plástico reciclado, que é mais barato e traz impurezas que aceleram o desgaste. Quem sabe disso é a equipe de compras. O arquivo `injetoras_materia_prima.csv` traz a proporção de reciclado de cada lote.
+A segunda informação está em outra área da empresa. Cada setor da fábrica recebe lotes de matéria-prima com proporções diferentes de plástico reciclado, que é mais barato e traz impurezas que aceleram o desgaste. A equipe de compras conhece essa proporção, mas ela não chega à manutenção. O arquivo `injetoras_materia_prima.csv` traz o valor de cada lote.
 
 ```{python}
 #| label: fig-manut-reciclado
@@ -1023,13 +1012,13 @@ tab_rec = pd.DataFrame(linhas)
 tabela(py$tab_rec, "Efeito de incluir a informação sobre o reciclado, na validação")
 ```
 
-A taxa de quebras graduais passa de `r py$num$rec_a` nos períodos com pouco reciclado para `r py$num$rec_b` nos períodos com mais de 30%. O reciclado é uma causa importante das quebras e, mesmo assim, incluí-lo quase não altera o modelo. O desgaste que ele provoca já aparece na vibração, na pressão e no ciclo, e o modelo não precisa conhecer a causa para reconhecer o efeito.
+A taxa de quebras graduais passa de `r py$num$rec_a` nos períodos com pouco reciclado para `r py$num$rec_b` nos períodos com mais de 30%. Embora o reciclado acelere o desgaste, incluí-lo quase não altera o modelo. Uma explicação provável é que o efeito desse desgaste já aparece nas leituras dos sensores.
 
-Para a fábrica, porém, a informação tem outro uso. O modelo indica quais máquinas inspecionar nesta semana, enquanto a relação com o reciclado permite discutir quanto a economia na matéria-prima custa em manutenção. Em um projeto real, essa hipótese surgiria em uma conversa com as pessoas de compras e de produção, e precisaria ser testada com um experimento, por exemplo variando a proporção de reciclado entre máquinas semelhantes.
+Para a fábrica, a informação tem outro uso. O modelo indica quais máquinas inspecionar nesta semana, enquanto a relação com o reciclado permite discutir quanto a economia na matéria-prima custa em manutenção. Em um projeto real, essa hipótese poderia surgir em uma conversa com as pessoas de compras e de produção e precisaria ser testada com um experimento, por exemplo variando a proporção de reciclado entre máquinas semelhantes.
 
 ## Uso prático e implantação
 
-**A lista de segunda-feira.** O produto do modelo é uma lista curta, com as máquinas acima do limiar em ordem de risco e o motivo aparente de cada indicação. A tabela abaixo mostra a primeira segunda-feira do teste.
+A cada segunda-feira, a equipe recebe uma lista com as máquinas acima do limiar, em ordem de risco, acompanhadas de algumas variáveis que ajudam a orientar a inspeção. A tabela abaixo mostra as primeiras posições da lista na primeira segunda-feira do teste.
 
 ```{python}
 lista = teste.assign(prob=prob_teste)
@@ -1048,9 +1037,9 @@ lista.columns = ['Máquina', 'Risco (%)', 'Tendência da vibração', 'Tendênci
 tabela(py$lista, "As máquinas de maior risco na primeira segunda-feira do teste")
 ```
 
-**Para que não serve.** O modelo não substitui inspeções de segurança obrigatórias nem a manutenção preventiva. Todo o histórico foi observado com a preventiva em vigor, e não sabemos o que aconteceria sem ela. Mais da metade das quebras ainda ocorre sem aviso do modelo.
+O modelo não substitui inspeções de segurança obrigatórias nem a manutenção preventiva. Todo o histórico foi observado com a preventiva em vigor, e não sabemos o que aconteceria sem ela. Além disso, mais da metade das quebras do teste ocorreu sem aviso do modelo.
 
-**Como usar em produção.** O preenchimento de faltantes e a padronização estão dentro do pipeline. Basta salvar o modelo com o limiar e, a cada segunda-feira, repetir o cálculo das variáveis da @sec-variaveis com os dados disponíveis até o domingo.
+Para usar o modelo em produção, basta salvá-lo com o limiar, já que o preenchimento de faltantes e a padronização estão dentro do pipeline. A cada segunda-feira, repete-se o cálculo das variáveis da @sec-variaveis com os dados disponíveis até o domingo.
 
 ```{python}
 #| eval: false
@@ -1064,17 +1053,13 @@ semana['prob_quebra'] = artefato['modelo'].predict_proba(semana)[:, 1]
 semana['inspecionar'] = semana['prob_quebra'] >= artefato['limiar']
 ```
 
-**Manutenção do modelo.**
+O resultado de cada inspeção também precisa ser registrado. Uma máquina inspecionada e consertada a tempo não quebra, e o histórico passa a mostrar um caso sem quebra em que o modelo estava certo. Sem o registro do que a inspeção encontrou, um novo treinamento aprenderia que aqueles sinais são inofensivos. Para estimar quantas quebras as inspeções de fato evitam, a fábrica pode manter um pequeno [grupo de controle]{.termo}, com máquinas de risco médio que seguem apenas a rotina.
 
-- **Registrar o resultado de cada inspeção.** Uma máquina inspecionada e consertada não quebra, e o histórico passará a mostrar um caso sem quebra em que o modelo estava certo. Sem o registro do que a inspeção encontrou, um novo treinamento aprenderia que aqueles sinais são inofensivos.
-- **Medir o efeito.** Manter um pequeno [grupo de controle]{.termo}, com máquinas de risco médio que seguem apenas a rotina, permite estimar quantas quebras as inspeções de fato evitam.
-- **Acompanhar mudanças.** Um novo fornecedor de peças, a recalibração de um sensor ou outro intervalo de preventiva alteram o padrão dos dados, fenômeno chamado de *[drift]{.termo}*. O limiar também deve ser recalculado quando os custos mudarem.
+O modelo deve ser acompanhado ao longo do tempo, porque um novo fornecedor de peças, a recalibração de um sensor ou outro intervalo de preventiva alteram o padrão dos dados, fenômeno chamado de *[drift]{.termo}*. O limiar também deve ser recalculado quando os custos mudarem.
 
 ## Conclusão
 
-A estimativa de risco permitiu reduzir em `r py$num$et_nunca` o custo com quebras e inspeções no teste, ou `r py$num$e_real` quando se considera que as quebras súbitas não são evitáveis. O ganho veio mais da preparação dos dados do que da escolha do algoritmo. Resumir as leituras em tendências, respeitar o que se sabia em cada segunda-feira e escolher o limiar pelos custos pesaram mais do que a diferença entre os três melhores modelos.
-
-A comparação com regras simples também foi necessária para dimensionar esse ganho. Dois limites fixos nos sensores já reduziam o custo, e é sobre essa alternativa, disponível sem modelo nenhum, que o projeto precisa mostrar vantagem.
+Neste caso, descrever melhor o histórico das máquinas e escolher o limiar pelos custos fizeram mais diferença do que trocar de algoritmo, já que três dos quatro modelos tiveram desempenho parecido. Uma regra com dois limites fixos nos sensores já reduzia parte do custo, e é em relação a ela que a fábrica deve avaliar se o ganho adicional compensa o trabalho de manter um modelo em uso.
 
 **Limitações:**
 
@@ -1083,16 +1068,14 @@ A comparação com regras simples também foi necessária para dimensionar esse 
 - O limiar foi escolhido em um único trimestre de validação, e os hiperparâmetros não foram ajustados.
 - A conta supõe que a inspeção encontra todo problema gradual e que a equipe consegue atender todas as indicações.
 
-**Próximos passos:** escolher o limiar em vários períodos sucessivos, calibrar as probabilidades, estimar o risco por componente para já levar a peça certa e testar outros horizontes de previsão, como 14 dias.
+**Próximos passos:** escolher o limiar em vários períodos sucessivos, calibrar as probabilidades, estimar o risco por componente para que a equipe já leve a peça certa e testar outros horizontes de previsão, como 14 dias.
 
 ::: {.callout-note collapse="true" title="Como os dados foram simulados"}
 O script `scripts/gera_dados_manutencao.py` percorre a história das 200 injetoras dia a dia. Cada máquina tem idade, porte, setor e uma fragilidade própria, que não aparece nas tabelas.
 
-1. **Desgaste.** A bomba hidráulica, a resistência e a vedação se desgastam com as horas de uso, mais depressa em máquinas antigas e frágeis e quando há mais plástico reciclado na matéria-prima. A quebra gradual ocorre quando o desgaste chega ao limite.
-2. **Sinais.** Os sensores só começam a mudar quando o desgaste passa de 70% do limite, e a mudança se mistura à oscilação de cada dia. O desgaste da bomba aparece mais na vibração e na pressão.
-3. **Quebras súbitas.** O comando elétrico falha ao acaso, sem aviso. Essas quebras são cerca de 30% do total.
-4. **Manutenções.** A preventiva ocorre a cada 90 dias, aproximadamente, e recupera boa parte do desgaste, sem deixar a máquina nova.
-5. **Defeitos nos registros.** Foram incluídos sensores sem leitura ou travados, ordens duplicadas e quebras registradas com atraso.
+A bomba hidráulica, a resistência e a vedação se desgastam com as horas de uso, mais depressa em máquinas antigas e frágeis e quando há mais plástico reciclado na matéria-prima. A quebra gradual ocorre quando o desgaste chega ao limite. Os sensores só começam a mudar quando o desgaste passa de 70% desse limite, e a mudança se mistura à oscilação de cada dia. O comando elétrico, por sua vez, falha sem aviso, com risco um pouco maior nas máquinas antigas, e responde pelas quebras súbitas, cerca de 30% do total.
+
+A preventiva ocorre a cada 90 dias, aproximadamente, e recupera boa parte do desgaste, sem deixar a máquina nova. Os registros receberam defeitos comuns em sistemas reais, como sensores sem leitura ou travados, ordens duplicadas e quebras registradas com atraso.
 
 Os parâmetros foram definidos antes do treinamento de qualquer modelo e não foram ajustados depois. Repetimos a simulação com 20 sementes diferentes. A economia da Random Forest no teste foi de 15% em média e variou de 7% a 22%, de modo que a base usada no capítulo está entre as mais favoráveis. Nessas repetições, a regressão logística e a rede neural tiveram economia média igual à da floresta. O relatório completo está em `relatorios/dados_manutencao.md`.
 :::
