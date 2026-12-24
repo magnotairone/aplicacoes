@@ -304,6 +304,23 @@ window.Quarto = {
 </li>
       </ul>
   </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Modelos em uso</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10_monitoramento.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Acompanhando um modelo em produção</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./glossario.html" class="sidebar-item-text sidebar-link">
@@ -369,7 +386,12 @@ window.Quarto = {
 <li><p>Quais clientes estão pouco ativos e talvez precisem de uma oferta de reativação?</p></li>
 <li><p>Como otimizar o orçamento de marketing focando nos grupos com maior potencial de retorno?</p></li>
 </ul>
-<p>O funcionamento do k-médias, a <a href="./glossario.html#gl-padronizacao" class="termo" data-definicao="Padronização. Transformação que subtrai a média de cada variável e divide pelo desvio padrão, para que variáveis em escalas diferentes tenham peso comparável.">padronização</a> das variáveis e os critérios para escolher o número de grupos foram apresentados no capítulo anterior (<a href="04_cluster_538.html#sec-kmeans" class="quarto-xref"><span>Seção 7.3</span></a>). Aqui, o foco é o que muda em uma base de clientes real: muitas variáveis, a visualização dos grupos com o <a href="./glossario.html#gl-pca" class="termo" data-definicao="PCA (análise de componentes principais). Técnica que resume muitas variáveis em poucas combinações delas, preservando o máximo possível da variação dos dados. É usada, por exemplo, para desenhar em duas dimensões.">PCA</a>, o valor de cada grupo para o negócio e a implantação da segmentação.</p>
+<p>O funcionamento do k-médias, a <a href="./glossario.html#gl-padronizacao" class="termo" data-definicao="Padronização. Transformação que subtrai a média de cada variável e divide pelo desvio padrão, para que variáveis em escalas diferentes tenham peso comparável.">padronização</a> das variáveis e os critérios para escolher o número de grupos foram apresentados no capítulo anterior (<a href="04_cluster_538.html#sec-kmeans" class="quarto-xref"><span>Seção 7.3</span></a>), e não são repetidos aqui. Os dois capítulos se complementam:</p>
+<ul>
+<li><strong>Mercados de bebidas:</strong> dados reais, com poucos casos e poucas variáveis. O objetivo era <strong>entender o método</strong> e comparar segmentações e algoritmos.</li>
+<li><strong>Clientes do mercado:</strong> dados simulados, com 60 mil clientes e 11 variáveis. O objetivo é <strong>colocar a segmentação em uso</strong>: visualizar os grupos com o <a href="./glossario.html#gl-pca" class="termo" data-definicao="PCA (análise de componentes principais). Técnica que resume muitas variáveis em poucas combinações delas, preservando o máximo possível da variação dos dados. É usada, por exemplo, para desenhar em duas dimensões.">PCA</a>, medir o valor de cada um para o negócio e classificar novos clientes.</li>
+</ul>
+<p>Com uma base desse tamanho, o agrupamento hierárquico (<a href="04_cluster_538.html#sec-hierarquico" class="quarto-xref"><span>Seção 7.6</span></a>) deixa de ser prático, e usamos só o k-médias.</p>
 <p>Seguimos as etapas do <a href="./glossario.html#gl-crisp-dm" class="termo" data-definicao="CRISP-DM. Processo que organiza um projeto de dados em seis fases, do entendimento do negócio à implantação, com idas e vindas entre elas.">CRISP-DM</a> apresentadas na introdução do livro. Todo o trabalho é feito em <strong>Python</strong>.</p>
 <table class="caption-top table">
 <colgroup>
@@ -1006,7 +1028,7 @@ Figura&nbsp;8.2: Matriz de correlação das variáveis de recência, frequência
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Inicialmente, fixamos <span class="math inline">\(k=4\)</span> com base em uma premissa de negócio: um número de segmentos que o time de marketing consegue operar. Verificamos essa escolha tecnicamente ao final desta seção, usando o Método do Cotovelo e o coeficiente de silhouette.</p>
+<p>Inicialmente, fixamos <span class="math inline">\(k=4\)</span> com base em uma premissa de negócio: um número de segmentos que o time de marketing consegue operar. Verificamos essa escolha ao final desta seção.</p>
 </div>
 </div>
 <p>O algoritmo é executado 10 vezes com inicializações diferentes (<code>n_init = 10</code>), e o melhor resultado é mantido. Como os rótulos numéricos que o K-Means atribui aos grupos são arbitrários (podem mudar de uma execução para outra), ordenamos os clusters pelo <strong>gasto mediano em 6 meses</strong>, do maior para o menor: o cluster A é sempre o de maior valor.</p>
@@ -1340,7 +1362,7 @@ Figura&nbsp;8.3: Perfil de cada cluster. Cada eixo é escalado pelo maior valor 
 </section>
 <section id="escolha-do-melhor-valor-de-k" class="level3" data-number="8.3.2">
 <h3 data-number="8.3.2" class="anchored" data-anchor-id="escolha-do-melhor-valor-de-k"><span class="header-section-number">8.3.2</span> Escolha do melhor valor de <span class="math inline">\(k\)</span></h3>
-<p>Para verificar se <span class="math inline">\(k=4\)</span> é razoável, usamos os dois critérios apresentados no capítulo anterior (<a href="04_cluster_538.html#sec-escolha-k" class="quarto-xref"><span>Seção 7.3.2</span></a>): o método do cotovelo (no <code>scikit-learn</code>, a soma de quadrados dentro dos grupos se chama <em>inércia</em>) e o coeficiente de silhouette, ambos calculados sobre os dados padronizados. Com 60.000 clientes, a silhouette é calculada em uma amostra de 10.000 clientes, por custo computacional.</p>
+<p>Para verificar se <span class="math inline">\(k=4\)</span> é razoável, usamos o cotovelo e a silhouette (<a href="04_cluster_538.html#sec-escolha-k" class="quarto-xref"><span>Seção 7.3.2</span></a>) sobre os dados padronizados. No <code>scikit-learn</code>, a soma de quadrados dentro dos grupos se chama <em>inércia</em>. Com 60.000 clientes, a silhouette é calculada em uma amostra de 10.000 clientes, por custo computacional.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>inercia <span class="op">=</span> []</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>silhueta <span class="op">=</span> []</span>
@@ -1386,10 +1408,10 @@ Figura&nbsp;8.4: Critérios para a escolha do número de clusters.
 <pre><code>Maior silhouette: k = 3</code></pre>
 </div>
 </div>
-<p>Analisando a <a href="#fig-clientes-k" class="quarto-xref">Figura&nbsp;<span>8.4</span></a>, com <span class="math inline">\(k\)</span> variando de 2 a 7, observamos que:</p>
+<p>Na <a href="#fig-clientes-k" class="quarto-xref">Figura&nbsp;<span>8.4</span></a>, os dois critérios não apontam para o mesmo <span class="math inline">\(k\)</span>:</p>
 <ul>
-<li>No <strong>Método do Cotovelo</strong>, a inércia cai bastante de <span class="math inline">\(k=2\)</span> (cerca de 442 mil) para <span class="math inline">\(k=3\)</span> (330 mil) e <span class="math inline">\(k=4\)</span> (274 mil), e passa a diminuir de forma mais suave a partir daí (252 mil com <span class="math inline">\(k=5\)</span>). O “cotovelo” não é nítido, o que é comum em dados reais.</li>
-<li>No <strong>Coeficiente de silhouette</strong>, o maior valor ocorre em <strong><span class="math inline">\(k=3\)</span></strong> (0,40). Com <span class="math inline">\(k=4\)</span>, ele cai para 0,30, ainda acima dos valores de <span class="math inline">\(k=5\)</span> a <span class="math inline">\(k=7\)</span> (de 0,23 a 0,29). Valores entre 0,2 e 0,4 são comuns em bases de clientes, em que os grupos se tocam nas bordas.</li>
+<li><strong>Cotovelo:</strong> a inércia cai de 442 mil (<span class="math inline">\(k=2\)</span>) para 274 mil (<span class="math inline">\(k=4\)</span>) e diminui de forma mais suave a partir daí, sem um “cotovelo” nítido.</li>
+<li><strong>Silhouette:</strong> o maior valor ocorre em <strong><span class="math inline">\(k=3\)</span></strong> (0,40). Com <span class="math inline">\(k=4\)</span>, cai para 0,30, ainda acima dos valores de <span class="math inline">\(k=5\)</span> a <span class="math inline">\(k=7\)</span> (de 0,23 a 0,29). Valores entre 0,2 e 0,4 são comuns em bases de clientes, em que os grupos se tocam nas bordas.</li>
 </ul>
 <p>Por que a silhouette prefere 3 grupos? Para descobrir, rodamos o K-Means também com <span class="math inline">\(k=3\)</span> e comparamos as duas segmentações. Na tabela abaixo, <strong>cada linha é um grupo encontrado com <span class="math inline">\(k=3\)</span></strong>, e as colunas mostram de qual cluster da segmentação com <span class="math inline">\(k=4\)</span> (A, B, C ou D) vêm os seus clientes. O nome de cada linha resume essa composição.</p>
 <div class="cell">
@@ -1638,7 +1660,7 @@ Figura&nbsp;8.5: Clientes nos dois primeiros componentes principais, por cluster
 </section>
 <section id="discussão" class="level2" data-number="8.6">
 <h2 data-number="8.6" class="anchored" data-anchor-id="discussão"><span class="header-section-number">8.6</span> Discussão</h2>
-<p>Ao final desta análise, é fundamental refletir sobre a escolha do número de clusters (<span class="math inline">\(k\)</span>). Os critérios estatísticos (cotovelo e silhouette) são um guia, e não uma regra: no mundo real, essa decisão é frequentemente exógena ao modelo.</p>
+<p>Os critérios estatísticos são um guia, e não uma regra: na prática, o número de clusters (<span class="math inline">\(k\)</span>) muitas vezes é definido fora do modelo.</p>
 <section id="o-k-estatístico-vs.-o-k-de-negócio" class="level4">
 <h4 class="anchored" data-anchor-id="o-k-estatístico-vs.-o-k-de-negócio">O “K” Estatístico vs.&nbsp;O “K” de Negócio</h4>
 <p>A escolha final do número de segmentos deve considerar o equilíbrio entre precisão e operacionalidade:</p>

@@ -256,6 +256,23 @@ div.csl-indent {
 </li>
       </ul>
   </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Modelos em uso</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10_monitoramento.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Acompanhando um modelo em produção</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./glossario.html" class="sidebar-item-text sidebar-link">
@@ -420,7 +437,7 @@ Tabela&nbsp;3.1: Perguntas de negócio e os tipos de tarefa que elas costumam ge
 </section>
 <section id="a-unidade-de-análise" class="level3" data-number="3.2.2">
 <h3 data-number="3.2.2" class="anchored" data-anchor-id="a-unidade-de-análise"><span class="header-section-number">3.2.2</span> A unidade de análise</h3>
-<p>Sobre o que é cada previsão? Pode ser o cliente, a compra, a loja ou o cliente em um determinado mês. Na loja, a unidade é <strong>o cliente</strong>, e só os que não vieram pela página de profissionais, já que para estes vale a regra. Em manutenção preditiva, poderia ser a máquina ou a máquina em um determinado dia. Escolher a unidade errada leva a um modelo que responde a uma pergunta diferente da que o negócio fez.</p>
+<p>Sobre o que é cada previsão? Pode ser o cliente, a compra, a loja ou o cliente em um determinado mês. Na loja, a unidade é <strong>o cliente</strong>, e só os que não vieram pela página de profissionais, já que para estes vale a regra. Em manutenção preditiva, poderia ser a máquina ou a máquina em uma determinada semana. Escolher a unidade errada leva a um modelo que responde a uma pergunta diferente da que o negócio fez.</p>
 </section>
 <section id="o-alvo" class="level3" data-number="3.2.3">
 <h3 data-number="3.2.3" class="anchored" data-anchor-id="o-alvo"><span class="header-section-number">3.2.3</span> O alvo</h3>
@@ -428,7 +445,7 @@ Tabela&nbsp;3.1: Perguntas de negócio e os tipos de tarefa que elas costumam ge
 </section>
 <section id="o-momento-da-previsão" class="level3" data-number="3.2.4">
 <h3 data-number="3.2.4" class="anchored" data-anchor-id="o-momento-da-previsão"><span class="header-section-number">3.2.4</span> O momento da previsão</h3>
-<p>Quando a previsão é feita, e que informações existem <strong>nesse momento</strong>? Esta é a fonte de um dos erros mais comuns em ciência de dados, o <strong>vazamento de informação</strong> (<em>data leakage</em>): usar no modelo uma informação que só existe depois do fato que se quer prever. Na loja, o número de compras com preço de profissional seria um ótimo “previsor” da adesão, mas só existe para quem <strong>já aderiu</strong>. Um modelo que o use parecerá excelente na avaliação e será inútil na prática. O capítulo de <a href="./02_classificacao_manutencao_preventiva.html">manutenção preditiva</a> traz um exemplo concreto: a variável que descreve o tipo de falha fica de fora do modelo porque só é conhecida depois que a falha acontece.</p>
+<p>Quando a previsão é feita, e que informações existem <strong>nesse momento</strong>? Esta é a fonte de um dos erros mais comuns em ciência de dados, o <strong>vazamento de informação</strong> (<em>data leakage</em>): usar no modelo uma informação que só existe depois do fato que se quer prever. Na loja, o número de compras com preço de profissional seria um ótimo “previsor” da adesão, mas só existe para quem <strong>já aderiu</strong>. Um modelo que o use parecerá excelente na avaliação e será inútil na prática. O capítulo de <a href="./02_classificacao_manutencao_preventiva.html">manutenção preditiva</a> traz um exemplo concreto: parte das quebras só é registrada no sistema dias depois de acontecer, e o histórico de cada máquina precisa ser calculado com o que já constava no sistema no dia da previsão.</p>
 </section>
 <section id="o-histórico-para-aprender" class="level3" data-number="3.2.5">
 <h3 data-number="3.2.5" class="anchored" data-anchor-id="o-histórico-para-aprender"><span class="header-section-number">3.2.5</span> O histórico para aprender</h3>
@@ -440,7 +457,7 @@ Tabela&nbsp;3.1: Perguntas de negócio e os tipos de tarefa que elas costumam ge
 <p>Um modelo pronto entrega previsões, não resultados. O caminho de volta, da previsão ao valor para o negócio, também precisa ser desenhado.</p>
 <section id="métricas-do-modelo-e-métricas-do-negócio" class="level3" data-number="3.3.1">
 <h3 data-number="3.3.1" class="anchored" data-anchor-id="métricas-do-modelo-e-métricas-do-negócio"><span class="header-section-number">3.3.1</span> Métricas do modelo e métricas do negócio</h3>
-<p>As métricas usuais de avaliação (<a href="./glossario.html#gl-acuracia" class="termo" data-definicao="Acurácia. Proporção de previsões corretas de um modelo de classificação. Engana quando uma das classes é rara, porque um modelo que nunca prevê essa classe já acerta quase sempre.">acurácia</a>, erro médio, área sob a <a href="./glossario.html#gl-auc" class="termo" data-definicao="AUC-ROC e AUC-PR. Medidas de quanto um modelo de classificação ordena bem os casos por risco, sem depender de um limiar. A AUC-PR é mais informativa quando o evento é raro.">curva ROC</a>) medem quanto o modelo acerta. O negócio, porém, se interessa por lucro, custo, receita, clientes. As duas coisas nem sempre andam juntas, porque <strong>erros diferentes têm custos diferentes</strong>. No capítulo de <a href="./02_classificacao_manutencao_preventiva.html">manutenção preditiva</a>, uma quebra não detectada custa 20 vezes mais do que uma inspeção desnecessária, e o modelo de maior acurácia não é o de menor custo. Por isso o capítulo escolhe o <a href="./glossario.html#gl-limiar" class="termo" data-definicao="Limiar (ponto de corte). Probabilidade a partir da qual a previsão vira ação, como inspecionar uma máquina. Deve levar em conta o custo de cada tipo de erro.">limiar</a> de decisão que minimiza o custo total, e não o que maximiza a acurácia.</p>
+<p>As métricas usuais de avaliação (<a href="./glossario.html#gl-acuracia" class="termo" data-definicao="Acurácia. Proporção de previsões corretas de um modelo de classificação. Engana quando uma das classes é rara, porque um modelo que nunca prevê essa classe já acerta quase sempre.">acurácia</a>, erro médio, área sob a <a href="./glossario.html#gl-auc" class="termo" data-definicao="AUC-ROC e AUC-PR. Medidas de quanto um modelo de classificação ordena bem os casos por risco, sem depender de um limiar. A AUC-PR é mais informativa quando o evento é raro.">curva ROC</a>) medem quanto o modelo acerta. O negócio, porém, se interessa por lucro, custo, receita, clientes. As duas coisas nem sempre andam juntas, porque <strong>erros diferentes têm custos diferentes</strong>. No capítulo de <a href="./02_classificacao_manutencao_preventiva.html">manutenção preditiva</a>, uma quebra não detectada custa 20 vezes mais do que uma inspeção desnecessária, e um modelo que nunca prevê quebras tem acurácia próxima de 96% sem evitar nenhuma. Por isso o capítulo escolhe o <a href="./glossario.html#gl-limiar" class="termo" data-definicao="Limiar (ponto de corte). Probabilidade a partir da qual a previsão vira ação, como inspecionar uma máquina. Deve levar em conta o custo de cada tipo de erro.">limiar</a> de decisão que minimiza o custo total, e não o que maximiza a acurácia.</p>
 <p>Na loja, o raciocínio é o mesmo. Suponha que cada contato custe R$ 30, somando o desconto oferecido e o tempo da equipe de atendimento, e que cada novo profissional no programa traga R$ 2.000 de margem no primeiro ano. Contatar 10 mil clientes custa R$ 300 mil, qualquer que seja o critério de escolha. Escolhidos ao acaso, eles geram cerca de 200 adesões, ou R$ 400 mil de margem. Escolhidos pelo modelo, cerca de 800 adesões, ou R$ 1,6 milhão. É essa diferença, e não a acurácia, que diz se o modelo vale a pena.</p>
 </section>
 <section id="comparar-com-uma-referência" class="level3" data-number="3.3.2">

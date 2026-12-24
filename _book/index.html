@@ -256,6 +256,23 @@ div.csl-indent {
 </li>
       </ul>
   </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Modelos em uso</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10_monitoramento.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Acompanhando um modelo em produção</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./glossario.html" class="sidebar-item-text sidebar-link">
@@ -287,6 +304,7 @@ div.csl-indent {
   <li><a href="#aprendizado-supervisionado" id="toc-aprendizado-supervisionado" class="nav-link" data-scroll-target="#aprendizado-supervisionado">Aprendizado supervisionado</a></li>
   <li><a href="#aprendizado-não-supervisionado" id="toc-aprendizado-não-supervisionado" class="nav-link" data-scroll-target="#aprendizado-não-supervisionado">Aprendizado não supervisionado</a></li>
   <li><a href="#modelos-de-linguagem" id="toc-modelos-de-linguagem" class="nav-link" data-scroll-target="#modelos-de-linguagem">Modelos de linguagem</a></li>
+  <li><a href="#modelos-em-uso" id="toc-modelos-em-uso" class="nav-link" data-scroll-target="#modelos-em-uso">Modelos em uso</a></li>
   </ul></li>
   <li><a href="#código-em-r-e-em-python" id="toc-código-em-r-e-em-python" class="nav-link" data-scroll-target="#código-em-r-e-em-python">Código em R e em Python</a></li>
   <li><a href="#sec-dados" id="toc-sec-dados" class="nav-link" data-scroll-target="#sec-dados">Dados e códigos</a></li>
@@ -337,7 +355,7 @@ div.csl-indent {
 <p>Este livro apresenta aplicações práticas de ciência de dados inspiradas em casos reais, vistas sob a ótica de negócios. Em cada capítulo, partimos de um problema que uma empresa poderia enfrentar (prever a falha de uma máquina, precificar um imóvel, entender o perfil dos clientes, definir ações de venda cruzada, apoiar a equipe de atendimento) e mostramos, passo a passo, como os dados podem ajudar a resolvê-lo.</p>
 <p>O foco não está em apresentar uma técnica isolada, mas em mostrar <strong>como ela se encaixa em um projeto de ponta a ponta</strong>: da pergunta de negócio até o uso prático dos resultados.</p>
 <p>Não é preciso saber programar para acompanhar o livro. Os capítulos trazem trechos de código em R e em Python, que reproduzem cada etapa das análises. Esses trechos são <strong>totalmente opcionais</strong>: o texto explica cada passo e interpreta cada resultado, de modo que o livro pode ser lido do começo ao fim sem nenhum conhecimento de linguagens de programação. Quem quiser reproduzir ou adaptar as análises encontra o código completo junto ao texto.</p>
-<p>[Última atualização: <span id="data-atualizacao">23/12/2026</span>.]</p>
+<p>[Última atualização: <span id="data-atualizacao">24/12/2026</span>.]</p>
 <section id="o-processo-que-guia-as-análises-crisp-dm" class="level2">
 <h2 class="anchored" data-anchor-id="o-processo-que-guia-as-análises-crisp-dm">O processo que guia as análises: CRISP-DM</h2>
 <p>Projetos de ciência de dados bem-sucedidos raramente começam pelo algoritmo. Para organizar o trabalho, usamos ao longo do livro o <strong>CRISP-DM</strong> (<em>Cross-Industry Standard Process for Data Mining</em>), um processo criado no fim da década de 1990 por um consórcio de empresas e instituições europeias e que se tornou um dos referenciais mais usados em projetos de análise de dados <span class="citation" data-cites="chapman2000crispdm wirth2000crispdm">(<a href="references.html#ref-chapman2000crispdm" role="doc-biblioref">Chapman et al. 2000</a>; <a href="references.html#ref-wirth2000crispdm" role="doc-biblioref">Wirth e Hipp 2000</a>)</span>. Ele é neutro em relação a setor, ferramenta e técnica, o que o torna adequado para casos tão distintos quanto os deste livro.</p>
@@ -377,8 +395,8 @@ Figura&nbsp;1: Fases do processo CRISP-DM. Adaptado (traduzido e redesenhado) de
 </section>
 <section id="o-que-você-vai-encontrar" class="level2">
 <h2 class="anchored" data-anchor-id="o-que-você-vai-encontrar">O que você vai encontrar</h2>
-<p>Os capítulos são estudos de caso <strong>inspirados em situações reais</strong>. Eles usam bases de dados públicas ou simuladas e, no último caso, um manual de atendimento fictício. Cada capítulo indica a origem dos dados e suas limitações. Os resultados, portanto, ilustram o uso das técnicas e não devem ser tomados como conclusões sobre os mercados ou setores retratados. Os termos técnicos estão reunidos em um <a href="./glossario.html">glossário</a>, no fim do livro.</p>
-<p>A maior parte dos casos usa técnicas de <strong>aprendizado de máquina</strong>, divididas entre o <strong>aprendizado supervisionado</strong>, em que há uma variável a prever e um histórico em que ela já é conhecida, e o <strong>aprendizado não supervisionado</strong>, em que o objetivo é descobrir estrutura nos próprios dados. Antes desses dois blocos, o livro traz três capítulos que formam a base de qualquer projeto: dois capítulos conceituais, sem código, sobre quando e como usar um modelo, e entre eles um capítulo de análise descritiva. O livro termina com um caso de modelos de linguagem, que combina várias dessas ideias.</p>
+<p>Os capítulos são estudos de caso <strong>inspirados em situações reais</strong>. Eles usam bases de dados públicas ou simuladas e, no caso de modelos de linguagem, um manual de atendimento fictício. Cada capítulo indica a origem dos dados e suas limitações. Os resultados, portanto, ilustram o uso das técnicas e não devem ser tomados como conclusões sobre os mercados ou setores retratados. Os termos técnicos estão reunidos em um <a href="./glossario.html">glossário</a>, no fim do livro.</p>
+<p>A maior parte dos casos usa técnicas de <strong>aprendizado de máquina</strong>, divididas entre o <strong>aprendizado supervisionado</strong>, em que há uma variável a prever e um histórico em que ela já é conhecida, e o <strong>aprendizado não supervisionado</strong>, em que o objetivo é descobrir estrutura nos próprios dados. Antes desses dois blocos, o livro traz três capítulos que formam a base de qualquer projeto: dois capítulos conceituais, sem código, sobre quando e como usar um modelo, e entre eles um capítulo de análise descritiva. Depois deles, há um caso de modelos de linguagem, que combina várias dessas ideias, e um capítulo sobre como acompanhar um modelo que já está em uso.</p>
 <section id="ponto-de-partida" class="level3">
 <h3 class="anchored" data-anchor-id="ponto-de-partida">Ponto de partida</h3>
 <ul>
@@ -390,15 +408,15 @@ Figura&nbsp;1: Fases do processo CRISP-DM. Adaptado (traduzido e redesenhado) de
 <section id="aprendizado-supervisionado" class="level3">
 <h3 class="anchored" data-anchor-id="aprendizado-supervisionado">Aprendizado supervisionado</h3>
 <ul>
-<li><a href="./02_classificacao_manutencao_preventiva.html"><strong>Manutenção preditiva</strong></a> (classificação, em Python). Uma indústria quer saber quais equipamentos inspecionar antes que quebrem. A partir de sensores como temperatura, rotação, torque e desgaste da ferramenta, modelos de classificação estimam a probabilidade de falha. Como uma quebra custa muito mais do que uma inspeção, o capítulo transforma essa probabilidade em uma regra de decisão, escolhendo o limiar que minimiza o custo total.</li>
-<li><a href="./03_regressao.html"><strong>Aluguel de apartamentos em São Paulo</strong></a> (regressão, em R). Uma imobiliária precisa sugerir o valor do aluguel de um imóvel recém-anunciado. Com cerca de 13,6 mil anúncios, o capítulo compara regressão linear, árvore de decisão e floresta aleatória, mede o erro de previsão em dados nunca vistos pelo modelo e mostra quais características (metragem, condomínio, localização) mais pesam no preço.</li>
-<li><a href="./03a_anexo_regressao.html"><strong>Um modelo otimizado para sugerir o aluguel</strong></a> (regressão, em R). Um anexo ao caso anterior que leva o modelo para mais perto do uso em produção: inclui o bairro como variável, modela o logaritmo do preço, ajusta hiperparâmetros por validação cruzada comparando floresta aleatória e XGBoost e termina com uma função que sugere uma faixa de aluguel para um imóvel novo.</li>
+<li><a href="./02_classificacao_manutencao_preventiva.html"><strong>Manutenção preditiva</strong></a> (classificação, em Python). Uma fábrica de embalagens plásticas quer saber, a cada segunda-feira, quais das suas 200 injetoras inspecionar antes que quebrem. A partir das leituras dos sensores e do histórico de manutenção, modelos de classificação estimam a probabilidade de quebra nos sete dias seguintes. Como uma quebra custa muito mais do que uma inspeção, o capítulo transforma essa probabilidade em uma regra de decisão, escolhendo o limiar que minimiza o custo total.</li>
+<li><a href="./03_regressao.html"><strong>Aluguel de apartamentos em São Paulo</strong></a> (regressão, em R). Uma plataforma de anúncios quer sugerir o valor do aluguel no momento em que o imóvel é cadastrado. A partir de cinco tabelas simuladas (imóveis, anúncios, mudanças de preço, contratos e distritos), o capítulo monta a base do modelo, trata dados faltantes com causas diferentes, separa o preço pedido do valor fechado e compara regressão linear, árvore de decisão e floresta aleatória em contratos posteriores aos do treinamento.</li>
+<li><a href="./03a_anexo_regressao.html"><strong>Um modelo otimizado para sugerir o aluguel</strong></a> (regressão, em R). Um anexo ao caso anterior que leva o modelo para mais perto do uso em produção: inclui o distrito como variável, modela o logaritmo do valor, ajusta hiperparâmetros por validação cruzada comparando floresta aleatória e XGBoost e termina com uma função que sugere uma faixa de aluguel para um imóvel novo.</li>
 </ul>
 </section>
 <section id="aprendizado-não-supervisionado" class="level3">
 <h3 class="anchored" data-anchor-id="aprendizado-não-supervisionado">Aprendizado não supervisionado</h3>
 <ul>
-<li><a href="./04_cluster_538.html"><strong>Segmentação de mercados de bebidas no mundo</strong></a> (agrupamento, em R). Uma multinacional de bebidas quer organizar sua estratégia internacional em poucos grupos de países. Com dados da Organização Mundial da Saúde sobre o consumo de cerveja, vinho e destilados em cerca de 190 países, o capítulo apresenta o algoritmo k-médias e mostra que a escolha das variáveis é uma decisão de negócio: agrupar pelo volume consumido indica onde o hábito é forte, e agrupar pelo mix de bebidas indica o que vender. Dados de população e renda do Banco Mundial completam a análise com o tamanho de cada mercado.</li>
+<li><a href="./04_cluster_538.html"><strong>Segmentação de mercados de bebidas no mundo</strong></a> (agrupamento, em R). Uma multinacional de bebidas quer organizar sua estratégia internacional em poucos grupos de países. Com dados da Organização Mundial da Saúde sobre o consumo de cerveja, vinho e destilados em cerca de 190 países, o capítulo apresenta o algoritmo k-médias e mostra que a escolha das variáveis é uma decisão de negócio: agrupar pelo volume consumido indica onde o hábito é forte, e agrupar pelo mix de bebidas indica o que vender. Um segundo algoritmo, o agrupamento hierárquico, confirma os grupos e mostra que mercados são mais parecidos entre si. Dados de população e renda do Banco Mundial completam a análise com o tamanho de cada mercado.</li>
 <li><a href="./05_cluster_pda.html"><strong>Segmentação de clientes de um mercado</strong></a> (agrupamento, em Python). A equipe de marketing de um mercado quer parar de tratar todos os clientes da mesma forma. A partir de dados de perfil, de crédito e de comportamento de compra, o k-médias identifica segmentos como clientes de alto valor e clientes pouco ativos, estima quanto vale cada grupo e discute a diferença entre o número de grupos sugerido pela estatística e o mais útil para o negócio.</li>
 <li><a href="./06_mercado.html"><strong>Venda cruzada em supermercado</strong></a> (regras de associação, em R). A gerência de categoria de um supermercado precisa decidir quais produtos colocar em promoção conjunta ou lado a lado na gôndola. Partindo das notas fiscais de um mercado, o capítulo mostra o tratamento até o formato de transações, usa o algoritmo <em>apriori</em> para encontrar regras do tipo “quem compra X também compra Y” e discute como separar as que têm evidência e valor comercial, como achar associações inesperadas e como o clima e as promoções do próprio mercado mudam as regras.</li>
 </ul>
@@ -407,6 +425,12 @@ Figura&nbsp;1: Fases do processo CRISP-DM. Adaptado (traduzido e redesenhado) de
 <h3 class="anchored" data-anchor-id="modelos-de-linguagem">Modelos de linguagem</h3>
 <ul>
 <li><a href="./07_rag.html"><strong>Conversando com seus documentos</strong></a> (RAG, em Python). Um clube de assinatura de cafés precisa que a equipe de atendimento encontre a regra certa no manual, e rápido. O capítulo explica, com exemplos pequenos, a tokenização e os embeddings e constrói um assistente que responde com base no manual e indica a seção de onde tirou cada informação, com a técnica de geração aumentada por recuperação (RAG). Depois, mede se o documento melhora as respostas, compara formas de usá-lo e discute erros, custos e segurança. Ele não se encaixa bem na divisão anterior: os modelos de linguagem são treinados em enormes volumes de texto sem rótulos, mas aqui são usados para responder perguntas sobre um conteúdo específico.</li>
+</ul>
+</section>
+<section id="modelos-em-uso" class="level3">
+<h3 class="anchored" data-anchor-id="modelos-em-uso">Modelos em uso</h3>
+<ul>
+<li><a href="./10_monitoramento.html"><strong>Acompanhando um modelo em produção</strong></a> (monitoramento, em Python). A fábrica do capítulo de manutenção colocou o modelo em uso, e seis meses depois a precisão parece ter despencado. O capítulo mostra que isso é esperado quando as previsões levam a consertos que evitam as quebras, usa um grupo de controle para medir a qualidade do modelo e o efeito das inspeções e discute quais mudanças nos dados exigem uma reação.</li>
 </ul>
 <div id="tbl-casos" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -472,6 +496,12 @@ Tabela&nbsp;1: Resumo dos estudos de caso do livro.
 <td style="text-align: left;">RAG</td>
 <td style="text-align: left;">Python</td>
 </tr>
+<tr class="odd">
+<td style="text-align: left;">Modelo em produção</td>
+<td style="text-align: left;">Supervisionado</td>
+<td style="text-align: left;">Monitoramento</td>
+<td style="text-align: left;">Python</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -487,7 +517,7 @@ Tabela&nbsp;1: Resumo dos estudos de caso do livro.
 <section id="sec-dados" class="level2">
 <h2 class="anchored" data-anchor-id="sec-dados">Dados e códigos</h2>
 <p>Os códigos-fonte deste livro estão disponíveis no <a href="https://github.com/magnotairone/aplicacoes">repositório do projeto no GitHub</a>, e as bases de dados e os documentos utilizados nos capítulos estão reunidos nesta <a href="https://tinyurl.com/3f8ez3hz">pasta pública</a>.</p>
-<p>Para reproduzir as análises, baixe os arquivos da pasta e salve-os em um diretório chamado <code>data</code>, no mesmo local em que estiver o código. Os códigos leem os arquivos a partir desse diretório (por exemplo, <code>data/sao-paulo-properties-april-2019.csv</code>).</p>
+<p>Para reproduzir as análises, baixe os arquivos da pasta e salve-os em um diretório chamado <code>data</code>, no mesmo local em que estiver o código. Os códigos leem os arquivos a partir desse diretório (por exemplo, <code>data/aluguel_imoveis.csv</code>).</p>
 </section>
 <section id="uso-de-inteligência-artificial" class="level2">
 <h2 class="anchored" data-anchor-id="uso-de-inteligência-artificial">Uso de inteligência artificial</h2>
