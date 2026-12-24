@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>2&nbsp; Atrasos de voos nos aeroportos de Nova York – Ciência de Dados Aplicada</title>
+<title>2&nbsp; Atrasos de voos nos aeroportos de São Paulo – Ciência de Dados Aplicada</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -123,7 +123,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01_analise_descritiva.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de Nova York</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01_analise_descritiva.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de São Paulo</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
@@ -169,7 +169,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./01_analise_descritiva.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de Nova York</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de São Paulo</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -331,6 +331,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#aeroportos-e-horários" id="toc-aeroportos-e-horários" class="nav-link" data-scroll-target="#aeroportos-e-horários"><span class="header-section-number">2.3.2</span> Aeroportos e horários</a></li>
   <li><a href="#sazonalidade" id="toc-sazonalidade" class="nav-link" data-scroll-target="#sazonalidade"><span class="header-section-number">2.3.3</span> Sazonalidade</a></li>
   <li><a href="#clima" id="toc-clima" class="nav-link" data-scroll-target="#clima"><span class="header-section-number">2.3.4</span> Clima</a></li>
+  <li><a href="#o-cenário-internacional" id="toc-o-cenário-internacional" class="nav-link" data-scroll-target="#o-cenário-internacional"><span class="header-section-number">2.3.5</span> O cenário internacional</a></li>
   </ul></li>
   <li><a href="#uso-prático" id="toc-uso-prático" class="nav-link" data-scroll-target="#uso-prático"><span class="header-section-number">2.4</span> Uso prático</a></li>
   <li><a href="#conclusão" id="toc-conclusão" class="nav-link" data-scroll-target="#conclusão"><span class="header-section-number">2.5</span> Conclusão</a></li>
@@ -343,7 +344,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de Nova York</span></h1>
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de São Paulo</span></h1>
 </div>
 
 
@@ -360,16 +361,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Atrasos custam caro: passageiros perdem conexões, tripulações estouram a jornada de trabalho, aeronaves ficam fora de posição para o voo seguinte e o atendimento é sobrecarregado com remarcações. Para reduzi-los, a equipe de operações precisa, antes de tudo, saber <strong>onde</strong> e <strong>quando</strong> eles acontecem.</p>
-<p>Neste capítulo, a gestão de operações analisa todos os voos que partiram dos três aeroportos da cidade de Nova York em um ano, para decidir onde concentrar os esforços de melhoria. Quatro perguntas guiam a análise:</p>
-<ol type="1">
-<li><strong>Gargalos:</strong> quais rotas e companhias concentram os maiores atrasos?</li>
-<li><strong>Aeroportos e horários:</strong> há diferença entre os aeroportos? Em que horários os atrasos pioram?</li>
-<li><strong>Sazonalidade:</strong> a época do ano e o dia da semana afetam a operação?</li>
-<li><strong>Clima:</strong> quanto o tempo ruim piora a pontualidade?</li>
-</ol>
-<p>Para responder, usamos a <strong>análise descritiva</strong>: resumir e visualizar os dados para encontrar padrões, sem construir modelos. Ela é o ponto de partida de qualquer projeto de dados, e muitas vezes já basta para orientar decisões. Ao longo do capítulo, apresentamos as ferramentas básicas da estatística descritiva (tipos de variáveis, medidas resumo e gráficos), sempre aplicadas a uma pergunta do caso.</p>
-<p>Seguimos as etapas do <a href="./glossario.html#gl-crisp-dm" class="termo" data-definicao="CRISP-DM. Processo que organiza um projeto de dados em seis fases, do entendimento do negócio à implantação, com idas e vindas entre elas.">CRISP-DM</a> apresentadas na introdução do livro. Todo o trabalho é feito em <strong>R</strong>.</p>
+<p>Atrasos custam caro. O passageiro que perde a conexão precisa ser remarcado, a tripulação que estoura a jornada de trabalho tem de ser substituída, e a aeronave que sai tarde chega tarde ao destino e atrasa o voo seguinte. Para reduzir esses efeitos, quem administra a operação de um aeroporto precisa saber onde e quando os atrasos se concentram.</p>
+<p>Suponha que a Magnitude Consultoria tenha sido contratada para fazer esse diagnóstico nos três aeroportos que atendem a cidade de São Paulo: Guarulhos (GRU), Congonhas (CGH) e Viracopos (VCP), em Campinas.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> A equipe analisa todos os voos domésticos que partiram desses aeroportos em 2025 e procura responder em que rotas e companhias os atrasos se concentram, se há diferença entre os aeroportos e entre os horários do dia, como a época do ano e o dia da semana afetam a operação e quanto o tempo ruim piora a pontualidade. No fim, olha à parte para os voos internacionais, que partem quase todos de Guarulhos.</p>
+<p>A ferramenta é a análise descritiva, que resume e visualiza os dados para encontrar padrões, sem construir modelos. Ela é o ponto de partida de qualquer projeto de dados e muitas vezes já basta para orientar decisões. As ferramentas básicas da estatística descritiva, que são os tipos de variáveis, as medidas resumo e os gráficos, aparecem ao longo do capítulo, cada uma aplicada a uma pergunta do caso. O trabalho segue as etapas do <a href="./glossario.html#gl-crisp-dm" class="termo" data-definicao="CRISP-DM. Processo que organiza um projeto de dados em seis fases, do entendimento do negócio à implantação, com idas e vindas entre elas.">CRISP-DM</a> apresentadas na introdução do livro e é todo feito em R.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -384,7 +378,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td>Entendimento do negócio</td>
-<td>Esta introdução: as perguntas da gestão de operações</td>
+<td>Esta introdução, com as perguntas do diagnóstico</td>
 </tr>
 <tr class="even">
 <td>Entendimento dos dados</td>
@@ -392,42 +386,43 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td>Preparação dos dados</td>
-<td>Tratamento dos voos cancelados e junção com os dados de clima</td>
+<td>Seleção das partidas, tratamento dos voos cancelados e junção com os dados de clima</td>
 </tr>
 <tr class="even">
 <td>Modelagem</td>
-<td>Não se aplica: o capítulo é descritivo</td>
+<td>Não se aplica, porque o capítulo é descritivo</td>
 </tr>
 <tr class="odd">
 <td>Avaliação</td>
-<td>Estudo de caso: gargalos, aeroportos e horários, sazonalidade e clima</td>
+<td>Estudo de caso, com gargalos, aeroportos e horários, sazonalidade, clima e o cenário internacional</td>
 </tr>
 <tr class="even">
 <td>Implantação</td>
-<td>Uso prático: um painel de indicadores de pontualidade</td>
+<td>Uso prático, com um painel de indicadores de pontualidade</td>
 </tr>
 </tbody>
 </table>
 <section id="dados" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="dados"><span class="header-section-number">2.1</span> Dados</h2>
-<p>Os dados vêm do pacote <code>nycflights13</code>, que reúne informações de todos os voos domésticos que <strong>partiram</strong> dos três aeroportos da cidade de Nova York em <strong>2013</strong>: John F. Kennedy (JFK), LaGuardia (LGA) e Newark (EWR). O pacote traz cinco tabelas:</p>
-<ul>
-<li><code>flights</code>: um registro por voo, com data, horários previstos e realizados, atrasos, companhia aérea, origem, destino e distância;</li>
-<li><code>weather</code>: as condições do tempo, hora a hora, em cada aeroporto de origem;</li>
-<li><code>airlines</code>: o nome de cada companhia aérea;</li>
-<li><code>airports</code>: informações dos aeroportos;</li>
-<li><code>planes</code>: informações das aeronaves.</li>
-</ul>
-<p>As variáveis de atraso mais usadas no capítulo são:</p>
-<ul>
-<li><code>dep_delay</code>: atraso na <strong>partida</strong>, em minutos (diferença entre o horário real e o previsto). É a medida da operação no aeroporto de origem.</li>
-<li><code>arr_delay</code>: atraso na <strong>chegada</strong>, em minutos. É o atraso que o passageiro sente.</li>
-</ul>
-<p>Valores negativos indicam voos que partiram ou chegaram <strong>adiantados</strong>.</p>
+<p>Os voos vêm do <a href="https://siros.anac.gov.br/siros/registros/diversos/vra/">Voo Regular Ativo (VRA)</a>, base pública da Agência Nacional de Aviação Civil (ANAC) com um registro para cada etapa de voo regular operada no Brasil. Cada registro traz a companhia aérea, o número do voo, os aeroportos de origem e de destino, os horários previstos e realizados de partida e de chegada, o modelo da aeronave, o número de assentos e a situação do voo, realizado ou cancelado. Os horários estão no horário de Brasília. As condições do tempo vêm das observações meteorológicas que cada aeroporto emite de hora em hora, conhecidas pela sigla METAR, obtidas no arquivo do <a href="https://mesonet.agron.iastate.edu/request/download.phtml">Iowa Environmental Mesonet</a>, da Iowa State University. Os nomes e as coordenadas dos aeroportos vêm da base aberta <a href="https://ourairports.com/data/">OurAirports</a>.</p>
+<p>O script <code>scripts/baixa_dados_voos_sp.py</code>, no repositório do livro, baixa as três fontes e grava quatro tabelas. A tabela de voos tem um registro para cada voo de passageiros, nacional ou internacional, que partiu de um dos três aeroportos ou chegou a um deles em 2025. Ficaram de fora os voos cargueiros e os voos extras, que não têm horário previsto. A tabela de clima traz as condições do tempo hora a hora em cada aeroporto, a de companhias traz o nome de cada companhia aérea, e a de aeroportos traz o nome, a cidade e as coordenadas de cada aeroporto que aparece nos voos.</p>
+<p>A base inclui as chegadas, mas este capítulo usa só as partidas, que medem a operação no aeroporto de origem. As variáveis de atraso mais usadas são <code>atraso_partida</code>, a diferença em minutos entre o horário real e o previsto da partida, e <code>atraso_chegada</code>, a mesma diferença na chegada, que é o atraso sentido pelo passageiro. Valores negativos indicam voos que partiram ou chegaram adiantados.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>voos <span class="ot">&lt;-</span> flights <span class="sc">|&gt;</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(airlines, <span class="at">by =</span> <span class="st">"carrier"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">companhia =</span> name)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>voos_sp <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/voos_sp_2025.csv.gz"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>companhias <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/companhias_sp_2025.csv"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>aeroportos <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/aeroportos_sp_2025.csv"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>clima <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/clima_sp_2025.csv"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># códigos ICAO dos três aeroportos e as siglas pelas quais são conhecidos</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>sp <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">SBGR =</span> <span class="st">"GRU"</span>, <span class="at">SBSP =</span> <span class="st">"CGH"</span>, <span class="at">SBKP =</span> <span class="st">"VCP"</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>partidas <span class="ot">&lt;-</span> voos_sp <span class="sc">|&gt;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(origem <span class="sc">%in%</span> <span class="fu">names</span>(sp)) <span class="sc">|&gt;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(companhias, companhia, <span class="at">nome_companhia =</span> nome), <span class="at">by =</span> <span class="st">"companhia"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(aeroportos, icao, <span class="at">destino_iata =</span> iata), <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"destino"</span> <span class="ot">=</span> <span class="st">"icao"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">aeroporto =</span> <span class="fu">factor</span>(sp[origem], <span class="at">levels =</span> sp))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>voos <span class="ot">&lt;-</span> <span class="fu">filter</span>(partidas, <span class="sc">!</span>internacional)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="cell-output-display">
@@ -435,115 +430,109 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <table class="table table-striped table-hover table-condensed caption-top table-sm small">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th">year</th>
-<th data-quarto-table-cell-role="th">month</th>
-<th data-quarto-table-cell-role="th">day</th>
-<th data-quarto-table-cell-role="th">dep_time</th>
-<th data-quarto-table-cell-role="th">sched_dep_time</th>
-<th data-quarto-table-cell-role="th">dep_delay</th>
-<th data-quarto-table-cell-role="th">arr_time</th>
-<th data-quarto-table-cell-role="th">sched_arr_time</th>
-<th data-quarto-table-cell-role="th">arr_delay</th>
-<th data-quarto-table-cell-role="th">carrier</th>
-<th data-quarto-table-cell-role="th">flight</th>
-<th data-quarto-table-cell-role="th">tailnum</th>
-<th data-quarto-table-cell-role="th">origin</th>
-<th data-quarto-table-cell-role="th">dest</th>
+<th data-quarto-table-cell-role="th">mes</th>
+<th data-quarto-table-cell-role="th">dia</th>
+<th data-quarto-table-cell-role="th">hora</th>
+<th data-quarto-table-cell-role="th">minuto</th>
 <th data-quarto-table-cell-role="th">companhia</th>
+<th data-quarto-table-cell-role="th">voo</th>
+<th data-quarto-table-cell-role="th">aeroporto</th>
+<th data-quarto-table-cell-role="th">destino_iata</th>
+<th data-quarto-table-cell-role="th">atraso_partida</th>
+<th data-quarto-table-cell-role="th">atraso_chegada</th>
+<th data-quarto-table-cell-role="th">tempo_voo</th>
+<th data-quarto-table-cell-role="th">distancia</th>
+<th data-quarto-table-cell-role="th">aeronave</th>
+<th data-quarto-table-cell-role="th">assentos</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>2.013</td>
 <td>1</td>
 <td>1</td>
-<td>517</td>
-<td>515</td>
-<td>2</td>
-<td>830</td>
-<td>819</td>
-<td>11</td>
-<td>UA</td>
-<td>1.545</td>
-<td>N14228</td>
-<td>EWR</td>
-<td>IAH</td>
-<td>United Air Lines Inc.</td>
+<td>1</td>
+<td>0</td>
+<td>TAM</td>
+<td>4545</td>
+<td>GRU</td>
+<td>MAO</td>
+<td>-8</td>
+<td>-19</td>
+<td>219</td>
+<td>2.697</td>
+<td>A321</td>
+<td>224</td>
 </tr>
 <tr class="even">
-<td>2.013</td>
 <td>1</td>
 <td>1</td>
-<td>533</td>
-<td>529</td>
-<td>4</td>
-<td>850</td>
-<td>830</td>
-<td>20</td>
-<td>UA</td>
-<td>1.714</td>
-<td>N24211</td>
-<td>LGA</td>
-<td>IAH</td>
-<td>United Air Lines Inc.</td>
-</tr>
-<tr class="odd">
-<td>2.013</td>
-<td>1</td>
-<td>1</td>
-<td>542</td>
-<td>540</td>
-<td>2</td>
-<td>923</td>
-<td>850</td>
-<td>33</td>
-<td>AA</td>
-<td>1.141</td>
-<td>N619AA</td>
-<td>JFK</td>
-<td>MIA</td>
-<td>American Airlines Inc.</td>
-</tr>
-<tr class="even">
-<td>2.013</td>
-<td>1</td>
-<td>1</td>
-<td>544</td>
-<td>545</td>
-<td>-1</td>
-<td>1.004</td>
-<td>1.022</td>
-<td>-18</td>
-<td>B6</td>
-<td>725</td>
-<td>N804JB</td>
-<td>JFK</td>
-<td>BQN</td>
-<td>JetBlue Airways</td>
-</tr>
-<tr class="odd">
-<td>2.013</td>
-<td>1</td>
-<td>1</td>
-<td>554</td>
-<td>600</td>
+<td>6</td>
+<td>0</td>
+<td>AZU</td>
+<td>2210</td>
+<td>VCP</td>
+<td>MCZ</td>
 <td>-6</td>
-<td>812</td>
-<td>837</td>
-<td>-25</td>
-<td>DL</td>
-<td>461</td>
-<td>N668DN</td>
-<td>LGA</td>
-<td>ATL</td>
-<td>Delta Air Lines Inc.</td>
+<td>-18</td>
+<td>158</td>
+<td>1.926</td>
+<td>A20N</td>
+<td>174</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>6</td>
+<td>0</td>
+<td>TAM</td>
+<td>3000</td>
+<td>CGH</td>
+<td>BSB</td>
+<td>0</td>
+<td>-16</td>
+<td>94</td>
+<td>873</td>
+<td>A320</td>
+<td>180</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>6</td>
+<td>5</td>
+<td>AZU</td>
+<td>4271</td>
+<td>VCP</td>
+<td>GIG</td>
+<td>3</td>
+<td>-3</td>
+<td>59</td>
+<td>398</td>
+<td>E295</td>
+<td>136</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>6</td>
+<td>15</td>
+<td>AZU</td>
+<td>4043</td>
+<td>VCP</td>
+<td>CNF</td>
+<td>2</td>
+<td>0</td>
+<td>68</td>
+<td>498</td>
+<td>E295</td>
+<td>136</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 </div>
-<p>A base tem 336.776 voos. Desses, 8.255 (2,5%) não têm horário de partida: são <strong>voos cancelados</strong>. Eles não têm atraso calculado e ficam de fora das médias de atraso, mas não devem ser esquecidos: um voo cancelado costuma ser pior para o passageiro do que um voo atrasado.</p>
+<p>Em 2025, partiram dos três aeroportos 286.674 voos de passageiros, dos quais 42.624 foram internacionais. Os 244.050 voos domésticos formam a base da maior parte do capítulo. Desses, 3.902 (1,6%) foram cancelados e não têm horário real de partida. Eles ficam de fora das médias de atraso, mas não devem ser esquecidos, porque um voo cancelado costuma ser pior para o passageiro do que um voo atrasado.</p>
 <div class="callout callout-style-default callout-warning callout-titled" title="Dados e limitações">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -554,87 +543,67 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<ul>
-<li>Os dados são de <strong>um único ano (2013)</strong> e cobrem apenas voos domésticos que <strong>partem</strong> de Nova York.</li>
-<li>O clima está disponível só para os aeroportos de <strong>origem</strong>: o tempo no destino, que também afeta a chegada, não está na base.</li>
-<li>A análise é <strong>descritiva</strong>: ela mostra onde e quando os atrasos acontecem e o que vem associado a eles, mas não prova causas.</li>
-</ul>
+<p>Os dados cobrem um único ano, 2025. O clima está disponível só para os três aeroportos de São Paulo, e o tempo nos aeroportos de destino, que também afeta a chegada, não entra na análise. O VRA tem um campo para a justificativa de cada atraso ou cancelamento, mas ele está vazio em todos os voos de 2025, de modo que a causa informada pelas companhias não está disponível. A análise é descritiva e mostra onde e quando os atrasos acontecem e o que vem associado a eles, sem provar causas.</p>
 </div>
 </div>
 <section id="para-onde-vão-os-voos" class="level3" data-number="2.1.1">
 <h3 data-number="2.1.1" class="anchored" data-anchor-id="para-onde-vão-os-voos"><span class="header-section-number">2.1.1</span> Para onde vão os voos</h3>
-<p>A <a href="#fig-voos-rotas" class="quarto-xref">Figura&nbsp;<span>2.1</span></a> mostra a malha de rotas, com um painel para cada aeroporto de origem: cada linha liga o aeroporto a um destino, com a espessura proporcional ao número de voos no ano. Em cinza, as rotas dos outros dois aeroportos, para comparação. As coordenadas vêm da tabela <code>airports</code>.</p>
+<p>A <a href="#fig-voos-rotas" class="quarto-xref">Figura&nbsp;<span>2.1</span></a> mostra a malha doméstica de cada aeroporto. Cada linha liga o aeroporto a um destino, com espessura proporcional ao número de voos no ano, e as rotas dos outros dois aeroportos aparecem em cinza, para comparação. As coordenadas vêm da tabela de aeroportos.</p>
 <div class="cell" data-grade="mapa">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>malha <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(origin, dest, <span class="at">name =</span> <span class="st">"voos"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(<span class="fu">select</span>(airports, faa, <span class="at">lat_o =</span> lat, <span class="at">lon_o =</span> lon), <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"origin"</span> <span class="ot">=</span> <span class="st">"faa"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(<span class="fu">select</span>(airports, faa, <span class="at">lat_d =</span> lat, <span class="at">lon_d =</span> lon), <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"dest"</span> <span class="ot">=</span> <span class="st">"faa"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(lon_d <span class="sc">&gt;</span> <span class="sc">-</span><span class="dv">130</span>, lat_d <span class="sc">&gt;</span> <span class="dv">24</span>) <span class="sc">|&gt;</span>  <span class="co"># só os EUA continentais</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(voos))                  <span class="co"># rotas grossas embaixo, finas por cima</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>estados <span class="ot">&lt;-</span> <span class="fu">map_data</span>(<span class="st">"state"</span>)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>nomes_origem <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">EWR =</span> <span class="st">"Newark (EWR)"</span>, <span class="at">JFK =</span> <span class="st">"John F. Kennedy (JFK)"</span>, <span class="at">LGA =</span> <span class="st">"LaGuardia (LGA)"</span>)</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co"># um painel por aeroporto; em cinza, as rotas dos outros dois, para comparação</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_polygon</span>(<span class="at">data =</span> estados, <span class="fu">aes</span>(long, lat, <span class="at">group =</span> group),</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>               <span class="at">fill =</span> <span class="st">"grey95"</span>, <span class="at">color =</span> <span class="st">"grey75"</span>, <span class="at">linewidth =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_curve</span>(<span class="at">data =</span> <span class="fu">select</span>(malha, <span class="sc">-</span>origin),</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>             <span class="fu">aes</span>(<span class="at">x =</span> lon_o, <span class="at">y =</span> lat_o, <span class="at">xend =</span> lon_d, <span class="at">yend =</span> lat_d),</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>             <span class="at">curvature =</span> <span class="fl">0.2</span>, <span class="at">color =</span> <span class="st">"grey80"</span>, <span class="at">linewidth =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_curve</span>(<span class="at">data =</span> malha,</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>             <span class="fu">aes</span>(<span class="at">x =</span> lon_o, <span class="at">y =</span> lat_o, <span class="at">xend =</span> lon_d, <span class="at">yend =</span> lat_d,</span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>                 <span class="at">color =</span> origin, <span class="at">linewidth =</span> voos),</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>             <span class="at">curvature =</span> <span class="fl">0.2</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> malha, <span class="fu">aes</span>(lon_d, lat_d, <span class="at">color =</span> origin), <span class="at">size =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> origin, <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">labeller =</span> <span class="fu">as_labeller</span>(nomes_origem)) <span class="sc">+</span></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_linewidth_continuous</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="fl">0.15</span>, <span class="dv">2</span>),</span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>                             <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>)) <span class="sc">+</span></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_quickmap</span>() <span class="sc">+</span></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">guides</span>(<span class="at">color =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">linewidth =</span> <span class="st">"Voos no ano"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(aeroporto, origem, destino, <span class="at">name =</span> <span class="st">"voos"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(<span class="fu">select</span>(aeroportos, icao, <span class="at">lat_o =</span> latitude, <span class="at">lon_o =</span> longitude), <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"origem"</span> <span class="ot">=</span> <span class="st">"icao"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(<span class="fu">select</span>(aeroportos, icao, <span class="at">lat_d =</span> latitude, <span class="at">lon_d =</span> longitude), <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"destino"</span> <span class="ot">=</span> <span class="st">"icao"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(voos))  <span class="co"># rotas grossas embaixo, finas por cima</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>brasil <span class="ot">&lt;-</span> <span class="fu">map_data</span>(<span class="st">"world"</span>, <span class="at">region =</span> <span class="st">"Brazil"</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_polygon</span>(<span class="at">data =</span> brasil, <span class="fu">aes</span>(long, lat, <span class="at">group =</span> group),</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>               <span class="at">fill =</span> <span class="st">"grey95"</span>, <span class="at">color =</span> <span class="st">"grey75"</span>, <span class="at">linewidth =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_curve</span>(<span class="at">data =</span> <span class="fu">select</span>(malha, <span class="sc">-</span>aeroporto),</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>             <span class="fu">aes</span>(<span class="at">x =</span> lon_o, <span class="at">y =</span> lat_o, <span class="at">xend =</span> lon_d, <span class="at">yend =</span> lat_d),</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>             <span class="at">curvature =</span> <span class="fl">0.2</span>, <span class="at">color =</span> <span class="st">"grey80"</span>, <span class="at">linewidth =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_curve</span>(<span class="at">data =</span> malha,</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>             <span class="fu">aes</span>(<span class="at">x =</span> lon_o, <span class="at">y =</span> lat_o, <span class="at">xend =</span> lon_d, <span class="at">yend =</span> lat_d,</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>                 <span class="at">color =</span> aeroporto, <span class="at">linewidth =</span> voos),</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>             <span class="at">curvature =</span> <span class="fl">0.2</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> malha, <span class="fu">aes</span>(lon_d, lat_d, <span class="at">color =</span> aeroporto), <span class="at">size =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> aeroporto, <span class="at">nrow =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_linewidth_continuous</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="fl">0.15</span>, <span class="dv">2</span>),</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>                             <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>)) <span class="sc">+</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_quickmap</span>() <span class="sc">+</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">guides</span>(<span class="at">color =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">linewidth =</span> <span class="st">"Voos no ano"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-voos-rotas" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Três mapas dos Estados Unidos continentais, um para cada aeroporto de origem, com linhas que ligam o aeroporto aos destinos e espessura proporcional ao número de voos no ano. Newark tem rotas para todo o país. O JFK concentra rotas espessas para a costa oeste. As rotas do LaGuardia ficam na metade leste, e a mais longa vai até Denver.">
+<div id="fig-voos-rotas" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Três mapas do Brasil, um para cada aeroporto de origem (Guarulhos, Congonhas e Viracopos), com curvas que ligam o aeroporto a cada destino doméstico e espessura proporcional ao número de voos no ano. Guarulhos tem muitas rotas longas para o Norte e o Nordeste. Congonhas tem a malha mais curta, concentrada no Sudeste, no Sul e no litoral do Nordeste, com a rota mais grossa para o Rio de Janeiro. Viracopos tem a malha com mais destinos, muitos deles no interior do país.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-voos-rotas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="01_analise_descritiva_files/figure-html/fig-voos-rotas-1.png" class="img-fluid figure-img" style="width:100.0%" alt="Três mapas dos Estados Unidos continentais, um para cada aeroporto de origem, com linhas que ligam o aeroporto aos destinos e espessura proporcional ao número de voos no ano. Newark tem rotas para todo o país. O JFK concentra rotas espessas para a costa oeste. As rotas do LaGuardia ficam na metade leste, e a mais longa vai até Denver.">
+<img src="01_analise_descritiva_files/figure-html/fig-voos-rotas-1.png" class="img-fluid figure-img" style="width:100.0%" alt="Três mapas do Brasil, um para cada aeroporto de origem (Guarulhos, Congonhas e Viracopos), com curvas que ligam o aeroporto a cada destino doméstico e espessura proporcional ao número de voos no ano. Guarulhos tem muitas rotas longas para o Norte e o Nordeste. Congonhas tem a malha mais curta, concentrada no Sudeste, no Sul e no litoral do Nordeste, com a rota mais grossa para o Rio de Janeiro. Viracopos tem a malha com mais destinos, muitos deles no interior do país.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-rotas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.1: Rotas dos voos que partem de cada aeroporto de Nova York para os Estados Unidos continentais, em 2013.
+Figura&nbsp;2.1: Rotas dos voos domésticos que partem de cada aeroporto de São Paulo, em 2025.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Os voos vão para 105 destinos. A <a href="#fig-voos-rotas" class="quarto-xref">Figura&nbsp;<span>2.1</span></a> mostra os dos Estados Unidos continentais. Ficam de fora os voos para o Alasca (Anchorage) e o Havaí (Honolulu), fora do continente, e 4 destinos em Porto Rico e nas Ilhas Virgens Americanas (BQN, SJU, STT, PSE), que não têm coordenadas na tabela <code>airports</code>. A malha mostra que os aeroportos têm perfis diferentes. O JFK concentra as rotas longas, para a costa oeste: 39% dos voos de lá passam de 1.500 milhas. No LaGuardia, são só 4%, e o destino mais distante é Denver (DEN), a 1.620 milhas: o aeroporto tem uma <strong>regra de perímetro</strong>, que limita os voos a cerca de 1.500 milhas, com exceção de Denver. Essas diferenças de perfil ajudam a entender as diferenças de desempenho que veremos adiante.</p>
+<p>Os voos domésticos vão para 88 destinos, e a malha mostra que os aeroportos têm perfis diferentes. Viracopos é o que liga São Paulo a mais cidades, 76 destinos, e funciona como centro de conexões da Azul, que faz 93% das partidas de lá. Guarulhos concentra as rotas longas, para o Norte e o Nordeste, com 32% dos voos acima de 1.500 quilômetros, e é o centro de conexões da LATAM Brasil, com 61% das partidas. Congonhas, no meio da cidade, tem pista curta e a malha mais concentrada, com voos de distância mediana de 524 quilômetros, e só a ponte aérea com o Santos Dumont, no Rio de Janeiro, responde por 20% das suas partidas. Essas diferenças de perfil ajudam a entender as diferenças de desempenho que aparecem adiante.</p>
 </section>
 </section>
 <section id="ferramentas-da-análise-descritiva" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="ferramentas-da-análise-descritiva"><span class="header-section-number">2.2</span> Ferramentas da análise descritiva</h2>
-<p>Antes do estudo de caso, apresentamos as ferramentas que vamos usar, cada uma aplicada a uma pergunta sobre os voos.</p>
+<p>As ferramentas apresentadas a seguir são usadas no estudo de caso, e cada uma vem aplicada a uma pergunta sobre os voos.</p>
 <section id="tipos-de-variáveis" class="level3" data-number="2.2.1">
 <h3 data-number="2.2.1" class="anchored" data-anchor-id="tipos-de-variáveis"><span class="header-section-number">2.2.1</span> Tipos de variáveis</h3>
-<p>O tipo de uma variável define como resumi-la e qual gráfico usar.</p>
-<ul>
-<li><strong>Qualitativas</strong> (ou categóricas) descrevem atributos:
-<ul>
-<li><strong>nominais</strong>, sem ordem: aeroporto de origem (<code>origin</code>), destino (<code>dest</code>), companhia aérea (<code>carrier</code>);</li>
-<li><strong>ordinais</strong>, com ordem: por exemplo, faixas de atraso (“no horário”, “até 15 minutos”, “mais de 15 minutos”).</li>
-</ul></li>
-<li><strong>Quantitativas</strong> representam medidas numéricas:
-<ul>
-<li><strong>contínuas</strong>, que podem assumir qualquer valor em um intervalo: tempo de voo (<code>air_time</code>), distância (<code>distance</code>), atraso;</li>
-<li><strong>discretas</strong>, que assumem valores contáveis: hora prevista de partida (<code>hour</code>), número de voos por dia.</li>
-</ul></li>
-</ul>
-<p>Variáveis de tempo, como mês e dia da semana, ficam no meio do caminho: podem ser tratadas como números ou como categorias ordenadas, conforme o objetivo da análise.</p>
+<p>O tipo de uma variável define como resumi-la e que gráfico usar. As variáveis qualitativas, ou categóricas, descrevem atributos. Elas são nominais quando as categorias não têm ordem, como o aeroporto de origem, o destino e a companhia aérea, e ordinais quando têm, como as faixas de atraso “no horário”, “até 15 minutos” e “mais de 15 minutos”. As variáveis quantitativas representam medidas numéricas. São contínuas quando podem assumir qualquer valor em um intervalo, como o tempo de voo (<code>tempo_voo</code>), a distância (<code>distancia</code>) e o atraso, e discretas quando assumem valores contáveis, como a hora prevista de partida (<code>hora</code>), o número de assentos (<code>assentos</code>) e o número de voos por dia.</p>
+<p>Variáveis de tempo, como o mês e o dia da semana, ficam no meio do caminho e podem ser tratadas como números ou como categorias ordenadas, conforme o objetivo da análise.</p>
 </section>
 <section id="medidas-resumo" class="level3" data-number="2.2.2">
 <h3 data-number="2.2.2" class="anchored" data-anchor-id="medidas-resumo"><span class="header-section-number">2.2.2</span> Medidas resumo</h3>
-<p>As <strong>medidas de posição</strong> indicam onde estão os valores: mínimo, máximo, média, mediana (o valor que divide os dados ao meio) e percentis (o percentil 90, por exemplo, é o valor abaixo do qual estão 90% dos dados). As <strong>medidas de dispersão</strong> indicam o quanto os valores variam: amplitude (máximo menos mínimo), intervalo interquartil (a distância entre os percentis 25 e 75), variância e desvio padrão.</p>
-<p>Vamos calculá-las para o atraso na partida:</p>
+<p>As medidas de posição indicam onde estão os valores. As mais usadas são o mínimo, o máximo, a média, a mediana, que é o valor que divide os dados ao meio, e os percentis. O percentil 90, por exemplo, é o valor abaixo do qual estão 90% dos dados. As medidas de dispersão indicam o quanto os valores variam e incluem a amplitude (o máximo menos o mínimo), o intervalo interquartil (a distância entre os percentis 25 e 75), a variância e o desvio padrão. A tabela a seguir traz essas medidas para o atraso na partida.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>atraso <span class="ot">&lt;-</span> voos<span class="sc">$</span>dep_delay[<span class="sc">!</span><span class="fu">is.na</span>(voos<span class="sc">$</span>dep_delay)]</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>atraso <span class="ot">&lt;-</span> voos<span class="sc">$</span>atraso_partida[<span class="sc">!</span><span class="fu">is.na</span>(voos<span class="sc">$</span>atraso_partida)]</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>medidas <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Medida =</span> <span class="fu">c</span>(<span class="st">"Mínimo"</span>, <span class="st">"Percentil 25"</span>, <span class="st">"Mediana"</span>, <span class="st">"Média"</span>, <span class="st">"Percentil 75"</span>,</span>
@@ -657,19 +626,19 @@ Figura&nbsp;2.1: Rotas dos voos que partem de cada aeroporto de Nova York para o
 <tbody>
 <tr class="odd">
 <td>Mínimo</td>
-<td>-43,0</td>
+<td>-894,0</td>
 </tr>
 <tr class="even">
 <td>Percentil 25</td>
-<td>-5,0</td>
+<td>-4,0</td>
 </tr>
 <tr class="odd">
 <td>Mediana</td>
-<td>-2,0</td>
+<td>1,0</td>
 </tr>
 <tr class="even">
 <td>Média</td>
-<td>12,6</td>
+<td>7,8</td>
 </tr>
 <tr class="odd">
 <td>Percentil 75</td>
@@ -677,25 +646,27 @@ Figura&nbsp;2.1: Rotas dos voos que partem de cada aeroporto de Nova York para o
 </tr>
 <tr class="even">
 <td>Percentil 90</td>
-<td>49,0</td>
+<td>28,0</td>
 </tr>
 <tr class="odd">
 <td>Máximo</td>
-<td>1.301,0</td>
+<td>860,0</td>
 </tr>
 <tr class="even">
 <td>Desvio padrão</td>
-<td>40,2</td>
+<td>24,3</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p>A tabela já traz uma lição importante: a <strong>média</strong> do atraso é de 12,6 minutos, mas a <strong>mediana</strong> é de -2 minutos. Ou seja, mais da metade dos voos parte no horário ou adiantada (61% deles), e a média é puxada para cima por poucos atrasos muito longos (o máximo passa de 20 horas). Quando a distribuição é <a href="./glossario.html#gl-assimetria" class="termo" data-definicao="Assimetria. Característica de uma distribuição em que os valores se estendem mais para um dos lados. Nos atrasos de voos, poucos valores muito altos puxam a média para cima.">assimétrica</a> assim, a média sozinha engana: um “atraso médio de 13 minutos” não descreve o voo típico.</p>
-<p>Por isso, ao longo do capítulo, usamos também uma medida mais próxima da experiência do passageiro: o <strong>percentual de voos com mais de 15 minutos de atraso</strong>, critério de pontualidade usado pelas autoridades de aviação dos Estados Unidos. Na base toda, 21,5% dos voos partiram com mais de 15 minutos de atraso.</p>
-<p>Para um primeiro resumo de todas as variáveis de uma vez, a função <code>skim()</code>, do pacote <code>skimr</code>, mostra a contagem de valores faltantes, as medidas resumo e um mini-histograma de cada variável:</p>
+<p>A média do atraso é de 7,8 minutos, e a mediana, de 1 minuto. Quase metade dos voos (49%) parte no horário ou adiantada, e a média fica acima da mediana porque é puxada por poucos atrasos muito longos, alguns de mais de dez horas. Quando a distribuição é <a href="./glossario.html#gl-assimetria" class="termo" data-definicao="Assimetria. Característica de uma distribuição em que os valores se estendem mais para um dos lados. Nos atrasos de voos, poucos valores muito altos puxam a média para cima.">assimétrica</a> assim, a média sozinha não descreve o voo típico.</p>
+<p>O mínimo também merece atenção. Um voo que parte 894 minutos antes do previsto, mais de 14 horas adiantado, é muito provavelmente um erro de registro, e só 2 voos aparecem na base com mais de duas horas de antecipação. Em uma base de quase 250 mil voos, erros assim são esperados. Como eles são poucos, quase não mudam as medidas usadas adiante, mas em uma análise para uso real deveriam ser conferidos com a fonte.</p>
+<p>Por causa da assimetria, o capítulo acompanha também uma medida mais próxima da experiência do passageiro, o percentual de voos com mais de 15 minutos de atraso, um critério comum nos indicadores de pontualidade do setor aéreo. Na base toda, 19,5% dos voos partiram com mais de 15 minutos de atraso.</p>
+<p>Para um primeiro resumo de várias variáveis de uma vez, a função <code>skim()</code>, do pacote <code>skimr</code>, mostra a contagem de valores faltantes, as medidas resumo e um pequeno histograma de cada variável.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">skim</span>(<span class="fu">select</span>(voos, dep_delay, arr_delay, air_time, distance, hour, origin, carrier))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">skim</span>(<span class="fu">select</span>(voos, atraso_partida, atraso_chegada, tempo_voo, distancia, assentos, hora,</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>            aeroporto, companhia))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <caption>Data summary</caption>
@@ -706,11 +677,11 @@ Figura&nbsp;2.1: Rotas dos voos que partem de cada aeroporto de Nova York para o
 </tr>
 <tr class="even">
 <td style="text-align: left;">Number of rows</td>
-<td style="text-align: left;">336776</td>
+<td style="text-align: left;">244050</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Number of columns</td>
-<td style="text-align: left;">7</td>
+<td style="text-align: left;">8</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">_______________________</td>
@@ -722,17 +693,21 @@ Figura&nbsp;2.1: Rotas dos voos que partem de cada aeroporto de Nova York para o
 </tr>
 <tr class="even">
 <td style="text-align: left;">character</td>
-<td style="text-align: left;">2</td>
+<td style="text-align: left;">1</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">numeric</td>
-<td style="text-align: left;">5</td>
+<td style="text-align: left;">factor</td>
+<td style="text-align: left;">1</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">numeric</td>
+<td style="text-align: left;">6</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">________________________</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Group variables</td>
 <td style="text-align: left;">None</td>
 </tr>
@@ -764,36 +739,57 @@ Figura&nbsp;2.1: Rotas dos voos que partem de cada aeroporto de Nova York para o
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">origin</td>
+<td style="text-align: left;">companhia</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">3</td>
+<td style="text-align: right;">8</td>
 <td style="text-align: right;">0</td>
 </tr>
-<tr class="even">
-<td style="text-align: left;">carrier</td>
+</tbody>
+</table>
+<p><strong>Variable type: factor</strong></p>
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 11%">
+<col style="width: 15%">
+<col style="width: 8%">
+<col style="width: 10%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">skim_variable</th>
+<th style="text-align: right;">n_missing</th>
+<th style="text-align: right;">complete_rate</th>
+<th style="text-align: left;">ordered</th>
+<th style="text-align: right;">n_unique</th>
+<th style="text-align: left;">top_counts</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">aeroporto</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">GRU: 96310, CGH: 94136, VCP: 53604</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Variable type: numeric</strong></p>
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 17%">
+<col style="width: 18%">
 <col style="width: 12%">
-<col style="width: 17%">
-<col style="width: 9%">
+<col style="width: 16%">
 <col style="width: 8%">
-<col style="width: 4%">
+<col style="width: 8%">
+<col style="width: 7%">
 <col style="width: 4%">
 <col style="width: 4%">
 <col style="width: 6%">
@@ -817,69 +813,82 @@ Figura&nbsp;2.1: Rotas dos voos que partem de cada aeroporto de Nova York para o
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">dep_delay</td>
-<td style="text-align: right;">8255</td>
+<td style="text-align: left;">atraso_partida</td>
+<td style="text-align: right;">3902</td>
 <td style="text-align: right;">0.98</td>
-<td style="text-align: right;">12.64</td>
-<td style="text-align: right;">40.21</td>
-<td style="text-align: right;">-43</td>
-<td style="text-align: right;">-5</td>
-<td style="text-align: right;">-2</td>
-<td style="text-align: right;">11</td>
-<td style="text-align: right;">1301</td>
-<td style="text-align: left;">▇▁▁▁▁</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">arr_delay</td>
-<td style="text-align: right;">9430</td>
-<td style="text-align: right;">0.97</td>
-<td style="text-align: right;">6.90</td>
-<td style="text-align: right;">44.63</td>
-<td style="text-align: right;">-86</td>
-<td style="text-align: right;">-17</td>
-<td style="text-align: right;">-5</td>
-<td style="text-align: right;">14</td>
-<td style="text-align: right;">1272</td>
-<td style="text-align: left;">▇▁▁▁▁</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">air_time</td>
-<td style="text-align: right;">9430</td>
-<td style="text-align: right;">0.97</td>
-<td style="text-align: right;">150.69</td>
-<td style="text-align: right;">93.69</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">82</td>
-<td style="text-align: right;">129</td>
-<td style="text-align: right;">192</td>
-<td style="text-align: right;">695</td>
-<td style="text-align: left;">▇▂▂▁▁</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">distance</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">1039.91</td>
-<td style="text-align: right;">733.23</td>
-<td style="text-align: right;">17</td>
-<td style="text-align: right;">502</td>
-<td style="text-align: right;">872</td>
-<td style="text-align: right;">1389</td>
-<td style="text-align: right;">4983</td>
-<td style="text-align: left;">▇▃▂▁▁</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">hour</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">13.18</td>
-<td style="text-align: right;">4.66</td>
+<td style="text-align: right;">7.78</td>
+<td style="text-align: right;">24.27</td>
+<td style="text-align: right;">-894</td>
+<td style="text-align: right;">-4</td>
 <td style="text-align: right;">1</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">860</td>
+<td style="text-align: left;">▁▁▇▁▁</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">atraso_chegada</td>
+<td style="text-align: right;">3902</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">3.03</td>
+<td style="text-align: right;">25.91</td>
+<td style="text-align: right;">-1260</td>
+<td style="text-align: right;">-11</td>
+<td style="text-align: right;">-3</td>
 <td style="text-align: right;">9</td>
-<td style="text-align: right;">13</td>
-<td style="text-align: right;">17</td>
+<td style="text-align: right;">888</td>
+<td style="text-align: left;">▁▁▇▁▁</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">tempo_voo</td>
+<td style="text-align: right;">3902</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">105.31</td>
+<td style="text-align: right;">47.72</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;">298</td>
+<td style="text-align: left;">▇▇▃▂▁</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">distancia</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">975.89</td>
+<td style="text-align: right;">680.92</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">414</td>
+<td style="text-align: right;">798</td>
+<td style="text-align: right;">1420</td>
+<td style="text-align: right;">3303</td>
+<td style="text-align: left;">▇▆▂▂▁</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">assentos</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">168.56</td>
+<td style="text-align: right;">37.93</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">186</td>
+<td style="text-align: right;">377</td>
+<td style="text-align: left;">▁▃▇▁▁</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">hora</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">13.85</td>
+<td style="text-align: right;">5.30</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">18</td>
 <td style="text-align: right;">23</td>
-<td style="text-align: left;">▁▇▇▇▅</td>
+<td style="text-align: left;">▁▇▆▇▆</td>
 </tr>
 </tbody>
 </table>
@@ -888,85 +897,87 @@ Figura&nbsp;2.1: Rotas dos voos que partem de cada aeroporto de Nova York para o
 </section>
 <section id="gráficos-para-uma-variável" class="level3" data-number="2.2.3">
 <h3 data-number="2.2.3" class="anchored" data-anchor-id="gráficos-para-uma-variável"><span class="header-section-number">2.2.3</span> Gráficos para uma variável</h3>
-<p>O <strong>histograma</strong> mostra a distribuição de uma variável quantitativa: ele divide os valores em faixas e conta quantas observações caem em cada uma. O histograma do atraso na partida (<a href="#fig-voos-histograma" class="quarto-xref">Figura&nbsp;<span>2.2</span></a>) confirma a assimetria: a grande maioria dos voos está perto de zero, e uma cauda longa se estende para a direita (a figura mostra só os atrasos de até 3 horas).</p>
+<p>O histograma mostra a distribuição de uma variável quantitativa. Ele divide os valores em faixas e conta quantas observações caem em cada uma. O histograma do atraso na partida (<a href="#fig-voos-histograma" class="quarto-xref">Figura&nbsp;<span>2.2</span></a>) confirma a assimetria, com a grande maioria dos voos perto de zero e uma cauda longa à direita. A figura mostra só os voos com até uma hora de antecipação e até três horas de atraso.</p>
 <div class="cell" data-grade="horizontal">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>voos <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(dep_delay <span class="sc">&lt;=</span> <span class="dv">180</span>) <span class="sc">|&gt;</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(dep_delay)) <span class="sc">+</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="dv">5</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>)) <span class="sc">+</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Atraso na partida (minutos)"</span>, <span class="at">y =</span> <span class="st">"Número de voos"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">between</span>(atraso_partida, <span class="sc">-</span><span class="dv">60</span>, <span class="dv">180</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(atraso_partida)) <span class="sc">+</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="dv">5</span>, <span class="at">boundary =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">60</span>, <span class="dv">180</span>, <span class="dv">30</span>)) <span class="sc">+</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>)) <span class="sc">+</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Atraso na partida (minutos)"</span>, <span class="at">y =</span> <span class="st">"Número de voos"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-voos-histograma" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Histograma do atraso na partida, em minutos, até 180. A maior parte dos voos sai entre 10 minutos antes e 5 minutos depois do horário, com pico de mais de 100 mil voos logo antes do zero. A cauda à direita é longa e decrescente.">
+<div id="fig-voos-histograma" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Histograma do atraso na partida, em minutos, de menos 60 a 180, em faixas de cinco minutos. A maior parte dos voos sai entre dez minutos antes e dez minutos depois do horário previsto, com o pico na faixa de cinco minutos antes até o horário exato, com cerca de 65 mil voos. À direita, a cauda é longa e decrescente e fica quase invisível depois de uma hora e meia de atraso.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-voos-histograma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="01_analise_descritiva_files/figure-html/fig-voos-histograma-1.png" class="img-fluid figure-img" alt="Histograma do atraso na partida, em minutos, até 180. A maior parte dos voos sai entre 10 minutos antes e 5 minutos depois do horário, com pico de mais de 100 mil voos logo antes do zero. A cauda à direita é longa e decrescente." width="672">
+<img src="01_analise_descritiva_files/figure-html/fig-voos-histograma-1.png" class="img-fluid figure-img" alt="Histograma do atraso na partida, em minutos, de menos 60 a 180, em faixas de cinco minutos. A maior parte dos voos sai entre dez minutos antes e dez minutos depois do horário previsto, com o pico na faixa de cinco minutos antes até o horário exato, com cerca de 65 mil voos. À direita, a cauda é longa e decrescente e fica quase invisível depois de uma hora e meia de atraso." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-histograma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.2: Histograma do atraso na partida, para atrasos de até 3 horas.
+Figura&nbsp;2.2: Histograma do atraso na partida dos voos domésticos, de uma hora antes a três horas depois do horário previsto.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>O <strong>gráfico de densidade</strong> é uma versão suavizada do histograma. Ele é útil para comparar distribuições. O tempo de voo (<a href="#fig-voos-densidade" class="quarto-xref">Figura&nbsp;<span>2.3</span></a>), por exemplo, mostra que os aeroportos têm perfis diferentes: o JFK concentra mais voos longos (para a costa oeste), e o LaGuardia, voos curtos e médios.</p>
+<p>O gráfico de densidade é uma versão suavizada do histograma e facilita a comparação entre distribuições. O tempo de voo (<a href="#fig-voos-densidade" class="quarto-xref">Figura&nbsp;<span>2.3</span></a>) mostra de novo que os aeroportos têm perfis diferentes, com os voos de Congonhas mais curtos e os de Guarulhos com mais voos longos.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>voos <span class="sc">|&gt;</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(air_time)) <span class="sc">|&gt;</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(air_time, <span class="at">fill =</span> origin)) <span class="sc">+</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(tempo_voo), tempo_voo <span class="sc">&lt;=</span> <span class="dv">300</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(tempo_voo, <span class="at">fill =</span> aeroporto)) <span class="sc">+</span></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">decimal.mark =</span> <span class="st">","</span>)) <span class="sc">+</span></span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Tempo de voo (minutos)"</span>, <span class="at">y =</span> <span class="st">"Densidade"</span>, <span class="at">fill =</span> <span class="st">"Origem"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-voos-densidade" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Curvas de densidade do tempo de voo, em minutos, para os três aeroportos de origem. As três se concentram abaixo de 250 minutos. JFK e EWR têm um segundo agrupamento perto de 330 minutos, mais alto no JFK, que não existe no LGA.">
+<div id="fig-voos-densidade" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Curvas de densidade do tempo de voo, em minutos, para os três aeroportos de origem. A curva de Congonhas tem o pico mais alto, perto de uma hora de voo, e cai rápido. As de Guarulhos e Viracopos são mais espalhadas, e a de Guarulhos tem uma segunda elevação perto de três horas de voo.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-voos-densidade-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="01_analise_descritiva_files/figure-html/fig-voos-densidade-1.png" class="img-fluid figure-img" alt="Curvas de densidade do tempo de voo, em minutos, para os três aeroportos de origem. As três se concentram abaixo de 250 minutos. JFK e EWR têm um segundo agrupamento perto de 330 minutos, mais alto no JFK, que não existe no LGA." width="672">
+<img src="01_analise_descritiva_files/figure-html/fig-voos-densidade-1.png" class="img-fluid figure-img" alt="Curvas de densidade do tempo de voo, em minutos, para os três aeroportos de origem. A curva de Congonhas tem o pico mais alto, perto de uma hora de voo, e cai rápido. As de Guarulhos e Viracopos são mais espalhadas, e a de Guarulhos tem uma segunda elevação perto de três horas de voo." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-densidade-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.3: Densidade do tempo de voo, por aeroporto de origem.
+Figura&nbsp;2.3: Densidade do tempo de voo dos voos domésticos, por aeroporto de origem.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>O <strong>gráfico de barras</strong> mostra a frequência de cada categoria de uma variável qualitativa. Ordenar as barras pelo tamanho facilita a leitura, como na <a href="#fig-voos-companhias" class="quarto-xref">Figura&nbsp;<span>2.4</span></a>.</p>
+<p>O gráfico de barras mostra a frequência de cada categoria de uma variável qualitativa. Ordenar as barras pelo tamanho facilita a leitura, como na <a href="#fig-voos-companhias" class="quarto-xref">Figura&nbsp;<span>2.4</span></a>.</p>
 <div class="cell" data-grade="vertical">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>voos <span class="sc">|&gt;</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(companhia) <span class="sc">|&gt;</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(n, <span class="fu">fct_reorder</span>(companhia, n))) <span class="sc">+</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(nome_companhia) <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(n, <span class="fu">fct_reorder</span>(nome_companhia, n))) <span class="sc">+</span></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>)) <span class="sc">+</span></span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Número de voos"</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-voos-companhias" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras horizontais com o número de voos por companhia aérea, em ordem decrescente. United, JetBlue e ExpressJet passam de 50 mil voos cada, seguidas pela Delta, com quase 50 mil. Alaska, Frontier, Mesa, Hawaiian e SkyWest têm menos de mil voos cada.">
+<div id="fig-voos-companhias" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras horizontais com o número de voos domésticos por companhia aérea, em ordem decrescente. A LATAM Brasil tem cerca de 100 mil voos, a Azul cerca de 73 mil e a GOL cerca de 68 mil. As barras de Azul Conecta, Voepass, Sideral, Placar e Avion Express Brasil são quase invisíveis nessa escala.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-voos-companhias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="01_analise_descritiva_files/figure-html/fig-voos-companhias-1.png" class="img-fluid figure-img" alt="Barras horizontais com o número de voos por companhia aérea, em ordem decrescente. United, JetBlue e ExpressJet passam de 50 mil voos cada, seguidas pela Delta, com quase 50 mil. Alaska, Frontier, Mesa, Hawaiian e SkyWest têm menos de mil voos cada." width="672">
+<img src="01_analise_descritiva_files/figure-html/fig-voos-companhias-1.png" class="img-fluid figure-img" alt="Barras horizontais com o número de voos domésticos por companhia aérea, em ordem decrescente. A LATAM Brasil tem cerca de 100 mil voos, a Azul cerca de 73 mil e a GOL cerca de 68 mil. As barras de Azul Conecta, Voepass, Sideral, Placar e Avion Express Brasil são quase invisíveis nessa escala." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-companhias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.4: Número de voos por companhia aérea.
+Figura&nbsp;2.4: Número de voos domésticos por companhia aérea.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>O <strong>gráfico de setores</strong> (pizza) mostra a proporção de cada categoria no total. Ele é popular, mas deve ser usado com cuidado: o olho humano compara mal ângulos e áreas, e com mais de três ou quatro categorias as fatias ficam difíceis de distinguir. Na <a href="#fig-voos-setores" class="quarto-xref">Figura&nbsp;<span>2.5</span></a>, com apenas três aeroportos, ele funciona razoavelmente; ainda assim, o gráfico de barras costuma ser mais claro.</p>
+<p>Três companhias, LATAM, Azul e GOL, fazem 98,8% dos voos domésticos. As demais aparecem no gráfico, mas suas barras são quase invisíveis na mesma escala.</p>
+<p>O gráfico de setores, ou de pizza, mostra a proporção de cada categoria no total. Ele é popular, mas deve ser usado com cuidado, porque o olho humano compara mal ângulos e áreas, e com mais de três ou quatro categorias as fatias ficam difíceis de distinguir. Na <a href="#fig-voos-setores" class="quarto-xref">Figura&nbsp;<span>2.5</span></a>, com apenas três aeroportos, ele funciona razoavelmente, mas o gráfico de barras costuma ser mais claro.</p>
 <div class="cell" data-grade="mapa">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>voos <span class="sc">|&gt;</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(origin) <span class="sc">|&gt;</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="st">""</span>, <span class="at">y =</span> n, <span class="at">fill =</span> origin)) <span class="sc">+</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(aeroporto) <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="st">""</span>, <span class="at">y =</span> n, <span class="at">fill =</span> aeroporto)) <span class="sc">+</span></span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_polar</span>(<span class="at">theta =</span> <span class="st">"y"</span>) <span class="sc">+</span></span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">fill =</span> <span class="st">"Origem"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-voos-setores" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de pizza com a participação dos três aeroportos de origem nos voos. As fatias são parecidas, cada uma com cerca de um terço: a de EWR é a maior, seguida por JFK e LGA.">
+<div id="fig-voos-setores" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de pizza com a participação dos três aeroportos de origem nos voos domésticos. Guarulhos e Congonhas têm fatias parecidas, de cerca de 39% cada, e Viracopos fica com cerca de 22%.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-voos-setores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="01_analise_descritiva_files/figure-html/fig-voos-setores-1.png" class="img-fluid figure-img" alt="Gráfico de pizza com a participação dos três aeroportos de origem nos voos. As fatias são parecidas, cada uma com cerca de um terço: a de EWR é a maior, seguida por JFK e LGA." width="672">
+<img src="01_analise_descritiva_files/figure-html/fig-voos-setores-1.png" class="img-fluid figure-img" alt="Gráfico de pizza com a participação dos três aeroportos de origem nos voos domésticos. Guarulhos e Congonhas têm fatias parecidas, de cerca de 39% cada, e Viracopos fica com cerca de 22%." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-setores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.5: Participação de cada aeroporto de origem no total de voos.
+Figura&nbsp;2.5: Participação de cada aeroporto de origem no total de voos domésticos.
 </figcaption>
 </figure>
 </div>
@@ -975,100 +986,102 @@ Figura&nbsp;2.5: Participação de cada aeroporto de origem no total de voos.
 </section>
 <section id="gráficos-para-duas-variáveis" class="level3" data-number="2.2.4">
 <h3 data-number="2.2.4" class="anchored" data-anchor-id="gráficos-para-duas-variáveis"><span class="header-section-number">2.2.4</span> Gráficos para duas variáveis</h3>
-<p>O <strong>boxplot</strong> resume a distribuição de uma variável quantitativa e é ótimo para comparar grupos. A caixa vai do percentil 25 ao 75 (o intervalo interquartil), a linha no meio da caixa é a mediana, e as hastes se estendem até 1,5 intervalo interquartil a partir da caixa. Os pontos além das hastes são <a href="./glossario.html#gl-valor-atipico" class="termo" data-definicao="Valor atípico (outlier). Observação muito distante das demais. Pode ser um erro de registro ou um caso real e raro, e a origem deve ser investigada antes de removê-la.">valores atípicos</a> (<em>outliers</em>). A <a href="#fig-voos-boxplot" class="quarto-xref">Figura&nbsp;<span>2.6</span></a> compara o atraso na partida entre os aeroportos (o eixo foi cortado em 2 horas para mostrar as caixas).</p>
+<p>O boxplot resume a distribuição de uma variável quantitativa e serve bem para comparar grupos. A caixa vai do percentil 25 ao 75, a linha no meio da caixa é a mediana, e as hastes se estendem até 1,5 intervalo interquartil a partir da caixa. Os pontos além das hastes são <a href="./glossario.html#gl-valor-atipico" class="termo" data-definicao="Valor atípico (outlier). Observação muito distante das demais. Pode ser um erro de registro ou um caso real e raro, e a origem deve ser investigada antes de removê-la.">valores atípicos</a>, ou <em>outliers</em>. A <a href="#fig-voos-boxplot" class="quarto-xref">Figura&nbsp;<span>2.6</span></a> compara o atraso na partida entre os aeroportos, com o eixo cortado em duas horas para que as caixas fiquem visíveis.</p>
 <div class="cell" data-grade="horizontal">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>voos <span class="sc">|&gt;</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(dep_delay)) <span class="sc">|&gt;</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(origin, dep_delay)) <span class="sc">+</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(atraso_partida)) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(aeroporto, atraso_partida)) <span class="sc">+</span></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">outlier.alpha =</span> <span class="fl">0.1</span>) <span class="sc">+</span></span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">30</span>, <span class="dv">120</span>)) <span class="sc">+</span></span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Origem"</span>, <span class="at">y =</span> <span class="st">"Atraso na partida (minutos)"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-voos-boxplot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Boxplots do atraso na partida, em minutos, por aeroporto de origem. As medianas ficam um pouco abaixo de zero nos três. A caixa de EWR é a mais alta, com terceiro quartil perto de 15 minutos, contra cerca de 10 no JFK e 7 no LGA. Os três têm muitos valores extremos acima da caixa.">
+<div id="fig-voos-boxplot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Boxplots do atraso na partida, em minutos, por aeroporto de origem, com o eixo de menos 30 a 120. A caixa de Guarulhos vai de 2 minutos antes a 15 minutos depois do horário, com mediana de 4 minutos. As de Congonhas e Viracopos vão de 5 minutos antes a 9 e 7 minutos depois, com medianas perto de zero. Nos três, os valores atípicos formam uma faixa contínua acima das hastes até o limite do eixo.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-voos-boxplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="01_analise_descritiva_files/figure-html/fig-voos-boxplot-1.png" class="img-fluid figure-img" alt="Boxplots do atraso na partida, em minutos, por aeroporto de origem. As medianas ficam um pouco abaixo de zero nos três. A caixa de EWR é a mais alta, com terceiro quartil perto de 15 minutos, contra cerca de 10 no JFK e 7 no LGA. Os três têm muitos valores extremos acima da caixa." width="672">
+<img src="01_analise_descritiva_files/figure-html/fig-voos-boxplot-1.png" class="img-fluid figure-img" alt="Boxplots do atraso na partida, em minutos, por aeroporto de origem, com o eixo de menos 30 a 120. A caixa de Guarulhos vai de 2 minutos antes a 15 minutos depois do horário, com mediana de 4 minutos. As de Congonhas e Viracopos vão de 5 minutos antes a 9 e 7 minutos depois, com medianas perto de zero. Nos três, os valores atípicos formam uma faixa contínua acima das hastes até o limite do eixo." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-boxplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.6: Atraso na partida por aeroporto de origem. O eixo vertical foi cortado em 2 horas.
+Figura&nbsp;2.6: Atraso na partida dos voos domésticos, por aeroporto de origem. O eixo vertical foi cortado em duas horas.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>As medianas dos três aeroportos ficam perto de zero, mas as caixas e as hastes mostram diferenças no lado dos atrasos, que veremos em detalhe no estudo de caso.</p>
-<p>As <strong>barras empilhadas em 100%</strong> mostram como uma variável qualitativa se divide dentro de cada categoria de outra. A <a href="#fig-voos-situacao" class="quarto-xref">Figura&nbsp;<span>2.7</span></a> mostra a situação de pontualidade dos voos (uma variável ordinal que criamos a partir do atraso) em cada aeroporto.</p>
+<p>As medianas dos três aeroportos ficam perto de zero, e as diferenças aparecem no lado dos atrasos, com a caixa de Guarulhos mais alta que as outras duas.</p>
+<p>As barras empilhadas em 100% mostram como uma variável qualitativa se divide dentro de cada categoria de outra. A <a href="#fig-voos-situacao" class="quarto-xref">Figura&nbsp;<span>2.7</span></a> mostra, em cada aeroporto, a situação dos voos na partida, uma variável ordinal criada a partir do atraso.</p>
 <div class="cell" data-grade="horizontal" data-paleta="petroleo, limao, laranja, cinza">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>voos <span class="sc">|&gt;</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">situacao =</span> <span class="fu">case_when</span>(</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">is.na</span>(dep_delay) <span class="sc">~</span> <span class="st">"Cancelado"</span>,</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    dep_delay <span class="sc">&lt;=</span> <span class="dv">0</span> <span class="sc">~</span> <span class="st">"No horário ou adiantado"</span>,</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    dep_delay <span class="sc">&lt;=</span> <span class="dv">15</span> <span class="sc">~</span> <span class="st">"Até 15 min de atraso"</span>,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    cancelado <span class="sc">~</span> <span class="st">"Cancelado"</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    atraso_partida <span class="sc">&lt;=</span> <span class="dv">0</span> <span class="sc">~</span> <span class="st">"No horário ou adiantado"</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    atraso_partida <span class="sc">&lt;=</span> <span class="dv">15</span> <span class="sc">~</span> <span class="st">"Até 15 min de atraso"</span>,</span>
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">"Mais de 15 min de atraso"</span></span>
 <span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  ),</span>
 <span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">situacao =</span> <span class="fu">factor</span>(situacao, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"No horário ou adiantado"</span>, <span class="st">"Até 15 min de atraso"</span>,</span>
 <span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>                                         <span class="st">"Mais de 15 min de atraso"</span>, <span class="st">"Cancelado"</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(origin, <span class="at">fill =</span> situacao)) <span class="sc">+</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(aeroporto, <span class="at">fill =</span> situacao)) <span class="sc">+</span></span>
 <span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="st">"fill"</span>) <span class="sc">+</span></span>
 <span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
 <span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Origem"</span>, <span class="at">y =</span> <span class="st">"Proporção dos voos"</span>, <span class="at">fill =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-voos-situacao" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras empilhadas em 100% com a situação dos voos na partida, por aeroporto de origem. Saem no horário ou adiantados cerca de 54% dos voos em EWR, 60% no JFK e 65% no LGA. A parcela com mais de 15 minutos de atraso é maior em EWR, com cerca de 24%, e os cancelados são a menor parcela nos três.">
+<div id="fig-voos-situacao" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras empilhadas em 100% com a situação dos voos na partida, por aeroporto de origem. Em Guarulhos, cerca de 37% dos voos saem no horário ou adiantados, 37% com até 15 minutos de atraso e 24% com mais de 15 minutos. Em Congonhas e Viracopos, os voos no horário são 54% e 60%, e os atrasos de mais de 15 minutos ficam perto de 16% e 15%. Os cancelamentos são uma faixa fina, abaixo de 2%, nos três aeroportos.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-voos-situacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="01_analise_descritiva_files/figure-html/fig-voos-situacao-1.png" class="img-fluid figure-img" alt="Barras empilhadas em 100% com a situação dos voos na partida, por aeroporto de origem. Saem no horário ou adiantados cerca de 54% dos voos em EWR, 60% no JFK e 65% no LGA. A parcela com mais de 15 minutos de atraso é maior em EWR, com cerca de 24%, e os cancelados são a menor parcela nos três." width="672">
+<img src="01_analise_descritiva_files/figure-html/fig-voos-situacao-1.png" class="img-fluid figure-img" alt="Barras empilhadas em 100% com a situação dos voos na partida, por aeroporto de origem. Em Guarulhos, cerca de 37% dos voos saem no horário ou adiantados, 37% com até 15 minutos de atraso e 24% com mais de 15 minutos. Em Congonhas e Viracopos, os voos no horário são 54% e 60%, e os atrasos de mais de 15 minutos ficam perto de 16% e 15%. Os cancelamentos são uma faixa fina, abaixo de 2%, nos três aeroportos." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-situacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.7: Situação dos voos na partida, por aeroporto de origem.
+Figura&nbsp;2.7: Situação dos voos domésticos na partida, por aeroporto de origem.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>O <strong>gráfico de dispersão</strong> mostra a relação entre duas variáveis quantitativas. A relação entre distância e tempo de voo (<a href="#fig-voos-dispersao" class="quarto-xref">Figura&nbsp;<span>2.8</span></a>) é quase uma reta, como esperado. Com mais de 300 mil voos, os pontos se sobreporiam a ponto de virar uma mancha, então a figura usa uma amostra de 5 mil voos.</p>
+<p>O gráfico de dispersão mostra a relação entre duas variáveis quantitativas. A relação entre a distância e o tempo de voo (<a href="#fig-voos-dispersao" class="quarto-xref">Figura&nbsp;<span>2.8</span></a>) é quase uma reta, como esperado. Com quase 250 mil voos, os pontos se sobreporiam a ponto de virar uma mancha, e por isso a figura usa uma amostra de 5 mil voos.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>voos <span class="sc">|&gt;</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(air_time)) <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(tempo_voo)) <span class="sc">|&gt;</span></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_sample</span>(<span class="at">n =</span> <span class="dv">5000</span>) <span class="sc">|&gt;</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(distance, air_time)) <span class="sc">+</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(distancia, tempo_voo)) <span class="sc">+</span></span>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Distância (milhas)"</span>, <span class="at">y =</span> <span class="st">"Tempo de voo (minutos)"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>)) <span class="sc">+</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Distância (km)"</span>, <span class="at">y =</span> <span class="st">"Tempo de voo (minutos)"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-voos-dispersao" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de dispersão da distância, em milhas, pelo tempo de voo, em minutos, para uma amostra de 5 mil voos. Os pontos seguem quase uma reta crescente: cerca de 50 minutos para as menores distâncias e 350 para 2.500 milhas. Um grupo isolado aparece perto de 5 mil milhas e 600 minutos.">
+<div id="fig-voos-dispersao" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de dispersão da distância, em quilômetros, pelo tempo de voo, em minutos, para uma amostra de 5 mil voos. Os pontos seguem quase uma reta crescente, de cerca de uma hora de voo para 300 quilômetros a cerca de quatro horas para 2.700 quilômetros, e formam colunas verticais, porque cada rota tem uma distância fixa.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-voos-dispersao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="01_analise_descritiva_files/figure-html/fig-voos-dispersao-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão da distância, em milhas, pelo tempo de voo, em minutos, para uma amostra de 5 mil voos. Os pontos seguem quase uma reta crescente: cerca de 50 minutos para as menores distâncias e 350 para 2.500 milhas. Um grupo isolado aparece perto de 5 mil milhas e 600 minutos." width="672">
+<img src="01_analise_descritiva_files/figure-html/fig-voos-dispersao-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão da distância, em quilômetros, pelo tempo de voo, em minutos, para uma amostra de 5 mil voos. Os pontos seguem quase uma reta crescente, de cerca de uma hora de voo para 300 quilômetros a cerca de quatro horas para 2.700 quilômetros, e formam colunas verticais, porque cada rota tem uma distância fixa." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-dispersao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.8: Distância e tempo de voo, em uma amostra de 5 mil voos.
+Figura&nbsp;2.8: Distância e tempo de voo, em uma amostra de 5 mil voos domésticos.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Uma relação menos óbvia aparece quando resumimos os voos por destino. A <a href="#fig-voos-destinos" class="quarto-xref">Figura&nbsp;<span>2.9</span></a> mostra a distância média e o atraso médio na chegada de cada destino com pelo menos 50 voos.</p>
+<p>Uma relação menos óbvia aparece quando os voos são resumidos por destino. A <a href="#fig-voos-destinos" class="quarto-xref">Figura&nbsp;<span>2.9</span></a> mostra a distância média e o atraso médio na chegada de cada destino com pelo menos 300 voos no ano.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>por_destino <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(arr_delay)) <span class="sc">|&gt;</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(dest) <span class="sc">|&gt;</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">distancia =</span> <span class="fu">mean</span>(distance), <span class="at">atraso =</span> <span class="fu">mean</span>(arr_delay), <span class="at">n =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(n <span class="sc">&gt;=</span> <span class="dv">50</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(atraso_chegada)) <span class="sc">|&gt;</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(destino_iata) <span class="sc">|&gt;</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">distancia =</span> <span class="fu">mean</span>(distancia), <span class="at">atraso =</span> <span class="fu">mean</span>(atraso_chegada), <span class="at">n =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(n <span class="sc">&gt;=</span> <span class="dv">300</span>)</span>
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>por_destino <span class="sc">|&gt;</span></span>
 <span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(distancia, atraso)) <span class="sc">+</span></span>
 <span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
 <span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">size =</span> n), <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
 <span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(<span class="at">data =</span> <span class="fu">slice_max</span>(por_destino, <span class="fu">abs</span>(atraso), <span class="at">n =</span> <span class="dv">6</span>),</span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>                  <span class="fu">aes</span>(<span class="at">label =</span> dest), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>)) <span class="sc">+</span></span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Distância média (milhas)"</span>, <span class="at">y =</span> <span class="st">"Atraso médio na chegada (minutos)"</span>,</span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>       <span class="at">size =</span> <span class="st">"Voos"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>                  <span class="fu">aes</span>(<span class="at">label =</span> destino_iata), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>)) <span class="sc">+</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>)) <span class="sc">+</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Distância média (km)"</span>, <span class="at">y =</span> <span class="st">"Atraso médio na chegada (minutos)"</span>,</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>       <span class="at">size =</span> <span class="st">"Voos"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-voos-destinos" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de bolhas da distância média pelo atraso médio na chegada, com um ponto por destino e tamanho proporcional ao número de voos. Os maiores atrasos médios estão em destinos próximos e com poucos voos, como CAE, acima de 40 minutos, TUL e OKC, acima de 30. Acima de 2 mil milhas, quase todos os destinos têm atraso médio abaixo de 10 minutos.">
+<div id="fig-voos-destinos" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de bolhas da distância média pelo atraso médio na chegada, com um ponto por destino e tamanho proporcional ao número de voos. A maioria dos destinos tem atraso médio entre zero e oito minutos, sem tendência visível com a distância. Seis destinos com os atrasos médios mais extremos aparecem identificados pela sigla.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-voos-destinos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="01_analise_descritiva_files/figure-html/fig-voos-destinos-1.png" class="img-fluid figure-img" alt="Gráfico de bolhas da distância média pelo atraso médio na chegada, com um ponto por destino e tamanho proporcional ao número de voos. Os maiores atrasos médios estão em destinos próximos e com poucos voos, como CAE, acima de 40 minutos, TUL e OKC, acima de 30. Acima de 2 mil milhas, quase todos os destinos têm atraso médio abaixo de 10 minutos." width="672">
+<img src="01_analise_descritiva_files/figure-html/fig-voos-destinos-1.png" class="img-fluid figure-img" alt="Gráfico de bolhas da distância média pelo atraso médio na chegada, com um ponto por destino e tamanho proporcional ao número de voos. A maioria dos destinos tem atraso médio entre zero e oito minutos, sem tendência visível com a distância. Seis destinos com os atrasos médios mais extremos aparecem identificados pela sigla." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-destinos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;2.9: Distância média e atraso médio na chegada, por destino. O tamanho do ponto indica o número de voos.
@@ -1077,25 +1090,25 @@ Figura&nbsp;2.9: Distância média e atraso médio na chegada, por destino. O ta
 </div>
 </div>
 </div>
-<p>A <a href="./glossario.html#gl-correlacao" class="termo" data-definicao="Correlação. Medida, de -1 a 1, de quanto duas variáveis variam juntas em linha reta. Uma correlação alta não prova que uma causa a outra.">correlação</a> entre as duas é de -0,43: destinos mais distantes tendem a ter atraso <strong>menor</strong> na chegada. Uma explicação possível é que voos longos conseguem recuperar parte do atraso da partida durante o voo. Mas atenção: a correlação descreve uma tendência média e não prova essa explicação, que precisaria ser verificada.</p>
+<p>A <a href="./glossario.html#gl-correlacao" class="termo" data-definicao="Correlação. Medida, de -1 a 1, de quanto duas variáveis variam juntas em linha reta. Uma correlação alta não prova que uma causa a outra.">correlação</a> entre as duas variáveis é de 0,12. Um valor tão perto de zero indica que, entre os destinos domésticos, a distância quase não se relaciona com o atraso na chegada. A correlação mede só a tendência linear média, e o gráfico continua útil para mostrar os destinos que fogem do padrão, que são os candidatos a uma investigação.</p>
 </section>
 </section>
 <section id="estudo-de-caso" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="estudo-de-caso"><span class="header-section-number">2.3</span> Estudo de caso</h2>
-<p>Com as ferramentas apresentadas, voltamos às quatro perguntas da gestão de operações.</p>
+<p>Com as ferramentas apresentadas, a análise volta às perguntas do diagnóstico.</p>
 <section id="gargalos-rotas-e-companhias" class="level3" data-number="2.3.1">
 <h3 data-number="2.3.1" class="anchored" data-anchor-id="gargalos-rotas-e-companhias"><span class="header-section-number">2.3.1</span> Gargalos: rotas e companhias</h3>
-<p>Para encontrar os gargalos, calculamos o atraso médio na <strong>chegada</strong> (o que o passageiro sente) e o percentual de voos com mais de 15 minutos de atraso para cada rota (origem e destino). Consideramos apenas rotas com pelo menos 50 voos no ano, para que a média não seja definida por poucos voos.</p>
+<p>Para encontrar os gargalos, a equipe calcula, para cada rota (origem e destino), o atraso médio na chegada, que é o atraso sentido pelo passageiro, e o percentual de voos com mais de 15 minutos de atraso. Entram só as rotas com pelo menos 300 voos no ano, para que a média não dependa de poucos voos.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>rotas <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(arr_delay)) <span class="sc">|&gt;</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(origin, dest) <span class="sc">|&gt;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(atraso_chegada)) <span class="sc">|&gt;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(aeroporto, destino_iata) <span class="sc">|&gt;</span></span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">voos =</span> <span class="fu">n</span>(),</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">atraso_medio =</span> <span class="fu">mean</span>(arr_delay),</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>            <span class="at">pct_15 =</span> <span class="fu">mean</span>(arr_delay <span class="sc">&gt;</span> <span class="dv">15</span>),</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>            <span class="at">companhias =</span> <span class="fu">paste</span>(<span class="fu">names</span>(<span class="fu">sort</span>(<span class="fu">table</span>(carrier), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)), <span class="at">collapse =</span> <span class="st">", "</span>),</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">atraso_medio =</span> <span class="fu">mean</span>(atraso_chegada),</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>            <span class="at">pct_15 =</span> <span class="fu">mean</span>(atraso_chegada <span class="sc">&gt;</span> <span class="dv">15</span>),</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>            <span class="at">companhias =</span> <span class="fu">paste</span>(<span class="fu">names</span>(<span class="fu">sort</span>(<span class="fu">table</span>(companhia), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)), <span class="at">collapse =</span> <span class="st">", "</span>),</span>
 <span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(voos <span class="sc">&gt;=</span> <span class="dv">50</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(voos <span class="sc">&gt;=</span> <span class="dv">300</span>) <span class="sc">|&gt;</span></span>
 <span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(atraso_medio))</span>
 <span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>rotas_criticas <span class="ot">&lt;-</span> <span class="fu">slice_head</span>(rotas, <span class="at">n =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1114,120 +1127,145 @@ Figura&nbsp;2.9: Distância média e atraso médio na chegada, por destino. O ta
 </thead>
 <tbody>
 <tr class="odd">
-<td>EWR → CAE</td>
-<td>94</td>
-<td>44,6</td>
-<td>64%</td>
-<td>EV</td>
+<td>CGH → IZA</td>
+<td>328</td>
+<td>13,0</td>
+<td>17%</td>
+<td>GLO, PTB</td>
 </tr>
 <tr class="even">
-<td>EWR → TYS</td>
-<td>313</td>
-<td>41,2</td>
-<td>49%</td>
-<td>EV</td>
+<td>CGH → PPB</td>
+<td>420</td>
+<td>12,9</td>
+<td>26%</td>
+<td>GLO, PTB</td>
 </tr>
 <tr class="odd">
-<td>EWR → TUL</td>
-<td>294</td>
-<td>33,7</td>
-<td>48%</td>
-<td>EV</td>
+<td>GRU → LDB</td>
+<td>1.050</td>
+<td>11,3</td>
+<td>27%</td>
+<td>TAM</td>
 </tr>
 <tr class="even">
-<td>EWR → OKC</td>
-<td>315</td>
-<td>30,6</td>
-<td>50%</td>
-<td>EV</td>
+<td>GRU → SJP</td>
+<td>696</td>
+<td>10,3</td>
+<td>26%</td>
+<td>TAM, AZU, GLO, SID, PLS</td>
 </tr>
 <tr class="odd">
-<td>EWR → RIC</td>
-<td>1.615</td>
-<td>25,8</td>
-<td>40%</td>
-<td>EV</td>
+<td>GRU → IMP</td>
+<td>450</td>
+<td>10,2</td>
+<td>26%</td>
+<td>TAM</td>
 </tr>
 <tr class="even">
-<td>EWR → MKE</td>
-<td>1.058</td>
-<td>24,0</td>
-<td>38%</td>
-<td>EV</td>
+<td>GRU → UDI</td>
+<td>942</td>
+<td>9,9</td>
+<td>25%</td>
+<td>TAM</td>
 </tr>
 <tr class="odd">
-<td>EWR → DSM</td>
-<td>390</td>
-<td>23,5</td>
-<td>37%</td>
-<td>EV</td>
+<td>GRU → SLZ</td>
+<td>1.614</td>
+<td>9,8</td>
+<td>28%</td>
+<td>TAM, GLO</td>
 </tr>
 <tr class="even">
-<td>EWR → MSN</td>
-<td>345</td>
-<td>23,2</td>
-<td>38%</td>
-<td>EV</td>
+<td>GRU → PVH</td>
+<td>429</td>
+<td>9,5</td>
+<td>28%</td>
+<td>TAM</td>
 </tr>
 <tr class="odd">
-<td>EWR → PWM</td>
-<td>730</td>
-<td>23,0</td>
-<td>36%</td>
-<td>EV</td>
+<td>VCP → OPS</td>
+<td>344</td>
+<td>8,8</td>
+<td>20%</td>
+<td>AZU</td>
 </tr>
 <tr class="even">
-<td>JFK → CMH</td>
-<td>705</td>
-<td>22,9</td>
-<td>37%</td>
-<td>MQ, 9E</td>
+<td>GRU → GYN</td>
+<td>2.732</td>
+<td>8,6</td>
+<td>25%</td>
+<td>TAM, GLO</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p>Das 200 rotas analisadas, as 10 com maior atraso médio têm um padrão claro: 9 partem de <strong>Newark (EWR)</strong>, e a ExpressJet Airlines Inc.&nbsp;opera 88% dos voos dessas rotas. Na coluna de companhias, cada rota crítica é praticamente operada por <strong>uma única companhia</strong>.</p>
-<p>Isso tem uma consequência importante para a interpretação: <strong>não é possível separar o efeito da rota do efeito da companhia</strong>. O atraso pode vir da operação da companhia, do aeroporto, da rota ou de tudo isso junto, e os dados descritivos não dizem qual. Para a gestão, o próximo passo é conversar com a companhia sobre essas rotas específicas, e não concluir de antemão de quem é a responsabilidade.</p>
-<p>Também vale dimensionar o problema: essas 10 rotas somam 1,8% dos voos do ano. Resolver os atrasos delas melhora a vida de quem voa nessas rotas, mas não muda o quadro geral. Para isso, é preciso olhar para os aeroportos e os horários.</p>
-<p>A comparação entre as companhias, com o mesmo critério de pelo menos 50 voos, completa o quadro (<a href="#fig-voos-atraso-companhia" class="quarto-xref">Figura&nbsp;<span>2.10</span></a>).</p>
+<p>Das 125 rotas analisadas, as dez com maior atraso médio na chegada têm atrasos médios modestos, de 8,6 a 13,0 minutos, e 7 delas partem de Guarulhos. Na coluna de companhias, 5 são operadas por uma única companhia, e em 4 delas é a LATAM (código TAM). Nessas rotas, o efeito da rota não pode ser separado do efeito da companhia. O atraso pode vir da operação da companhia, do aeroporto, da rota ou de tudo isso junto, e os dados descritivos não dizem qual. Também vale dimensionar o problema. Essas dez rotas somam 3,7% dos voos domésticos, e resolver os atrasos delas não muda o quadro geral.</p>
+<p>A comparação entre as companhias completa o quadro (<a href="#fig-voos-atraso-companhia" class="quarto-xref">Figura&nbsp;<span>2.10</span></a>). Entram as companhias com pelo menos 500 voos no ano.</p>
 <div class="cell" data-grade="vertical">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>por_companhia <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(arr_delay)) <span class="sc">|&gt;</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(companhia) <span class="sc">|&gt;</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">voos =</span> <span class="fu">n</span>(), <span class="at">atraso_medio =</span> <span class="fu">mean</span>(arr_delay), <span class="at">pct_15 =</span> <span class="fu">mean</span>(arr_delay <span class="sc">&gt;</span> <span class="dv">15</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(voos <span class="sc">&gt;=</span> <span class="dv">50</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(atraso_partida)) <span class="sc">|&gt;</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(nome_companhia) <span class="sc">|&gt;</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">voos =</span> <span class="fu">n</span>(), <span class="at">pct_15 =</span> <span class="fu">mean</span>(atraso_partida <span class="sc">&gt;</span> <span class="dv">15</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(voos <span class="sc">&gt;=</span> <span class="dv">500</span>)</span>
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>por_companhia <span class="sc">|&gt;</span></span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(pct_15, <span class="fu">fct_reorder</span>(companhia, pct_15))) <span class="sc">+</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(pct_15, <span class="fu">fct_reorder</span>(nome_companhia, pct_15))) <span class="sc">+</span></span>
 <span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
 <span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Voos com mais de 15 minutos de atraso na chegada"</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Voos com mais de 15 minutos de atraso na partida"</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-voos-atraso-companhia" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras horizontais com o percentual de voos com mais de 15 minutos de atraso na chegada, por companhia, em ordem decrescente. Frontier lidera, com cerca de 37%, seguida por AirTran, com 34%. As menores taxas são da Alaska, com cerca de 14%, e da Hawaiian, com 13%.">
+<div id="fig-voos-atraso-companhia" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras horizontais com o percentual de voos com mais de 15 minutos de atraso na partida, por companhia aérea, em ordem decrescente. A Voepass tem perto de 39%, a LATAM Brasil 24%, a Azul Conecta e a GOL perto de 18%, e a Azul 15%.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-voos-atraso-companhia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="01_analise_descritiva_files/figure-html/fig-voos-atraso-companhia-1.png" class="img-fluid figure-img" alt="Barras horizontais com o percentual de voos com mais de 15 minutos de atraso na chegada, por companhia, em ordem decrescente. Frontier lidera, com cerca de 37%, seguida por AirTran, com 34%. As menores taxas são da Alaska, com cerca de 14%, e da Hawaiian, com 13%." width="672">
+<img src="01_analise_descritiva_files/figure-html/fig-voos-atraso-companhia-1.png" class="img-fluid figure-img" alt="Barras horizontais com o percentual de voos com mais de 15 minutos de atraso na partida, por companhia aérea, em ordem decrescente. A Voepass tem perto de 39%, a LATAM Brasil 24%, a Azul Conecta e a GOL perto de 18%, e a Azul 15%." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-atraso-companhia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.10: Percentual de voos com mais de 15 minutos de atraso na chegada, por companhia aérea.
+Figura&nbsp;2.10: Percentual de voos domésticos com mais de 15 minutos de atraso na partida, por companhia aérea.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>A ExpressJet, que opera quase todas as rotas críticas, também está entre as companhias com maior percentual de voos atrasados (31%), e tem um volume grande: ela faz 36% dos voos de Newark, e 81% dos voos dela saem de lá. Ou seja, o desempenho de Newark e o da ExpressJet estão entrelaçados, o que reforça o cuidado na interpretação.</p>
+<p>Entre as três grandes, a LATAM tem o maior percentual de voos atrasados, 24%, contra 18% da GOL e 15% da Azul. A Voepass tem o pior resultado, com 39%, mas com poucos voos, e eles só aparecem na base até março.</p>
+<p>Esse resultado lembra o de Guarulhos, e não por acaso. Guarulhos é o centro de conexões da LATAM, e boa parte dos voos da companhia sai de lá, de modo que o desempenho de um se mistura com o do outro. Uma forma de separar parte desse efeito é comparar a mesma companhia em aeroportos diferentes (<a href="#fig-voos-cia-aeroporto" class="quarto-xref">Figura&nbsp;<span>2.11</span></a>).</p>
+<div class="cell" data-grade="horizontal">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>cia_aeroporto <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(companhia <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"TAM"</span>, <span class="st">"GLO"</span>, <span class="st">"AZU"</span>), <span class="sc">!</span><span class="fu">is.na</span>(atraso_partida)) <span class="sc">|&gt;</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(nome_companhia, aeroporto) <span class="sc">|&gt;</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">voos =</span> <span class="fu">n</span>(), <span class="at">pct_15 =</span> <span class="fu">mean</span>(atraso_partida <span class="sc">&gt;</span> <span class="dv">15</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(voos <span class="sc">&gt;=</span> <span class="dv">1000</span>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>cia_aeroporto <span class="sc">|&gt;</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(nome_companhia, pct_15, <span class="at">fill =</span> aeroporto)) <span class="sc">+</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">preserve =</span> <span class="st">"single"</span>)) <span class="sc">+</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Voos com mais de 15 min de atraso"</span>, <span class="at">fill =</span> <span class="st">"Origem"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-voos-cia-aeroporto" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras agrupadas com o percentual de voos com mais de 15 minutos de atraso na partida da LATAM, da GOL e da Azul em cada aeroporto de origem. A LATAM tem cerca de 28% em Guarulhos e 18% em Congonhas e não aparece em Viracopos. A GOL tem 21% em Guarulhos, 16% em Congonhas e 12% em Viracopos. A Azul tem 11% em Guarulhos e 15% em Congonhas e em Viracopos.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-voos-cia-aeroporto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01_analise_descritiva_files/figure-html/fig-voos-cia-aeroporto-1.png" class="img-fluid figure-img" alt="Barras agrupadas com o percentual de voos com mais de 15 minutos de atraso na partida da LATAM, da GOL e da Azul em cada aeroporto de origem. A LATAM tem cerca de 28% em Guarulhos e 18% em Congonhas e não aparece em Viracopos. A GOL tem 21% em Guarulhos, 16% em Congonhas e 12% em Viracopos. A Azul tem 11% em Guarulhos e 15% em Congonhas e em Viracopos." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-cia-aeroporto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.11: Percentual de voos domésticos com mais de 15 minutos de atraso na partida, por companhia e aeroporto de origem. Entram as combinações com pelo menos mil voos no ano.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>A LATAM atrasa mais de 15 minutos em 28% dos voos que saem de Guarulhos e em 18% dos que saem de Congonhas. A GOL segue o mesmo padrão, com 21% em Guarulhos e 16% em Congonhas. Com a Azul acontece o contrário, e os voos dela em Guarulhos (11%) atrasam menos que em Congonhas (15%) e em Viracopos (15%). O aeroporto, portanto, não explica tudo. Uma hipótese é que, para cada companhia, o aeroporto onde ela concentra as conexões acumula os atrasos que chegam de toda a malha, e Guarulhos tem esse papel para a LATAM e Viracopos para a Azul. Os dados são compatíveis com essa leitura, mas não a comprovam.</p>
 </section>
 <section id="aeroportos-e-horários" class="level3" data-number="2.3.2">
 <h3 data-number="2.3.2" class="anchored" data-anchor-id="aeroportos-e-horários"><span class="header-section-number">2.3.2</span> Aeroportos e horários</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>por_aeroporto <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="at">Origem =</span> origin) <span class="sc">|&gt;</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">Voos =</span> <span class="fu">n</span>(),</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Atraso médio (min)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">mean</span>(dep_delay, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">1</span>),</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Atraso mediano (min)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">median</span>(dep_delay, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">% com mais de 15 min</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(<span class="fu">mean</span>(dep_delay <span class="sc">&gt;</span> <span class="dv">15</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">1</span>),</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">% cancelados</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(<span class="fu">mean</span>(<span class="fu">is.na</span>(dep_time)), <span class="dv">1</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>por_aeroporto <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="at">Origem =</span> aeroporto) <span class="sc">|&gt;</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">Voos =</span> <span class="fu">n</span>(),</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Atraso médio (min)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">mean</span>(atraso_partida, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">1</span>),</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Atraso mediano (min)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">median</span>(atraso_partida, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">% com mais de 15 min</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(<span class="fu">mean</span>(atraso_partida <span class="sc">&gt;</span> <span class="dv">15</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">1</span>),</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">% cancelados</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(<span class="fu">mean</span>(cancelado), <span class="dv">1</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="cell-output-display">
@@ -1244,146 +1282,156 @@ Figura&nbsp;2.10: Percentual de voos com mais de 15 minutos de atraso na chegada
 </thead>
 <tbody>
 <tr class="odd">
-<td>EWR</td>
-<td>120.835</td>
-<td>15,1</td>
-<td>-1</td>
-<td>24,6%</td>
-<td>2,7%</td>
+<td>GRU</td>
+<td>96.310</td>
+<td>10,7</td>
+<td>4</td>
+<td>24,5%</td>
+<td>1,4%</td>
 </tr>
 <tr class="even">
-<td>JFK</td>
-<td>111.279</td>
-<td>12,1</td>
-<td>-1</td>
-<td>20,7%</td>
+<td>CGH</td>
+<td>94.136</td>
+<td>5,9</td>
+<td>0</td>
+<td>16,8%</td>
 <td>1,7%</td>
 </tr>
 <tr class="odd">
-<td>LGA</td>
-<td>104.662</td>
-<td>10,3</td>
-<td>-3</td>
-<td>18,9%</td>
-<td>3,0%</td>
+<td>VCP</td>
+<td>53.604</td>
+<td>5,8</td>
+<td>-1</td>
+<td>15,1%</td>
+<td>1,8%</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p>Newark tem o pior desempenho na partida: atraso médio de 15,1 minutos e 25% dos voos com mais de 15 minutos de atraso, contra 10,3 minutos e 19% no LaGuardia (LGA), o melhor dos três. As medianas, porém, são parecidas e próximas de zero: o voo típico parte no horário nos três aeroportos, e a diferença está na frequência e no tamanho dos atrasos.</p>
-<p>O horário revela o padrão mais forte da base (<a href="#fig-voos-atraso-hora" class="quarto-xref">Figura&nbsp;<span>2.11</span></a>).</p>
+<p>Guarulhos tem o pior desempenho na partida, com atraso médio de 10,7 minutos e 25% dos voos com mais de 15 minutos de atraso. Em Viracopos, o melhor dos três, são 5,8 minutos e 15%. As medianas são parecidas e próximas de zero, e a diferença entre os aeroportos está na frequência e no tamanho dos atrasos, e não no voo típico.</p>
+<p>O horário revela o padrão mais forte da base (<a href="#fig-voos-atraso-hora" class="quarto-xref">Figura&nbsp;<span>2.12</span></a>). Congonhas só opera entre 6h e 23h, e as madrugadas dos outros dois aeroportos têm poucos voos domésticos, por isso o gráfico mostra apenas as horas com pelo menos 300 voos no ano em cada aeroporto.</p>
 <div class="cell" data-grade="horizontal">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>voos <span class="sc">|&gt;</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(dep_delay)) <span class="sc">|&gt;</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(origin, hour) <span class="sc">|&gt;</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">pct_15 =</span> <span class="fu">mean</span>(dep_delay <span class="sc">&gt;</span> <span class="dv">15</span>), <span class="at">voos =</span> <span class="fu">n</span>(), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(voos <span class="sc">&gt;=</span> <span class="dv">100</span>) <span class="sc">|&gt;</span></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(hour, pct_15, <span class="at">color =</span> origin, <span class="at">shape =</span> origin)) <span class="sc">+</span></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">5</span>, <span class="dv">23</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Hora prevista de partida"</span>, <span class="at">y =</span> <span class="st">"Voos com mais de 15 min de atraso"</span>,</span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">"Origem"</span>, <span class="at">shape =</span> <span class="st">"Origem"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>por_hora_aeroporto <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(atraso_partida)) <span class="sc">|&gt;</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(aeroporto, hora) <span class="sc">|&gt;</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">pct_15 =</span> <span class="fu">mean</span>(atraso_partida <span class="sc">&gt;</span> <span class="dv">15</span>), <span class="at">voos =</span> <span class="fu">n</span>(), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(voos <span class="sc">&gt;=</span> <span class="dv">300</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>por_hora_aeroporto <span class="sc">|&gt;</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">complete</span>(aeroporto, <span class="at">hora =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">23</span>) <span class="sc">|&gt;</span>  <span class="co"># horas sem dados interrompem a linha</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(hora, pct_15, <span class="at">color =</span> aeroporto, <span class="at">shape =</span> aeroporto)) <span class="sc">+</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">23</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Hora prevista de partida"</span>, <span class="at">y =</span> <span class="st">"Voos com mais de 15 min de atraso"</span>,</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">"Origem"</span>, <span class="at">shape =</span> <span class="st">"Origem"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-voos-atraso-hora" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Linhas com o percentual de voos com mais de 15 minutos de atraso na partida por hora prevista, uma para cada aeroporto de origem. O percentual cresce ao longo do dia nos três, de cerca de 5% às 5 horas para mais de 30% às 19 horas. EWR fica acima dos outros na maior parte do dia e passa de 40% às 19 horas.">
+<div id="fig-voos-atraso-hora" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Linhas com o percentual de voos com mais de 15 minutos de atraso na partida por hora prevista, uma para cada aeroporto de origem. Em Congonhas e Viracopos, a taxa sobe de cerca de 5% às 6h para perto de 25% e 22% no fim da tarde e depois cai. Guarulhos tem taxas mais altas e irregulares, com quedas no fim da manhã e picos ao meio-dia, às 18h e às 22h, quando chega perto de 39%. Só Guarulhos tem pontos à meia-noite e às 5h.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-voos-atraso-hora-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="01_analise_descritiva_files/figure-html/fig-voos-atraso-hora-1.png" class="img-fluid figure-img" alt="Linhas com o percentual de voos com mais de 15 minutos de atraso na partida por hora prevista, uma para cada aeroporto de origem. O percentual cresce ao longo do dia nos três, de cerca de 5% às 5 horas para mais de 30% às 19 horas. EWR fica acima dos outros na maior parte do dia e passa de 40% às 19 horas." width="672">
+<img src="01_analise_descritiva_files/figure-html/fig-voos-atraso-hora-1.png" class="img-fluid figure-img" alt="Linhas com o percentual de voos com mais de 15 minutos de atraso na partida por hora prevista, uma para cada aeroporto de origem. Em Congonhas e Viracopos, a taxa sobe de cerca de 5% às 6h para perto de 25% e 22% no fim da tarde e depois cai. Guarulhos tem taxas mais altas e irregulares, com quedas no fim da manhã e picos ao meio-dia, às 18h e às 22h, quando chega perto de 39%. Só Guarulhos tem pontos à meia-noite e às 5h." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-atraso-hora-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.11: Percentual de voos com mais de 15 minutos de atraso na partida, por hora prevista e aeroporto de origem.
+Figura&nbsp;2.12: Percentual de voos domésticos com mais de 15 minutos de atraso na partida, por hora prevista e aeroporto de origem.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Nos três aeroportos, os atrasos <strong>crescem ao longo do dia</strong>. Nos voos previstos até as 7h, 8% partem com mais de 15 minutos de atraso; no pior horário, às 21h, são 37%. É o efeito de <strong>propagação</strong>: a mesma aeronave e a mesma tripulação fazem vários voos por dia, e cada atraso empurra os voos seguintes. De manhã, a operação começa “limpa”; à noite, carrega os atrasos acumulados.</p>
-<p>Para a gestão, isso indica onde agir: proteger os primeiros voos do dia, prever folgas entre voos nos horários de pico e ter aeronaves e tripulações de reserva no fim da tarde, quando os atrasos se acumulam.</p>
+<p>Em Congonhas e em Viracopos, os atrasos crescem ao longo do dia. Dos voos previstos para as 6h, 4% e 7%, respectivamente, partem com mais de 15 minutos de atraso, e a taxa sobe até 25% às 19h em Congonhas e 22% às 17h em Viracopos, caindo nas últimas horas da noite, quando há menos voos. É o efeito de propagação. A mesma aeronave e a mesma tripulação fazem vários voos por dia, e cada atraso empurra os voos seguintes, de modo que a operação começa o dia sem atrasos acumulados e passa a tarde carregando os da manhã.</p>
+<p>Guarulhos segue a mesma tendência, com 7% dos voos das 6h atrasados, mas com taxas mais altas e uma curva irregular, que alterna horários bons e ruins e chega a 39% às 22h. A irregularidade pode estar ligada às ondas de chegadas e partidas de um centro de conexões, em que vários voos programados para a mesma hora dependem de passageiros vindos de outros voos, mas os dados não permitem confirmar essa explicação.</p>
+<p>Para quem administra a operação, isso indica onde agir. Proteger os primeiros voos do dia, prever folgas entre voos nos horários de pico e ter aeronaves e tripulações de reserva no fim da tarde e à noite, quando os atrasos se acumulam, são medidas que atacam a propagação.</p>
 </section>
 <section id="sazonalidade" class="level3" data-number="2.3.3">
 <h3 data-number="2.3.3" class="anchored" data-anchor-id="sazonalidade"><span class="header-section-number">2.3.3</span> Sazonalidade</h3>
 <div class="cell" data-grade="horizontal">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>por_mes <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(arr_delay)) <span class="sc">|&gt;</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(month) <span class="sc">|&gt;</span></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">pct_15 =</span> <span class="fu">mean</span>(arr_delay <span class="sc">&gt;</span> <span class="dv">15</span>))</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>por_mes <span class="sc">|&gt;</span></span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="fu">factor</span>(month), pct_15)) <span class="sc">+</span></span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
-<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Mês"</span>, <span class="at">y =</span> <span class="st">"Voos com mais de 15 min de atraso na chegada"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>por_mes <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(atraso_partida)) <span class="sc">|&gt;</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(mes) <span class="sc">|&gt;</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">pct_15 =</span> <span class="fu">mean</span>(atraso_partida <span class="sc">&gt;</span> <span class="dv">15</span>))</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>por_mes <span class="sc">|&gt;</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="fu">factor</span>(mes), pct_15)) <span class="sc">+</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_discrete</span>(<span class="at">labels =</span> <span class="fu">str_sub</span>(meses_pt, <span class="dv">1</span>, <span class="dv">3</span>)) <span class="sc">+</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Voos com mais de 15 min de atraso"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-voos-atraso-mes" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras com o percentual de voos com mais de 15 minutos de atraso na chegada em cada mês. Os maiores valores são os de dezembro, com cerca de 33%, julho e junho, acima de 30%. O menor é o de setembro, com cerca de 13%, seguido por outubro e novembro, com cerca de 17%.">
+<div id="fig-voos-atraso-mes" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras com o percentual de voos com mais de 15 minutos de atraso na partida em cada mês. De janeiro a novembro, os valores ficam entre 14% e 22%, com os menores em março e maio. Dezembro se destaca, com perto de 39%.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-voos-atraso-mes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="01_analise_descritiva_files/figure-html/fig-voos-atraso-mes-1.png" class="img-fluid figure-img" alt="Barras com o percentual de voos com mais de 15 minutos de atraso na chegada em cada mês. Os maiores valores são os de dezembro, com cerca de 33%, julho e junho, acima de 30%. O menor é o de setembro, com cerca de 13%, seguido por outubro e novembro, com cerca de 17%." width="672">
+<img src="01_analise_descritiva_files/figure-html/fig-voos-atraso-mes-1.png" class="img-fluid figure-img" alt="Barras com o percentual de voos com mais de 15 minutos de atraso na partida em cada mês. De janeiro a novembro, os valores ficam entre 14% e 22%, com os menores em março e maio. Dezembro se destaca, com perto de 39%." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-atraso-mes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.12: Percentual de voos com mais de 15 minutos de atraso na chegada, por mês.
+Figura&nbsp;2.13: Percentual de voos domésticos com mais de 15 minutos de atraso na partida, por mês.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Como mostra a <a href="#fig-voos-atraso-mes" class="quarto-xref">Figura&nbsp;<span>2.12</span></a>, os meses com mais atrasos são junho, julho e dezembro, períodos de férias e festas de fim de ano nos Estados Unidos, com aeroportos cheios e, no verão, tempestades frequentes. O melhor mês é setembro, com 13% de voos atrasados.</p>
+<p>Como mostra a <a href="#fig-voos-atraso-mes" class="quarto-xref">Figura&nbsp;<span>2.13</span></a>, dezembro destoa do resto do ano, com 39% dos voos atrasados, seguido de longe por novembro, com 22%. O melhor mês é maio, com 14%. Dezembro reúne o movimento das festas de fim de ano e a estação das chuvas, e a piora se espalha pelo mês inteiro, com a taxa de atraso acima da média do ano em 28 dos 31 dias.</p>
+<p>O mês também teve os dois piores dias do ano. Em 10/12 e 11/12, 26% e 15% dos voos domésticos foram cancelados, e 73% e 77% dos que partiram atrasaram mais de 15 minutos. O METAR desses dias registra rajadas de vento de até 96 km/h nos aeroportos de São Paulo. Sem esses dois dias, dezembro teria 37% dos voos atrasados e continuaria sendo o pior mês. Neste caso, os dias extremos pesam pouco na média mensal, mas nem sempre é assim. Um mês ruim pode refletir uma piora persistente ou alguns poucos dias extremos, as duas situações pedem respostas diferentes, e por isso convém olhar a série diária antes de tirar conclusões sobre um mês.</p>
 <div class="cell" data-grade="horizontal">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>dias_pt <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"domingo"</span>, <span class="st">"segunda"</span>, <span class="st">"terça"</span>, <span class="st">"quarta"</span>, <span class="st">"quinta"</span>, <span class="st">"sexta"</span>, <span class="st">"sábado"</span>)</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>por_dia <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(arr_delay)) <span class="sc">|&gt;</span></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">dia =</span> <span class="fu">factor</span>(dias_pt[<span class="fu">wday</span>(time_hour)], <span class="at">levels =</span> dias_pt)) <span class="sc">|&gt;</span></span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(dia) <span class="sc">|&gt;</span></span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">pct_15 =</span> <span class="fu">mean</span>(arr_delay <span class="sc">&gt;</span> <span class="dv">15</span>))</span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>por_dia <span class="sc">|&gt;</span></span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(dia, pct_15)) <span class="sc">+</span></span>
-<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
-<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Voos com mais de 15 min de atraso na chegada"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>dias_pt <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"domingo"</span>, <span class="st">"segunda"</span>, <span class="st">"terça"</span>, <span class="st">"quarta"</span>, <span class="st">"quinta"</span>, <span class="st">"sexta"</span>, <span class="st">"sábado"</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>por_dia <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(atraso_partida)) <span class="sc">|&gt;</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">dia_semana =</span> <span class="fu">factor</span>(dias_pt[<span class="fu">wday</span>(partida_prevista)], <span class="at">levels =</span> dias_pt)) <span class="sc">|&gt;</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(dia_semana) <span class="sc">|&gt;</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">pct_15 =</span> <span class="fu">mean</span>(atraso_partida <span class="sc">&gt;</span> <span class="dv">15</span>), <span class="at">voos =</span> <span class="fu">n</span>())</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>por_dia <span class="sc">|&gt;</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(dia_semana, pct_15)) <span class="sc">+</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Voos com mais de 15 min de atraso"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-voos-atraso-dia" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras com o percentual de voos com mais de 15 minutos de atraso na chegada em cada dia da semana. Quinta tem o maior valor, com cerca de 28%, seguida por sexta e segunda. Sábado tem o menor, com cerca de 17%.">
+<div id="fig-voos-atraso-dia" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras com o percentual de voos com mais de 15 minutos de atraso na partida em cada dia da semana, de domingo a sábado. Sexta tem o maior percentual, perto de 24%, seguida de quinta, com 22%. Segunda, terça e quarta ficam perto de 19%, e domingo e sábado têm os menores, perto de 16% e 15%.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-voos-atraso-dia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="01_analise_descritiva_files/figure-html/fig-voos-atraso-dia-1.png" class="img-fluid figure-img" alt="Barras com o percentual de voos com mais de 15 minutos de atraso na chegada em cada dia da semana. Quinta tem o maior valor, com cerca de 28%, seguida por sexta e segunda. Sábado tem o menor, com cerca de 17%." width="672">
+<img src="01_analise_descritiva_files/figure-html/fig-voos-atraso-dia-1.png" class="img-fluid figure-img" alt="Barras com o percentual de voos com mais de 15 minutos de atraso na partida em cada dia da semana, de domingo a sábado. Sexta tem o maior percentual, perto de 24%, seguida de quinta, com 22%. Segunda, terça e quarta ficam perto de 19%, e domingo e sábado têm os menores, perto de 16% e 15%." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-atraso-dia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.13: Percentual de voos com mais de 15 minutos de atraso na chegada, por dia da semana.
+Figura&nbsp;2.14: Percentual de voos domésticos com mais de 15 minutos de atraso na partida, por dia da semana.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Na semana (<a href="#fig-voos-atraso-dia" class="quarto-xref">Figura&nbsp;<span>2.13</span></a>), o pior dia é quinta (28% dos voos atrasados) e o melhor é sábado (17%), o dia com menos voos programados. A sazonalidade ajuda a planejar a capacidade: reforçar equipes e reservas nos meses e dias críticos.</p>
+<p>Na semana (<a href="#fig-voos-atraso-dia" class="quarto-xref">Figura&nbsp;<span>2.14</span></a>), o pior dia é sexta, com 24% dos voos atrasados, e o melhor é sábado, com 15%, o dia com menos voos programados. Os dias úteis, que concentram as viagens a trabalho, ficam todos acima do fim de semana. A sazonalidade ajuda a planejar a capacidade, reforçando equipes e reservas nos meses e dias críticos.</p>
 </section>
 <section id="clima" class="level3" data-number="2.3.4">
 <h3 data-number="2.3.4" class="anchored" data-anchor-id="clima"><span class="header-section-number">2.3.4</span> Clima</h3>
-<p>Para avaliar o papel do clima, juntamos a cada voo as condições do tempo no aeroporto de origem, na hora prevista da partida. A junção usa o aeroporto e a hora (<code>origin</code> e <code>time_hour</code>), que identificam cada registro da tabela <code>weather</code>.</p>
+<p>Para avaliar o papel do clima, a equipe junta a cada voo as condições do tempo no aeroporto de origem, na hora prevista da partida. A junção usa o aeroporto e a hora cheia, que identificam cada registro da tabela de clima.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>voos_clima <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(weather, origin, time_hour, temp, wind_speed, precip, visib),</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"origin"</span>, <span class="st">"time_hour"</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>voos_clima <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">data_hora =</span> <span class="fu">floor_date</span>(partida_prevista, <span class="st">"hour"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(clima, <span class="at">aeroporto_icao =</span> aeroporto, data_hora, vento, visibilidade,</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>                   chuva, trovoada, nevoeiro),</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"origem"</span> <span class="ot">=</span> <span class="st">"aeroporto_icao"</span>, <span class="st">"data_hora"</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Apenas 0,5% dos voos ficaram sem dados de clima. Um cuidado de qualidade dos dados: a tabela <code>weather</code> tem um registro de vento de 1.048 milhas por hora, um valor impossível, que é claramente um erro de registro. Como usamos faixas de vento (acima de 20 mph), esse valor isolado não altera os resultados, mas, em uma análise real, ele deveria ser corrigido ou removido.</p>
-<p>Comparamos os voos que partiram <strong>com e sem</strong> cada condição adversa: chuva (qualquer precipitação), baixa visibilidade (menos de 3 milhas) e vento forte (acima de 20 milhas por hora).</p>
+<p>Todos os voos encontram um registro de clima correspondente. O METAR não informa a quantidade de chuva, mas registra os fenômenos observados na hora, com códigos padronizados internacionalmente. A partir deles, a tabela de clima indica se havia chuva ou chuvisco, trovoada ou nevoeiro e névoa. A comparação a seguir separa os voos que partiram com e sem cada uma dessas condições, além de visibilidade abaixo de 5 quilômetros e vento médio de 30 km/h ou mais.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>compara <span class="ot">&lt;-</span> <span class="cf">function</span>(condicao, nome) {</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  voos_clima <span class="sc">|&gt;</span></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(dep_delay), <span class="sc">!</span><span class="fu">is.na</span>({{ condicao }})) <span class="sc">|&gt;</span></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(Situação <span class="ot">=</span> <span class="fu">if_else</span>({{ condicao }}, <span class="st">"Com"</span>, <span class="st">"Sem"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">Voos =</span> <span class="fu">n</span>(),</span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>              <span class="st">`</span><span class="at">Atraso médio (min)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">mean</span>(dep_delay), <span class="dv">1</span>),</span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>              <span class="st">`</span><span class="at">% com mais de 15 min</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mean</span>(dep_delay <span class="sc">&gt;</span> <span class="dv">15</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(Condição <span class="ot">=</span> nome, <span class="at">.before =</span> <span class="dv">1</span>)</span>
-<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>clima <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
-<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">compara</span>(precip <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="st">"Chuva"</span>),</span>
-<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">compara</span>(visib <span class="sc">&lt;</span> <span class="dv">3</span>, <span class="st">"Visibilidade baixa"</span>),</span>
-<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">compara</span>(wind_speed <span class="sc">&gt;</span> <span class="dv">20</span>, <span class="st">"Vento forte"</span>)</span>
-<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>compara <span class="ot">&lt;-</span> <span class="cf">function</span>(condicao, nome) {</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  voos_clima <span class="sc">|&gt;</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>({{ condicao }})) <span class="sc">|&gt;</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(Situação <span class="ot">=</span> <span class="fu">if_else</span>({{ condicao }}, <span class="st">"Com"</span>, <span class="st">"Sem"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">Voos =</span> <span class="fu">n</span>(),</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>              <span class="st">`</span><span class="at">Atraso médio (min)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">mean</span>(atraso_partida, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">1</span>),</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>              <span class="st">`</span><span class="at">% com mais de 15 min</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mean</span>(atraso_partida <span class="sc">&gt;</span> <span class="dv">15</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>              <span class="st">`</span><span class="at">% cancelados</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mean</span>(cancelado)) <span class="sc">|&gt;</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(Condição <span class="ot">=</span> nome, <span class="at">.before =</span> <span class="dv">1</span>)</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>condicoes_clima <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">compara</span>(chuva, <span class="st">"Chuva"</span>),</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">compara</span>(trovoada, <span class="st">"Trovoada"</span>),</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">compara</span>(nevoeiro, <span class="st">"Nevoeiro ou névoa"</span>),</span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">compara</span>(visibilidade <span class="sc">&lt;</span> <span class="dv">5</span>, <span class="st">"Visibilidade abaixo de 5 km"</span>),</span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">compara</span>(vento <span class="sc">&gt;=</span> <span class="dv">30</span>, <span class="st">"Vento de 30 km/h ou mais"</span>)</span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="cell-output-display">
@@ -1395,110 +1443,154 @@ Figura&nbsp;2.13: Percentual de voos com mais de 15 minutos de atraso na chegada
 <th data-quarto-table-cell-role="th">Voos</th>
 <th data-quarto-table-cell-role="th">Atraso médio (min)</th>
 <th data-quarto-table-cell-role="th">% com mais de 15 min</th>
+<th data-quarto-table-cell-role="th">% cancelados</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Chuva</td>
 <td>Com</td>
-<td>21.086</td>
-<td>30,9</td>
-<td>39,2%</td>
+<td>13.243</td>
+<td>18,1</td>
+<td>36,5%</td>
+<td>3,2%</td>
 </tr>
 <tr class="even">
 <td>Chuva</td>
 <td>Sem</td>
-<td>305.907</td>
-<td>11,4</td>
-<td>20,3%</td>
+<td>230.807</td>
+<td>7,2</td>
+<td>18,5%</td>
+<td>1,5%</td>
 </tr>
 <tr class="odd">
-<td>Visibilidade baixa</td>
+<td>Trovoada</td>
 <td>Com</td>
-<td>12.015</td>
-<td>26,7</td>
-<td>34,2%</td>
+<td>4.446</td>
+<td>23,4</td>
+<td>43,0%</td>
+<td>4,5%</td>
 </tr>
 <tr class="even">
-<td>Visibilidade baixa</td>
+<td>Trovoada</td>
 <td>Sem</td>
-<td>314.978</td>
-<td>12,1</td>
-<td>21,1%</td>
+<td>239.604</td>
+<td>7,5</td>
+<td>19,1%</td>
+<td>1,5%</td>
 </tr>
 <tr class="odd">
-<td>Vento forte</td>
+<td>Nevoeiro ou névoa</td>
 <td>Com</td>
-<td>19.988</td>
+<td>7.853</td>
+<td>13,1</td>
+<td>27,7%</td>
+<td>2,2%</td>
+</tr>
+<tr class="even">
+<td>Nevoeiro ou névoa</td>
+<td>Sem</td>
+<td>236.197</td>
+<td>7,6</td>
+<td>19,2%</td>
+<td>1,6%</td>
+</tr>
+<tr class="odd">
+<td>Visibilidade abaixo de 5 km</td>
+<td>Com</td>
+<td>6.194</td>
+<td>16,3</td>
+<td>32,7%</td>
+<td>2,7%</td>
+</tr>
+<tr class="even">
+<td>Visibilidade abaixo de 5 km</td>
+<td>Sem</td>
+<td>237.856</td>
+<td>7,6</td>
+<td>19,1%</td>
+<td>1,6%</td>
+</tr>
+<tr class="odd">
+<td>Vento de 30 km/h ou mais</td>
+<td>Com</td>
+<td>5.270</td>
 <td>16,9</td>
-<td>26,7%</td>
+<td>28,5%</td>
+<td>5,9%</td>
 </tr>
 <tr class="even">
-<td>Vento forte</td>
+<td>Vento de 30 km/h ou mais</td>
 <td>Sem</td>
-<td>306.927</td>
-<td>12,4</td>
-<td>21,2%</td>
+<td>238.780</td>
+<td>7,6</td>
+<td>19,3%</td>
+<td>1,5%</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p>O clima tem um efeito forte. Com chuva, o atraso médio na partida é de 30,9 minutos, contra 11,4 sem chuva, e 39% dos voos atrasam mais de 15 minutos, contra 20%. A baixa visibilidade tem um efeito parecido, e o vento forte, um efeito menor. O tempo ruim também multiplica os <strong>cancelamentos</strong>: 6,4% dos voos são cancelados em condições adversas, contra 1,8% com tempo bom.</p>
-<p>Quanto mais chuva, maior o atraso, o que reforça a associação (<a href="#fig-voos-atraso-chuva" class="quarto-xref">Figura&nbsp;<span>2.14</span></a>).</p>
-<div class="cell" data-grade="horizontal">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>voos_clima <span class="sc">|&gt;</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(dep_delay), <span class="sc">!</span><span class="fu">is.na</span>(precip)) <span class="sc">|&gt;</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">chuva =</span> <span class="fu">cut</span>(precip, <span class="at">breaks =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, <span class="dv">0</span>, <span class="fl">0.05</span>, <span class="fl">0.2</span>, <span class="cn">Inf</span>),</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>                     <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Sem chuva"</span>, <span class="st">"Fraca"</span>, <span class="st">"Moderada"</span>, <span class="st">"Forte"</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(chuva) <span class="sc">|&gt;</span></span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">pct_15 =</span> <span class="fu">mean</span>(dep_delay <span class="sc">&gt;</span> <span class="dv">15</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(chuva, pct_15)) <span class="sc">+</span></span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
-<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Precipitação na hora da partida"</span>, <span class="at">y =</span> <span class="st">"Voos com mais de 15 min de atraso"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A trovoada é a condição mais associada aos atrasos. Com ela, 43% dos voos atrasam mais de 15 minutos, contra 19% sem trovoada, e os cancelamentos passam de 1,5% para 4,5%. A chuva tem um efeito parecido, embora menor, e o nevoeiro, a visibilidade baixa e o vento forte vêm em seguida. As trovoadas se concentram no verão, e 71% das horas com trovoada registradas nos três aeroportos caem entre dezembro e março.</p>
+<p>Ainda assim, o tempo ruim na hora da partida explica uma parte pequena do total de atrasos, porque atinge poucos voos. Só 10% dos voos partiram com alguma dessas condições. A taxa de atraso é de 18,1% com tempo bom e de 31,2% com tempo ruim. Se todos os voos tivessem a taxa observada com tempo bom, o percentual geral de voos com mais de 15 minutos de atraso cairia apenas de 19,5% para 18,1%.</p>
+<p>Essa conta considera só o tempo na origem e na hora prevista da partida. Uma trovoada no início da tarde pode atrasar voos que saem horas depois, já com tempo bom, e o tempo nos aeroportos de destino e ao longo da rota não está na base. Por isso, a análise não permite concluir que os demais atrasos vêm todos da operação.</p>
+</section>
+<section id="o-cenário-internacional" class="level3" data-number="2.3.5">
+<h3 data-number="2.3.5" class="anchored" data-anchor-id="o-cenário-internacional"><span class="header-section-number">2.3.5</span> O cenário internacional</h3>
+<p>Os 42.624 voos internacionais têm uma lógica diferente dos domésticos e por isso são analisados à parte. Eles partem quase todos de Guarulhos (94%), para 77 destinos em 37 países, e os principais são a Argentina, os Estados Unidos e o Chile. Boa parte dos voos de longa distância sai à noite, e 49% das partidas internacionais estão previstas entre 18h e 2h, contra 27% das domésticas. No conjunto, 23% dos voos internacionais partiram com mais de 15 minutos de atraso.</p>
+<p>A maior parte desses voos é operada por companhias estrangeiras, e a diferença entre elas é grande (<a href="#fig-voos-internacionais" class="quarto-xref">Figura&nbsp;<span>2.15</span></a>).</p>
+<div class="cell" data-grade="vertical">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>int_companhia <span class="ot">&lt;-</span> internacionais <span class="sc">|&gt;</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(atraso_partida)) <span class="sc">|&gt;</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(nome_companhia) <span class="sc">|&gt;</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">voos =</span> <span class="fu">n</span>(), <span class="at">pct_15 =</span> <span class="fu">mean</span>(atraso_partida <span class="sc">&gt;</span> <span class="dv">15</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(voos <span class="sc">&gt;=</span> <span class="dv">300</span>)</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>int_companhia <span class="sc">|&gt;</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(pct_15, <span class="fu">fct_reorder</span>(nome_companhia, pct_15))) <span class="sc">+</span></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Voos com mais de 15 minutos de atraso na partida"</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-voos-atraso-chuva" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras com o percentual de voos com mais de 15 minutos de atraso na partida por faixa de precipitação. O percentual cresce com a chuva: cerca de 20% sem chuva, 37% com chuva fraca, 42% com moderada e 48% com forte.">
+<div id="fig-voos-internacionais" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras horizontais com o percentual de voos internacionais com mais de 15 minutos de atraso na partida, por companhia aérea, em ordem decrescente. A Iberia tem o maior percentual, perto de 52%, seguida da Arajet, com 46%, e a Emirates tem o menor, perto de 7%. A maioria das companhias fica entre 15% e 30%.">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-voos-atraso-chuva-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="01_analise_descritiva_files/figure-html/fig-voos-atraso-chuva-1.png" class="img-fluid figure-img" alt="Barras com o percentual de voos com mais de 15 minutos de atraso na partida por faixa de precipitação. O percentual cresce com a chuva: cerca de 20% sem chuva, 37% com chuva fraca, 42% com moderada e 48% com forte." width="672">
+<div aria-describedby="fig-voos-internacionais-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01_analise_descritiva_files/figure-html/fig-voos-internacionais-1.png" class="img-fluid figure-img" alt="Barras horizontais com o percentual de voos internacionais com mais de 15 minutos de atraso na partida, por companhia aérea, em ordem decrescente. A Iberia tem o maior percentual, perto de 52%, seguida da Arajet, com 46%, e a Emirates tem o menor, perto de 7%. A maioria das companhias fica entre 15% e 30%." width="672">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-atraso-chuva-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.14: Percentual de voos com mais de 15 minutos de atraso na partida, por intensidade da chuva.
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-internacionais-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.15: Percentual de voos internacionais com mais de 15 minutos de atraso na partida, por companhia aérea. Entram as companhias com pelo menos 300 voos no ano.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Ainda assim, o tempo ruim na hora da partida responde por uma parte pequena do total de atrasos, porque atinge poucos voos. Entre os que partiram com mais de 15 minutos de atraso, 80% saíram com tempo bom. Esse número, sozinho, diz pouco, já que 86% de <strong>todos</strong> os voos saíram com tempo bom. A comparação mais útil é entre as taxas de atraso, que são de 19,9% com tempo bom e de 31,9% em condições adversas. Se todos os voos tivessem a taxa observada com tempo bom, o percentual geral de voos com mais de 15 minutos de atraso cairia apenas de 21,5% para 19,9%.</p>
-<p>Essa conta considera só o tempo na origem e na hora prevista da partida. Uma tempestade pela manhã pode atrasar voos que saem à tarde, já com tempo bom, e o clima no destino não está na base. Por isso, a análise não permite concluir que os demais atrasos vêm todos da operação.</p>
+<p>O percentual de voos atrasados vai de 7%, na Emirates, a 52%, na Iberia. Parte dessa diferença pode não depender da operação em Guarulhos. Um voo internacional costuma usar a aeronave que acabou de chegar do exterior, e um atraso na origem estrangeira se transmite para a partida de volta. A base de chegadas permitiria verificar essa hipótese, comparando o atraso de cada partida com o da chegada da mesma companhia pouco antes, um exercício que fica como próximo passo.</p>
 </section>
 </section>
 <section id="uso-prático" class="level2" data-number="2.4">
 <h2 data-number="2.4" class="anchored" data-anchor-id="uso-prático"><span class="header-section-number">2.4</span> Uso prático</h2>
-<p><strong>Para que serve.</strong> A análise aponta onde concentrar os esforços: os horários de fim de tarde e noite (propagação dos atrasos), o aeroporto de Newark, um pequeno grupo de rotas operadas quase sempre por uma única companhia e os meses de maior movimento. Também mostra que 20% dos voos atrasam mais de 15 minutos mesmo quando saem com tempo bom, e esses atrasos merecem ser investigados.</p>
-<p><strong>Para que não serve.</strong> A análise descritiva mostra associações, e não causas. Ela não diz, por exemplo, se as rotas críticas atrasam por causa da companhia, do aeroporto ou da rota, nem garante que uma ação específica vai reduzir os atrasos. Essas perguntas exigem investigar a operação e, quando possível, testar as mudanças.</p>
-<p><strong>Como usar.</strong> Os resultados podem virar um <strong>painel de indicadores de pontualidade</strong>, com o percentual de voos com mais de 15 minutos de atraso e o percentual de cancelamentos, por aeroporto, horário, rota e companhia. Acompanhar esses números mês a mês mostra se as ações estão funcionando.</p>
-<p><strong>Manutenção.</strong> Atualizar o painel periodicamente (por exemplo, todo mês) e comparar cada período com o mesmo período do ano anterior, para não confundir sazonalidade com melhora ou piora real.</p>
+<p>A análise indica onde concentrar os esforços. Os atrasos se propagam ao longo do dia e pesam mais no fim da tarde e à noite, Guarulhos tem o pior desempenho, sobretudo nos voos da companhia que tem lá seu centro de conexões, e os meses de verão combinam as trovoadas com o movimento de fim de ano. Também mostra que 18% dos voos atrasam mais de 15 minutos mesmo quando saem com tempo bom, e esses atrasos merecem ser investigados com as companhias.</p>
+<p>A análise descritiva mostra associações, e não causas. Ela não diz, por exemplo, se os voos da LATAM em Guarulhos atrasam por causa da companhia, do aeroporto ou das conexões, nem garante que uma ação específica vai reduzir os atrasos. Essas perguntas exigem investigar a operação e, quando possível, testar as mudanças.</p>
+<p>Os resultados podem virar um painel de indicadores de pontualidade, com o percentual de voos com mais de 15 minutos de atraso e o percentual de cancelamentos por aeroporto, horário, rota e companhia. Acompanhados mês a mês e comparados com o mesmo período do ano anterior, esses números mostram se as ações estão funcionando sem confundir a sazonalidade com uma melhora ou piora real. A série diária, ao lado dos números mensais, ajuda a separar os dias extremos das tendências.</p>
 </section>
 <section id="conclusão" class="level2" data-number="2.5">
 <h2 data-number="2.5" class="anchored" data-anchor-id="conclusão"><span class="header-section-number">2.5</span> Conclusão</h2>
-<p>Neste capítulo, usamos a análise descritiva para entender os atrasos em 336.776 voos que partiram de Nova York em 2013. As medidas resumo mostraram que a média engana em distribuições assimétricas, e por isso acompanhamos também o percentual de voos com mais de 15 minutos de atraso. Os gráficos revelaram os padrões principais: os atrasos se acumulam ao longo do dia, Newark tem o pior desempenho, poucas rotas concentram atrasos muito altos, os meses de férias são os mais críticos e o tempo ruim piora bastante a pontualidade, embora atinja poucos voos.</p>
-<p><strong>Limitações:</strong></p>
-<ul>
-<li>Os dados são de 2013 e cobrem apenas voos domésticos que partem de Nova York.</li>
-<li>O clima está disponível só para o aeroporto de origem, e não para o destino.</li>
-<li>Nas rotas críticas, o efeito da rota e o da companhia não podem ser separados, porque cada rota é praticamente operada por uma única companhia.</li>
-<li>A análise é descritiva: os padrões encontrados são associações, e não relações de causa e efeito.</li>
-</ul>
-<p><strong>Próximos passos:</strong> incluir o clima no aeroporto de destino; analisar o atraso da aeronave no voo anterior (usando a matrícula, <code>tailnum</code>), para medir diretamente a propagação; repetir a análise com dados recentes; e construir um modelo para <strong>prever</strong> a chance de atraso de um voo. Essa última pergunta já não se responde olhando para o passado: saber se o voo de amanhã vai atrasar exige um modelo, e o <a href="./01a_problemas_de_negocio.html">próximo capítulo</a> mostra como transformar uma pergunta como essa em um problema de ciência de dados.</p>
+<p>A análise descritiva dos 244.050 voos domésticos que partiram dos aeroportos de São Paulo em 2025 mostrou que a média engana em distribuições assimétricas, e por isso o capítulo acompanhou também o percentual de voos com mais de 15 minutos de atraso. Os atrasos se acumulam ao longo do dia, Guarulhos tem o pior desempenho, dezembro foi o pior mês, com atrasos acima da média em quase todos os dias, e a trovoada é a condição do tempo mais associada aos atrasos e aos cancelamentos, embora atinja poucos voos. A comparação da mesma companhia em aeroportos diferentes mostrou que parte da diferença entre os aeroportos acompanha as companhias que concentram suas conexões neles.</p>
+<p>Há vários próximos passos possíveis. O clima nos aeroportos de destino e a base de chegadas permitiriam medir diretamente a propagação dos atrasos de um voo para o seguinte. Outra pergunta é prever a chance de atraso de um voo, e ela já não se responde olhando para o passado. Saber se o voo de amanhã vai atrasar exige um modelo, e o <a href="./01a_problemas_de_negocio.html">próximo capítulo</a> mostra como transformar uma pergunta como essa em um problema de ciência de dados.</p>
 </section>
 <section id="referências-e-materiais-complementares" class="level2" data-number="2.6">
 <h2 data-number="2.6" class="anchored" data-anchor-id="referências-e-materiais-complementares"><span class="header-section-number">2.6</span> Referências e materiais complementares</h2>
+<p>Os dados de voos são do <a href="https://siros.anac.gov.br/siros/registros/diversos/vra/">Voo Regular Ativo (VRA)</a>, da Agência Nacional de Aviação Civil. As observações meteorológicas foram obtidas no <a href="https://mesonet.agron.iastate.edu/">Iowa Environmental Mesonet</a>, da Iowa State University, e os dados dos aeroportos vêm do <a href="https://ourairports.com/data/">OurAirports</a>, base de domínio público.</p>
 <p>O site <a href="https://www.data-to-viz.com/">Data to Viz</a> ajuda a escolher a visualização adequada para cada tipo de dado e objetivo. Ele organiza os principais tipos de gráfico de forma sistemática, com exemplos e orientações sobre vantagens, limitações e boas práticas de cada um.</p>
 <p>Como leitura complementar, recomendamos o livro <em>Storytelling com Dados: um guia sobre visualização de dados para profissionais de negócios</em>, de Cole Nussbaumer Knaflic. Ele mostra como estruturar narrativas claras a partir de dados e como escolhas visuais, foco e contexto transformam uma análise técnica em uma mensagem que apoia decisões.</p>
 
 
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>A consultoria é fictícia. Os voos, os aeroportos e as companhias aéreas são reais.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
 </section>
 
 </main> <!-- /main -->
