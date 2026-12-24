@@ -20,9 +20,10 @@ A primeira fica em `injetoras_materia_prima.csv`, com um registro por lote, e a
 natureza de cada quebra (gradual ou súbita), em `injetoras_gabarito.csv`. As duas
 são usadas apenas no fim do capítulo.
 
-Os meses de julho de 2024 a junho de 2025 são gravados à parte, com o sufixo
+O capítulo usa os dados até dezembro de 2024; o segundo semestre serve ao backtest.
+Os meses de janeiro a junho de 2025 são gravados à parte, com o sufixo
 `_monitoramento`, para um capítulo futuro sobre o acompanhamento do modelo.
-Nesse período há três mudanças plantadas (ver MUDANCAS).
+A partir de outubro de 2024 há três mudanças plantadas (ver MUDANCAS).
 
 Uso, a partir da raiz do projeto:
 
@@ -40,7 +41,7 @@ N_MAQUINAS = 200
 INICIO_SIMULACAO = "2022-01-01"   # aquecimento: o desgaste não começa do zero
 INICIO_ORDENS = "2022-07-01"
 INICIO_LEITURAS = "2022-11-28"
-FIM_CAPITULO = "2024-06-30"
+FIM_CAPITULO = "2024-12-31"
 FIM = "2025-06-29"
 
 COMPONENTES = ["bomba hidráulica", "resistência", "vedação"]
@@ -215,11 +216,6 @@ def suja(leituras, ordens, semente=SEMENTE):
         m = rng.integers(N_MAQUINAS)
         a = rng.integers(inicio[m], fim[m] - 1)
         lei.loc[a:min(a + rng.integers(3, 13), fim[m] - 1), sensores] = np.nan
-    for _ in range(int(3 * meses)):                      # sensor travado
-        m = rng.integers(N_MAQUINAS)
-        a = rng.integers(inicio[m], fim[m] - 1)
-        c = rng.choice(["temp_oleo", "pressao", "vibracao"])
-        lei.loc[a:min(a + rng.integers(5, 19), fim[m] - 1), c] = lei.loc[a, c]
 
     copia = ordens[(ordens["tipo"] == "quebra") & (rng.random(len(ordens)) < 0.05)].copy()
     copia["data_registro"] += pd.to_timedelta(rng.integers(0, 3, len(copia)), unit="D")

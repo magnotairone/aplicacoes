@@ -21,15 +21,13 @@ import gera_dados_manutencao as gerador  # noqa: E402
 
 SENSORES = ["temp_oleo", "pressao", "atraso_ciclo", "vibracao"]
 INSPECAO, REPARO, QUEBRA = 500, 2_000, 10_000
+FIM_TESTE = "2024-06-30"
 PERIODOS = {"treino": ("2023-01-02", "2023-12-25"), "validacao": ("2024-01-01", "2024-03-25"),
             "teste": ("2024-04-01", "2024-06-24")}
 
 
 def limpa(leituras, ordens):
     lei = leituras.sort_values(["id_maquina", "data"], ignore_index=True)
-    for c in ["temp_oleo", "pressao", "ciclo", "vibracao"]:
-        mudou = lei.groupby("id_maquina")[c].diff().ne(0)
-        lei[c] = lei[c].where(lei.groupby(mudou.cumsum())[c].transform("size") < 4)
     lei["atraso_ciclo"] = 100 * (lei["ciclo"] / lei["ciclo_padrao"] - 1)
     ords = (ordens.sort_values("data_registro")
             .drop_duplicates(["id_maquina", "tipo", "data_ocorrencia"]))
@@ -110,8 +108,8 @@ def custo(y, alerta):
 
 def base(semente):
     maquinas, leituras, ordens, gabarito, reciclado = gerador.gera(semente, monitoramento=False)
-    corte = leituras["data"] <= gerador.FIM_CAPITULO
-    lei, ords = limpa(leituras[corte], ordens[ordens["data_ocorrencia"] <= gerador.FIM_CAPITULO])
+    lei, ords = limpa(leituras[leituras["data"] <= FIM_TESTE],
+                      ordens[ordens["data_ocorrencia"] <= FIM_TESTE])
     sem = tabela_semanal(maquinas, lei, ords, pd.date_range("2023-01-02", "2024-06-24", freq="W-MON"))
     return sem, lei, ords, gabarito
 

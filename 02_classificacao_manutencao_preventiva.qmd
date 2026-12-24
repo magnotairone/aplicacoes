@@ -42,7 +42,7 @@ O capítulo segue as etapas do [CRISP-DM]{.termo}, como os demais capítulos de 
 | Entendimento dos dados | Dados e Análise descritiva |
 | Preparação dos dados | Das leituras à decisão semanal e Separação pelo tempo |
 | Modelagem | Modelos |
-| Avaliação | Avaliação na validação, Impacto financeiro, Escolha do limiar e Erro de generalização |
+| Avaliação | Avaliação na validação, Impacto financeiro, Escolha do limiar, Erro de generalização e Backtest |
 | Implantação | Uso prático e implantação |
 
 O trabalho é feito em Python (`pandas`, `scikit-learn`, `seaborn`), com R apenas para formatar as tabelas.
@@ -115,7 +115,7 @@ tabela(py$ver_leituras, "Exemplo de leituras diárias")
 tabela(py$ver_ordens, "Exemplo de ordens de serviço")
 ```
 
-As leituras vão do fim de novembro de 2022 a junho de 2024 (`r py$num$n_leituras` linhas). As ordens começam antes, em julho de 2022 (`r py$num$n_ordens` linhas), porque o sistema de manutenção é mais antigo do que os sensores.
+As leituras vão do fim de novembro de 2022 a dezembro de 2024 (`r py$num$n_leituras` linhas). As ordens começam antes, em julho de 2022 (`r py$num$n_ordens` linhas), porque o sistema de manutenção é mais antigo do que os sensores.
 
 ::: {.callout-warning title="Dados e limitações"}
 Como a base é simulada, os padrões encontrados valem para a forma como ela foi gerada e não necessariamente para uma fábrica real. Os custos usados na decisão são hipotéticos e, em um projeto real, devem vir da área de manutenção. O histórico foi gerado com a preventiva a cada 90 dias em vigor, e por isso as quebras observadas são as que aconteceram apesar dela.
@@ -138,25 +138,17 @@ print((100 * leituras.isna().mean()).loc[lambda s: s > 0].round(1))
 num['n_repetidas'] = fmt_int(repetidas.sum())
 ```
 
-Algumas quebras (`r py$num$n_repetidas`) foram registradas duas vezes, e cerca de 2% das leituras de cada sensor estão em branco. Há também um defeito menos visível, o sensor travado, que repete exatamente o mesmo valor por vários dias. Como uma média diária com duas casas decimais dificilmente se repete, tratamos como faltantes as sequências de quatro ou mais valores iguais.
+Algumas quebras (`r py$num$n_repetidas`) foram registradas duas vezes, e cerca de 2% das leituras de cada sensor estão em branco. As ordens repetidas são retiradas, e as leituras em branco serão tratadas na preparação das variáveis e nos modelos.
 
 ```{python}
 ordens = (ordens.sort_values('data_registro')
                 .drop_duplicates(['id_maquina', 'tipo', 'data_ocorrencia']))
 
 leituras = leituras.sort_values(['id_maquina', 'data'], ignore_index=True)
-travadas = 0
-for sensor in ['temp_oleo', 'pressao', 'ciclo', 'vibracao']:
-    mudou = leituras.groupby('id_maquina')[sensor].diff().ne(0)
-    repeticoes = leituras.groupby(mudou.cumsum())[sensor].transform('size')
-    travadas += (repeticoes >= 4).sum()
-    leituras[sensor] = leituras[sensor].where(repeticoes < 4)
 
 # atraso do ciclo: quanto a máquina demora além do padrão do molde (em %)
 leituras['atraso_ciclo'] = 100 * (leituras['ciclo'] / leituras['ciclo_padrao'] - 1)
 sensores = ['temp_oleo', 'pressao', 'atraso_ciclo', 'vibracao']
-
-print("Leituras de sensores travados:", travadas)
 ```
 
 O tempo de ciclo muda sempre que a máquina recebe um molde diferente, porque um balde demora mais do que uma tampa. Por isso, usamos o atraso do ciclo, que mede em porcentagem quanto a máquina demora além do padrão do molde.
@@ -201,7 +193,7 @@ A tendência compara a máquina com ela mesma. Uma vibração de 3 mm/s pode ser
 O cálculo começa por um calendário com uma linha por máquina e dia. As janelas são reiniciadas a cada manutenção, porque a máquina consertada volta a um estado próximo do normal e uma média que misturasse leituras de antes e de depois do conserto não descreveria nenhum dos dois períodos.
 
 ```{python}
-segundas = pd.date_range('2023-01-02', '2024-06-24', freq='W-MON')
+segundas = pd.date_range('2023-01-02', '2024-12-23', freq='W-MON')
 
 # uma linha por máquina e dia, inclusive os dias sem operação
 calendario = pd.MultiIndex.from_product(
@@ -274,7 +266,13 @@ semanas['quebra_7d'] = semanas['quebra_7d'].clip(upper=1)
 # máquinas em conserto na segunda-feira não entram na decisão
 semanas = semanas[semanas['parada'] == 0].sort_values(['segunda', 'id_maquina'],
                                                       ignore_index=True)
+
+# o segundo semestre de 2024 fica reservado para o backtest
+reserva = semanas[semanas['segunda'] >= '2024-07-01']
+semanas = semanas[semanas['segunda'] < '2024-07-01']
 ```
+
+As segundas-feiras de julho a dezembro de 2024 ficam reservadas para o backtest da @sec-backtest e não participam da análise descritiva nem da escolha do modelo.
 
 ```{python}
 nivel = [f'{s}_7d' for s in sensores]
@@ -293,7 +291,7 @@ num['n_quebras'] = fmt_int(semanas['quebra_7d'].sum())
 num['taxa'] = pct(semanas['quebra_7d'].mean())
 num['sem_quebra'] = pct(1 - semanas['quebra_7d'].mean())
 
-anos = len(segundas) / 52
+anos = semanas['segunda'].nunique() / 52
 q_periodo = quebras[quebras['data_ocorrencia'].between('2023-01-01', '2024-06-30')]
 num['por_ano'] = fmt_dec(len(q_periodo) / len(maquinas) / anos)
 por_maq = q_periodo.groupby('id_maquina').size().reindex(maquinas['id_maquina'], fill_value=0)
@@ -348,7 +346,8 @@ Para saber se esse comportamento é comum, juntamos todas as quebras e medimos q
 #|   à quebra. Os quatro ficam próximos de zero até a quinta semana antes. Depois, a
 #|   temperatura, o atraso do ciclo e a vibração sobem de forma crescente, e a pressão cai
 #|   até pouco mais de 2 bar abaixo do normal.
-q_id = quebras[quebras['data_ocorrencia'] >= '2023-02-01'].reset_index(names='id_quebra')
+q_id = (quebras[quebras['data_ocorrencia'].between('2023-02-01', '2024-06-30')]
+        .reset_index(names='id_quebra'))
 j = q_id[['id_quebra', 'id_maquina', 'data_ocorrencia']].merge(leituras, on='id_maquina')
 j['dias'] = (j['data_ocorrencia'] - j['data']).dt.days
 j = j[j['dias'].between(1, 60)]
@@ -376,7 +375,7 @@ plt.show()
 ult = perfil.loc[-1]
 num['d_temp'], num['d_pres'] = fmt_dec(ult['temp_oleo']), fmt_dec(abs(ult['pressao']))
 num['d_ciclo'], num['d_vib'] = fmt_dec(ult['atraso_ciclo']), fmt_dec(ult['vibracao'], 2)
-dp = leituras.groupby('id_maquina')[sensores].std().mean()
+dp = leituras[leituras['data'] < '2024-07-01'].groupby('id_maquina')[sensores].std().mean()
 num['dp_temp'], num['dp_pres'] = fmt_dec(dp['temp_oleo']), fmt_dec(dp['pressao'])
 ```
 
@@ -706,7 +705,7 @@ Se as probabilidades fossem bem [calibradas]{.termo v="calibracao"}, bastaria in
 #| fig-cap: "Custo na validação em função do limiar, por modelo."
 #| fig-alt: >-
 #|   Gráfico de linhas com o custo de cada modelo para limiares de 0,01 a 0,60. As curvas
-#|   caem rapidamente, atingem o menor custo perto de 0,09, à direita do limiar teórico de
+#|   caem rapidamente, atingem o menor custo perto de 0,10, à direita do limiar teórico de
 #|   0,0625, e sobem aos poucos até quase o custo de manter só a preventiva. A Random Forest
 #|   tem o menor mínimo, e o KNN, o maior.
 limiares = np.round(np.arange(0.01, 0.61, 0.01), 2)
@@ -794,7 +793,7 @@ num['lim_dias'] = str(lim_dias)
 num['cv_teorico'] = mil(custo(y_val, prob_val[melhor] >= 0.0625) / 1000)
 ```
 
-O menor custo é o de `r py$num$melhor` com limiar de `r py$num$limiar_final`, que soma `r py$num$cv_melhor` em três meses, `r py$num$ev_melhor` a menos do que manter só a preventiva (`r py$num$cv_nunca`). São cerca de `r py$num$iv_melhor` inspeções por semana, que alcançam `r py$num$rv_melhor` das quebras. Com o limiar de 0,50, o mesmo modelo custaria `r py$num$cv_050`, quase o mesmo que não usar modelo algum. O limiar teórico de 0,0625 daria `r py$num$cv_teorico`, também perto do mínimo.
+O menor custo é o de `r py$num$melhor` com limiar de `r py$num$limiar_final`, que soma `r py$num$cv_melhor` em três meses, `r py$num$ev_melhor` a menos do que manter só a preventiva (`r py$num$cv_nunca`). São cerca de `r py$num$iv_melhor` inspeções por semana, que alcançam `r py$num$rv_melhor` das quebras. Com o limiar de 0,50, o mesmo modelo custaria `r py$num$cv_050`, quase o mesmo que não usar modelo algum. O limiar teórico de 0,0625 daria `r py$num$cv_teorico`, um pouco acima do mínimo.
 
 A vantagem sobre o segundo colocado, `r py$num$segundo` (`r py$num$cv_segundo`), equivale a cerca de `r py$num$dif_quebras` quebras evitadas em três meses, uma diferença que pode mudar em outro trimestre. Se a equipe precisasse explicar cada indicação, a regressão logística seria uma escolha defensável, por ter desempenho próximo e ser mais simples de interpretar.
 
@@ -899,6 +898,101 @@ num['novap1'], num['novap2'] = [fmt_dec(v, 2) for v in comparacao['AUC-PR']]
 ```
 
 O desempenho cai pouco nas máquinas que o modelo nunca viu. A AUC-PR passa de `r py$num$novap1` para `r py$num$novap2`, e o custo, de `r py$num$nova1` para `r py$num$nova2`, o que indica que os padrões aprendidos valem também para outras injetoras da fábrica. Uma máquina recém-instalada teria ainda a dificuldade de não possuir semanas anteriores para calcular as tendências.
+
+## Backtest: seis meses de segundas-feiras {#sec-backtest}
+
+O teste mede o desempenho em um trimestre, com um único treinamento. Antes de colocar o modelo em uso, a fábrica quer saber como ele teria funcionado na rotina. O [backtest]{.termo} responde a isso ao repetir, sobre o passado, as decisões que a equipe teria tomado em cada semana.
+
+Usamos as segundas-feiras de julho a dezembro de 2024, que ficaram reservadas até aqui. No início de cada mês, o modelo é treinado de novo com o histórico disponível, e o limiar continua o que foi escolhido na validação (`r py$num$limiar_final`). As duas últimas semanas antes de cada treinamento ficam de fora, porque parte das quebras desse período ainda poderia não ter sido registrada.
+
+```{python}
+historico = pd.concat([semanas, reserva])
+partes = []
+for mes in pd.period_range('2024-07', '2024-12', freq='M'):
+    # só entram semanas já encerradas e com todas as quebras registradas
+    conhecido = historico[historico['segunda'] <= mes.start_time - pd.Timedelta(days=14)]
+    do_mes = reserva[reserva['segunda'].dt.to_period('M') == mes]
+    m = montar_pipeline(algoritmos[melhor]).fit(conhecido, conhecido['quebra_7d'])
+    partes.append(do_mes.assign(prob=m.predict_proba(do_mes)[:, 1]))
+backtest = pd.concat(partes)
+
+listas = {
+    'Modelo': (backtest['prob'] >= limiar_final).to_numpy(),
+    'Regra de dois limites': regras['Regra de dois limites'](backtest),
+    'Só a preventiva': regras['Só a preventiva'](backtest),
+}
+por_semana = pd.DataFrame({
+    nome: backtest.assign(i=lista).groupby('segunda')
+                  .apply(lambda d: custo(d['quebra_7d'], d['i']))
+    for nome, lista in listas.items()})
+```
+
+```{python}
+#| label: fig-manut-backtest
+#| fig-cap: "Custo acumulado de cada estratégia no backtest, de julho a dezembro de 2024."
+#| fig-alt: >-
+#|   Gráfico de linhas com o custo acumulado por semana, de julho a dezembro de 2024. As três
+#|   linhas crescem o tempo todo e se afastam aos poucos. No fim, a preventiva sozinha passa de
+#|   2,6 milhões de reais, a regra de dois limites chega a cerca de 2,3 milhões, e o modelo, a
+#|   cerca de 2 milhões.
+plt.figure(figsize=(9, 5))
+for nome in por_semana:
+    plt.plot(por_semana.index, por_semana[nome].cumsum() / 1000, label=nome)
+plt.gca().xaxis.set_major_locator(mdates.MonthLocator())
+plt.gca().xaxis.set_major_formatter(mdates.DateFormatter('%m/%Y'))
+plt.ylabel('Custo acumulado (R$ mil)')
+plt.legend(title='')
+plt.tight_layout()
+plt.show()
+```
+
+```{python}
+backtest['lista'] = listas['Modelo']
+linhas = []
+for mes, d in backtest.groupby(backtest['segunda'].dt.to_period('M')):
+    y, lista = d['quebra_7d'], d['lista']
+    linhas.append({
+        'Mês': mes.strftime('%m/%Y'), 'Quebras': int(y.sum()),
+        'Inspeções por semana': round(lista.sum() / d['segunda'].nunique(), 1),
+        'Recall (%)': round(100 * y[lista].mean() * lista.sum() / y.sum(), 1),
+        'Custo (R$ mil)': custo(y, lista) / 1000,
+        'Economia (%)': round(100 * (1 - custo(y, lista) / (QUEBRA * y.sum())), 1)})
+tab_backtest = pd.DataFrame(linhas)
+```
+
+```{r}
+#| echo: false
+tabela(py$tab_backtest, "Resultado mensal do modelo no backtest, em relação a manter só a preventiva")
+```
+
+```{python}
+#| include: false
+tot = por_semana.sum()
+fixo = modelo_final.predict_proba(backtest)[:, 1] >= limiar_final
+num['bt_fixo'] = pct(1 - custo(backtest['quebra_7d'], fixo) / tot['Só a preventiva'], 0)
+num['bt_eco'] = pct(1 - tot['Modelo'] / tot['Só a preventiva'], 0)
+num['bt_regra'] = pct(1 - tot['Regra de dois limites'] / tot['Só a preventiva'], 0)
+num['bt_mod'], num['bt_prev'] = mil(tot['Modelo'] / 1000), mil(tot['Só a preventiva'] / 1000)
+num['bt_mes'] = mil((tot['Só a preventiva'] - tot['Modelo']) / 6000)
+num['bt_min'] = pct(tab_backtest['Economia (%)'].min() / 100, 0)
+num['bt_max'] = pct(tab_backtest['Economia (%)'].max() / 100, 0)
+num['bt_ganhou'] = str(int((por_semana['Modelo'] < por_semana['Só a preventiva']).sum()))
+num['bt_nsem'] = str(len(por_semana))
+num['bt_insp'] = fmt_int(backtest['lista'].sum() / len(por_semana))
+tri = backtest.groupby(backtest['segunda'].dt.quarter)['quebra_7d'].sum()
+num['bt_q3'], num['bt_q4'] = str(tri[3]), str(tri[4])
+b = quebras[quebras['componente'] == 'bomba hidráulica'].merge(maquinas, on='id_maquina')
+b = b[b['setor'] == 'Potes'].groupby(b['data_ocorrencia'].dt.to_period('Q')).size()
+num['bb_q3'], num['bb_q4'] = str(b['2024Q3']), str(b['2024Q4'])
+```
+
+Em seis meses, o modelo teria custado `r py$num$bt_mod`, contra `r py$num$bt_prev` de manter só a preventiva (@fig-manut-backtest). A economia de `r py$num$bt_eco` é próxima da obtida no teste e equivale a `r py$num$bt_mes` por mês, com cerca de `r py$num$bt_insp` inspeções por semana. A regra de dois limites teria economizado `r py$num$bt_regra`. O treinamento mensal contribuiu pouco para esse resultado, já que o modelo final do teste, sem ser atualizado, teria economizado `r py$num$bt_fixo`.
+
+O resultado varia bastante de um mês para outro, com economias de `r py$num$bt_min` a `r py$num$bt_max`, e um mês isolado diz pouco sobre a qualidade do modelo. O modelo teria custado menos do que a preventiva sozinha em `r py$num$bt_ganhou` das `r py$num$bt_nsem` semanas.
+
+As quebras também aumentaram, de `r py$num$bt_q3` semanas com quebra entre julho e setembro para `r py$num$bt_q4` entre outubro e dezembro. Parte do aumento está nas bombas hidráulicas do setor de Potes, cujas quebras passaram de `r py$num$bb_q3` para `r py$num$bb_q4` depois que a fábrica trocou o fornecedor da peça, em outubro. O modelo continuou útil nesse período, mas o episódio mostra que as condições em que ele foi treinado podem mudar.
+
+Com esses resultados, a fábrica tem motivos para colocar o modelo em uso. A estimativa ainda depende da suposição de que a inspeção evita a quebra, que nenhum backtest consegue verificar, porque no passado essas inspeções não foram feitas.
 
 ## O que ficou de fora dos dados {#sec-revelacao}
 
@@ -1075,8 +1169,8 @@ O script `scripts/gera_dados_manutencao.py` percorre a história das 200 injetor
 
 A bomba hidráulica, a resistência e a vedação se desgastam com as horas de uso, mais depressa em máquinas antigas e frágeis e quando há mais plástico reciclado na matéria-prima. A quebra gradual ocorre quando o desgaste chega ao limite. Os sensores só começam a mudar quando o desgaste passa de 70% desse limite, e a mudança se mistura à oscilação de cada dia. O comando elétrico, por sua vez, falha sem aviso, com risco um pouco maior nas máquinas antigas, e responde pelas quebras súbitas, cerca de 30% do total.
 
-A preventiva ocorre a cada 90 dias, aproximadamente, e recupera boa parte do desgaste, sem deixar a máquina nova. Os registros receberam defeitos comuns em sistemas reais, como sensores sem leitura ou travados, ordens duplicadas e quebras registradas com atraso.
+A preventiva ocorre a cada 90 dias, aproximadamente, e recupera boa parte do desgaste, sem deixar a máquina nova. Os registros receberam defeitos comuns em sistemas reais, como sensores sem leitura, ordens duplicadas e quebras registradas com atraso. A partir de outubro de 2024, as bombas do setor de Potes passam a se desgastar 40% mais rápido, por causa do novo fornecedor.
 
-Os parâmetros foram definidos antes do treinamento de qualquer modelo e não foram ajustados depois. Repetimos a simulação com 20 sementes diferentes. A economia da Random Forest no teste foi de 15% em média e variou de 7% a 22%, de modo que a base usada no capítulo está entre as mais favoráveis. Nessas repetições, a regressão logística e a rede neural tiveram economia média igual à da floresta. O relatório completo está em `relatorios/dados_manutencao.md`.
+Os parâmetros foram definidos antes do treinamento de qualquer modelo e não foram ajustados para melhorar os resultados. Repetimos a simulação com 20 sementes diferentes. Nessas repetições, a economia da Random Forest no teste foi de 15% em média e variou de 1% a 25%, de modo que a base usada no capítulo está entre as mais favoráveis. A regressão logística e a rede neural tiveram economia média parecida com a da floresta. O relatório completo está em `relatorios/dados_manutencao.md`.
 :::
 

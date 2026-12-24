@@ -72,6 +72,12 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 
 ## B {.unnumbered}
 
+::: {#gl-backtest .verbete}
+**Backtest.** Simulação de como um modelo teria funcionado no passado, usando em cada data apenas o que se sabia naquele momento.
+
+*Ver* [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#sec-backtest).
+:::
+
 ::: {#gl-banco-vetorial .verbete}
 **Banco vetorial.** Banco de dados que guarda *embeddings* e devolve os mais próximos de uma consulta.
 
