@@ -1147,7 +1147,7 @@ semana['prob_quebra'] = artefato['modelo'].predict_proba(semana)[:, 1]
 semana['inspecionar'] = semana['prob_quebra'] >= artefato['limiar']
 ```
 
-O resultado de cada inspeção também precisa ser registrado. Uma máquina inspecionada e consertada a tempo não quebra, e o histórico passa a mostrar um caso sem quebra em que o modelo estava certo. Sem o registro do que a inspeção encontrou, um novo treinamento aprenderia que aqueles sinais são inofensivos. Para estimar quantas quebras as inspeções de fato evitam, a fábrica pode manter um pequeno [grupo de controle]{.termo}, com máquinas de risco médio que seguem apenas a rotina.
+O resultado de cada inspeção também precisa ser registrado. Uma máquina inspecionada e consertada a tempo não quebra, e o histórico passa a mostrar um caso sem quebra em que o modelo estava certo. Sem o registro do que a inspeção encontrou, um novo treinamento aprenderia que aqueles sinais são inofensivos. Para estimar quantas quebras as inspeções de fato evitam, a fábrica pode manter um [grupo de controle]{.termo}, com máquinas sorteadas entre todas as da fábrica que seguem apenas a preventiva. O capítulo [Acompanhando um modelo em produção](10_monitoramento.qmd) mostra o que acontece quando a fábrica adota esse procedimento.
 
 O modelo deve ser acompanhado ao longo do tempo, porque um novo fornecedor de peças, a recalibração de um sensor ou outro intervalo de preventiva alteram o padrão dos dados, fenômeno chamado de *[drift]{.termo}*. O limiar também deve ser recalculado quando os custos mudarem.
 
