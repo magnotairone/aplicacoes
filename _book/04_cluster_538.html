@@ -304,6 +304,23 @@ window.Quarto = {
 </li>
       </ul>
   </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Modelos em uso</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10_monitoramento.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Acompanhando um modelo em produção</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./glossario.html" class="sidebar-item-text sidebar-link">
@@ -338,14 +355,19 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#volume-e-mix-duas-perguntas-diferentes" id="toc-volume-e-mix-duas-perguntas-diferentes" class="nav-link" data-scroll-target="#volume-e-mix-duas-perguntas-diferentes"><span class="header-section-number">7.5.1</span> Volume e mix: duas perguntas diferentes</a></li>
   </ul></li>
-  <li><a href="#enriquecimento-com-dados-externos" id="toc-enriquecimento-com-dados-externos" class="nav-link" data-scroll-target="#enriquecimento-com-dados-externos"><span class="header-section-number">7.6</span> Enriquecimento com dados externos</a>
+  <li><a href="#sec-hierarquico" id="toc-sec-hierarquico" class="nav-link" data-scroll-target="#sec-hierarquico"><span class="header-section-number">7.6</span> Outro algoritmo: agrupamento hierárquico</a>
   <ul class="collapse">
-  <li><a href="#cruzando-as-bases-o-problema-dos-nomes" id="toc-cruzando-as-bases-o-problema-dos-nomes" class="nav-link" data-scroll-target="#cruzando-as-bases-o-problema-dos-nomes"><span class="header-section-number">7.6.1</span> Cruzando as bases: o problema dos nomes</a></li>
+  <li><a href="#os-dois-algoritmos-concordam" id="toc-os-dois-algoritmos-concordam" class="nav-link" data-scroll-target="#os-dois-algoritmos-concordam"><span class="header-section-number">7.6.1</span> Os dois algoritmos concordam?</a></li>
+  <li><a href="#com-quem-o-brasil-se-parece" id="toc-com-quem-o-brasil-se-parece" class="nav-link" data-scroll-target="#com-quem-o-brasil-se-parece"><span class="header-section-number">7.6.2</span> Com quem o Brasil se parece?</a></li>
   </ul></li>
-  <li><a href="#quanto-vale-cada-grupo" id="toc-quanto-vale-cada-grupo" class="nav-link" data-scroll-target="#quanto-vale-cada-grupo"><span class="header-section-number">7.7</span> Quanto vale cada grupo</a></li>
-  <li><a href="#os-grupos-de-mix-no-mapa" id="toc-os-grupos-de-mix-no-mapa" class="nav-link" data-scroll-target="#os-grupos-de-mix-no-mapa"><span class="header-section-number">7.8</span> Os grupos de mix no mapa</a></li>
-  <li><a href="#uso-prático" id="toc-uso-prático" class="nav-link" data-scroll-target="#uso-prático"><span class="header-section-number">7.9</span> Uso prático</a></li>
-  <li><a href="#conclusão" id="toc-conclusão" class="nav-link" data-scroll-target="#conclusão"><span class="header-section-number">7.10</span> Conclusão</a></li>
+  <li><a href="#enriquecimento-com-dados-externos" id="toc-enriquecimento-com-dados-externos" class="nav-link" data-scroll-target="#enriquecimento-com-dados-externos"><span class="header-section-number">7.7</span> Enriquecimento com dados externos</a>
+  <ul class="collapse">
+  <li><a href="#cruzando-as-bases-o-problema-dos-nomes" id="toc-cruzando-as-bases-o-problema-dos-nomes" class="nav-link" data-scroll-target="#cruzando-as-bases-o-problema-dos-nomes"><span class="header-section-number">7.7.1</span> Cruzando as bases: o problema dos nomes</a></li>
+  </ul></li>
+  <li><a href="#quanto-vale-cada-grupo" id="toc-quanto-vale-cada-grupo" class="nav-link" data-scroll-target="#quanto-vale-cada-grupo"><span class="header-section-number">7.8</span> Quanto vale cada grupo</a></li>
+  <li><a href="#os-grupos-de-mix-no-mapa" id="toc-os-grupos-de-mix-no-mapa" class="nav-link" data-scroll-target="#os-grupos-de-mix-no-mapa"><span class="header-section-number">7.9</span> Os grupos de mix no mapa</a></li>
+  <li><a href="#uso-prático" id="toc-uso-prático" class="nav-link" data-scroll-target="#uso-prático"><span class="header-section-number">7.10</span> Uso prático</a></li>
+  <li><a href="#conclusão" id="toc-conclusão" class="nav-link" data-scroll-target="#conclusão"><span class="header-section-number">7.11</span> Conclusão</a></li>
   </ul>
 </nav>
     </div>
@@ -378,7 +400,7 @@ window.Quarto = {
 <li><strong>O quê:</strong> em cada grupo de países, qual linha de produto deve liderar?</li>
 <li><strong>Quanto vale:</strong> qual é o tamanho de cada grupo de mercados, e por onde começar?</li>
 </ol>
-<p>Para responder às duas primeiras, usamos o <strong>k-médias</strong> (<em>k-means</em>), o algoritmo de <a href="./glossario.html#gl-agrupamento" class="termo" data-definicao="Agrupamento (clustering). Técnica não supervisionada que divide observações em grupos, de modo que as do mesmo grupo sejam parecidas entre si e diferentes das demais.">agrupamento</a> mais usado na prática. Este capítulo apresenta a técnica em detalhes, com uma base pequena em que é possível ver o que o algoritmo faz. O capítulo seguinte aplica a mesma técnica a uma base de clientes, com mais variáveis e foco na implantação. Para a terceira pergunta, <strong>enriquecemos</strong> a base com dados externos de população e renda.</p>
+<p>Para responder às duas primeiras, usamos o <strong>k-médias</strong> (<em>k-means</em>), o algoritmo de <a href="./glossario.html#gl-agrupamento" class="termo" data-definicao="Agrupamento (clustering). Técnica não supervisionada que divide observações em grupos, de modo que as do mesmo grupo sejam parecidas entre si e diferentes das demais.">agrupamento</a> mais usado na prática. Este capítulo apresenta a técnica em detalhes, com uma base pequena em que é possível ver o que o algoritmo faz, e a compara com uma alternativa, o <a href="./glossario.html#gl-agrupamento-hierarquico" class="termo" data-definicao="Agrupamento hierárquico. Técnica de agrupamento que começa com cada observação em um grupo e junta, passo a passo, os dois grupos mais próximos, até restar um só. O resultado é representado por um dendrograma.">agrupamento hierárquico</a>. O capítulo seguinte aplica o k-médias a uma base de clientes, com mais variáveis e foco na implantação. Para a terceira pergunta, <strong>enriquecemos</strong> a base com dados externos de população e renda.</p>
 <p>Seguimos as etapas do <a href="./glossario.html#gl-crisp-dm" class="termo" data-definicao="CRISP-DM. Processo que organiza um projeto de dados em seis fases, do entendimento do negócio à implantação, com idas e vindas entre elas.">CRISP-DM</a> apresentadas na introdução do livro. Todo o trabalho é feito em <strong>R</strong>.</p>
 <table class="caption-top table">
 <colgroup>
@@ -406,11 +428,11 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td>Modelagem</td>
-<td>Como o k-médias funciona; segmentações por volume e por mix</td>
+<td>Como o k-médias funciona; segmentações por volume e por mix; agrupamento hierárquico</td>
 </tr>
 <tr class="odd">
 <td>Avaliação</td>
-<td>Cotovelo, silhouette, perfil dos grupos e comparação das duas segmentações</td>
+<td>Cotovelo, silhouette, perfil dos grupos, comparação das duas segmentações e dos dois algoritmos</td>
 </tr>
 <tr class="even">
 <td>Implantação</td>
@@ -1047,8 +1069,143 @@ Figura&nbsp;7.5: Participação da cerveja e do vinho no consumo dos países, po
 </div>
 </section>
 </section>
-<section id="enriquecimento-com-dados-externos" class="level2" data-number="7.6">
-<h2 data-number="7.6" class="anchored" data-anchor-id="enriquecimento-com-dados-externos"><span class="header-section-number">7.6</span> Enriquecimento com dados externos</h2>
+<section id="sec-hierarquico" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="sec-hierarquico"><span class="header-section-number">7.6</span> Outro algoritmo: agrupamento hierárquico</h2>
+<p>O k-médias exige escolher <span class="math inline">\(k\)</span> antes de rodar e entrega só a lista de grupos: ele não diz quais países são quase iguais nem quais grupos estão próximos entre si. O <strong>agrupamento hierárquico</strong> segue outro caminho e responde a essas perguntas:</p>
+<ol type="1">
+<li>Começa com cada país sozinho em um grupo.</li>
+<li>Junta os dois grupos mais próximos.</li>
+<li>Repete o passo 2 até que todos os países estejam em um único grupo.</li>
+</ol>
+<p>O resultado é uma árvore, o <a href="./glossario.html#gl-dendrograma" class="termo" data-definicao="Dendrograma. Gráfico em forma de árvore que mostra a ordem em que os grupos se juntam no agrupamento hierárquico. Quanto mais alta a junção, mais diferentes são os grupos unidos.">dendrograma</a>, que registra a ordem das junções. A altura de cada junção indica o quanto os dois grupos eram diferentes: junções baixas unem países parecidos, e junções altas unem grupos distintos.</p>
+<p>Falta definir o que é a distância entre dois <strong>grupos</strong>, a chamada <em>ligação</em>. Usamos o método de <strong>Ward</strong>, que junta, a cada passo, os dois grupos cuja união menos aumenta a soma de quadrados dentro dos grupos. É o mesmo critério que o k-médias procura minimizar, o que torna os dois resultados comparáveis. Outras ligações, como a simples (distância entre os dois países mais próximos de cada grupo), podem produzir grupos bem diferentes.</p>
+<p>Aplicamos o método às participações do mix, as mesmas usadas na segmentação anterior:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(x_mix) <span class="ot">&lt;-</span> dados_mix<span class="sc">$</span>pais</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>hc_mix <span class="ot">&lt;-</span> <span class="fu">hclust</span>(<span class="fu">dist</span>(x_mix), <span class="at">method =</span> <span class="st">"ward.D2"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-graficos_base="true">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(hc_mix, <span class="at">labels =</span> <span class="cn">FALSE</span>, <span class="at">hang =</span> <span class="sc">-</span><span class="dv">1</span>, <span class="at">main =</span> <span class="st">""</span>, <span class="at">sub =</span> <span class="st">""</span>,</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Países"</span>, <span class="at">ylab =</span> <span class="st">"Altura da junção"</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">rect.hclust</span>(hc_mix, <span class="at">k =</span> <span class="dv">4</span>, <span class="at">border =</span> <span class="st">"#D55E00"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-bebidas-dendrograma" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dendrograma com os 162 países na base, sem os nomes, e quatro retângulos marcando os grupos. As três últimas junções acontecem nas alturas de cerca de 2,3, 3,2 e 4,5, bem acima de todas as anteriores, que ficam abaixo de 1,3.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bebidas-dendrograma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04_cluster_538_files/figure-html/fig-bebidas-dendrograma-1.png" class="img-fluid figure-img" alt="Dendrograma com os 162 países na base, sem os nomes, e quatro retângulos marcando os grupos. As três últimas junções acontecem nas alturas de cerca de 2,3, 3,2 e 4,5, bem acima de todas as anteriores, que ficam abaixo de 1,3." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bebidas-dendrograma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;7.6: Dendrograma dos países pelo mix de bebidas. Os retângulos marcam o corte em 4 grupos.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Para obter os grupos, <strong>cortamos</strong> a árvore em uma altura: cada ramo abaixo do corte vira um grupo. A própria <a href="#fig-bebidas-dendrograma" class="quarto-xref">Figura&nbsp;<span>7.6</span></a> ajuda a escolher <span class="math inline">\(k\)</span>, porque um bom corte passa por um intervalo grande entre duas junções. Ir de 4 para 3 grupos exige uma junção na altura 2,35, quase o dobro da anterior (1,26), a que leva de 5 para 4. Ou seja, até 4 grupos juntamos países relativamente parecidos e, a partir daí, passamos a misturar perfis distintos. Os mesmos <strong>4 grupos</strong> da segmentação por mix são, portanto, uma escolha razoável também aqui.</p>
+<section id="os-dois-algoritmos-concordam" class="level3" data-number="7.6.1">
+<h3 data-number="7.6.1" class="anchored" data-anchor-id="os-dois-algoritmos-concordam"><span class="header-section-number">7.6.1</span> Os dois algoritmos concordam?</h3>
+<p>A tabela cruza os grupos do corte (linhas) com os grupos de mix do k-médias (colunas). Como a numeração dos ramos é arbitrária, o que importa é se cada linha se concentra em uma só coluna.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>grupos_hc <span class="ot">&lt;-</span> <span class="fu">cutree</span>(hc_mix, <span class="at">k =</span> <span class="dv">4</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>tab_hc <span class="ot">&lt;-</span> <span class="fu">table</span>(grupos_hc, dados_mix<span class="sc">$</span>grupo_mix)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>tab_hc_kmedias <span class="ot">&lt;-</span> <span class="fu">as.data.frame.matrix</span>(tab_hc) <span class="sc">|&gt;</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Ramo =</span> <span class="fu">paste</span>(<span class="st">"Ramo"</span>, <span class="fu">row_number</span>()), <span class="at">.before =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Ramo</th>
+<th data-quarto-table-cell-role="th">Cerveja</th>
+<th data-quarto-table-cell-role="th">Cerveja e destilados</th>
+<th data-quarto-table-cell-role="th">Destilados</th>
+<th data-quarto-table-cell-role="th">Vinho e cerveja</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ramo 1</td>
+<td>0</td>
+<td>47</td>
+<td>5</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Ramo 2</td>
+<td>48</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Ramo 3</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>Ramo 4</td>
+<td>0</td>
+<td>0</td>
+<td>28</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Cada ramo corresponde a um grupo do k-médias, e 153 dos 162 países (94%) ficam no grupo correspondente. Os demais estão na fronteira entre dois perfis. O silhouette médio também é próximo: 0,43 no hierárquico e 0,45 no k-médias. Quando dois algoritmos diferentes chegam a grupos parecidos, temos mais confiança de que a segmentação reflete os dados, e não uma particularidade do método. Por isso, seguimos com os grupos do k-médias no restante do capítulo.</p>
+</section>
+<section id="com-quem-o-brasil-se-parece" class="level3" data-number="7.6.2">
+<h3 data-number="7.6.2" class="anchored" data-anchor-id="com-quem-o-brasil-se-parece"><span class="header-section-number">7.6.2</span> Com quem o Brasil se parece?</h3>
+<p>A vantagem do dendrograma é permitir olhar <strong>dentro</strong> de um grupo. Suponha que a multinacional teve sucesso com um portfólio no Brasil e quer saber em que países testá-lo primeiro. O grupo do Brasil tem dezenas de países. Cortando a árvore mais embaixo, em 10 grupos, chegamos a um ramo menor, com os mercados de mix mais parecido com o brasileiro:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>grupos_10 <span class="ot">&lt;-</span> <span class="fu">cutree</span>(hc_mix, <span class="at">k =</span> <span class="dv">10</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>ramo_brasil <span class="ot">&lt;-</span> <span class="fu">names</span>(grupos_10)[grupos_10 <span class="sc">==</span> grupos_10[<span class="st">"Brazil"</span>]]</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>hc_brasil <span class="ot">&lt;-</span> <span class="fu">hclust</span>(<span class="fu">dist</span>(x_mix[ramo_brasil, ]), <span class="at">method =</span> <span class="st">"ward.D2"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-graficos_base="true">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">9</span>))</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">as.dendrogram</span>(hc_brasil), <span class="at">horiz =</span> <span class="cn">TRUE</span>, <span class="at">xlab =</span> <span class="st">"Altura da junção"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-bebidas-ramo-brasil" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dendrograma horizontal com os 21 países do ramo do Brasil. O Brasil se junta primeiro à Costa Rica, quase na altura zero, e depois a Polônia, Zâmbia, Madagascar e Tonga, abaixo de 0,1. Estados Unidos, Canadá, Espanha, Paraguai e outros três países formam o outro lado do ramo, que só se une ao do Brasil acima de 0,5.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bebidas-ramo-brasil-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04_cluster_538_files/figure-html/fig-bebidas-ramo-brasil-1.png" class="img-fluid figure-img" alt="Dendrograma horizontal com os 21 países do ramo do Brasil. O Brasil se junta primeiro à Costa Rica, quase na altura zero, e depois a Polônia, Zâmbia, Madagascar e Tonga, abaixo de 0,1. Estados Unidos, Canadá, Espanha, Paraguai e outros três países formam o outro lado do ramo, que só se une ao do Brasil acima de 0,5." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bebidas-ramo-brasil-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;7.7: Ramo do Brasil no dendrograma do mix de bebidas, no corte em 10 grupos.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>O ramo tem 21 países. Na <a href="#fig-bebidas-ramo-brasil" class="quarto-xref">Figura&nbsp;<span>7.7</span></a>, a leitura é feita da direita para a esquerda: quanto antes um país se junta ao Brasil, mais parecido é o seu mix. O país mais próximo do Brasil é: Costa Rica. Vale lembrar que a semelhança é só no <strong>mix</strong>: o volume, a renda e o tamanho desses mercados podem ser muito diferentes, e essas informações entram na próxima etapa.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Quando usar cada algoritmo">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Quando usar cada algoritmo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Hierárquico:</strong> bases pequenas, em que interessa ver a relação entre os casos ou não há uma ideia prévia de <span class="math inline">\(k\)</span>. Os grupos não dependem de sorteio, mas uma junção feita no início nunca é desfeita.</li>
+<li><strong>K-médias:</strong> bases grandes e segmentações que precisam classificar casos novos, o que se faz pelo centroide mais próximo. O hierárquico calcula a distância entre todos os pares: com os 60 mil clientes do próximo capítulo, seriam cerca de 1,8 bilhão de distâncias, ou mais de 14 GB de memória, e um dendrograma ilegível.</li>
+</ul>
+</div>
+</div>
+</section>
+</section>
+<section id="enriquecimento-com-dados-externos" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="enriquecimento-com-dados-externos"><span class="header-section-number">7.7</span> Enriquecimento com dados externos</h2>
 <p>Até aqui, os grupos dizem como cada país consome, por pessoa. Para saber <strong>quanto vale</strong> cada grupo, falta o tamanho dos mercados: um país com consumo moderado e 100 milhões de adultos pode valer mais do que vários países pequenos de consumo alto.</p>
 <p>Buscar dados externos para complementar uma base é uma prática comum em projetos reais: dados públicos de população, renda, clima ou localização muitas vezes explicam mais do que as variáveis internas. Aqui, usamos os indicadores do <strong>Banco Mundial</strong> para 2010, o mesmo ano dos dados da OMS:</p>
 <ul>
@@ -1071,31 +1228,31 @@ Figura&nbsp;7.5: Participação da cerveja e do vinho no consumo dos países, po
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>banco_mundial <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/banco_mundial_2010.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>banco_mundial <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/banco_mundial_2010.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="cruzando-as-bases-o-problema-dos-nomes" class="level3" data-number="7.6.1">
-<h3 data-number="7.6.1" class="anchored" data-anchor-id="cruzando-as-bases-o-problema-dos-nomes"><span class="header-section-number">7.6.1</span> Cruzando as bases: o problema dos nomes</h3>
+<section id="cruzando-as-bases-o-problema-dos-nomes" class="level3" data-number="7.7.1">
+<h3 data-number="7.7.1" class="anchored" data-anchor-id="cruzando-as-bases-o-problema-dos-nomes"><span class="header-section-number">7.7.1</span> Cruzando as bases: o problema dos nomes</h3>
 <p>Para juntar as duas bases, precisamos de uma <strong>chave</strong> comum. O Banco Mundial identifica cada país pelo código ISO de três letras (<code>BRA</code>, <code>FRA</code>), mas a base da OMS traz só o nome do país, em inglês e com grafias próprias (“Bosnia-Herzegovina”, “Antigua &amp; Barbuda”). Cruzar pelo nome falharia em muitos casos.</p>
 <p>O pacote <code>countrycode</code> converte nomes de países, escritos de várias formas, em códigos padronizados:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">iso3 =</span> <span class="fu">countrycode</span>(pais, <span class="at">origin =</span> <span class="st">"country.name"</span>, <span class="at">destination =</span> <span class="st">"iso3c"</span>,</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>                            <span class="at">warn =</span> <span class="cn">FALSE</span>))</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>sem_codigo <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="fu">is.na</span>(iso3)) <span class="sc">|&gt;</span> <span class="fu">pull</span>(pais)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">iso3 =</span> <span class="fu">countrycode</span>(pais, <span class="at">origin =</span> <span class="st">"country.name"</span>, <span class="at">destination =</span> <span class="st">"iso3c"</span>,</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>                            <span class="at">warn =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>sem_codigo <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="fu">is.na</span>(iso3)) <span class="sc">|&gt;</span> <span class="fu">pull</span>(pais)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>O pacote reconheceu todos os nomes, exceto: Micronesia. O nome “Micronesia” é ambíguo: pode ser a região da Oceania ou o país Estados Federados da Micronésia, que é o caso aqui. Situações como essa são comuns e se resolvem com uma correção manual, registrada no código:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">iso3 =</span> <span class="fu">if_else</span>(pais <span class="sc">==</span> <span class="st">"Micronesia"</span>, <span class="st">"FSM"</span>, iso3))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">iso3 =</span> <span class="fu">if_else</span>(pais <span class="sc">==</span> <span class="st">"Micronesia"</span>, <span class="st">"FSM"</span>, iso3))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Em seguida, juntamos as bases pelo código e verificamos quantos países ficaram sem dados do Banco Mundial:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(banco_mundial, <span class="at">by =</span> <span class="st">"iso3"</span>)</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>sem_populacao <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="fu">is.na</span>(populacao_15mais)) <span class="sc">|&gt;</span> <span class="fu">pull</span>(pais)</span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>sem_pib <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(populacao_15mais), <span class="fu">is.na</span>(pib_per_capita_ppc)) <span class="sc">|&gt;</span> <span class="fu">pull</span>(pais)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(banco_mundial, <span class="at">by =</span> <span class="st">"iso3"</span>)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>sem_populacao <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="fu">is.na</span>(populacao_15mais)) <span class="sc">|&gt;</span> <span class="fu">pull</span>(pais)</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>sem_pib <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(populacao_15mais), <span class="fu">is.na</span>(pib_per_capita_ppc)) <span class="sc">|&gt;</span> <span class="fu">pull</span>(pais)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>Sem população (o país não está na base do Banco Mundial): Cook Islands, Niue.</li>
@@ -1104,28 +1261,28 @@ Figura&nbsp;7.5: Participação da cerveja e do vinho no consumo dos países, po
 <p>Faltas como essas são normais ao cruzar bases de fontes diferentes: territórios que não são membros do Banco Mundial ou países sem estatísticas confiáveis no período. O importante é <strong>verificar e registrar</strong> o que não casou, e não descobrir o problema depois, em um total que não fecha. Nas contas a seguir, esses países ficam de fora dos totais.</p>
 </section>
 </section>
-<section id="quanto-vale-cada-grupo" class="level2" data-number="7.7">
-<h2 data-number="7.7" class="anchored" data-anchor-id="quanto-vale-cada-grupo"><span class="header-section-number">7.7</span> Quanto vale cada grupo</h2>
+<section id="quanto-vale-cada-grupo" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="quanto-vale-cada-grupo"><span class="header-section-number">7.8</span> Quanto vale cada grupo</h2>
 <p>Com a população, calculamos o <strong>tamanho de cada mercado</strong> em litros de álcool puro por ano:</p>
 <p><span class="math display">\[
 \text{volume do mercado} = \text{litros de álcool puro por pessoa} \times \text{população de 15 anos ou mais}.
 \]</span></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">volume_mercado =</span> litros_alcool <span class="sc">*</span> populacao_15mais)</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>valor_grupo <span class="ot">&lt;-</span> <span class="cf">function</span>(grupo) {</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  dados <span class="sc">|&gt;</span></span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(volume_mercado)) <span class="sc">|&gt;</span></span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(<span class="at">Grupo =</span> .data[[grupo]]) <span class="sc">|&gt;</span></span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(Países <span class="ot">=</span> <span class="fu">n</span>(),</span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>              <span class="st">`</span><span class="at">Adultos (milhões)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">sum</span>(populacao_15mais) <span class="sc">/</span> <span class="fl">1e6</span>),</span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>              <span class="st">`</span><span class="at">Volume (milhões de litros)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">sum</span>(volume_mercado) <span class="sc">/</span> <span class="fl">1e6</span>),</span>
-<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>              <span class="st">`</span><span class="at">PIB per capita mediano (US$ PPC)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">median</span>(pib_per_capita_ppc, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="st">`</span><span class="at">% do volume total</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(<span class="st">`</span><span class="at">Volume (milhões de litros)</span><span class="st">`</span> <span class="sc">/</span></span>
-<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>                                         <span class="fu">sum</span>(<span class="st">`</span><span class="at">Volume (milhões de litros)</span><span class="st">`</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="st">`</span><span class="at">Volume (milhões de litros)</span><span class="st">`</span>))</span>
-<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">volume_mercado =</span> litros_alcool <span class="sc">*</span> populacao_15mais)</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>valor_grupo <span class="ot">&lt;-</span> <span class="cf">function</span>(grupo) {</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  dados <span class="sc">|&gt;</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(volume_mercado)) <span class="sc">|&gt;</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(<span class="at">Grupo =</span> .data[[grupo]]) <span class="sc">|&gt;</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(Países <span class="ot">=</span> <span class="fu">n</span>(),</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>              <span class="st">`</span><span class="at">Adultos (milhões)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">sum</span>(populacao_15mais) <span class="sc">/</span> <span class="fl">1e6</span>),</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>              <span class="st">`</span><span class="at">Volume (milhões de litros)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">sum</span>(volume_mercado) <span class="sc">/</span> <span class="fl">1e6</span>),</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>              <span class="st">`</span><span class="at">PIB per capita mediano (US$ PPC)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">median</span>(pib_per_capita_ppc, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="st">`</span><span class="at">% do volume total</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(<span class="st">`</span><span class="at">Volume (milhões de litros)</span><span class="st">`</span> <span class="sc">/</span></span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>                                         <span class="fu">sum</span>(<span class="st">`</span><span class="at">Volume (milhões de litros)</span><span class="st">`</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="st">`</span><span class="at">Volume (milhões de litros)</span><span class="st">`</span>))</span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Pelo <strong>volume</strong> (onde):</p>
 <div class="cell">
@@ -1238,23 +1395,23 @@ Figura&nbsp;7.5: Participação da cerveja e do vinho no consumo dos países, po
 </div>
 </div>
 <p>A primeira tabela traz duas informações que a segmentação sozinha escondia. O grupo de maior volume é o “Alto consumo: destilados”, com 39,1% do total, puxado por China. E o grupo de <strong>baixo consumo</strong> reúne 46% da população adulta dos países com dados e responde por 20% do volume total de álcool. O maior mercado desse grupo, India, consome sozinho cerca de 1.878 milhões de litros de álcool puro por ano, mais do que 84 dos 86 países dos grupos de consumo alto. Consumo baixo por pessoa não significa, necessariamente, mercado pequeno. Por outro lado, um hábito fraco por pessoa indica um crescimento mais lento e mais caro.</p>
-<p>A <a href="#fig-bebidas-mercados" class="quarto-xref">Figura&nbsp;<span>7.6</span></a> mostra cada país pela população adulta e pela renda, com o tamanho do ponto proporcional ao volume do mercado e a cor indicando o grupo de mix. Os 12 maiores mercados estão identificados.</p>
+<p>A <a href="#fig-bebidas-mercados" class="quarto-xref">Figura&nbsp;<span>7.8</span></a> mostra cada país pela população adulta e pela renda, com o tamanho do ponto proporcional ao volume do mercado e a cor indicando o grupo de mix. Os 12 maiores mercados estão identificados.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>maiores <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span> <span class="fu">slice_max</span>(volume_mercado, <span class="at">n =</span> <span class="dv">12</span>)</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>dados <span class="sc">|&gt;</span></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(volume_mercado), <span class="sc">!</span><span class="fu">is.na</span>(pib_per_capita_ppc)) <span class="sc">|&gt;</span></span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">grupo_mix =</span> <span class="fu">factor</span>(grupo_mix, <span class="at">levels =</span> ordem_mix)) <span class="sc">|&gt;</span></span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(populacao_15mais <span class="sc">/</span> <span class="fl">1e6</span>, pib_per_capita_ppc)) <span class="sc">+</span></span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">size =</span> volume_mercado <span class="sc">/</span> <span class="fl">1e6</span>, <span class="at">color =</span> grupo_mix), <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(<span class="at">data =</span> <span class="fu">filter</span>(maiores, <span class="sc">!</span><span class="fu">is.na</span>(pib_per_capita_ppc)),</span>
-<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>                  <span class="fu">aes</span>(<span class="at">label =</span> pais), <span class="at">size =</span> <span class="dv">3</span>, <span class="at">max.overlaps =</span> <span class="cn">Inf</span>) <span class="sc">+</span></span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>,</span>
-<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>                                              <span class="at">drop0trailing =</span> <span class="cn">TRUE</span>)) <span class="sc">+</span></span>
-<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_log10</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>)) <span class="sc">+</span></span>
-<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>)) <span class="sc">+</span></span>
-<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Adultos (milhões, escala log)"</span>, <span class="at">y =</span> <span class="st">"PIB per capita, US$ PPC (escala log)"</span>,</span>
-<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">"Grupo (mix)"</span>, <span class="at">size =</span> <span class="st">"Volume (milhões de litros)"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>maiores <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span> <span class="fu">slice_max</span>(volume_mercado, <span class="at">n =</span> <span class="dv">12</span>)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>dados <span class="sc">|&gt;</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(volume_mercado), <span class="sc">!</span><span class="fu">is.na</span>(pib_per_capita_ppc)) <span class="sc">|&gt;</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">grupo_mix =</span> <span class="fu">factor</span>(grupo_mix, <span class="at">levels =</span> ordem_mix)) <span class="sc">|&gt;</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(populacao_15mais <span class="sc">/</span> <span class="fl">1e6</span>, pib_per_capita_ppc)) <span class="sc">+</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">size =</span> volume_mercado <span class="sc">/</span> <span class="fl">1e6</span>, <span class="at">color =</span> grupo_mix), <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(<span class="at">data =</span> <span class="fu">filter</span>(maiores, <span class="sc">!</span><span class="fu">is.na</span>(pib_per_capita_ppc)),</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>                  <span class="fu">aes</span>(<span class="at">label =</span> pais), <span class="at">size =</span> <span class="dv">3</span>, <span class="at">max.overlaps =</span> <span class="cn">Inf</span>) <span class="sc">+</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>,</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>                                              <span class="at">drop0trailing =</span> <span class="cn">TRUE</span>)) <span class="sc">+</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_log10</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>)) <span class="sc">+</span></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>)) <span class="sc">+</span></span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Adultos (milhões, escala log)"</span>, <span class="at">y =</span> <span class="st">"PIB per capita, US$ PPC (escala log)"</span>,</span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">"Grupo (mix)"</span>, <span class="at">size =</span> <span class="st">"Volume (milhões de litros)"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-bebidas-mercados" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de bolhas da população adulta pelo PIB per capita, ambos em escala logarítmica, com tamanho proporcional ao volume do mercado e cor indicando o grupo de mix. Os 12 maiores mercados têm o nome escrito. China e Índia são os mais populosos, no grupo Destilados. Estados Unidos, Rússia e Brasil são do grupo Cerveja e destilados, e França e Alemanha, do grupo Vinho e cerveja.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1262,7 +1419,7 @@ Figura&nbsp;7.5: Participação da cerveja e do vinho no consumo dos países, po
 <img src="04_cluster_538_files/figure-html/fig-bebidas-mercados-1.png" class="img-fluid figure-img" alt="Gráfico de bolhas da população adulta pelo PIB per capita, ambos em escala logarítmica, com tamanho proporcional ao volume do mercado e cor indicando o grupo de mix. Os 12 maiores mercados têm o nome escrito. China e Índia são os mais populosos, no grupo Destilados. Estados Unidos, Rússia e Brasil são do grupo Cerveja e destilados, e França e Alemanha, do grupo Vinho e cerveja." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bebidas-mercados-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;7.6: População adulta e PIB per capita dos países, por grupo de mix. O tamanho do ponto indica o volume do mercado.
+Figura&nbsp;7.8: População adulta e PIB per capita dos países, por grupo de mix. O tamanho do ponto indica o volume do mercado.
 </figcaption>
 </figure>
 </div>
@@ -1271,13 +1428,13 @@ Figura&nbsp;7.6: População adulta e PIB per capita dos países, por grupo de m
 <p>Essa figura ajuda a <strong>priorizar dentro de cada grupo</strong>: países grandes e de renda alta (no alto, à direita) combinam volume e potencial para produtos premium; países grandes e de renda baixa têm volume, mas pedem produtos de preço acessível.</p>
 <p>A tabela a seguir lista os 10 maiores mercados e os dois grupos de cada um: o de volume indica a força do hábito, e o de mix indica com qual linha de produto entrar.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>tab_maiores <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(volume_mercado, <span class="at">n =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(País <span class="ot">=</span> pais,</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Volume (milhões de litros)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(volume_mercado <span class="sc">/</span> <span class="fl">1e6</span>),</span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">PIB per capita (US$ PPC)</span><span class="st">`</span> <span class="ot">=</span> pib_per_capita_ppc,</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Grupo (volume)</span><span class="st">`</span> <span class="ot">=</span> grupo_volume,</span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Grupo (mix)</span><span class="st">`</span> <span class="ot">=</span> grupo_mix)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>tab_maiores <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(volume_mercado, <span class="at">n =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(País <span class="ot">=</span> pais,</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Volume (milhões de litros)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(volume_mercado <span class="sc">/</span> <span class="fl">1e6</span>),</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">PIB per capita (US$ PPC)</span><span class="st">`</span> <span class="ot">=</span> pib_per_capita_ppc,</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Grupo (volume)</span><span class="st">`</span> <span class="ot">=</span> grupo_volume,</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Grupo (mix)</span><span class="st">`</span> <span class="ot">=</span> grupo_mix)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="cell-output-display">
@@ -1367,20 +1524,20 @@ Figura&nbsp;7.6: População adulta e PIB per capita dos países, por grupo de m
 </div>
 </div>
 </section>
-<section id="os-grupos-de-mix-no-mapa" class="level2" data-number="7.8">
-<h2 data-number="7.8" class="anchored" data-anchor-id="os-grupos-de-mix-no-mapa"><span class="header-section-number">7.8</span> Os grupos de mix no mapa</h2>
-<p>A <a href="#fig-bebidas-mapa" class="quarto-xref">Figura&nbsp;<span>7.7</span></a> mostra a segmentação por mix, a que orienta o portfólio. Para pintar cada país, cruzamos de novo pelo código ISO, agora com os nomes usados pelo pacote <code>maps</code>.</p>
+<section id="os-grupos-de-mix-no-mapa" class="level2" data-number="7.9">
+<h2 data-number="7.9" class="anchored" data-anchor-id="os-grupos-de-mix-no-mapa"><span class="header-section-number">7.9</span> Os grupos de mix no mapa</h2>
+<p>A <a href="#fig-bebidas-mapa" class="quarto-xref">Figura&nbsp;<span>7.9</span></a> mostra a segmentação por mix, a que orienta o portfólio. Para pintar cada país, cruzamos de novo pelo código ISO, agora com os nomes usados pelo pacote <code>maps</code>.</p>
 <div class="cell" data-grade="mapa">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>mapa <span class="ot">&lt;-</span> <span class="fu">map_data</span>(<span class="st">"world"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">iso3 =</span> <span class="fu">countrycode</span>(region, <span class="at">origin =</span> <span class="st">"country.name"</span>, <span class="at">destination =</span> <span class="st">"iso3c"</span>,</span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>                            <span class="at">warn =</span> <span class="cn">FALSE</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(dados, iso3, grupo_mix), <span class="at">by =</span> <span class="st">"iso3"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">grupo_mix =</span> <span class="fu">factor</span>(<span class="fu">replace_na</span>(grupo_mix, <span class="st">"Sem dados"</span>), <span class="at">levels =</span> ordem_mix))</span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mapa, <span class="fu">aes</span>(long, lat, <span class="at">group =</span> group, <span class="at">fill =</span> grupo_mix)) <span class="sc">+</span></span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_polygon</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">linewidth =</span> <span class="fl">0.1</span>) <span class="sc">+</span></span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_quickmap</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">55</span>, <span class="dv">85</span>)) <span class="sc">+</span></span>
-<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">fill =</span> <span class="st">"Grupo (mix)"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>mapa <span class="ot">&lt;-</span> <span class="fu">map_data</span>(<span class="st">"world"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">iso3 =</span> <span class="fu">countrycode</span>(region, <span class="at">origin =</span> <span class="st">"country.name"</span>, <span class="at">destination =</span> <span class="st">"iso3c"</span>,</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>                            <span class="at">warn =</span> <span class="cn">FALSE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(dados, iso3, grupo_mix), <span class="at">by =</span> <span class="st">"iso3"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">grupo_mix =</span> <span class="fu">factor</span>(<span class="fu">replace_na</span>(grupo_mix, <span class="st">"Sem dados"</span>), <span class="at">levels =</span> ordem_mix))</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mapa, <span class="fu">aes</span>(long, lat, <span class="at">group =</span> group, <span class="at">fill =</span> grupo_mix)) <span class="sc">+</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_polygon</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">linewidth =</span> <span class="fl">0.1</span>) <span class="sc">+</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_quickmap</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">55</span>, <span class="dv">85</span>)) <span class="sc">+</span></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">fill =</span> <span class="st">"Grupo (mix)"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-bebidas-mapa" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Mapa-múndi com os países coloridos pelo grupo de mix. Cerveja predomina na África subsaariana, no México e na Colômbia. Cerveja e destilados cobre Estados Unidos, Canadá, Brasil e Rússia. Destilados cobre China, Índia e Ásia Central. Vinho e cerveja aparece em boa parte da Europa Ocidental, na Argentina, no Chile e na Austrália. Os países fora do escopo se concentram no norte da África e no Oriente Médio.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1388,7 +1545,7 @@ Figura&nbsp;7.6: População adulta e PIB per capita dos países, por grupo de m
 <img src="04_cluster_538_files/figure-html/fig-bebidas-mapa-1.png" class="img-fluid figure-img" style="width:100.0%" alt="Mapa-múndi com os países coloridos pelo grupo de mix. Cerveja predomina na África subsaariana, no México e na Colômbia. Cerveja e destilados cobre Estados Unidos, Canadá, Brasil e Rússia. Destilados cobre China, Índia e Ásia Central. Vinho e cerveja aparece em boa parte da Europa Ocidental, na Argentina, no Chile e na Austrália. Os países fora do escopo se concentram no norte da África e no Oriente Médio.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bebidas-mapa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;7.7: Grupo de mix de cada país.
+Figura&nbsp;7.9: Grupo de mix de cada país.
 </figcaption>
 </figure>
 </div>
@@ -1396,8 +1553,8 @@ Figura&nbsp;7.7: Grupo de mix de cada país.
 </div>
 <p>A geografia aparece com clareza, embora o algoritmo não tenha recebido nenhuma informação sobre localização: países vizinhos e de culturas próximas tendem a ter o mesmo mix. Esse é um bom sinal de que os grupos capturam algo real, e não apenas ruído dos dados.</p>
 </section>
-<section id="uso-prático" class="level2" data-number="7.9">
-<h2 data-number="7.9" class="anchored" data-anchor-id="uso-prático"><span class="header-section-number">7.9</span> Uso prático</h2>
+<section id="uso-prático" class="level2" data-number="7.10">
+<h2 data-number="7.10" class="anchored" data-anchor-id="uso-prático"><span class="header-section-number">7.10</span> Uso prático</h2>
 <p><strong>Para que serve.</strong> As duas segmentações organizam a estratégia internacional em poucos blocos. O mix define a <strong>linha de produto que lidera</strong> o portfólio em cada grupo de mercados (e, com isso, campanhas, distribuição e lançamentos). O volume, combinado com a população e a renda, ajuda a decidir <strong>onde priorizar</strong> investimentos e com que posicionamento de preço.</p>
 <p><strong>Para que não serve.</strong> Os grupos não substituem o estudo de cada país antes de uma decisão de entrada: regulação, impostos, concorrência e canais de distribuição podem inviabilizar um mercado que parece atraente na segmentação. E os países “Fora do escopo” não são uma oportunidade de expansão: em muitos deles, o consumo é baixo por razões culturais, religiosas ou legais que devem ser respeitadas.</p>
 <p><strong>Como usar.</strong> Uma forma prática é montar uma matriz com o grupo de mix nas linhas e a prioridade (definida pelo volume do mercado e pela renda) nas colunas, e atribuir a cada célula uma postura: defender a liderança, crescer, entrar ou não priorizar.</p>
@@ -1408,9 +1565,9 @@ Figura&nbsp;7.7: Grupo de mix de cada país.
 <li>Acompanhar os países que mudam de grupo entre uma atualização e outra: eles são os mercados em transformação.</li>
 </ul>
 </section>
-<section id="conclusão" class="level2" data-number="7.10">
-<h2 data-number="7.10" class="anchored" data-anchor-id="conclusão"><span class="header-section-number">7.10</span> Conclusão</h2>
-<p>Neste capítulo, usamos o k-médias para segmentar 193 países de duas formas: pelo <strong>volume</strong> de consumo de cada bebida, que mostra <strong>onde</strong> o hábito é forte, e pelo <strong>mix</strong> de bebidas, que mostra <strong>o que</strong> se bebe em cada lugar. As duas segmentações, feitas com o mesmo algoritmo e os mesmos dados, apontam direções diferentes, e juntas orientam a estratégia: o mix escolhe a linha de produto, e o volume, a prioridade. O enriquecimento com dados do Banco Mundial completou o quadro com o tamanho de cada mercado, mostrando que um consumo baixo por pessoa pode esconder um mercado grande.</p>
+<section id="conclusão" class="level2" data-number="7.11">
+<h2 data-number="7.11" class="anchored" data-anchor-id="conclusão"><span class="header-section-number">7.11</span> Conclusão</h2>
+<p>Neste capítulo, usamos o k-médias para segmentar 193 países de duas formas: pelo <strong>volume</strong> de consumo de cada bebida, que mostra <strong>onde</strong> o hábito é forte, e pelo <strong>mix</strong> de bebidas, que mostra <strong>o que</strong> se bebe em cada lugar. As duas segmentações, feitas com o mesmo algoritmo e os mesmos dados, apontam direções diferentes, e juntas orientam a estratégia: o mix escolhe a linha de produto, e o volume, a prioridade. O agrupamento hierárquico chegou a grupos de mix muito parecidos e mostrou, dentro deles, quais mercados são mais próximos entre si. O enriquecimento com dados do Banco Mundial completou o quadro com o tamanho de cada mercado, mostrando que um consumo baixo por pessoa pode esconder um mercado grande.</p>
 <p><strong>Limitações:</strong></p>
 <ul>
 <li>Os dados de consumo são de um único ano (2010) e não distinguem marcas, preço ou qualidade.</li>

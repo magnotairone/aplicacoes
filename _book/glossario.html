@@ -31,7 +31,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./references.html" rel="next">
-<link href="./07_rag.html" rel="prev">
+<link href="./10_monitoramento.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -236,6 +236,23 @@ ul.task-list li input[type="checkbox"] {
 </li>
       </ul>
   </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Modelos em uso</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10_monitoramento.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Acompanhando um modelo em produção</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./glossario.html" class="sidebar-item-text sidebar-link active">
@@ -319,6 +336,10 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Agrupamento (<em>clustering</em>).</strong> Técnica não supervisionada que divide observações em grupos, de modo que as do mesmo grupo sejam parecidas entre si e diferentes das demais.</p>
 <p><em>Ver</em> <a href="./04_cluster_538.html#sec-kmeans">Mercados de bebidas</a>; <a href="./05_cluster_pda.html#algoritmo-k-médias">Clientes de um mercado</a>.</p>
 </div>
+<div id="gl-agrupamento-hierarquico" class="verbete">
+<p><strong>Agrupamento hierárquico.</strong> Técnica de agrupamento que começa com cada observação em um grupo e junta, passo a passo, os dois grupos mais próximos, até restar um só. O resultado é representado por um dendrograma.</p>
+<p><em>Ver</em> <a href="./04_cluster_538.html#sec-hierarquico">Mercados de bebidas</a>.</p>
+</div>
 <div id="gl-alvo" class="verbete">
 <p><strong>Alvo (variável alvo).</strong> Variável que o modelo aprende a prever, com uma definição precisa e um prazo, como a adesão a um programa nos 60 dias seguintes.</p>
 <p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#o-alvo">Dos problemas de negócio aos modelos</a>.</p>
@@ -354,6 +375,10 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="b" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="b">B</h2>
+<div id="gl-backtest" class="verbete">
+<p><strong>Backtest.</strong> Simulação de como um modelo teria funcionado no passado, usando em cada data apenas o que se sabia naquele momento.</p>
+<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#sec-backtest">Manutenção preditiva</a>.</p>
+</div>
 <div id="gl-banco-vetorial" class="verbete">
 <p><strong>Banco vetorial.</strong> Banco de dados que guarda <em>embeddings</em> e devolve os mais próximos de uma consulta.</p>
 <p><em>Ver</em> <a href="./07_rag.html#o-banco-vetorial">Conversando com seus documentos</a>.</p>
@@ -404,6 +429,10 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Decil.</strong> Cada um dos dez grupos de mesmo tamanho obtidos ao ordenar as observações, por exemplo do maior para o menor risco previsto.</p>
 <p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#capacidade-de-ordenar-o-risco-decis">Manutenção preditiva</a>.</p>
 </div>
+<div id="gl-dendrograma" class="verbete">
+<p><strong>Dendrograma.</strong> Gráfico em forma de árvore que mostra a ordem em que os grupos se juntam no agrupamento hierárquico. Quanto mais alta a junção, mais diferentes são os grupos unidos.</p>
+<p><em>Ver</em> <a href="./04_cluster_538.html#sec-hierarquico">Mercados de bebidas</a>.</p>
+</div>
 <div id="gl-dependencia-parcial" class="verbete">
 <p><strong>Dependência parcial.</strong> Gráfico que mostra como a previsão média de um modelo muda quando uma variável muda e as demais mantêm os valores observados.</p>
 <p><em>Ver</em> <a href="./03_regressao.html#importância-das-variáveis">Aluguel de apartamentos</a>.</p>
@@ -432,7 +461,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div id="gl-falso-positivo-e-falso-negativo" class="verbete">
 <p><strong>Falso positivo e falso negativo.</strong> Os dois erros possíveis em uma classificação com duas classes. O falso positivo é um alarme sem evento, e o falso negativo é um evento que passou sem alarme. Os custos dos dois costumam ser diferentes.</p>
-<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#impacto-financeiro-e-escolha-do-limiar">Manutenção preditiva</a>.</p>
+<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#sec-custos">Manutenção preditiva</a>.</p>
 </div>
 <div id="gl-floresta-aleatoria" class="verbete">
 <p><strong>Floresta aleatória (<em>random forest</em>).</strong> Modelo que combina as previsões de muitas árvores de decisão, cada uma treinada com uma parte sorteada dos dados e das variáveis.</p>
@@ -525,7 +554,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div id="gl-modelo-de-referencia" class="verbete">
 <p><strong>Modelo de referência (<em>baseline</em>).</strong> Alternativa simples contra a qual um modelo é comparado, como prever sempre a média ou aplicar a regra que a empresa já usa.</p>
-<p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#comparar-com-uma-referência">Dos problemas de negócio aos modelos</a>; <a href="./02_classificacao_manutencao_preventiva.html#modelos">Manutenção preditiva</a>.</p>
+<p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#comparar-com-uma-referência">Dos problemas de negócio aos modelos</a>; <a href="./02_classificacao_manutencao_preventiva.html#sec-regras">Manutenção preditiva</a>.</p>
 </div>
 </section>
 <section id="o" class="level2 unnumbered">
@@ -562,6 +591,10 @@ ul.task-list li input[type="checkbox"] {
 <div id="gl-prompt" class="verbete">
 <p><strong><em>Prompt</em>.</strong> Texto enviado a um modelo de linguagem, com a instrução, o contexto e a pergunta.</p>
 <p><em>Ver</em> <a href="./07_rag.html#o-rag-em-poucas-linhas">Conversando com seus documentos</a>.</p>
+</div>
+<div id="gl-psi" class="verbete">
+<p><strong>PSI (índice de estabilidade populacional).</strong> Medida de quanto a distribuição de uma variável mudou entre dois períodos. Fica perto de zero quando nada mudou e, por convenção, indica mudança grande acima de 0,25. Do inglês <em>population stability index</em>.</p>
+<p><em>Ver</em> <a href="./10_monitoramento.html#sec-entradas">Acompanhando um modelo em produção</a>.</p>
 </div>
 </section>
 <section id="r" class="level2 unnumbered">
@@ -643,7 +676,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div id="gl-treinamento-validacao-e-teste" class="verbete">
 <p><strong>Treinamento, validação e teste.</strong> As três partes em que os dados são divididos. O modelo aprende na primeira, as escolhas são feitas na segunda e o desempenho final é medido uma única vez na terceira.</p>
-<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#separação-dos-dados">Manutenção preditiva</a>; <a href="./03_regressao.html#separação-dos-dados">Aluguel de apartamentos</a>.</p>
+<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#sec-separacao-tempo">Manutenção preditiva</a>; <a href="./03_regressao.html#separação-dos-dados">Aluguel de apartamentos</a>.</p>
 </div>
 </section>
 <section id="u" class="level2 unnumbered">
@@ -673,7 +706,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div id="gl-vazamento-de-informacao" class="verbete">
 <p><strong>Vazamento de informação (<em>data leakage</em>).</strong> Uso, no treinamento, de uma informação que não estaria disponível no momento da previsão. O modelo parece excelente na avaliação e falha na prática.</p>
-<p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#o-momento-da-previsão">Dos problemas de negócio aos modelos</a>; <a href="./02_classificacao_manutencao_preventiva.html#por-que-failure-type-fica-de-fora">Manutenção preditiva</a>.</p>
+<p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#o-momento-da-previsão">Dos problemas de negócio aos modelos</a>; <a href="./02_classificacao_manutencao_preventiva.html#o-que-se-sabia-na-segunda-feira">Manutenção preditiva</a>.</p>
 </div>
 </section>
 <section id="x" class="level2 unnumbered">
@@ -1121,8 +1154,8 @@ window.addEventListener("load", function () {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./07_rag.html" class="pagination-link" aria-label="Conversando com seus documentos: RAG">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Conversando com seus documentos: RAG</span></span>
+      <a href="./10_monitoramento.html" class="pagination-link" aria-label="Acompanhando um modelo em produção">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Acompanhando um modelo em produção</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
