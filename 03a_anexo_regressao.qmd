@@ -14,14 +14,14 @@ knitr::opts_chunk$set(
 
 # Um modelo otimizado para sugerir o aluguel
 
-O capítulo anterior mostrou que é possível estimar o aluguel de um apartamento a partir das suas características, mas com um erro típico ainda relevante para fixar um preço. Este anexo é para quem quer levar aquele modelo a um uso real, como a **sugestão de preço** na hora em que um imóvel é cadastrado em uma plataforma de anúncios. Para essa decisão, não basta um valor: a plataforma precisa sugerir um **preço e uma faixa** em que o aluguel provavelmente vai ficar, com o menor erro possível.
+O capítulo anterior mostrou que é possível estimar o valor fechado do aluguel de um apartamento a partir do que se sabe no cadastro, mas com um erro típico ainda relevante para fixar um preço. Este anexo é para quem quer levar aquele modelo a um uso real, como a **sugestão de preço** na hora em que um imóvel é cadastrado em uma plataforma de anúncios. Para essa decisão, não basta um valor: a plataforma precisa sugerir um **preço e uma faixa** em que o aluguel provavelmente vai ficar, com o menor erro possível.
 
 O anexo é mais técnico que os capítulos e pode ser pulado por quem tem interesse apenas na aplicação: o resultado principal está na seção de avaliação no [conjunto de teste]{.termo v="treinamento-validacao-e-teste"} e na função que sugere o aluguel de um novo imóvel.
 
-No capítulo anterior, a [floresta aleatória]{.termo} usou apenas latitude e longitude para representar a localização, parâmetros padrão e o preço na escala original. Este anexo implementa os "próximos passos" daquele capítulo para chegar a um modelo mais próximo do que seria usado em produção:
+No capítulo anterior, a [floresta aleatória]{.termo} não usou o nome do distrito, manteve os parâmetros padrão e modelou o valor na escala original. Este anexo implementa os "próximos passos" daquele capítulo para chegar a um modelo mais próximo do que seria usado em produção:
 
 1. **Distrito** como variável, agrupando os distritos pequenos e codificando cada um pelo seu nível de preço.
-2. **Logaritmo do preço** como variável resposta, o que reduz o peso dos imóveis muito caros.
+2. **Logaritmo do valor fechado** como variável resposta, o que reduz o peso dos imóveis muito caros.
 3. **Ajuste de [hiperparâmetros]{.termo v="hiperparametro"}** com [validação cruzada]{.termo}, comparando floresta aleatória e [XGBoost]{.termo}.
 4. Uma função que **sugere o aluguel de um novo imóvel**, com uma faixa de valores.
 
@@ -31,63 +31,77 @@ Este anexo usa o pacote `tidymodels`, mais adequado a esse tipo de fluxo. O ajus
 
 ## Dados e variáveis
 
-Repetimos a limpeza do capítulo (apenas aluguel, coordenadas dentro do município) e mantemos o distrito. Criamos duas variáveis novas que não dependem do preço: a **distância ao centro** (Praça da Sé) e o **condomínio por m²**, um indicador do padrão do prédio.
+Partimos da base montada no capítulo anterior, `aluguel_base_modelo.csv`, com uma linha por contrato, já limpa e com os valores faltantes de condomínio e IPTU ainda em branco. Os dados são **simulados**, como descrito naquele capítulo.
+
+Condomínio e IPTU entram também **por m²**, um indicador do padrão do prédio que não se confunde com o tamanho do imóvel.
 
 ```{r}
 library(tidyverse)
-library(janitor)
 library(tidymodels)
 library(embed)
-
-distancia_centro <- function(lat, lon, lat0 = -23.5505, lon0 = -46.6333) {
-  # aproximação plana, suficiente para a escala da cidade (em km)
-  sqrt(((lat - lat0) * 111)^2 + ((lon - lon0) * 111 * cos(lat0 * pi / 180))^2)
-}
 
 brl <- function(x) paste0("R$ ", formatC(x, format = "f", digits = 0,
                                          big.mark = ".", decimal.mark = ","))
 dec <- function(x, d = 1) formatC(x, format = "f", digits = d, big.mark = ".", decimal.mark = ",")
 
-dados_aluguel <- read_csv("data/sao-paulo-properties-april-2019.csv") |> 
-  clean_names() |> 
-  filter(negotiation_type == "rent",
-         longitude <= -46.36531, longitude >= -46.82619,
-         latitude <= -23.35629, latitude >= -24.00826) |> 
-  mutate(distrito = factor(str_squish(str_remove(district, "/.*$"))),
-         dist_centro_km = distancia_centro(latitude, longitude),
-         condo_m2 = condo / pmax(size, 1),
-         preco_log = log(price)) |> 
-  select(-negotiation_type, -property_type, -district)
+preditoras <- c("distrito", "area", "quartos", "suites", "banheiros", "vagas", "andar", 
+                "ano_construcao", "elevador", "piscina", "mobiliado", 
+                "condominio", "iptu_mensal", "latitude", "longitude", "zona", 
+                "dist_centro_km", "renda_media", "mes")
+
+dados_aluguel <- read_csv("data/aluguel_base_modelo.csv") |> 
+  mutate(valor_log = log(valor_fechado),
+         condo_m2 = condominio / area,
+         iptu_m2 = iptu_mensal / area)
 ```
 
 ## Divisão dos dados e validação cruzada
 
-Usamos a mesma semente e a mesma estratificação do capítulo, de modo que o conjunto de teste deve ser o mesmo e os erros sejam comparáveis. O conjunto de treinamento é dividido em 5 partes (*folds*) para a validação cruzada, que substitui o conjunto de validação do capítulo.
+Mantemos a divisão do capítulo, de modo que os erros sejam comparáveis: o teste reúne os imóveis publicados a partir de setembro de 2025, e o treinamento, os contratos assinados até a véspera. O treinamento é dividido em 5 partes (*folds*) para a validação cruzada, que substitui o conjunto de validação do capítulo.
 
 ```{r}
+inicio_teste <- as.Date("2025-09-01")
+
+manter <- c("valor_log", "id_imovel", preditoras, "condo_m2", "iptu_m2")
+
+treino <- dados_aluguel |> 
+  filter(data_contrato < inicio_teste) |> 
+  select(all_of(manter))
+
+teste <- dados_aluguel |> 
+  filter(data_publicacao >= inicio_teste)   # mantém valor_fechado para avaliar em reais
+
 set.seed(123)
-split <- initial_split(dados_aluguel, prop = 0.8, strata = price)
-
-treino <- training(split) |> select(-price)   # price não pode ser preditora
-teste  <- testing(split)                      # mantém price para avaliar em reais
-
-cv <- vfold_cv(treino, v = 5, strata = preco_log)
+cv <- group_vfold_cv(treino, group = id_imovel, v = 5)
 ```
+
+Alguns imóveis foram alugados mais de uma vez. O `group_vfold_cv()` mantém todos os contratos de um imóvel na mesma parte. Sem isso, o modelo poderia ser avaliado em um apartamento cujo aluguel já conhece.
 
 ## Pré-processamento
 
-A receita abaixo trata o distrito em duas etapas: distritos com menos de 1% dos imóveis são agrupados em "outros", e cada distrito restante é substituído pelo **logaritmo médio do preço** observado nele (codificação por [alvo]{.termo}). Isso permite capturar a desigualdade entre bairros vizinhos, sem criar dezenas de colunas. Como a receita é reestimada dentro de cada *fold*, o preço do imóvel avaliado não vaza para a própria codificação.
+A receita abaixo faz três tratamentos:
+
+- **Distrito:** os que têm menos de 1% dos imóveis são agrupados em "outros", e cada distrito restante é substituído por um número que representa o seu nível de preço, o **logaritmo médio do aluguel** observado nele (codificação por [alvo]{.termo}). Isso permite capturar a desigualdade entre bairros vizinhos, sem criar dezenas de colunas.
+- **Dados faltantes:** criamos as variáveis que indicam a falta e preenchemos o condomínio e o IPTU por m² com a mediana. Os valores totais são recalculados com a área.
+- **Zona:** vira um conjunto de colunas com 0 e 1.
+
+Como a receita é reestimada dentro de cada *fold*, nem as medianas nem o valor do imóvel avaliado vazam para o treinamento.
 
 ```{r}
-receita <- recipe(preco_log ~ ., data = treino) |> 
+receita <- recipe(valor_log ~ ., data = treino) |> 
+  update_role(id_imovel, new_role = "identificador") |> 
   step_other(distrito, threshold = 0.01, other = "outros") |> 
-  step_lencode_glm(distrito, outcome = vars(preco_log)) |> 
+  step_lencode_glm(distrito, outcome = vars(valor_log)) |> 
+  step_indicate_na(condo_m2, iptu_m2) |> 
+  step_impute_median(condo_m2, iptu_m2) |> 
+  step_mutate(condominio = condo_m2 * area, iptu_mensal = iptu_m2 * area) |> 
+  step_dummy(zona) |> 
   step_zv(all_predictors())
 ```
 
 ## Modelos e ajuste de hiperparâmetros
 
-Comparamos duas famílias de modelos, cada uma com 20 combinações de hiperparâmetros sorteadas de forma espaço-preenchedora. O critério é o [RMSE]{.termo v="reqm"} do log do preço na validação cruzada.
+Comparamos duas famílias de modelos, cada uma com 20 combinações de hiperparâmetros sorteadas de forma espaço-preenchedora. O critério é o [RMSE]{.termo v="reqm"} do log do aluguel na validação cruzada.
 
 ```{r cache=TRUE}
 rf_spec <- rand_forest(mtry = tune(), min_n = tune(), trees = 500) |> 
@@ -139,7 +153,7 @@ O melhor modelo na validação cruzada foi o **`r modelo_vencedor`**, com os hip
 
 ## Avaliação no conjunto de teste
 
-Ajustamos o modelo vencedor em todo o conjunto de treinamento e avaliamos no teste, voltando para a escala em **reais**. Para comparar, ajustamos também uma versão simplificada da floresta do capítulo (sem distrito, sem ajuste de hiperparâmetros, preço na escala original).
+Ajustamos o modelo vencedor em todo o conjunto de treinamento e avaliamos no teste, voltando para a escala em **reais**. Para comparar, ajustamos também uma versão simplificada da floresta do capítulo (sem distrito, sem ajuste de hiperparâmetros, valor na escala original).
 
 ```{r}
 library(randomForest)
@@ -150,12 +164,22 @@ resultado_teste <- teste |>
   mutate(previsto = exp(predict(ajuste_final, teste)$.pred))
 
 # referência: floresta do capítulo (versão simplificada)
-cols_cap <- c("price", "condo", "size", "rooms", "toilets", "suites", "parking",
-              "elevator", "furnished", "swimming_pool", "new", 
-              "latitude", "longitude")
+receita_cap <- recipe(valor_log ~ ., data = treino) |> 
+  step_rm(distrito, id_imovel) |> 
+  step_indicate_na(condo_m2, iptu_m2) |> 
+  step_impute_median(condo_m2, iptu_m2) |> 
+  step_mutate(condominio = condo_m2 * area, iptu_mensal = iptu_m2 * area, 
+              zona = factor(zona)) |> 
+  step_rm(condo_m2, iptu_m2) |> 
+  prep()
+
+treino_cap <- bake(receita_cap, treino) |> 
+  mutate(valor_fechado = exp(valor_log)) |> 
+  select(-valor_log)
+
 set.seed(123)
-rf_cap <- randomForest(price ~ ., data = training(split) |> select(all_of(cols_cap)))
-pred_cap <- predict(rf_cap, teste)
+rf_cap <- randomForest(valor_fechado ~ ., data = treino_cap)
+pred_cap <- predict(rf_cap, bake(receita_cap, teste))
 
 metricas_reais <- function(obs, pred) {
   tibble(REQM = sqrt(mean((obs - pred)^2)),
@@ -164,8 +188,8 @@ metricas_reais <- function(obs, pred) {
 }
 
 comparacao <- bind_rows(
-  "Capítulo anterior (floresta, sem distrito)" = metricas_reais(teste$price, pred_cap),
-  "Modelo otimizado" = metricas_reais(resultado_teste$price, 
+  "Capítulo anterior (floresta, sem distrito)" = metricas_reais(teste$valor_fechado, pred_cap),
+  "Modelo otimizado" = metricas_reais(resultado_teste$valor_fechado, 
                                               resultado_teste$previsto),
   .id = "Modelo"
 )
@@ -180,45 +204,64 @@ O erro absoluto médio ([MAE]{.termo}) passou de `r brl(comparacao$MAE[1])` para
 Para o uso em produção, o modelo é reajustado com **todos** os dados. Além do valor sugerido, é útil informar uma **faixa**: usamos a razão entre o aluguel observado e o previsto nas previsões da validação cruzada (cada imóvel previsto por um modelo que não o viu) e tomamos os [percentis]{.termo v="percentil"} 10 e 90.
 
 ```{r}
-modelo_producao <- fit(wf_final, data = dados_aluguel |> select(-price))
+modelo_producao <- fit(wf_final, data = dados_aluguel |> select(all_of(manter)))
 
 oof <- fit_resamples(wf_final, resamples = cv,
                      control = control_resamples(save_pred = TRUE)) |> 
   collect_predictions()
 
-faixa <- quantile(exp(oof$preco_log - oof$.pred), probs = c(0.10, 0.90))
+faixa <- quantile(exp(oof$valor_log - oof$.pred), probs = c(0.10, 0.90))
+
+distritos <- dados_aluguel |> 
+  distinct(distrito, zona, dist_centro_km, renda_media)
 
 sugerir_aluguel <- function(novo) {
   novo <- novo |> 
-    mutate(distrito = factor(distrito, levels = levels(dados_aluguel$distrito)),
-           dist_centro_km = distancia_centro(latitude, longitude),
-           condo_m2 = condo / pmax(size, 1))
+    left_join(distritos, by = "distrito") |> 
+    mutate(id_imovel = 0,   # exigido pela receita, mas não usado na previsão
+           condo_m2 = condominio / area,
+           iptu_m2 = iptu_mensal / area)
   p <- exp(predict(modelo_producao, novo)$.pred)
   tibble(sugerido = p, minimo = p * faixa[[1]], maximo = p * faixa[[2]])
 }
 ```
 
-Exemplo de uso (o nome do distrito deve existir na base):
+A faixa foi calculada na validação cruzada. O conjunto de teste permite conferir se ela se sustenta em imóveis publicados depois:
 
 ```{r}
-novo_imovel <- tibble(distrito = "Pinheiros", size = 65, condo = 700,
-                      rooms = 2, toilets = 2, suites = 1, parking = 1,
-                      elevator = 1, furnished = 0, swimming_pool = 0, new = 0,
-                      latitude = -23.567, longitude = -46.693)
+cobertura <- resultado_teste |> 
+  summarise(dentro = mean(valor_fechado >= previsto * faixa[[1]] & 
+                            valor_fechado <= previsto * faixa[[2]]),
+            abaixo = mean(valor_fechado < previsto * faixa[[1]]),
+            acima  = mean(valor_fechado > previsto * faixa[[2]]))
+
+knitr::kable(cobertura, digits = 3)
+```
+
+A meta era ter 80% dos imóveis dentro da faixa, com 10% de cada lado. No teste, ficaram dentro `r dec(100 * cobertura$dentro)`%, com `r dec(100 * cobertura$abaixo)`% abaixo e `r dec(100 * cobertura$acima)`% acima. Vale acompanhar esses dois lados em produção: se os aluguéis subirem e o modelo não for retreinado, a proporção acima da faixa tende a crescer.
+
+Exemplo de uso, com um imóvel publicado em janeiro de 2026 sem o valor do condomínio (o nome do distrito deve existir na base):
+
+```{r}
+novo_imovel <- tibble(distrito = "Pinheiros", area = 65, quartos = 2, suites = 1, 
+                      banheiros = 2, vagas = 1, andar = 8, ano_construcao = 2012, 
+                      elevador = 1, piscina = 1, mobiliado = 0, 
+                      condominio = NA_real_, iptu_mensal = 210,
+                      latitude = -23.563, longitude = -46.690, mes = 24)
 
 sugerir_aluguel(novo_imovel) |> 
   mutate(across(everything(), brl)) |> 
   knitr::kable()
 ```
 
-A faixa indica que, em 80% dos imóveis da validação cruzada, o aluguel anunciado ficou entre `r dec(faixa[[1]], 2)` e `r dec(faixa[[2]], 2)` vezes o valor previsto.
-
 ## Limitações e próximos passos
 
 **Limitações:**
 
-* Os dados são de abril de 2019 e de preços **anunciados**, e não dos valores efetivamente negociados.
+* Os dados são simulados, e os erros medidos aqui não devem ser esperados no mercado real.
+* O modelo aprende apenas com imóveis que foram alugados.
 * A faixa é empírica e pressupõe que o novo imóvel se pareça com os da base. Para imóveis atípicos (muito grandes, de altíssimo padrão), o erro tende a ser maior.
+* Modelos de árvores não projetam a alta dos aluguéis para os meses seguintes. Sem retreinamento, as sugestões ficam defasadas.
 * A sugestão deve apoiar a decisão de quem define o preço, e não substituí-la.
 
-**Próximos passos:** treinar o modelo com dados atuais e, se possível, com os valores de fechamento dos contratos; monitorar o erro ao longo do tempo, comparando o valor sugerido com o aluguel efetivamente fechado; e incluir informações de vizinhança, como a distância ao metrô e a serviços, que o distrito captura apenas em parte.
+**Próximos passos:** retreinar o modelo com frequência e monitorar o erro ao longo do tempo, comparando o valor sugerido com o aluguel efetivamente fechado; corrigir os valores por um índice de preços antes de treinar; e incluir informações de vizinhança, como a distância ao metrô e a serviços, que o distrito captura apenas em parte.
