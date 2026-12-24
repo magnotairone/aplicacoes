@@ -35,7 +35,6 @@
 
   <!-- a leitura em escada -->
   <line x1="100" y1="420" x2="770" y2="100" stroke="#1c2434" stroke-width="2" stroke-dasharray="7 6"/>
-  <text x="0" y="0" font-size="14" font-style="italic" fill="#1c2434" transform="translate(150 386) rotate(-25.5)">a leitura em escada</text>
 
   <!-- eixos -->
   <g stroke="#1c2434" stroke-width="2" marker-end="url(#eixo)">
