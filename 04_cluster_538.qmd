@@ -37,6 +37,7 @@ tabela <- function(df, caption = NULL, rolagem = FALSE, align = NULL) {
 fmt_int <- function(x) format(round(x), big.mark = ".", decimal.mark = ",", scientific = FALSE)
 fmt_dec <- function(x, d = 1) formatC(x, format = "f", digits = d, big.mark = ".", decimal.mark = ",")
 pct <- function(x, d = 1) paste0(fmt_dec(100 * x, d), "%")
+txt_lista <- function(x) if (length(x) == 0) "nenhum" else paste(x, collapse = ", ")
 ```
 
 Uma multinacional de bebidas atua em dezenas de países, com três linhas de produto: **cerveja**, **vinho** e **destilados**. Definir uma estratégia diferente para cada país é caro e difícil de coordenar, e tratar todos os países da mesma forma ignora diferenças enormes de hábito. A saída comum é organizar os países em poucos **grupos de mercado**, cada um com um portfólio prioritário e uma postura própria (defender, crescer, entrar ou não priorizar).
@@ -47,7 +48,7 @@ Três perguntas guiam a análise:
 2. **O quê:** em cada grupo de países, qual linha de produto deve liderar?
 3. **Quanto vale:** qual é o tamanho de cada grupo de mercados, e por onde começar?
 
-Para responder às duas primeiras, usamos o **k-médias** (*k-means*), o algoritmo de [agrupamento]{.termo} mais usado na prática. Este capítulo apresenta a técnica em detalhes, com uma base pequena em que é possível ver o que o algoritmo faz. O capítulo seguinte aplica a mesma técnica a uma base de clientes, com mais variáveis e foco na implantação. Para a terceira pergunta, **enriquecemos** a base com dados externos de população e renda.
+Para responder às duas primeiras, usamos o **k-médias** (*k-means*), o algoritmo de [agrupamento]{.termo} mais usado na prática. Este capítulo apresenta a técnica em detalhes, com uma base pequena em que é possível ver o que o algoritmo faz, e a compara com uma alternativa, o [agrupamento hierárquico]{.termo}. O capítulo seguinte aplica o k-médias a uma base de clientes, com mais variáveis e foco na implantação. Para a terceira pergunta, **enriquecemos** a base com dados externos de população e renda.
 
 Seguimos as etapas do [CRISP-DM]{.termo} apresentadas na introdução do livro. Todo o trabalho é feito em **R**.
 
@@ -56,8 +57,8 @@ Seguimos as etapas do [CRISP-DM]{.termo} apresentadas na introdução do livro. 
 | Entendimento do negócio | Esta introdução: as decisões da multinacional |
 | Entendimento dos dados | Dados e análise exploratória |
 | Preparação dos dados | Padronização (volume), cálculo das participações (mix) e enriquecimento com dados do Banco Mundial |
-| Modelagem | Como o k-médias funciona; segmentações por volume e por mix |
-| Avaliação | Cotovelo, silhouette, perfil dos grupos e comparação das duas segmentações |
+| Modelagem | Como o k-médias funciona; segmentações por volume e por mix; agrupamento hierárquico |
+| Avaliação | Cotovelo, silhouette, perfil dos grupos, comparação das duas segmentações e dos dois algoritmos |
 | Implantação | Quanto vale cada grupo, mapa e uso prático |
 
 ## Dados
@@ -437,6 +438,112 @@ Os países de **baixo consumo** se espalham por `r n_mix_no_baixo` grupos de mix
 O mesmo algoritmo, aplicado aos mesmos dados, produziu duas segmentações diferentes, porque as variáveis foram preparadas de formas diferentes (volume padronizado ou participações). Nenhuma é "a certa": cada uma responde a uma pergunta. Antes de rodar um agrupamento, defina qual decisão ele deve apoiar.
 :::
 
+## Outro algoritmo: agrupamento hierárquico {#sec-hierarquico}
+
+O k-médias exige escolher $k$ antes de rodar e entrega só a lista de grupos: ele não diz quais países são quase iguais nem quais grupos estão próximos entre si. O **agrupamento hierárquico** segue outro caminho e responde a essas perguntas:
+
+1. Começa com cada país sozinho em um grupo.
+2. Junta os dois grupos mais próximos.
+3. Repete o passo 2 até que todos os países estejam em um único grupo.
+
+O resultado é uma árvore, o [dendrograma]{.termo}, que registra a ordem das junções. A altura de cada junção indica o quanto os dois grupos eram diferentes: junções baixas unem países parecidos, e junções altas unem grupos distintos.
+
+Falta definir o que é a distância entre dois **grupos**, a chamada *ligação*. Usamos o método de **Ward**, que junta, a cada passo, os dois grupos cuja união menos aumenta a soma de quadrados dentro dos grupos. É o mesmo critério que o k-médias procura minimizar, o que torna os dois resultados comparáveis. Outras ligações, como a simples (distância entre os dois países mais próximos de cada grupo), podem produzir grupos bem diferentes.
+
+Aplicamos o método às participações do mix, as mesmas usadas na segmentação anterior:
+
+```{r}
+rownames(x_mix) <- dados_mix$pais
+
+hc_mix <- hclust(dist(x_mix), method = "ward.D2")
+```
+
+```{r}
+#| label: fig-bebidas-dendrograma
+#| fig-cap: "Dendrograma dos países pelo mix de bebidas. Os retângulos marcam o corte em 4 grupos."
+#| fig-height: 4.5
+#| graficos_base: true
+#| fig-alt: >-
+#|   Dendrograma com os 162 países na base, sem os nomes, e quatro retângulos marcando os
+#|   grupos. As três últimas junções acontecem nas alturas de cerca de 2,3, 3,2 e 4,5, bem
+#|   acima de todas as anteriores, que ficam abaixo de 1,3.
+plot(hc_mix, labels = FALSE, hang = -1, main = "", sub = "",
+     xlab = "Países", ylab = "Altura da junção")
+rect.hclust(hc_mix, k = 4, border = "#D55E00")
+```
+
+```{r}
+#| include: false
+alturas <- rev(hc_mix$height)  # da última junção para a primeira
+```
+
+Para obter os grupos, **cortamos** a árvore em uma altura: cada ramo abaixo do corte vira um grupo. A própria @fig-bebidas-dendrograma ajuda a escolher $k$, porque um bom corte passa por um intervalo grande entre duas junções. Ir de 4 para 3 grupos exige uma junção na altura `r fmt_dec(alturas[3], 2)`, quase o dobro da anterior (`r fmt_dec(alturas[4], 2)`), a que leva de 5 para 4. Ou seja, até 4 grupos juntamos países relativamente parecidos e, a partir daí, passamos a misturar perfis distintos. Os mesmos **4 grupos** da segmentação por mix são, portanto, uma escolha razoável também aqui.
+
+### Os dois algoritmos concordam?
+
+A tabela cruza os grupos do corte (linhas) com os grupos de mix do k-médias (colunas). Como a numeração dos ramos é arbitrária, o que importa é se cada linha se concentra em uma só coluna.
+
+```{r}
+grupos_hc <- cutree(hc_mix, k = 4)
+tab_hc <- table(grupos_hc, dados_mix$grupo_mix)
+
+tab_hc_kmedias <- as.data.frame.matrix(tab_hc) |>
+  mutate(Ramo = paste("Ramo", row_number()), .before = 1)
+```
+
+```{r}
+#| echo: false
+tabela(tab_hc_kmedias)
+```
+
+```{r}
+#| include: false
+n_concorda <- sum(apply(tab_hc, 1, max))
+sil_hc <- mean(silhouette(grupos_hc, dist(x_mix))[, "sil_width"])
+```
+
+Cada ramo corresponde a um grupo do k-médias, e `r n_concorda` dos `r nrow(x_mix)` países (`r pct(n_concorda / nrow(x_mix), 0)`) ficam no grupo correspondente. Os demais estão na fronteira entre dois perfis. O silhouette médio também é próximo: `r fmt_dec(sil_hc, 2)` no hierárquico e `r fmt_dec(sil(crit_mix, 4), 2)` no k-médias. Quando dois algoritmos diferentes chegam a grupos parecidos, temos mais confiança de que a segmentação reflete os dados, e não uma particularidade do método. Por isso, seguimos com os grupos do k-médias no restante do capítulo.
+
+### Com quem o Brasil se parece?
+
+A vantagem do dendrograma é permitir olhar **dentro** de um grupo. Suponha que a multinacional teve sucesso com um portfólio no Brasil e quer saber em que países testá-lo primeiro. O grupo do Brasil tem dezenas de países. Cortando a árvore mais embaixo, em 10 grupos, chegamos a um ramo menor, com os mercados de mix mais parecido com o brasileiro:
+
+```{r}
+grupos_10 <- cutree(hc_mix, k = 10)
+ramo_brasil <- names(grupos_10)[grupos_10 == grupos_10["Brazil"]]
+
+hc_brasil <- hclust(dist(x_mix[ramo_brasil, ]), method = "ward.D2")
+```
+
+```{r}
+#| label: fig-bebidas-ramo-brasil
+#| fig-cap: "Ramo do Brasil no dendrograma do mix de bebidas, no corte em 10 grupos."
+#| fig-height: 5
+#| graficos_base: true
+#| fig-alt: >-
+#|   Dendrograma horizontal com os 21 países do ramo do Brasil. O Brasil se junta primeiro à
+#|   Costa Rica, quase na altura zero, e depois a Polônia, Zâmbia, Madagascar e Tonga,
+#|   abaixo de 0,1. Estados Unidos, Canadá, Espanha, Paraguai e outros três países formam o
+#|   outro lado do ramo, que só se une ao do Brasil acima de 0,5.
+par(mar = c(4, 1, 0, 9))
+plot(as.dendrogram(hc_brasil), horiz = TRUE, xlab = "Altura da junção")
+```
+
+```{r}
+#| include: false
+# países que se juntam ao Brasil na primeira junção em que ele aparece
+coph_brasil <- as.matrix(cophenetic(hc_brasil))["Brazil", ]
+coph_brasil <- coph_brasil[names(coph_brasil) != "Brazil"]
+vizinhos <- names(coph_brasil)[coph_brasil == min(coph_brasil)]
+```
+
+O ramo tem `r length(ramo_brasil)` países. Na @fig-bebidas-ramo-brasil, a leitura é feita da direita para a esquerda: quanto antes um país se junta ao Brasil, mais parecido é o seu mix. O país mais próximo do Brasil é: `r txt_lista(vizinhos)`. Vale lembrar que a semelhança é só no **mix**: o volume, a renda e o tamanho desses mercados podem ser muito diferentes, e essas informações entram na próxima etapa.
+
+::: {.callout-tip title="Quando usar cada algoritmo"}
+- **Hierárquico:** bases pequenas, em que interessa ver a relação entre os casos ou não há uma ideia prévia de $k$. Os grupos não dependem de sorteio, mas uma junção feita no início nunca é desfeita.
+- **K-médias:** bases grandes e segmentações que precisam classificar casos novos, o que se faz pelo centroide mais próximo. O hierárquico calcula a distância entre todos os pares: com os 60 mil clientes do próximo capítulo, seriam cerca de 1,8 bilhão de distâncias, ou mais de 14 GB de memória, e um dendrograma ilegível.
+:::
+
 ## Enriquecimento com dados externos
 
 Até aqui, os grupos dizem como cada país consome, por pessoa. Para saber **quanto vale** cada grupo, falta o tamanho dos mercados: um país com consumo moderado e 100 milhões de adultos pode valer mais do que vários países pequenos de consumo alto.
@@ -469,11 +576,6 @@ dados <- dados |>
                             warn = FALSE))
 
 sem_codigo <- dados |> filter(is.na(iso3)) |> pull(pais)
-```
-
-```{r}
-#| include: false
-txt_lista <- function(x) if (length(x) == 0) "nenhum" else paste(x, collapse = ", ")
 ```
 
 O pacote reconheceu todos os nomes, exceto: `r txt_lista(sem_codigo)`. O nome "Micronesia" é ambíguo: pode ser a região da Oceania ou o país Estados Federados da Micronésia, que é o caso aqui. Situações como essa são comuns e se resolvem com uma correção manual, registrada no código:
@@ -649,7 +751,7 @@ A geografia aparece com clareza, embora o algoritmo não tenha recebido nenhuma 
 
 ## Conclusão
 
-Neste capítulo, usamos o k-médias para segmentar `r n_paises` países de duas formas: pelo **volume** de consumo de cada bebida, que mostra **onde** o hábito é forte, e pelo **mix** de bebidas, que mostra **o que** se bebe em cada lugar. As duas segmentações, feitas com o mesmo algoritmo e os mesmos dados, apontam direções diferentes, e juntas orientam a estratégia: o mix escolhe a linha de produto, e o volume, a prioridade. O enriquecimento com dados do Banco Mundial completou o quadro com o tamanho de cada mercado, mostrando que um consumo baixo por pessoa pode esconder um mercado grande.
+Neste capítulo, usamos o k-médias para segmentar `r n_paises` países de duas formas: pelo **volume** de consumo de cada bebida, que mostra **onde** o hábito é forte, e pelo **mix** de bebidas, que mostra **o que** se bebe em cada lugar. As duas segmentações, feitas com o mesmo algoritmo e os mesmos dados, apontam direções diferentes, e juntas orientam a estratégia: o mix escolhe a linha de produto, e o volume, a prioridade. O agrupamento hierárquico chegou a grupos de mix muito parecidos e mostrou, dentro deles, quais mercados são mais próximos entre si. O enriquecimento com dados do Banco Mundial completou o quadro com o tamanho de cada mercado, mostrando que um consumo baixo por pessoa pode esconder um mercado grande.
 
 **Limitações:**
 

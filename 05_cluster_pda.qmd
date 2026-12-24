@@ -47,7 +47,12 @@ O objetivo deste capítulo é aplicar o algoritmo [K-Means]{.termo v="k-medias"}
 
 - Como otimizar o orçamento de marketing focando nos grupos com maior potencial de retorno?
 
-O funcionamento do k-médias, a [padronização]{.termo} das variáveis e os critérios para escolher o número de grupos foram apresentados no capítulo anterior (@sec-kmeans). Aqui, o foco é o que muda em uma base de clientes real: muitas variáveis, a visualização dos grupos com o [PCA]{.termo}, o valor de cada grupo para o negócio e a implantação da segmentação.
+O funcionamento do k-médias, a [padronização]{.termo} das variáveis e os critérios para escolher o número de grupos foram apresentados no capítulo anterior (@sec-kmeans), e não são repetidos aqui. Os dois capítulos se complementam:
+
+- **Mercados de bebidas:** dados reais, com poucos casos e poucas variáveis. O objetivo era **entender o método** e comparar segmentações e algoritmos.
+- **Clientes do mercado:** dados simulados, com 60 mil clientes e 11 variáveis. O objetivo é **colocar a segmentação em uso**: visualizar os grupos com o [PCA]{.termo}, medir o valor de cada um para o negócio e classificar novos clientes.
+
+Com uma base desse tamanho, o agrupamento hierárquico (@sec-hierarquico) deixa de ser prático, e usamos só o k-médias.
 
 Seguimos as etapas do [CRISP-DM]{.termo} apresentadas na introdução do livro. Todo o trabalho é feito em **Python**.
 
@@ -331,7 +336,7 @@ df_norm = (df - media) / desvio
 ```
 
 ::: {.callout-note title="Hiperparâmetro k"}
-Inicialmente, fixamos $k=4$ com base em uma premissa de negócio: um número de segmentos que o time de marketing consegue operar. Verificamos essa escolha tecnicamente ao final desta seção, usando o Método do Cotovelo e o coeficiente de silhouette.
+Inicialmente, fixamos $k=4$ com base em uma premissa de negócio: um número de segmentos que o time de marketing consegue operar. Verificamos essa escolha ao final desta seção.
 :::
 
 O algoritmo é executado 10 vezes com inicializações diferentes (`n_init = 10`), e o melhor resultado é mantido. Como os rótulos numéricos que o K-Means atribui aos grupos são arbitrários (podem mudar de uma execução para outra), ordenamos os clusters pelo **gasto mediano em 6 meses**, do maior para o menor: o cluster A é sempre o de maior valor.
@@ -572,7 +577,7 @@ Os clusters A e D têm tamanhos parecidos (`r py$num$A_n` e `r py$num$D_n` clien
 
 ### Escolha do melhor valor de $k$
 
-Para verificar se $k=4$ é razoável, usamos os dois critérios apresentados no capítulo anterior (@sec-escolha-k): o método do cotovelo (no `scikit-learn`, a soma de quadrados dentro dos grupos se chama *inércia*) e o coeficiente de silhouette, ambos calculados sobre os dados padronizados. Com `r py$num$n_clientes` clientes, a silhouette é calculada em uma amostra de 10.000 clientes, por custo computacional.
+Para verificar se $k=4$ é razoável, usamos o cotovelo e a silhouette (@sec-escolha-k) sobre os dados padronizados. No `scikit-learn`, a soma de quadrados dentro dos grupos se chama *inércia*. Com `r py$num$n_clientes` clientes, a silhouette é calculada em uma amostra de 10.000 clientes, por custo computacional.
 
 ```{python}
 #| label: fig-clientes-k
@@ -621,10 +626,10 @@ for k, (ine, sil) in crit.items():
     num[f"sil_{k}"] = fmt_dec(sil, 2)
 ```
 
-Analisando a @fig-clientes-k, com $k$ variando de 2 a 7, observamos que:
+Na @fig-clientes-k, os dois critérios não apontam para o mesmo $k$:
 
-- No **Método do Cotovelo**, a inércia cai bastante de $k=2$ (cerca de `r py$num$inercia_2` mil) para $k=3$ (`r py$num$inercia_3` mil) e $k=4$ (`r py$num$inercia_4` mil), e passa a diminuir de forma mais suave a partir daí (`r py$num$inercia_5` mil com $k=5$). O "cotovelo" não é nítido, o que é comum em dados reais.
-- No **Coeficiente de silhouette**, o maior valor ocorre em **$k=3$** (`r py$num$sil_3`). Com $k=4$, ele cai para `r py$num$sil_4`, ainda acima dos valores de $k=5$ a $k=7$ (de `r py$num$sil_7` a `r py$num$sil_5`). Valores entre 0,2 e 0,4 são comuns em bases de clientes, em que os grupos se tocam nas bordas.
+- **Cotovelo:** a inércia cai de `r py$num$inercia_2` mil ($k=2$) para `r py$num$inercia_4` mil ($k=4$) e diminui de forma mais suave a partir daí, sem um "cotovelo" nítido.
+- **Silhouette:** o maior valor ocorre em **$k=3$** (`r py$num$sil_3`). Com $k=4$, cai para `r py$num$sil_4`, ainda acima dos valores de $k=5$ a $k=7$ (de `r py$num$sil_7` a `r py$num$sil_5`). Valores entre 0,2 e 0,4 são comuns em bases de clientes, em que os grupos se tocam nas bordas.
 
 Por que a silhouette prefere 3 grupos? Para descobrir, rodamos o K-Means também com $k=3$ e comparamos as duas segmentações. Na tabela abaixo, **cada linha é um grupo encontrado com $k=3$**, e as colunas mostram de qual cluster da segmentação com $k=4$ (A, B, C ou D) vêm os seus clientes. O nome de cada linha resume essa composição.
 
@@ -763,7 +768,7 @@ def classificar_clientes(novos, artefatos):
 
 ## Discussão
 
-Ao final desta análise, é fundamental refletir sobre a escolha do número de clusters ($k$). Os critérios estatísticos (cotovelo e silhouette) são um guia, e não uma regra: no mundo real, essa decisão é frequentemente exógena ao modelo.
+Os critérios estatísticos são um guia, e não uma regra: na prática, o número de clusters ($k$) muitas vezes é definido fora do modelo.
 
 #### O "K" Estatístico vs. O "K" de Negócio
 

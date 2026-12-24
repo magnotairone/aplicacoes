@@ -95,6 +95,16 @@ if (requireNamespace("ggrepel", quietly = TRUE)) {
 }
 knitr::knit_hooks$set(grade = .tema_do_chunk, paleta = .tema_do_chunk)
 
+# Opção de chunk `graficos_base: true`, para gráficos feitos com plot() em vez do
+# ggplot2 (ex.: dendrogramas): aplica a fonte e as cores do livro.
+knitr::knit_hooks$set(graficos_base = function(before, options) {
+  if (before) {
+    par(family = fonte, mar = c(4.5, 4, 0.5, 0.5), mgp = c(2.4, 0.7, 0), las = 1, cex = 0.85,
+        fg = tinta2, col = tinta, col.axis = tinta2, col.lab = tinta2)
+  }
+  NULL
+})
+
 # HTML: PNG com o ragg. PDF: figura vetorial com a fonte embutida.
 knitr::opts_chunk$set(dev = if (knitr::is_latex_output()) "cairo_pdf" else "ragg_png")
 
