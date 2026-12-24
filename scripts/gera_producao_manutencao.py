@@ -4,22 +4,30 @@ Parte da mesma história de `gera_dados_manutencao.py`. O modelo é treinado com
 dados até dezembro de 2024 e não é atualizado. Toda segunda-feira ele lê os dados
 registrados até o domingo e aponta as máquinas acima do limiar:
 
-- 20% dos alertas são sorteados para o grupo de controle e não são inspecionados;
-- os demais são inspecionados de segunda a sexta, do maior para o menor risco;
+- 40 máquinas sorteadas no início formam o grupo de controle: o modelo as avalia, mas
+  elas seguem só a preventiva;
+- as demais máquinas apontadas são inspecionadas de segunda a sexta, do maior para o menor risco;
 - a inspeção encontra um componente com desgaste acima de 75% em 90% das vezes, e
   ele é trocado no mesmo dia; as quebras súbitas não são detectadas;
 - se a máquina estiver parada no dia marcado, a inspeção é cancelada.
 
 Grava em `data/`, com o sufixo `_monitoramento`, as leituras, as ordens e o gabarito,
-e em `injetoras_previsoes.csv` o registro das previsões de cada semana.
+em `injetoras_previsoes.csv` o registro das previsões de cada semana e em
+`injetoras_semanas.csv` a tabela semanal de 2023 e 2024, usada no treinamento.
 
-    python scripts/gera_producao_manutencao.py
+    python scripts/gera_producao_manutencao.py            (cerca de 1 min)
+    python scripts/gera_producao_manutencao.py futuros    (20 futuros possíveis, cerca de 3 min)
+
+O segundo comando grava `injetoras_futuros.csv`: cada linha é um sorteio diferente do
+semestre, com e sem o modelo, a partir do mesmo passado.
 
 A lista de cada semana depende do modelo. Outra versão do scikit-learn pode gerar
 dados um pouco diferentes, e por isso o capítulo deve ler os arquivos gravados.
 """
 
+import sys
 import warnings
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 import pandas as pd
@@ -33,7 +41,7 @@ import avalia_dados_manutencao as aval
 import gera_dados_manutencao as gerador
 
 LIMIAR = 0.10                  # escolhido na validação do capítulo 2
-PARTE_CONTROLE = 0.20
+N_CONTROLE = 40
 DESGASTE_VISIVEL = 0.75
 CHANCE_DE_ACHAR = 0.90
 INICIO = pd.Timestamp("2025-01-06")
@@ -67,14 +75,12 @@ def treina(maquinas, lei, ords, limite=INICIO):
 class Producao:
     """Ligação entre a simulação e o modelo. `futuro` escolhe um dos futuros possíveis."""
 
-    def __init__(self, historia, modelo, futuro=0, usa_modelo=True, sorteio="alertas"):
+    def __init__(self, historia, modelo, futuro=0, usa_modelo=True):
         self.maquinas, self.lei, self.ords, _ = historia
         self.modelo, self.futuro, self.usa_modelo = modelo, futuro, usa_modelo
         self.rng = np.random.default_rng([gerador.SEMENTE, futuro, 1])   # inspeções e sorteio
         self.rng_registro = np.random.default_rng([gerador.SEMENTE, futuro, 2])
-        self.sorteio = sorteio
-        self.sorteadas = set(self.rng.choice(self.maquinas["id_maquina"], 40, replace=False)) \
-            if sorteio == "máquinas" else set()
+        self.controle = set(self.rng.choice(self.maquinas["id_maquina"], N_CONTROLE, replace=False))
         self.tampas = set(self.maquinas.loc[self.maquinas["setor"] == "Tampas", "id_maquina"])
         self.lidas, self.registradas, self.previsoes, self.fila = 0, [], [], {}
         # coletor fora do ar, na mesma frequência do passado (5 vezes por mês)
@@ -121,15 +127,9 @@ class Producao:
             sem = sem.drop(columns=["quebra_7d", "parada"])
             sem["prob"] = self.modelo.predict_proba(sem)[:, 1]
             sem["alerta"] = sem["prob"] >= LIMIAR
-            sem["grupo"] = ""
-            if self.sorteio == "máquinas":
-                controle = sem["alerta"] & sem["id_maquina"].isin(self.sorteadas)
-            else:
-                controle = sem["alerta"] & (self.rng.random(len(sem)) < PARTE_CONTROLE)
-            sem.loc[sem["alerta"], "grupo"] = "inspeção"
-            sem.loc[controle, "grupo"] = "controle"
+            sem["grupo"] = np.where(sem["id_maquina"].isin(self.controle), "controle", "modelo")
             sem["data_inspecao"], sem["resultado"] = pd.NaT, ""
-            fila = sem[sem["grupo"] == "inspeção"].sort_values("prob", ascending=False)
+            fila = sem[sem["alerta"] & (sem["grupo"] == "modelo")].sort_values("prob", ascending=False)
             self.fila = {}
             for k, linha in enumerate(fila.index):
                 quando = 5 * k // len(fila)
@@ -153,22 +153,43 @@ class Producao:
         return list(achados)
 
 
-def roda(historia, modelo, futuro=0, usa_modelo=True, sorteio="alertas"):
-    p = Producao(historia, modelo, futuro, usa_modelo, sorteio)
+def roda(historia, modelo, futuro=0, usa_modelo=True):
+    p = Producao(historia, modelo, futuro, usa_modelo)
     _, leituras, ordens, gabarito, _ = gerador.simula(gerador.SEMENTE, p)
     p.registra(list(leituras.itertuples(index=False, name=None)))
     lei, ords = p.tabelas(ordens)
     novo = gabarito["data_ocorrencia"] > gerador.FIM_CAPITULO
     prev = pd.concat(p.previsoes, ignore_index=True) if p.previsoes else None
-    if prev is not None:
-        prev.attrs["sorteadas"] = sorted(p.sorteadas)
     return lei, ords, gabarito[novo], prev
+
+
+def compara(futuro):
+    """O mesmo semestre com e sem o modelo; as quebras são contadas a partir de INICIO."""
+    historia, modelo = compara.base
+    _, _, sem_modelo, _ = roda(historia, modelo, futuro, usa_modelo=False)
+    _, ords, gab, prev = roda(historia, modelo, futuro)
+    ords, gab = ords[ords["data_ocorrencia"] >= INICIO], gab[gab["data_ocorrencia"] >= INICIO]
+    sem_modelo = sem_modelo[sem_modelo["data_ocorrencia"] >= INICIO]
+    controle = prev.loc[prev["grupo"] == "controle", "id_maquina"].unique()
+    return {"futuro": futuro, "quebras_sem_modelo": len(sem_modelo), "quebras_com_modelo": len(gab),
+            "inspecoes": int((ords["tipo"] == "inspeção").sum()),
+            "reparos": int((ords["tipo"] == "reparo planejado").sum()),
+            "quebras_controle": int(gab["id_maquina"].isin(controle).sum()),
+            "quebras_modelo": int((~gab["id_maquina"].isin(controle)).sum())}
 
 
 if __name__ == "__main__":
     warnings.filterwarnings("ignore")
+    opcoes = dict(index=False, encoding="utf-8", lineterminator="\n")
     historia = passado()
     modelo, _ = treina(*historia[:3])
+    if sys.argv[1:] == ["futuros"]:
+        compara.base = historia, modelo
+        with ProcessPoolExecutor(4) as ex:
+            futuros = pd.DataFrame(ex.map(compara, range(20)))
+        futuros.to_csv(gerador.PASTA / "injetoras_futuros.csv", **opcoes)
+        print(futuros.to_string(index=False))
+        sys.exit()
     lei, ords, gab, prev = roda(historia, modelo)
     corte = gerador.FIM_CAPITULO
     lei, ords = lei[lei["data"] > corte], ords[ords["data_ocorrencia"] > corte].copy()
@@ -179,11 +200,13 @@ if __name__ == "__main__":
     ords = pd.concat([ords, copia]).sort_values(["data_registro", "id_maquina"], ignore_index=True)
     ords["id_ordem"] = [f"OS-{i:05d}" for i in range(len(historia[2]) + 1,
                                                      len(historia[2]) + len(ords) + 1)]
-    opcoes = dict(index=False, encoding="utf-8", lineterminator="\n")
+    semanas = aval.tabela_semanal(historia[0], *aval.limpa(*historia[1:3]),
+                                  pd.date_range("2023-01-02", "2024-12-23", freq="W-MON"))
+    colunas = ["segunda", "id_maquina", "setor", "porte"] + aval.NUMERICAS
     for nome, tab in [("leituras_monitoramento", lei), ("gabarito_monitoramento", gab),
                       ("ordens_monitoramento", ords[["id_ordem"] + COLUNAS_ORDENS]),
-                      ("previsoes", prev[["segunda", "id_maquina", "setor", "porte"] + aval.NUMERICAS
-                                         + ["prob", "alerta", "grupo", "data_inspecao", "resultado"]]
-                       .round(4))]:
+                      ("previsoes", prev[colunas + ["prob", "alerta", "grupo", "data_inspecao", "resultado"]]
+                       .round(4)),
+                      ("semanas", semanas[colunas + ["quebra_7d"]].round(4))]:
         tab.to_csv(gerador.PASTA / f"injetoras_{nome}.csv", **opcoes)
         print(f"{nome}: {len(tab)} linhas")

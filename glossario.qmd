@@ -356,6 +356,12 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 *Ver* [Conversando com seus documentos](07_rag.qmd#o-rag-em-poucas-linhas).
 :::
 
+::: {#gl-psi .verbete}
+**PSI (índice de estabilidade populacional).** Medida de quanto a distribuição de uma variável mudou entre dois períodos. Fica perto de zero quando nada mudou e, por convenção, indica mudança grande acima de 0,25. Do inglês *population stability index*.
+
+*Ver* [Acompanhando um modelo em produção](10_monitoramento.qmd#sec-entradas).
+:::
+
 ## R {.unnumbered}
 
 ::: {#gl-rag .verbete}

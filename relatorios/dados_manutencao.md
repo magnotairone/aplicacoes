@@ -22,7 +22,7 @@ python scripts/avalia_dados_manutencao.py figuras
 | `injetoras_gabarito.csv` | natureza de cada quebra, usada só no fim do capítulo | 1.112 |
 | `injetoras_materia_prima.csv` | proporção de reciclado por lote, usada só no fim do capítulo | 95 |
 
-O capítulo treina, valida e testa os modelos com os dados até junho de 2024 e reserva o segundo semestre para o backtest. As comparações abaixo usam apenas o período até junho de 2024. Os arquivos terminados em `_monitoramento` cobrem de janeiro a junho de 2025 e estão reservados para um futuro capítulo de monitoramento.
+O capítulo treina, valida e testa os modelos com os dados até junho de 2024 e reserva o segundo semestre para o backtest. As comparações abaixo usam apenas o período até junho de 2024. Os arquivos terminados em `_monitoramento` cobrem de janeiro a junho de 2025, com o modelo em uso, e são gerados por `scripts/gera_producao_manutencao.py` para o capítulo de monitoramento.
 
 Há três mudanças propositais depois do teste: bombas de um novo fornecedor em Potes (out/2024, dentro do backtest), sensor de vibração recalibrado em Tampas (jan/2025) e preventiva de 90 para 120 dias (abr/2025).
 
