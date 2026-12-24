@@ -209,7 +209,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-grupo-de-controle .verbete}
 **Grupo de controle.** Parte do público, de preferência sorteada, que não recebe a ação testada. A comparação com quem recebeu mostra o efeito da ação.
 
-*Ver* [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd#provar-o-valor-em-campo).
+*Ver* [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd#teste-em-campo).
 :::
 
 ## H {.unnumbered}
@@ -273,7 +273,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-lift .verbete}
 ***Lift*.** Quantas vezes um resultado é mais frequente em um grupo do que na média. Um *lift* de 4 na lista de clientes indica quatro vezes mais adesões do que na escolha ao acaso. Nas regras de associação, compara a confiança da regra com a frequência do consequente.
 
-*Ver* [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd#comparar-com-uma-referência); [Venda cruzada](06_mercado.qmd#conceitos-básicos).
+*Ver* [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd#métricas-e-referência-de-comparação); [Venda cruzada](06_mercado.qmd#conceitos-básicos).
 :::
 
 ::: {#gl-limiar .verbete}
@@ -317,7 +317,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-modelo-de-referencia .verbete}
 **Modelo de referência (*baseline*).** Alternativa simples contra a qual um modelo é comparado, como prever sempre a média ou aplicar a regra que a empresa já usa.
 
-*Ver* [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd#comparar-com-uma-referência); [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#sec-regras).
+*Ver* [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd#métricas-e-referência-de-comparação); [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#sec-regras).
 :::
 
 ## O {.unnumbered}
@@ -473,7 +473,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-teste-ab .verbete}
 **Teste A/B.** Experimento que sorteia o público entre duas versões de uma ação e compara os resultados, para medir o efeito da diferença entre elas.
 
-*Ver* [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd#provar-o-valor-em-campo).
+*Ver* [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd#teste-em-campo).
 :::
 
 ::: {#gl-token .verbete}
@@ -493,7 +493,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-unidade-de-analise .verbete}
 **Unidade de análise.** Aquilo a que cada previsão se refere, como um cliente, uma compra ou uma máquina em determinado dia.
 
-*Ver* [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd#a-unidade-de-análise).
+*Ver* [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd#a-decisão-e-a-unidade-de-análise).
 :::
 
 ::: {#gl-uplift .verbete}
