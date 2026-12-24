@@ -163,6 +163,7 @@ O caso de uma máquina ajuda a entender o que aconteceu. A @fig-mon-reparo mostr
 
 ```{python}
 #| label: fig-mon-reparo
+#| results: hide
 #| fig-cap: "Vibração da injetora INJ-107 antes e depois do reparo planejado. A linha tracejada marca o dia da inspeção."
 #| fig-alt: >-
 #|   Linha da vibração diária e da média de sete dias, de abril a junho de 2025. A média sobe de cerca de 2,7 para 3,7 milímetros por segundo na segunda quinzena de maio e volta a ficar perto de 2,9 depois da inspeção de 26 de maio.
@@ -210,6 +211,7 @@ A @fig-mon-qualidade compara as métricas do mesmo modelo, no mesmo semestre, no
 
 ```{python}
 #| label: fig-mon-qualidade
+#| results: hide
 #| fig-cap: "Precisão e recall no teste e em cada grupo durante o uso. Só nas máquinas do grupo do modelo os alertas levam a inspeções."
 #| fig-alt: >-
 #|   Barras horizontais em dois painéis. Precisão de 21% no teste, 18% no controle e 6% no grupo do modelo. Recall de 37% no teste, 50% no controle e 12% no grupo do modelo.
@@ -218,9 +220,9 @@ grupos = {'Teste (2024)': no_teste, 'Controle (2025)': qualidade(controle),
 fig, axes = plt.subplots(1, 2, figsize=(9, 4), sharey=True)
 for ax, medida in zip(axes, ['Precisão (%)', 'Recall (%)']):
     barras = ax.barh(list(grupos), [g[medida] for g in grupos.values()], color=['C4', 'C0', 'C1'])
-    _ = ax.bar_label(barras, labels=[fmt_dec(g[medida], 0) for g in grupos.values()], padding=4)
-    _ = ax.set_title(medida)
-    _ = ax.set_xlim(0, 60)
+    ax.bar_label(barras, labels=[fmt_dec(g[medida], 0) for g in grupos.values()], padding=4)
+    ax.set_title(medida)
+    ax.set_xlim(0, 60)
     ax.grid(axis='y', visible=False)
 axes[0].invert_yaxis()
 plt.tight_layout()
@@ -303,6 +305,7 @@ Como a base é simulada, podemos ver esse acaso em ação. O arquivo `injetoras_
 
 ```{python}
 #| label: fig-mon-futuros
+#| results: hide
 #| fig-cap: "Redução das quebras estimada pelo grupo de controle em vinte versões simuladas do semestre."
 #| fig-alt: >-
 #|   Barras com a redução estimada das quebras em vinte versões do semestre, de cerca de 12% a 57%. A média é de 39%, e a versão usada no capítulo é a segunda menor, com 23%.
@@ -319,7 +322,7 @@ plt.bar(range(1, 21), 100 * futuros.loc[ordem, 'estimada'], color=cores)
 plt.axhline(100 * futuros['estimada'].mean(), color='black', linestyle='--', linewidth=1.2)
 plt.text(0.4, 100 * futuros['estimada'].mean() + 1, 'Média das vinte versões')
 plt.grid(axis='x', visible=False)
-_ = plt.xticks([])
+plt.xticks([])
 plt.xlabel('Versões do semestre, em ordem crescente (em laranja, a deste capítulo)')
 plt.ylabel('Redução estimada (%)')
 plt.tight_layout()
@@ -399,6 +402,7 @@ A vibração tem o problema oposto. Na fábrica toda, o PSI permanece baixo. Qua
 
 ```{python}
 #| label: fig-mon-psi
+#| results: hide
 #| fig-cap: "PSI mensal da temperatura do óleo, conforme a referência usada, e da vibração, na fábrica toda e no setor de Tampas. A linha tracejada marca 0,25."
 #| fig-alt: >-
 #|   Dois gráficos de linhas de janeiro a junho de 2025. À esquerda, o PSI da temperatura chega a 1,2 em janeiro na comparação com os dois anos inteiros e fica perto de zero na comparação com o mesmo mês. À direita, o PSI da vibração fica acima de 0,3 em Tampas a partir de fevereiro e abaixo de 0,1 na fábrica toda.
@@ -422,8 +426,8 @@ for ax, (titulo, linhas) in zip(axes, series.items()):
     for nome, valores in linhas.items():
         ax.plot(rotulos, valores, marker='o', label=nome)
     ax.axhline(0.25, color='black', linestyle='--', linewidth=1)
-    _ = ax.set_title(titulo)
-    _ = ax.set_ylim(0, 1.75 if titulo.startswith('Temp') else 0.65)
+    ax.set_title(titulo)
+    ax.set_ylim(0, 1.75 if titulo.startswith('Temp') else 0.65)
     ax.tick_params(axis='x', labelsize=8)
     ax.legend(title='', loc='upper right')
 axes[0].set_ylabel('PSI')
@@ -521,6 +525,7 @@ Os sinais das seções anteriores cabem em um painel de quatro gráficos, atuali
 
 ```{python}
 #| label: fig-mon-painel
+#| results: hide
 #| fig-cap: "Painel de acompanhamento do modelo, por mês."
 #| fig-alt: >-
 #|   Quatro gráficos mensais. Os alertas por semana caem de 17 para cerca de 9. As inspeções que encontram problema passam de menos da metade no primeiro trimestre para mais da metade no segundo. As semanas com quebra aumentam mais no controle do que no grupo do modelo a partir de abril. O PSI da vibração em Tampas passa de 0,25 em fevereiro, e o dos dias desde a manutenção, em maio.
@@ -537,14 +542,14 @@ axes[0, 1].set_title('Inspeções que encontram problema (%)')
 axes[1, 0].plot(rotulos, taxa['controle'], marker='o', label='Controle')
 axes[1, 0].plot(rotulos, taxa['modelo'], marker='o', label='Modelo')
 axes[1, 0].set_title('Semanas com quebra (%)')
-_ = axes[1, 0].set_ylim(0, None)
+axes[1, 0].set_ylim(0, None)
 axes[1, 0].legend(title='')
 axes[1, 1].plot(rotulos, series['Vibração']['Setor de Tampas'], marker='o', label='Vibração em Tampas')
 axes[1, 1].plot(rotulos, [psi(r['dias_desde_manut'], d['dias_desde_manut'])
                           for r, d in zip(ref_mes, por_mes)], marker='o', label='Dias desde a manutenção')
 axes[1, 1].axhline(0.25, color='black', linestyle='--', linewidth=1)
 axes[1, 1].set_title('PSI')
-_ = axes[1, 1].set_ylim(0, 1)
+axes[1, 1].set_ylim(0, 1)
 axes[1, 1].legend(title='', loc='upper left')
 for ax in axes.ravel():
     ax.tick_params(axis='x', labelsize=8)
