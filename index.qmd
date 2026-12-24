@@ -51,8 +51,8 @@ A maior parte dos casos usa técnicas de **aprendizado de máquina**, divididas 
 ### Aprendizado supervisionado
 
 - [**Manutenção preditiva**](02_classificacao_manutencao_preventiva.qmd) (classificação, em Python). Uma indústria quer saber quais equipamentos inspecionar antes que quebrem. A partir de sensores como temperatura, rotação, torque e desgaste da ferramenta, modelos de classificação estimam a probabilidade de falha. Como uma quebra custa muito mais do que uma inspeção, o capítulo transforma essa probabilidade em uma regra de decisão, escolhendo o limiar que minimiza o custo total.
-- [**Aluguel de apartamentos em São Paulo**](03_regressao.qmd) (regressão, em R). Uma imobiliária precisa sugerir o valor do aluguel de um imóvel recém-anunciado. Com cerca de 13,6 mil anúncios, o capítulo compara regressão linear, árvore de decisão e floresta aleatória, mede o erro de previsão em dados nunca vistos pelo modelo e mostra quais características (metragem, condomínio, localização) mais pesam no preço.
-- [**Um modelo otimizado para sugerir o aluguel**](03a_anexo_regressao.qmd) (regressão, em R). Um anexo ao caso anterior que leva o modelo para mais perto do uso em produção: inclui o bairro como variável, modela o logaritmo do preço, ajusta hiperparâmetros por validação cruzada comparando floresta aleatória e XGBoost e termina com uma função que sugere uma faixa de aluguel para um imóvel novo.
+- [**Aluguel de apartamentos em São Paulo**](03_regressao.qmd) (regressão, em R). Uma plataforma de anúncios quer sugerir o valor do aluguel no momento em que o imóvel é cadastrado. A partir de cinco tabelas simuladas (imóveis, anúncios, mudanças de preço, contratos e distritos), o capítulo monta a base do modelo, trata dados faltantes com causas diferentes, separa o preço pedido do valor fechado e compara regressão linear, árvore de decisão e floresta aleatória em contratos posteriores aos do treinamento.
+- [**Um modelo otimizado para sugerir o aluguel**](03a_anexo_regressao.qmd) (regressão, em R). Um anexo ao caso anterior que leva o modelo para mais perto do uso em produção: inclui o distrito como variável, modela o logaritmo do valor, ajusta hiperparâmetros por validação cruzada comparando floresta aleatória e XGBoost e termina com uma função que sugere uma faixa de aluguel para um imóvel novo.
 
 ### Aprendizado não supervisionado
 
@@ -87,7 +87,7 @@ Este material não é um curso de programação. Alguma familiaridade com R ou P
 
 Os códigos-fonte deste livro estão disponíveis no [repositório do projeto no GitHub](https://github.com/magnotairone/aplicacoes), e as bases de dados e os documentos utilizados nos capítulos estão reunidos nesta [pasta pública](https://tinyurl.com/3f8ez3hz).
 
-Para reproduzir as análises, baixe os arquivos da pasta e salve-os em um diretório chamado `data`, no mesmo local em que estiver o código. Os códigos leem os arquivos a partir desse diretório (por exemplo, `data/sao-paulo-properties-april-2019.csv`).
+Para reproduzir as análises, baixe os arquivos da pasta e salve-os em um diretório chamado `data`, no mesmo local em que estiver o código. Os códigos leem os arquivos a partir desse diretório (por exemplo, `data/aluguel_imoveis.csv`).
 
 ## Uso de inteligência artificial
 
