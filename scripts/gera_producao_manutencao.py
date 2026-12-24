@@ -163,6 +163,21 @@ def roda(historia, modelo, futuro=0, usa_modelo=True):
     return lei, ords, gabarito[novo], prev
 
 
+def sem_recalibracao(historia, modelo, lei, ords, prev):
+    """Probabilidade de cada previsão se as leituras de Tampas fossem corrigidas.
+
+    As inspeções e as quebras são as que ocorreram; só a escala do sensor muda.
+    """
+    maquinas, lei = historia[0], lei[lei["data"] >= "2024-05-01"].copy()
+    tampas = maquinas.loc[maquinas["setor"] == "Tampas", "id_maquina"]
+    recal = (lei["data"] >= gerador.MUDANCAS["vibracao_recalibrada"]) & lei["id_maquina"].isin(tampas)
+    lei.loc[recal, "vibracao"] /= 1.15
+    sem = aval.tabela_semanal(maquinas, *aval.limpa(lei, ords), SEGUNDAS)
+    sem["prob_corrigida"] = modelo.predict_proba(sem)[:, 1]
+    return prev.merge(sem[["segunda", "id_maquina", "prob_corrigida"]], how="left",
+                      on=["segunda", "id_maquina"], validate="one_to_one")
+
+
 def compara(futuro):
     """O mesmo semestre com e sem o modelo; as quebras são contadas a partir de INICIO."""
     historia, modelo = compara.base
@@ -191,6 +206,7 @@ if __name__ == "__main__":
         print(futuros.to_string(index=False))
         sys.exit()
     lei, ords, gab, prev = roda(historia, modelo)
+    prev = sem_recalibracao(historia, modelo, lei, ords, prev)
     corte = gerador.FIM_CAPITULO
     lei, ords = lei[lei["data"] > corte], ords[ords["data_ocorrencia"] > corte].copy()
     # 5% das quebras são digitadas duas vezes
@@ -205,8 +221,8 @@ if __name__ == "__main__":
     colunas = ["segunda", "id_maquina", "setor", "porte"] + aval.NUMERICAS
     for nome, tab in [("leituras_monitoramento", lei), ("gabarito_monitoramento", gab),
                       ("ordens_monitoramento", ords[["id_ordem"] + COLUNAS_ORDENS]),
-                      ("previsoes", prev[colunas + ["prob", "alerta", "grupo", "data_inspecao", "resultado"]]
-                       .round(4)),
+                      ("previsoes", prev[colunas + ["prob", "prob_corrigida", "alerta", "grupo", "data_inspecao", "resultado"]]
+                       .round({c: 4 for c in aval.NUMERICAS + ["prob"]} | {"prob_corrigida": 8})),
                       ("semanas", semanas[colunas + ["quebra_7d"]].round(4))]:
         tab.to_csv(gerador.PASTA / f"injetoras_{nome}.csv", **opcoes)
         print(f"{nome}: {len(tab)} linhas")
