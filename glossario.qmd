@@ -177,7 +177,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-falso-positivo-e-falso-negativo .verbete}
 **Falso positivo e falso negativo.** Os dois erros possíveis em uma classificação com duas classes. O falso positivo é um alarme sem evento, e o falso negativo é um evento que passou sem alarme. Os custos dos dois costumam ser diferentes.
 
-*Ver* [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#impacto-financeiro-e-escolha-do-limiar).
+*Ver* [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#sec-custos).
 :::
 
 ::: {#gl-floresta-aleatoria .verbete}
@@ -299,7 +299,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-modelo-de-referencia .verbete}
 **Modelo de referência (*baseline*).** Alternativa simples contra a qual um modelo é comparado, como prever sempre a média ou aplicar a regra que a empresa já usa.
 
-*Ver* [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd#comparar-com-uma-referência); [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#modelos).
+*Ver* [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd#comparar-com-uma-referência); [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#sec-regras).
 :::
 
 ## O {.unnumbered}
@@ -461,7 +461,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-treinamento-validacao-e-teste .verbete}
 **Treinamento, validação e teste.** As três partes em que os dados são divididos. O modelo aprende na primeira, as escolhas são feitas na segunda e o desempenho final é medido uma única vez na terceira.
 
-*Ver* [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#separação-dos-dados); [Aluguel de apartamentos](03_regressao.qmd#separação-dos-dados).
+*Ver* [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#sec-separacao-tempo); [Aluguel de apartamentos](03_regressao.qmd#separação-dos-dados).
 :::
 
 ## U {.unnumbered}
@@ -501,7 +501,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-vazamento-de-informacao .verbete}
 **Vazamento de informação (*data leakage*).** Uso, no treinamento, de uma informação que não estaria disponível no momento da previsão. O modelo parece excelente na avaliação e falha na prática.
 
-*Ver* [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd#o-momento-da-previsão); [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#por-que-failure-type-fica-de-fora).
+*Ver* [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd#o-momento-da-previsão); [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#o-que-se-sabia-na-segunda-feira).
 :::
 
 ## X {.unnumbered}
