@@ -42,7 +42,7 @@ def tabela_semanal(maquinas, lei, ords, segundas):
     dia["sem_leitura"] = (dia["horas_uso"].notna() & dia[SENSORES].isna().any(axis=1)).astype(int)
     dia["horas_uso"] = dia["horas_uso"].fillna(0)
 
-    manut = ords[ords["tipo"].isin(["quebra", "preventiva"])].copy()
+    manut = ords[ords["tipo"].isin(["quebra", "preventiva", "reparo planejado"])].copy()
     manut["conhecida"] = manut[["data_registro", "data_conclusao"]].max(axis=1)
     manut = manut.sort_values("conhecida")
     dia = pd.merge_asof(dia.sort_values("data"), manut[["id_maquina", "conhecida"]],
@@ -107,7 +107,7 @@ def custo(y, alerta):
 
 
 def base(semente):
-    maquinas, leituras, ordens, gabarito, reciclado = gerador.gera(semente, monitoramento=False)
+    maquinas, leituras, ordens, gabarito, reciclado = gerador.gera(semente)
     lei, ords = limpa(leituras[leituras["data"] <= FIM_TESTE],
                       ordens[ordens["data_ocorrencia"] <= FIM_TESTE])
     sem = tabela_semanal(maquinas, lei, ords, pd.date_range("2023-01-02", "2024-06-24", freq="W-MON"))

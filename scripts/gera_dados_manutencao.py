@@ -21,8 +21,8 @@ natureza de cada quebra (gradual ou súbita), em `injetoras_gabarito.csv`. As du
 são usadas apenas no fim do capítulo.
 
 O capítulo usa os dados até dezembro de 2024; o segundo semestre serve ao backtest.
-Os meses de janeiro a junho de 2025 são gravados à parte, com o sufixo
-`_monitoramento`, para um capítulo futuro sobre o acompanhamento do modelo.
+Os meses de janeiro a junho de 2025, com o modelo em uso, são simulados em
+`gera_producao_manutencao.py` e gravados com o sufixo `_monitoramento`.
 A partir de outubro de 2024 há três mudanças plantadas (ver MUDANCAS).
 
 Uso, a partir da raiz do projeto:
@@ -65,7 +65,12 @@ def sinal(desgaste):
     return np.clip((desgaste - 0.70) / 0.30, 0, 1.4) ** 1.5
 
 
-def simula(semente=SEMENTE, adia_preventivas=True):
+def simula(semente=SEMENTE, producao=None):
+    """História das máquinas, dia a dia.
+
+    Com `producao` (ver `gera_producao_manutencao.py`), o futuro a partir de 2025 é
+    sorteado de novo e as inspeções pedidas pelo modelo mudam o estado das máquinas.
+    """
     rng = np.random.default_rng(semente)
     n = N_MAQUINAS
     dias = pd.date_range(INICIO_SIMULACAO, FIM)
@@ -118,6 +123,8 @@ def simula(semente=SEMENTE, adia_preventivas=True):
                        dias[min(conclusao, len(dias) - 1)], horas_paradas))
 
     for d, dia in enumerate(dias):
+        if producao and dia == pd.Timestamp(FIM_CAPITULO) + pd.Timedelta(days=1):
+            rng = np.random.default_rng([semente, producao.futuro])
         # uso: demanda comum da fábrica (maior no fim do ano) e folga aos domingos
         demanda = 0.95 * demanda + rng.normal(0, 0.015)
         sazonal = 0.06 * np.cos(2 * np.pi * (dia.dayofyear - 320) / 365)
@@ -127,7 +134,7 @@ def simula(semente=SEMENTE, adia_preventivas=True):
         horas = np.where(volta > d, 0, horas)
 
         # a mudança de prazo também adia as preventivas já marcadas
-        if adia_preventivas and dia == mudanca["preventiva_120_dias"]:
+        if producao and dia == mudanca["preventiva_120_dias"]:
             proxima_prev = proxima_prev + (120 - CICLO_PREVENTIVA)
         # preventivas (em dias úteis) e trocas de molde
         fazer = (proxima_prev <= d) & (volta <= d) & (dia.dayofweek < 5)
@@ -141,6 +148,19 @@ def simula(semente=SEMENTE, adia_preventivas=True):
             padrao[i] = ciclo_porte[i] * rng.uniform(0.8, 1.25)
             proximo_molde[i] = d + int(rng.integers(15, 75))
             abre(d, i, "troca de molde", "", round(rng.uniform(1, 4), 1), d)
+
+        # inspeções pedidas pelo modelo, só em máquinas em operação
+        for i in (producao.agenda(d, dia, ids, leituras, ordens) if producao else []):
+            if volta[i] > d or horas[i] == 0:
+                producao.cancela(i)
+                continue
+            abre(d, i, "inspeção", "", 1.0, d)
+            achados = producao.inspeciona(i, desgaste[i])
+            for c in achados:
+                desgaste[i, c] = producao.rng.uniform(0, 0.10)
+            if achados:                       # uma ordem por visita, com todos os componentes
+                abre(d, i, "reparo planejado", " e ".join(COMPONENTES[c] for c in achados), 4.0, d)
+            horas[i] *= 0.7 if achados else 0.95
 
         # desgaste do dia
         ritmo = (horas / 18) * np.exp(0.035 * (idade - 8) + EFEITO_RECICLADO * rec[d]) * fragilidade
@@ -200,9 +220,6 @@ def suja(leituras, ordens, semente=SEMENTE):
     rng = np.random.default_rng(semente + 1)
     lei = leituras.sort_values(["id_maquina", "data"], ignore_index=True)
     sensores = ["temp_oleo", "pressao", "ciclo", "vibracao"]
-    recal = (lei["data"] >= MUDANCAS["vibracao_recalibrada"]) & lei["id_maquina"].isin(
-        ordens.attrs["tampas"])
-    lei.loc[recal, "vibracao"] *= 1.15
     lei[sensores + ["ciclo_padrao"]] = lei[sensores + ["ciclo_padrao"]].round(2)
     lei["horas_uso"] = lei["horas_uso"].round(1)
 
@@ -225,38 +242,18 @@ def suja(leituras, ordens, semente=SEMENTE):
     return lei.sort_values(["data", "id_maquina"], ignore_index=True), ords
 
 
-def historia(semente, adia_preventivas):
-    maquinas, leituras, ordens, gabarito, reciclado = simula(semente, adia_preventivas)
+def gera(semente=SEMENTE):
+    """Tabelas do capítulo 2, sem inspeções. Vale até FIM_CAPITULO.
+
+    O ano de 2025, em que o modelo está em uso, é simulado em
+    `gera_producao_manutencao.py`, a partir desta mesma história.
+    """
+    maquinas, leituras, ordens, gabarito, reciclado = simula(semente)
     leituras = leituras[leituras["data"] >= INICIO_LEITURAS]
     ordens = ordens[ordens["data_ocorrencia"] >= INICIO_ORDENS].reset_index(drop=True)
-    ordens.attrs["tampas"] = maquinas.loc[maquinas["setor"] == "Tampas", "id_maquina"].tolist()
     leituras, ordens = suja(leituras, ordens, semente)
     gabarito = gabarito[gabarito["data_ocorrencia"] >= INICIO_ORDENS].reset_index(drop=True)
     return maquinas, leituras, ordens, gabarito, reciclado
-
-
-def gera(semente=SEMENTE, monitoramento=True):
-    """Devolve as tabelas. Sem `monitoramento`, só o período do capítulo 2 deve ser usado.
-
-    Adiar as preventivas muda o número de linhas e, com ele, o sorteio dos defeitos
-    em toda a base. Para que o capítulo 2 não mude, os dados anteriores ao adiamento
-    vêm da história sem ele; as duas são iguais até essa data.
-    """
-    antes = historia(semente, False)
-    if not monitoramento:
-        return antes
-    depois = historia(semente, True)
-    corte = pd.Timestamp(MUDANCAS["preventiva_120_dias"])
-
-    def junta(a, b, coluna):
-        return pd.concat([a[a[coluna] < corte], b[b[coluna] >= corte]], ignore_index=True)
-
-    leituras = junta(antes[1], depois[1], "data")
-    ordens = junta(antes[2], depois[2], "data_ocorrencia")
-    ordens = ordens.sort_values(["data_registro", "id_maquina"], ignore_index=True)
-    ordens["id_ordem"] = [f"OS-{i:05d}" for i in range(1, len(ordens) + 1)]
-    gabarito = junta(antes[3], depois[3], "data_ocorrencia")
-    return antes[0], leituras, ordens, gabarito, antes[4]
 
 
 if __name__ == "__main__":
@@ -272,5 +269,7 @@ if __name__ == "__main__":
                            ("materia_prima", lotes, "data_inicio")]:
         ate = tab[col] <= FIM_CAPITULO
         tab[ate].to_csv(PASTA / f"injetoras_{nome}.csv", **opcoes)
-        tab[~ate].to_csv(PASTA / f"injetoras_{nome}_monitoramento.csv", **opcoes)
-        print(f"{nome}: {ate.sum()} linhas no capítulo, {(~ate).sum()} no monitoramento")
+        print(f"{nome}: {ate.sum()} linhas")
+    # o reciclado não depende das inspeções
+    lotes[lotes["data_inicio"] > FIM_CAPITULO].to_csv(
+        PASTA / "injetoras_materia_prima_monitoramento.csv", **opcoes)
