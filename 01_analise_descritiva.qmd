@@ -660,6 +660,10 @@ adverso <- voos_clima |>
   filter(!is.na(dep_delay), !is.na(visib), !is.na(precip), !is.na(wind_speed)) |>
   mutate(adverso = precip > 0 | visib < 3 | wind_speed > 20)
 pct_atrasados_tempo_bom <- with(filter(adverso, dep_delay > 15), mean(!adverso))
+pct_voos_tempo_bom <- mean(!adverso$adverso)
+taxa_geral <- mean(adverso$dep_delay > 15)
+taxa_bom <- with(filter(adverso, !adverso), mean(dep_delay > 15))
+taxa_adverso <- with(filter(adverso, adverso), mean(dep_delay > 15))
 
 cancel <- voos_clima |>
   filter(!is.na(visib), !is.na(precip), !is.na(wind_speed)) |>
@@ -693,11 +697,13 @@ voos_clima |>
   labs(x = "Precipitação na hora da partida", y = "Voos com mais de 15 min de atraso")
 ```
 
-Ainda assim, o clima não explica a maior parte do problema: `r pct(pct_atrasados_tempo_bom, 0)` dos voos que partiram com mais de 15 minutos de atraso saíram **com tempo bom**. O tempo ruim piora muito a operação quando acontece, mas acontece em poucas horas do ano. A maior parte dos atrasos é operacional, o que é uma boa notícia para a gestão: é a parte que ela consegue controlar.
+Ainda assim, o tempo ruim na hora da partida responde por uma parte pequena do total de atrasos, porque atinge poucos voos. Entre os que partiram com mais de 15 minutos de atraso, `r pct(pct_atrasados_tempo_bom, 0)` saíram com tempo bom. Esse número, sozinho, diz pouco, já que `r pct(pct_voos_tempo_bom, 0)` de **todos** os voos saíram com tempo bom. A comparação mais útil é entre as taxas de atraso, que são de `r pct(taxa_bom, 1)` com tempo bom e de `r pct(taxa_adverso, 1)` em condições adversas. Se todos os voos tivessem a taxa observada com tempo bom, o percentual geral de voos com mais de 15 minutos de atraso cairia apenas de `r pct(taxa_geral, 1)` para `r pct(taxa_bom, 1)`.
+
+Essa conta considera só o tempo na origem e na hora prevista da partida. Uma tempestade pela manhã pode atrasar voos que saem à tarde, já com tempo bom, e o clima no destino não está na base. Por isso, a análise não permite concluir que os demais atrasos vêm todos da operação.
 
 ## Uso prático
 
-**Para que serve.** A análise aponta onde concentrar os esforços: os horários de fim de tarde e noite (propagação dos atrasos), o aeroporto de Newark, um pequeno grupo de rotas operadas quase sempre por uma única companhia e os meses de maior movimento. Também mostra que o clima, embora piore muito a operação, explica uma parte menor dos atrasos: há espaço para melhorar a operação mesmo com tempo bom.
+**Para que serve.** A análise aponta onde concentrar os esforços: os horários de fim de tarde e noite (propagação dos atrasos), o aeroporto de Newark, um pequeno grupo de rotas operadas quase sempre por uma única companhia e os meses de maior movimento. Também mostra que `r pct(taxa_bom, 0)` dos voos atrasam mais de 15 minutos mesmo quando saem com tempo bom, e esses atrasos merecem ser investigados.
 
 **Para que não serve.** A análise descritiva mostra associações, e não causas. Ela não diz, por exemplo, se as rotas críticas atrasam por causa da companhia, do aeroporto ou da rota, nem garante que uma ação específica vai reduzir os atrasos. Essas perguntas exigem investigar a operação e, quando possível, testar as mudanças.
 
@@ -707,7 +713,7 @@ Ainda assim, o clima não explica a maior parte do problema: `r pct(pct_atrasado
 
 ## Conclusão
 
-Neste capítulo, usamos a análise descritiva para entender os atrasos em `r fmt_int(n_voos)` voos que partiram de Nova York em 2013. As medidas resumo mostraram que a média engana em distribuições assimétricas, e por isso acompanhamos também o percentual de voos com mais de 15 minutos de atraso. Os gráficos revelaram os padrões principais: os atrasos se acumulam ao longo do dia, Newark tem o pior desempenho, poucas rotas concentram atrasos muito altos, os meses de férias são os mais críticos e o tempo ruim piora bastante a pontualidade, embora a maior parte dos atrasos aconteça com tempo bom.
+Neste capítulo, usamos a análise descritiva para entender os atrasos em `r fmt_int(n_voos)` voos que partiram de Nova York em 2013. As medidas resumo mostraram que a média engana em distribuições assimétricas, e por isso acompanhamos também o percentual de voos com mais de 15 minutos de atraso. Os gráficos revelaram os padrões principais: os atrasos se acumulam ao longo do dia, Newark tem o pior desempenho, poucas rotas concentram atrasos muito altos, os meses de férias são os mais críticos e o tempo ruim piora bastante a pontualidade, embora atinja poucos voos.
 
 **Limitações:**
 

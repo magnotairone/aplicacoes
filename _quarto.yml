@@ -12,12 +12,14 @@ book:
   date: "03/02/2026"
   page-footer:
     center: "© 2026 Magno Severino · Texto sob licença [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br) · Código sob licença [MIT](https://github.com/magnotairone/aplicacoes/blob/main/LICENSE.md)"
-  tools:
-    - icon: github
-      href: https://github.com/magnotairone/aplicacoes
-    - icon: folder2-open
-      text: Bases de dados
-      href: LINK_DA_PASTA_AQUI
+  sidebar:
+    tools:
+      - icon: github
+        text: Repositório no GitHub
+        href: https://github.com/magnotairone/aplicacoes
+      - icon: folder2-open
+        text: Bases de dados
+        href: https://tinyurl.com/3f8ez3hz
   chapters:
     - index.qmd
     - 00_preciso_de_um_modelo.qmd
