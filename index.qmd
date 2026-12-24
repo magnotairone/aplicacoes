@@ -38,9 +38,9 @@ Sempre que possível, os capítulos seguem a lógica do CRISP-DM: começam pelo 
 
 ## O que você vai encontrar
 
-Os capítulos são estudos de caso **inspirados em situações reais**. Eles usam bases de dados públicas ou simuladas e, no último caso, um manual de atendimento fictício. Cada capítulo indica a origem dos dados e suas limitações. Os resultados, portanto, ilustram o uso das técnicas e não devem ser tomados como conclusões sobre os mercados ou setores retratados. Os termos técnicos estão reunidos em um [glossário](glossario.qmd), no fim do livro.
+Os capítulos são estudos de caso **inspirados em situações reais**. Eles usam bases de dados públicas ou simuladas e, no caso de modelos de linguagem, um manual de atendimento fictício. Cada capítulo indica a origem dos dados e suas limitações. Os resultados, portanto, ilustram o uso das técnicas e não devem ser tomados como conclusões sobre os mercados ou setores retratados. Os termos técnicos estão reunidos em um [glossário](glossario.qmd), no fim do livro.
 
-A maior parte dos casos usa técnicas de **aprendizado de máquina**, divididas entre o **aprendizado supervisionado**, em que há uma variável a prever e um histórico em que ela já é conhecida, e o **aprendizado não supervisionado**, em que o objetivo é descobrir estrutura nos próprios dados. Antes desses dois blocos, o livro traz três capítulos que formam a base de qualquer projeto: dois capítulos conceituais, sem código, sobre quando e como usar um modelo, e entre eles um capítulo de análise descritiva. O livro termina com um caso de modelos de linguagem, que combina várias dessas ideias.
+A maior parte dos casos usa técnicas de **aprendizado de máquina**, divididas entre o **aprendizado supervisionado**, em que há uma variável a prever e um histórico em que ela já é conhecida, e o **aprendizado não supervisionado**, em que o objetivo é descobrir estrutura nos próprios dados. Antes desses dois blocos, o livro traz três capítulos que formam a base de qualquer projeto: dois capítulos conceituais, sem código, sobre quando e como usar um modelo, e entre eles um capítulo de análise descritiva. Depois deles, há um caso de modelos de linguagem, que combina várias dessas ideias, e um capítulo sobre como acompanhar um modelo que já está em uso.
 
 ### Ponto de partida
 
@@ -64,6 +64,10 @@ A maior parte dos casos usa técnicas de **aprendizado de máquina**, divididas 
 
 - [**Conversando com seus documentos**](07_rag.qmd) (RAG, em Python). Um clube de assinatura de cafés precisa que a equipe de atendimento encontre a regra certa no manual, e rápido. O capítulo explica, com exemplos pequenos, a tokenização e os embeddings e constrói um assistente que responde com base no manual e indica a seção de onde tirou cada informação, com a técnica de geração aumentada por recuperação (RAG). Depois, mede se o documento melhora as respostas, compara formas de usá-lo e discute erros, custos e segurança. Ele não se encaixa bem na divisão anterior: os modelos de linguagem são treinados em enormes volumes de texto sem rótulos, mas aqui são usados para responder perguntas sobre um conteúdo específico.
 
+### Modelos em uso
+
+- [**Acompanhando um modelo em produção**](10_monitoramento.qmd) (monitoramento, em Python). A fábrica do capítulo de manutenção colocou o modelo em uso, e seis meses depois a precisão parece ter despencado. O capítulo mostra que isso é esperado quando as previsões levam a consertos que evitam as quebras, usa um grupo de controle para medir a qualidade do modelo e o efeito das inspeções e discute quais mudanças nos dados exigem uma reação.
+
 | Caso | Tipo de aprendizado | Técnica | Linguagem |
 |:--|:--|:--|:--|
 | Atrasos em voos | — | Análise descritiva | R |
@@ -74,6 +78,7 @@ A maior parte dos casos usa técnicas de **aprendizado de máquina**, divididas 
 | Clientes de um mercado | Não supervisionado | Agrupamento | Python |
 | Venda cruzada | Não supervisionado | Regras de associação | R |
 | Assistente de atendimento | Modelos de linguagem | RAG | Python |
+| Modelo em produção | Supervisionado | Monitoramento | Python |
 
 : Resumo dos estudos de caso do livro. {#tbl-casos}
 

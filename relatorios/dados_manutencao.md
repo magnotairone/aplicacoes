@@ -17,12 +17,14 @@ python scripts/avalia_dados_manutencao.py figuras
 | Tabela | Conteúdo | Linhas |
 |---|---|---|
 | `injetoras_maquinas.csv` | cadastro | 200 |
-| `injetoras_leituras.csv` | sensores por dia, nov/2022 a jun/2024 | 103.800 |
-| `injetoras_ordens.csv` | ordens de serviço, jul/2022 a jun/2024 | 5.791 |
-| `injetoras_gabarito.csv` | natureza de cada quebra, usada só no fim do capítulo | 836 |
-| `injetoras_materia_prima.csv` | proporção de reciclado por lote, usada só no fim do capítulo | 78 |
+| `injetoras_leituras.csv` | sensores por dia, nov/2022 a dez/2024 | 136.522 |
+| `injetoras_ordens.csv` | ordens de serviço, jul/2022 a dez/2024 | 7.313 |
+| `injetoras_gabarito.csv` | natureza de cada quebra, usada só no fim do capítulo | 1.112 |
+| `injetoras_materia_prima.csv` | proporção de reciclado por lote, usada só no fim do capítulo | 95 |
 
-Os arquivos terminados em `_monitoramento` cobrem de julho de 2024 a junho de 2025 e estão reservados para um futuro capítulo de monitoramento. Eles contêm três mudanças propositais: bombas de um novo fornecedor em Potes (out/2024), sensor de vibração recalibrado em Tampas (jan/2025) e preventiva de 90 para 120 dias (abr/2025). O capítulo atual não os usa.
+O capítulo treina, valida e testa os modelos com os dados até junho de 2024 e reserva o segundo semestre para o backtest. As comparações abaixo usam apenas o período até junho de 2024. Os arquivos terminados em `_monitoramento` cobrem de janeiro a junho de 2025, com o modelo em uso, e são gerados por `scripts/gera_producao_manutencao.py` para o capítulo de monitoramento.
+
+Há três mudanças propositais depois do teste: bombas de um novo fornecedor em Potes (out/2024, dentro do backtest), sensor de vibração recalibrado em Tampas (jan/2025) e preventiva de 90 para 120 dias (abr/2025).
 
 Executar o gerador duas vezes produz arquivos idênticos.
 
@@ -57,18 +59,18 @@ Repetimos a simulação com 20 sementes e, em cada uma, escolhemos o limiar na v
 | Quebras no teste | 83 | 76 | 59 a 101 |
 | Maior AUC-ROC de uma variável isolada (treino) | 0,64 | 0,65 | 0,62 a 0,68 |
 | AUC-ROC, regressão logística | 0,77 | 0,74 | 0,67 a 0,78 |
-| AUC-ROC, Random Forest | 0,77 | 0,72 | 0,63 a 0,77 |
+| AUC-ROC, Random Forest | 0,77 | 0,72 | 0,62 a 0,77 |
 | AUC-ROC, rede neural | 0,76 | 0,74 | 0,67 a 0,78 |
-| AUC-ROC, KNN | 0,69 | 0,65 | 0,59 a 0,74 |
+| AUC-ROC, KNN | 0,69 | 0,65 | 0,59 a 0,72 |
 
 Economia em relação a nunca inspecionar:
 
 | Estratégia | Base do capítulo | Média de 20 | Mínimo a máximo |
 |---|---|---|---|
-| Rede neural | 24% | 15% | 6% a 24% |
-| Regressão logística | 22% | 15% | 8% a 24% |
-| Random Forest | 22% | 15% | 7% a 22% |
-| KNN | 15% | 10% | −6% a 18% |
+| Rede neural | 20% | 15% | 8% a 23% |
+| Regressão logística | 22% | 15% | 6% a 24% |
+| Random Forest | 21% | 15% | 1% a 25% |
+| KNN | 16% | 10% | −5% a 21% |
 | Regra de dois limites | 10% | 5% | −6% a 13% |
 | Regra do calendário | 0% | −2% | −15% a 1% |
 
@@ -81,11 +83,13 @@ Economia em relação a nunca inspecionar:
 
 ## O que foi ajustado
 
-A primeira versão tinha uma máquina com 18 semanas de quebra, o que não é crível, pois a fábrica a teria trocado. Limitamos a fragilidade das máquinas e reduzimos os efeitos da idade e do reciclado. Esse ajuste foi feito **antes** de treinar qualquer modelo, e nada foi alterado depois.
+A primeira versão tinha uma máquina com 18 semanas de quebra, o que não é crível, pois a fábrica a teria trocado. Limitamos a fragilidade das máquinas e reduzimos os efeitos da idade e do reciclado. Esse ajuste foi feito **antes** de treinar qualquer modelo, e os dados usados para treinar, validar e testar não mudaram depois.
+
+Mais tarde, os sensores travados deixaram de fazer parte dos defeitos simulados, para simplificar o capítulo, e as 20 simulações foram refeitas, com diferenças pequenas. Também foi corrigida a preventiva de 120 dias, que não chegava a aparecer nos dados de 2025.
 
 ## Limitações
 
 - As médias de temperatura, pressão, ciclo e vibração são estimativas nossas. Vale mostrar a base a alguém que trabalhe com injetoras.
 - Os custos (R$ 500, R$ 2.000 e R$ 10.000) são hipotéticos.
-- O reciclado triplica a taxa de quebras graduais, mas incluí-lo no modelo não reduz o custo na validação, porque os sensores já captam o desgaste que ele provoca.
+- O reciclado triplica a taxa de quebras graduais, mas incluí-lo no modelo quase não altera o custo na validação, provavelmente porque os sensores já captam o desgaste que ele provoca.
 - Com cerca de 80 quebras no teste, a diferença entre modelos próximos é incerta.

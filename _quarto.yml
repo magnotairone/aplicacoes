@@ -43,6 +43,9 @@ book:
     - part: Modelos de linguagem
       chapters:
         - 07_rag.qmd
+    - part: Modelos em uso
+      chapters:
+        - 10_monitoramento.qmd
     # - summary.qmd
     - glossario.qmd
     - references.qmd
