@@ -109,7 +109,7 @@ def custo(y, alerta):
 
 
 def base(semente):
-    maquinas, leituras, ordens, gabarito, reciclado = gerador.gera(semente)
+    maquinas, leituras, ordens, gabarito, reciclado = gerador.gera(semente, monitoramento=False)
     corte = leituras["data"] <= gerador.FIM_CAPITULO
     lei, ords = limpa(leituras[corte], ordens[ordens["data_ocorrencia"] <= gerador.FIM_CAPITULO])
     sem = tabela_semanal(maquinas, lei, ords, pd.date_range("2023-01-02", "2024-06-24", freq="W-MON"))

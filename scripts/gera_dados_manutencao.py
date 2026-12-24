@@ -64,7 +64,7 @@ def sinal(desgaste):
     return np.clip((desgaste - 0.70) / 0.30, 0, 1.4) ** 1.5
 
 
-def simula(semente=SEMENTE):
+def simula(semente=SEMENTE, adia_preventivas=True):
     rng = np.random.default_rng(semente)
     n = N_MAQUINAS
     dias = pd.date_range(INICIO_SIMULACAO, FIM)
@@ -125,6 +125,9 @@ def simula(semente=SEMENTE):
             horas = np.where(rng.random(n) < 0.6, 0, horas * 0.7)
         horas = np.where(volta > d, 0, horas)
 
+        # a mudança de prazo também adia as preventivas já marcadas
+        if adia_preventivas and dia == mudanca["preventiva_120_dias"]:
+            proxima_prev = proxima_prev + (120 - CICLO_PREVENTIVA)
         # preventivas (em dias úteis) e trocas de molde
         fazer = (proxima_prev <= d) & (volta <= d) & (dia.dayofweek < 5)
         for i in np.flatnonzero(fazer):
@@ -226,14 +229,38 @@ def suja(leituras, ordens, semente=SEMENTE):
     return lei.sort_values(["data", "id_maquina"], ignore_index=True), ords
 
 
-def gera(semente=SEMENTE):
-    maquinas, leituras, ordens, gabarito, reciclado = simula(semente)
+def historia(semente, adia_preventivas):
+    maquinas, leituras, ordens, gabarito, reciclado = simula(semente, adia_preventivas)
     leituras = leituras[leituras["data"] >= INICIO_LEITURAS]
     ordens = ordens[ordens["data_ocorrencia"] >= INICIO_ORDENS].reset_index(drop=True)
     ordens.attrs["tampas"] = maquinas.loc[maquinas["setor"] == "Tampas", "id_maquina"].tolist()
     leituras, ordens = suja(leituras, ordens, semente)
     gabarito = gabarito[gabarito["data_ocorrencia"] >= INICIO_ORDENS].reset_index(drop=True)
     return maquinas, leituras, ordens, gabarito, reciclado
+
+
+def gera(semente=SEMENTE, monitoramento=True):
+    """Devolve as tabelas. Sem `monitoramento`, só o período do capítulo 2 deve ser usado.
+
+    Adiar as preventivas muda o número de linhas e, com ele, o sorteio dos defeitos
+    em toda a base. Para que o capítulo 2 não mude, os dados anteriores ao adiamento
+    vêm da história sem ele; as duas são iguais até essa data.
+    """
+    antes = historia(semente, False)
+    if not monitoramento:
+        return antes
+    depois = historia(semente, True)
+    corte = pd.Timestamp(MUDANCAS["preventiva_120_dias"])
+
+    def junta(a, b, coluna):
+        return pd.concat([a[a[coluna] < corte], b[b[coluna] >= corte]], ignore_index=True)
+
+    leituras = junta(antes[1], depois[1], "data")
+    ordens = junta(antes[2], depois[2], "data_ocorrencia")
+    ordens = ordens.sort_values(["data_registro", "id_maquina"], ignore_index=True)
+    ordens["id_ordem"] = [f"OS-{i:05d}" for i in range(1, len(ordens) + 1)]
+    gabarito = junta(antes[3], depois[3], "data_ocorrencia")
+    return antes[0], leituras, ordens, gabarito, antes[4]
 
 
 if __name__ == "__main__":
