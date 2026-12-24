@@ -22,6 +22,12 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 *Ver* [Mercados de bebidas](04_cluster_538.qmd#sec-kmeans); [Clientes de um mercado](05_cluster_pda.qmd#algoritmo-k-médias).
 :::
 
+::: {#gl-agrupamento-hierarquico .verbete}
+**Agrupamento hierárquico.** Técnica de agrupamento que começa com cada observação em um grupo e junta, passo a passo, os dois grupos mais próximos, até restar um só. O resultado é representado por um dendrograma.
+
+*Ver* [Mercados de bebidas](04_cluster_538.qmd#sec-hierarquico).
+:::
+
 ::: {#gl-alvo .verbete}
 **Alvo (variável alvo).** Variável que o modelo aprende a prever, com uma definição precisa e um prazo, como a adesão a um programa nos 60 dias seguintes.
 
@@ -138,6 +144,12 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 **Decil.** Cada um dos dez grupos de mesmo tamanho obtidos ao ordenar as observações, por exemplo do maior para o menor risco previsto.
 
 *Ver* [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#capacidade-de-ordenar-o-risco-decis).
+:::
+
+::: {#gl-dendrograma .verbete}
+**Dendrograma.** Gráfico em forma de árvore que mostra a ordem em que os grupos se juntam no agrupamento hierárquico. Quanto mais alta a junção, mais diferentes são os grupos unidos.
+
+*Ver* [Mercados de bebidas](04_cluster_538.qmd#sec-hierarquico).
 :::
 
 ::: {#gl-dependencia-parcial .verbete}
