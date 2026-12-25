@@ -24,15 +24,11 @@ tabela <- function(df, caption = NULL) {
 }
 ```
 
-No capítulo de [manutenção preditiva](02_classificacao_manutencao_preventiva.qmd), uma fábrica de embalagens plásticas construiu um modelo que aponta, a cada segunda-feira, quais das suas 200 injetoras têm maior risco de quebrar nos sete dias seguintes. O teste e o [backtest]{.termo} indicaram que as inspeções orientadas pelo modelo custariam menos do que manter só a preventiva, e a fábrica decidiu colocá-lo em uso em janeiro de 2025.
+No capítulo de [manutenção preditiva](02_classificacao_manutencao_preventiva.qmd), a MagPlast, uma fábrica de embalagens plásticas, construiu um modelo que aponta, a cada segunda-feira, quais das suas 200 injetoras têm maior risco de quebrar nos sete dias seguintes. O teste e o [backtest]{.termo} indicaram que as inspeções orientadas pelo modelo custariam menos do que manter só a preventiva, e a fábrica decidiu colocá-lo em uso em janeiro de 2025.
 
 Seis meses depois, a gerência pede um balanço. A equipe calcula as mesmas métricas do teste e encontra uma queda grande. A maior parte das máquinas apontadas não quebrou, e a maior parte das quebras aconteceu em máquinas que o modelo não apontou. Esses números não bastam para concluir que o modelo piorou, porque as inspeções mudaram o resultado que ele tentava prever.
 
-Três perguntas guiam a análise:
-
-1. **Qualidade:** como avaliar um modelo cujas previsões levam a ações que mudam o resultado previsto?
-2. **Efeito:** quantas quebras as inspeções evitaram?
-3. **Mudança:** quais alterações nos dados exigem uma reação e quais podem ser ignoradas?
+Para responder à gerência, é preciso saber como avaliar um modelo cujas previsões levam a ações que mudam o resultado previsto, quantas quebras as inspeções evitaram e quais alterações nos dados exigem uma reação.
 
 ## O modelo em uso
 
@@ -61,11 +57,11 @@ def pct(x, d=0):
     return fmt_dec(100 * x, d).replace("-", "−") + "%"
 ```
 
-O modelo foi treinado com os dados até dezembro de 2024 e não foi atualizado no semestre. A cada segunda-feira, ele lê os dados registrados até o domingo e aponta as máquinas com probabilidade de quebra de pelo menos 10%, o [limiar]{.termo} escolhido no capítulo anterior sobre a fábrica. A equipe inspeciona essas máquinas ao longo da semana, começando pelas de maior risco. Quando a inspeção encontra um componente gasto, ele é trocado no mesmo dia.
+O modelo foi treinado com os dados até dezembro de 2024 e não foi atualizado no semestre. A cada segunda-feira, ele lê os dados registrados até o domingo e aponta as máquinas com probabilidade de quebra de pelo menos 10%, o [limiar]{.termo} escolhido no capítulo de manutenção. A equipe inspeciona essas máquinas ao longo da semana, começando pelas de maior risco. Quando a inspeção encontra um componente gasto, ele é trocado no mesmo dia.
 
 Antes de começar, a fábrica sorteou 40 das 200 máquinas para formar um [grupo de controle]{.termo}. O modelo também calcula o risco delas, mas ninguém é avisado, e elas seguem apenas a manutenção preventiva. As outras 160 formam o grupo do modelo.
 
-Os dados são **simulados**, como os do capítulo de manutenção, e continuam a história das mesmas máquinas. Usamos quatro arquivos:
+A MagPlast é fictícia, e os dados são simulados. Eles continuam a história das mesmas máquinas. Usamos quatro arquivos:
 
 - `injetoras_previsoes.csv` guarda o que o sistema registrou a cada segunda-feira, com as variáveis usadas, a probabilidade prevista, o grupo da máquina e o resultado da inspeção.
 - `injetoras_ordens_monitoramento.csv` traz as ordens de serviço de 2025, com dois tipos novos, a inspeção e o reparo planejado.
@@ -124,7 +120,7 @@ Em `r py$num$n_sem` semanas, o modelo emitiu `r py$num$n_alertas` alertas, `r py
 
 ## Quando o acerto parece erro {#sec-paradoxo}
 
-O balanço da equipe usou as métricas do teste. A **precisão** é a parte dos alertas seguida de quebra na mesma semana, e o ***recall*** é a parte das quebras que o modelo apontou.
+O balanço da equipe usou as métricas do teste. A precisão é a parte dos alertas seguida de quebra na mesma semana, e o *recall* é a parte das quebras que o modelo apontou (@sec-precisao-recall).
 
 ```{python}
 def qualidade(d):
@@ -197,9 +193,7 @@ O modelo prevê quebras para que elas não aconteçam. Quanto melhor ele aponta 
 
 O problema é que um modelo ruim produziria os mesmos números. Se os alertas fossem sorteados, a precisão também seria baixa, sem que nenhuma quebra tivesse sido evitada. Para separar os dois casos, é preciso saber o que aconteceria com as máquinas apontadas se ninguém agisse.
 
-::: {.callout-tip title="Onde mais isso acontece"}
 A mesma dificuldade aparece sempre que a previsão leva a uma ação que muda o resultado. Um banco que nega crédito aos clientes de maior risco não observa se eles pagariam. Uma empresa que oferece desconto a quem está prestes a cancelar vê parte desses clientes ficar, e o modelo parece ter errado ao apontá-los.
-:::
 
 ## O grupo de controle {#sec-controle}
 
@@ -294,7 +288,7 @@ num['evitadas'], num['gasto'] = fmt_int(evitadas), mil(gasto)
 num['val_evitadas'] = mil(10 * evitadas)
 ```
 
-As máquinas do grupo do modelo quebraram `r py$num$red` menos do que as do controle, com `r py$num$mm` quebras por máquina, contra `r py$num$mc`. O intervalo de confiança de 95% vai de `r py$num$red1` a `r py$num$red2` e inclui o zero, de modo que o resultado é **inconclusivo**. As inspeções podem ter evitado quase metade das quebras ou nenhuma.
+As máquinas do grupo do modelo quebraram `r py$num$red` menos do que as do controle, com `r py$num$mm` quebras por máquina, contra `r py$num$mc`. O intervalo de confiança de 95% vai de `r py$num$red1` a `r py$num$red2` e inclui o zero, de modo que o resultado é inconclusivo. As inspeções podem ter evitado quase metade das quebras ou nenhuma.
 
 Com os custos do capítulo de manutenção (R$ 500 por inspeção, R$ 2.000 por reparo planejado e R$ 10.000 por quebra), a estimativa corresponde a `r py$num$evitadas` quebras evitadas, no valor de `r py$num$val_evitadas`. As inspeções e os reparos custaram `r py$num$gasto`. Por essa conta, o modelo praticamente empata, mas a incerteza sobre as quebras evitadas é grande demais para basear nela a decisão de manter ou desligar o modelo.
 
@@ -341,7 +335,7 @@ num['posto'] = str(int((futuros['estimada'] < futuros['estimada'][0]).sum()))
 
 A redução estimada varia de `r py$num$f_min` a `r py$num$f_max`, com média de `r py$num$f_med` (@fig-mon-futuros). A versão deste capítulo está entre as que subestimam o efeito, o que só se percebe na comparação com as demais. Na comparação com as versões sem o modelo, a economia média é de `r py$num$e_med` e fica entre `r py$num$e_min` e `r py$num$e_max`. O modelo reduziu o custo em todas as versões, inclusive na deste capítulo.
 
-Como a fábrica só observa uma versão, a recomendação é manter o grupo de controle por mais tempo. Cada mês adicional acrescenta quebras aos dois grupos e reduz a incerteza. Aumentar o grupo também ajuda, com o custo de deixar mais máquinas sem inspeção. Outra possibilidade é sortear as máquinas dentro de faixas de histórico de quebras, para que os dois grupos comecem mais parecidos.
+Como a fábrica só observa uma versão, a recomendação é manter o grupo de controle por mais tempo. Eu defenderia essa posição mesmo diante da pressão para inspecionar todas as máquinas, porque, sem o controle, a fábrica continuaria pagando pelas inspeções sem saber se elas funcionam. Cada mês adicional acrescenta quebras aos dois grupos e reduz a incerteza. Aumentar o grupo também ajuda, com o custo de deixar mais máquinas sem inspeção. Outra possibilidade é sortear as máquinas dentro de faixas de histórico de quebras, para que os dois grupos comecem mais parecidos.
 
 ## O que acompanhar toda semana {#sec-sinais}
 
@@ -529,7 +523,7 @@ O limiar é uma decisão à parte. Ele depende dos custos da inspeção, do repa
 
 ### O cuidado ao treinar de novo {#sec-retreino}
 
-Em algum momento, o modelo precisará ser atualizado com dados recentes, e o efeito descrito na @sec-paradoxo reaparece. A INJ-107 entraria no novo treinamento como uma máquina com vibração crescente que **não** quebrou. Com muitos casos assim, o novo modelo aprenderia que vibração crescente não é sinal de risco, e o sucesso do primeiro modelo prejudicaria o segundo.
+Em algum momento, o modelo precisará ser atualizado com dados recentes, e o efeito descrito na @sec-paradoxo reaparece. A INJ-107 entraria no novo treinamento como uma máquina com vibração crescente que não quebrou. Com muitos casos assim, o novo modelo aprenderia que vibração crescente não é sinal de risco, e o sucesso do primeiro modelo prejudicaria o segundo.
 
 ```{python}
 consertada = previsoes['resultado'] == 'problema encontrado'
@@ -588,14 +582,9 @@ Além das previsões, é preciso guardar a versão do modelo e do limiar, as var
 
 A recomendação para a gerência é manter o modelo em uso, com o grupo de controle por mais um semestre, e deixar de avaliá-lo pela precisão das máquinas inspecionadas. O grupo de controle precisa ser planejado antes da implantação, porque depois dela não há como recuperar o que teria acontecido sem as inspeções.
 
-**Limitações:**
+A equipe também deve corrigir as leituras de Tampas, levar à gerência os dados sobre a preventiva de 120 dias e testar um modelo atualizado.
 
-- Os dados são simulados e representam uma única fábrica.
-- O grupo de controle tem 40 máquinas e `r py$num$q_controle` quebras no semestre, e o efeito medido é inconclusivo.
-- Deixar máquinas em risco sem aviso só é aceitável quando a quebra traz prejuízo financeiro. Se houver risco para pessoas, todas as máquinas apontadas devem ser inspecionadas, e o efeito precisa ser avaliado de outra forma, por exemplo com a implantação gradual por setor.
-- Os limites do PSI são convenções e não consideram o custo de cada mudança.
-
-**Próximos passos:** corrigir as leituras de Tampas, levar à gerência os dados sobre a preventiva de 120 dias e testar um modelo atualizado.
+O efeito medido é inconclusivo, com 40 máquinas e `r py$num$q_controle` quebras no grupo de controle, e os dados simulados representam uma única fábrica. Os limites do PSI são convenções e não consideram o custo de cada mudança. Além disso, deixar máquinas em risco sem aviso só é aceitável quando a quebra traz apenas prejuízo financeiro. Se houver risco para pessoas, todas as máquinas apontadas devem ser inspecionadas, e o efeito precisa ser avaliado de outra forma, por exemplo com a implantação gradual por setor.
 
 ::: {.callout-note collapse="true" title="Como os dados foram simulados"}
 O script `scripts/gera_producao_manutencao.py` continua, dia a dia, a história das 200 injetoras criada para o capítulo de manutenção. O modelo faz as previsões dentro da simulação, com os dados registrados até cada domingo, e as inspeções alteram o estado das máquinas.
