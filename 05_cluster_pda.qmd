@@ -689,10 +689,6 @@ O critério que considero mais útil é perguntar o que a empresa faria de difer
 
 O tamanho dos grupos também precisa ser lido junto com o seu valor. Os clientes esporádicos (C, `r py$num$C_pct`) e inativos (D, `r py$num$D_pct`) somam `r py$num$CD_pct` da base, mas respondem por apenas `r py$num$CD_pct_gasto` do gasto. Estimular ou reativar esses clientes só compensa se o retorno superar o custo da ação, o que deve ser testado em pequena escala. Como exercício, pense em qual dos quatro grupos você deixaria de atender primeiro se o orçamento de marketing fosse cortado pela metade.
 
-::: {.callout-tip title="Desafio Próximo"}
-Como exercício de reflexão: se o orçamento de marketing fosse cortado pela metade, quais desses 4 clusters você deixaria de atender primeiro? Por quê?
-:::
-
 ## Conclusão
 
 Quatro grupos bastaram para separar clientes que pedem ações diferentes. A silhouette indicava três, mas a solução de três grupos juntaria quem compra pouco com quem parou de comprar, e a equipe perderia a distinção mais útil para definir a campanha.

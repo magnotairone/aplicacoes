@@ -1130,7 +1130,7 @@ Com o `mes`, a previsão sobe de R$ 3.750 para perto de R$ 4.000 em pouco mais d
 
 O efeito de cada variável isolada parece modesto, já que `area`, `iptu_mensal` e `condominio` andam juntas. Um imóvel maior de verdade teria também IPTU e condomínio maiores, e a previsão subiria bem mais do que o gráfico de `area` sugere.
 
-A floresta também não extrapola, e fora da faixa de valores observados nos dados de treinamento, a curva fica plana. Isso tem uma consequência prática para `mes`. O modelo não sabe que os aluguéis continuarão subindo, e para os meses futuros ele repete o nível dos últimos meses que viu.
+A floresta também não extrapola, e a curva fica plana fora da faixa de valores observados nos dados de treinamento. Isso tem uma consequência prática para `mes`. O modelo não sabe que os aluguéis continuarão subindo, e para os meses futuros ele repete o nível dos últimos meses que viu.
 
 ## Uso prático e implantação do modelo
 

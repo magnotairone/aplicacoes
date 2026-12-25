@@ -788,7 +788,7 @@ Em `r pct(mean(tem_recomendacao), 1)` das cestas há alguma regra aplicável com
 
 ## Conclusão
 
-Das `r fmt(n_notas, 0)` notas fiscais saíram milhares de combinações, e poucas delas servem de base para uma ação. As regras de maior confiança refletem a popularidade do pão francês, e as de maior lift são receitas que a gerência já conhece. As mais interessantes, como a da fralda com o energético e a da vela com a pilha, só apareceram quando relaxamos os parâmetros ou separamos os dias. A do achocolatado com o biscoito recheado, que parecia uma boa oportunidade, era efeito de um encarte. Na minha opinião, investigar a origem de cada regra é a parte do trabalho que mais evita decisões ruins, e o algoritmo não faz isso por nós.
+Das `r fmt(n_notas, 0)` notas fiscais saíram milhares de combinações, e poucas delas servem de base para uma ação. Boa parte das regras de alta confiança reflete a popularidade do pão francês, e as de maior lift são receitas que a gerência já conhece. As mais interessantes, como a da fralda com o energético e a da vela com a pilha, só apareceram quando relaxamos os parâmetros ou separamos os dias. A do achocolatado com o biscoito recheado, que parecia uma boa oportunidade, era efeito de um encarte. Na minha opinião, investigar a origem de cada regra é a parte do trabalho que mais evita decisões ruins, e o algoritmo não faz isso por nós.
 
 Os dados são simulados e cobrem três meses de uma única loja. Ao agregar os produtos em categorias, perdemos as associações entre marcas, que podem interessar a fornecedores. Os resultados também dependem do suporte e da confiança mínimos escolhidos, e, com tantas combinações possíveis, algumas regras aparecem por acaso.
 
