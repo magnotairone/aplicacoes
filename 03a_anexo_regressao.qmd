@@ -14,26 +14,19 @@ knitr::opts_chunk$set(
 
 # Um modelo otimizado para sugerir o aluguel
 
-O capítulo anterior mostrou que é possível estimar o valor fechado do aluguel de um apartamento a partir do que se sabe no cadastro, mas com um erro típico ainda relevante para fixar um preço. Este anexo é para quem quer levar aquele modelo a um uso real, como a **sugestão de preço** na hora em que um imóvel é cadastrado em uma plataforma de anúncios. Para essa decisão, não basta um valor: a plataforma precisa sugerir um **preço e uma faixa** em que o aluguel provavelmente vai ficar, com o menor erro possível.
+O capítulo anterior mostrou que é possível estimar o valor fechado do aluguel a partir do que se sabe no cadastro, mas com um erro típico ainda relevante para fixar um preço. Neste anexo, melhoramos aquele modelo para que a MagLar possa sugerir, na hora do cadastro, um preço e também uma faixa em que o aluguel provavelmente vai ficar.
 
-O anexo é mais técnico que os capítulos e pode ser pulado por quem tem interesse apenas na aplicação: o resultado principal está na seção de avaliação no [conjunto de teste]{.termo v="treinamento-validacao-e-teste"} e na função que sugere o aluguel de um novo imóvel.
+O anexo é mais técnico que os capítulos e pode ser pulado por quem tem interesse apenas na aplicação. O resultado principal está na seção de avaliação no [conjunto de teste]{.termo v="treinamento-validacao-e-teste"} e na função que sugere o aluguel de um novo imóvel.
 
-No capítulo anterior, a [floresta aleatória]{.termo} não usou o nome do distrito, manteve os parâmetros padrão e modelou o valor na escala original. Este anexo implementa os "próximos passos" daquele capítulo para chegar a um modelo mais próximo do que seria usado em produção:
+No capítulo anterior, a [floresta aleatória]{.termo} não usou o nome do distrito, manteve os parâmetros padrão e modelou o valor na escala original. Aqui, o distrito entra como variável, com os menores agrupados e cada um codificado pelo seu nível de preço. O modelo passa a prever o logaritmo do valor fechado, o que reduz o peso dos imóveis muito caros. Os [hiperparâmetros]{.termo v="hiperparametro"} são ajustados com [validação cruzada]{.termo}, em uma comparação entre a floresta aleatória e o [XGBoost]{.termo}, que também combina muitas árvores, mas ajusta cada uma para corrigir os erros das anteriores.
 
-1. **Distrito** como variável, agrupando os distritos pequenos e codificando cada um pelo seu nível de preço.
-2. **Logaritmo do valor fechado** como variável resposta, o que reduz o peso dos imóveis muito caros.
-3. **Ajuste de [hiperparâmetros]{.termo v="hiperparametro"}** com [validação cruzada]{.termo}, comparando floresta aleatória e [XGBoost]{.termo}.
-4. Uma função que **sugere o aluguel de um novo imóvel**, com uma faixa de valores.
-
-::: {.callout-note}
-Este anexo usa o pacote `tidymodels`, mais adequado a esse tipo de fluxo. O ajuste dos modelos pode levar alguns minutos.
-:::
+O código usa o pacote `tidymodels`, mais adequado a esse tipo de fluxo, e o ajuste dos modelos pode levar alguns minutos.
 
 ## Dados e variáveis
 
-Partimos da base montada no capítulo anterior, `aluguel_base_modelo.csv`, com uma linha por contrato, já limpa e com os valores faltantes de condomínio e IPTU ainda em branco. Os dados são **simulados**, como descrito naquele capítulo.
+Partimos da base montada no capítulo anterior, `aluguel_base_modelo.csv`, com uma linha por contrato, já limpa e com os valores faltantes de condomínio e IPTU ainda em branco. Os dados são simulados, como descrito naquele capítulo.
 
-Condomínio e IPTU entram também **por m²**, um indicador do padrão do prédio que não se confunde com o tamanho do imóvel.
+Condomínio e IPTU entram também por m², um indicador do padrão do prédio que não se confunde com o tamanho do imóvel.
 
 ```{r}
 library(tidyverse)
@@ -79,11 +72,9 @@ Alguns imóveis foram alugados mais de uma vez. O `group_vfold_cv()` mantém tod
 
 ## Pré-processamento
 
-A receita abaixo faz três tratamentos:
+A receita abaixo prepara as variáveis. Os distritos com menos de 1% dos imóveis são agrupados em "outros", e cada um dos restantes é substituído pelo logaritmo médio do aluguel observado nele, uma codificação pelo [alvo]{.termo} que capta a desigualdade entre distritos vizinhos sem criar dezenas de colunas. A zona vira um conjunto de colunas com 0 e 1.
 
-- **Distrito:** os que têm menos de 1% dos imóveis são agrupados em "outros", e cada distrito restante é substituído por um número que representa o seu nível de preço, o **logaritmo médio do aluguel** observado nele (codificação por [alvo]{.termo}). Isso permite capturar a desigualdade entre bairros vizinhos, sem criar dezenas de colunas.
-- **Dados faltantes:** criamos as variáveis que indicam a falta e preenchemos o condomínio e o IPTU por m² com a mediana. Os valores totais são recalculados com a área.
-- **Zona:** vira um conjunto de colunas com 0 e 1.
+Nos dados faltantes, criamos as variáveis que indicam a falta e preenchemos o condomínio e o IPTU por m² com a mediana. Os valores totais são recalculados com a área.
 
 Como a receita é reestimada dentro de cada *fold*, nem as medianas nem o valor do imóvel avaliado vazam para o treinamento.
 
@@ -101,7 +92,7 @@ receita <- recipe(valor_log ~ ., data = treino) |>
 
 ## Modelos e ajuste de hiperparâmetros
 
-Comparamos duas famílias de modelos, cada uma com 20 combinações de hiperparâmetros sorteadas de forma espaço-preenchedora. O critério é o [RMSE]{.termo v="reqm"} do log do aluguel na validação cruzada.
+Comparamos duas famílias de modelos, cada uma com 20 combinações de hiperparâmetros escolhidas para cobrir de maneira uniforme os valores possíveis. O critério é o [RMSE]{.termo v="reqm"} do log do aluguel na validação cruzada.
 
 ```{r cache=TRUE}
 rf_spec <- rand_forest(mtry = tune(), min_n = tune(), trees = 500) |> 
@@ -149,11 +140,11 @@ wf_final <- resultados |>
 melhores_params
 ```
 
-O melhor modelo na validação cruzada foi o **`r modelo_vencedor`**, com os hiperparâmetros acima.
+O melhor modelo na validação cruzada foi o `r modelo_vencedor`, com os hiperparâmetros acima.
 
 ## Avaliação no conjunto de teste
 
-Ajustamos o modelo vencedor em todo o conjunto de treinamento e avaliamos no teste, voltando para a escala em **reais**. Para comparar, ajustamos também uma versão simplificada da floresta do capítulo (sem distrito, sem ajuste de hiperparâmetros, valor na escala original).
+Ajustamos o modelo vencedor em todo o conjunto de treinamento e avaliamos no teste, voltando para a escala em reais. Para comparar, ajustamos também uma versão simplificada da floresta do capítulo (sem distrito, sem ajuste de hiperparâmetros, valor na escala original).
 
 ```{r}
 library(randomForest)
@@ -197,11 +188,11 @@ comparacao <- bind_rows(
 knitr::kable(comparacao, digits = 1)
 ```
 
-O erro absoluto médio ([MAE]{.termo}) passou de `r brl(comparacao$MAE[1])` para `r brl(comparacao$MAE[2])`, e o erro percentual mediano, de `r dec(comparacao$"Erro % mediano"[1])`% para `r dec(comparacao$"Erro % mediano"[2])`%. O erro percentual mediano é uma medida direta para o negócio: em metade dos imóveis, a sugestão erra menos do que esse percentual do aluguel real.
+O erro absoluto médio ([MAE]{.termo}) passou de `r brl(comparacao$MAE[1])` para `r brl(comparacao$MAE[2])`, e o erro percentual mediano, de `r dec(comparacao$"Erro % mediano"[1])`% para `r dec(comparacao$"Erro % mediano"[2])`%. O erro percentual mediano tem leitura direta, pois em metade dos imóveis a sugestão erra menos do que esse percentual do aluguel real.
 
 ## Sugerindo o aluguel de um novo imóvel
 
-Para o uso em produção, o modelo é reajustado com **todos** os dados. Além do valor sugerido, é útil informar uma **faixa**: usamos a razão entre o aluguel observado e o previsto nas previsões da validação cruzada (cada imóvel previsto por um modelo que não o viu) e tomamos os [percentis]{.termo v="percentil"} 10 e 90.
+Para o uso em produção, o modelo é reajustado com todos os dados. Além do valor sugerido, é útil informar uma faixa. Para calculá-la, usamos a razão entre o aluguel observado e o previsto nas previsões da validação cruzada (cada imóvel previsto por um modelo que não o viu) e tomamos os [percentis]{.termo v="percentil"} 10 e 90.
 
 ```{r}
 modelo_producao <- fit(wf_final, data = dados_aluguel |> select(all_of(manter)))
@@ -238,7 +229,7 @@ cobertura <- resultado_teste |>
 knitr::kable(cobertura, digits = 3)
 ```
 
-A meta era ter 80% dos imóveis dentro da faixa, com 10% de cada lado. No teste, ficaram dentro `r dec(100 * cobertura$dentro)`%, com `r dec(100 * cobertura$abaixo)`% abaixo e `r dec(100 * cobertura$acima)`% acima. Vale acompanhar esses dois lados em produção: se os aluguéis subirem e o modelo não for retreinado, a proporção acima da faixa tende a crescer.
+A meta era ter 80% dos imóveis dentro da faixa, com 10% de cada lado. No teste, ficaram dentro `r dec(100 * cobertura$dentro)`%, com `r dec(100 * cobertura$abaixo)`% abaixo e `r dec(100 * cobertura$acima)`% acima. Em produção, os dois lados precisam ser acompanhados, porque, se os aluguéis subirem e o modelo não for retreinado, a proporção acima da faixa tende a crescer.
 
 Exemplo de uso, com um imóvel publicado em janeiro de 2026 sem o valor do condomínio (o nome do distrito deve existir na base):
 
@@ -256,12 +247,6 @@ sugerir_aluguel(novo_imovel) |>
 
 ## Limitações e próximos passos
 
-**Limitações:**
+Os dados são simulados, e os erros medidos aqui não devem ser esperados no mercado real. A faixa pressupõe que o novo imóvel se pareça com os da base, e para imóveis atípicos, muito grandes ou de altíssimo padrão, o erro tende a ser maior. Como no capítulo anterior, o modelo aprende apenas com imóveis que foram alugados. A sugestão apoia a decisão de quem define o preço, mas não a substitui.
 
-* Os dados são simulados, e os erros medidos aqui não devem ser esperados no mercado real.
-* O modelo aprende apenas com imóveis que foram alugados.
-* A faixa é empírica e pressupõe que o novo imóvel se pareça com os da base. Para imóveis atípicos (muito grandes, de altíssimo padrão), o erro tende a ser maior.
-* Modelos de árvores não projetam a alta dos aluguéis para os meses seguintes. Sem retreinamento, as sugestões ficam defasadas.
-* A sugestão deve apoiar a decisão de quem define o preço, e não substituí-la.
-
-**Próximos passos:** retreinar o modelo com frequência e monitorar o erro ao longo do tempo, comparando o valor sugerido com o aluguel efetivamente fechado; corrigir os valores por um índice de preços antes de treinar; e incluir informações de vizinhança, como a distância ao metrô e a serviços, que o distrito captura apenas em parte.
+Modelos de árvores também não projetam a alta dos aluguéis para os meses seguintes, e sem retreinamento as sugestões ficam defasadas. Por isso, a MagLar precisaria retreinar o modelo com frequência e comparar o valor sugerido com o aluguel fechado. Uma alternativa a testar é corrigir os valores por um índice de preços antes do treinamento. Informações de vizinhança, como a distância ao metrô e a serviços, também poderiam ajudar, porque o distrito as capta apenas em parte.
