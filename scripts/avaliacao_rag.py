@@ -1,4 +1,4 @@
-"""Avalia o assistente do capítulo de RAG (Clube Vereda Café).
+"""Avalia o assistente do capítulo de RAG (Grão Magnum).
 
 A avaliação roda fora do livro, porque faz cerca de 200 chamadas à API e os
 resultados mudariam a cada renderização. O script grava uma linha por
@@ -36,7 +36,7 @@ MODELO_EMBEDDING = "text-embedding-3-small"
 FRASE_ABSTENCAO = "Não encontrei essa informação no manual."
 
 INSTRUCOES = (
-    "Você ajuda a equipe de atendimento do Clube Vereda Café a consultar o manual de atendimento. "
+    "Você ajuda a equipe de atendimento do Grão Magnum a consultar o manual de atendimento. "
     "Responda em português do Brasil, de forma objetiva, somente com base nos trechos do manual, "
     "e cite a seção e a página (por exemplo: seção 4.1, p. 2). "
     f"Se a resposta não estiver nos trechos, responda apenas: \"{FRASE_ABSTENCAO}\""
@@ -46,7 +46,7 @@ INSTRUCOES_AGENTE = INSTRUCOES + (
     "Se a resposta depender de mais de uma regra, faça mais de uma busca."
 )
 INSTRUCOES_SEM_DOCUMENTO = (
-    "Você ajuda a equipe de atendimento do Clube Vereda Café. "
+    "Você ajuda a equipe de atendimento do Grão Magnum. "
     "Responda em português do Brasil, de forma objetiva. "
     "Se você não souber a resposta, responda apenas: \"Não sei.\""
 )

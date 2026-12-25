@@ -56,7 +56,7 @@ sys.path.insert(0, "scripts")
 import saidas_salvas_rag
 ```
 
-O Clube Vereda Café é um clube de assinatura de cafés. A equipe de atendimento recebe perguntas sobre planos, entregas, pausas, trocas e reembolsos, e as regras estão em um manual de 6 páginas e 45 seções. O problema é conhecido de quem já trabalhou com atendimento. Quem está há pouco tempo na equipe demora a achar a regra, duas pessoas respondem de formas diferentes, e as exceções são esquecidas. Queremos um assistente que encontre a regra e diga em que seção ela está, para a pessoa conferir antes de responder ao cliente.
+O Grão Magnum é um clube de assinatura de cafés. A equipe de atendimento recebe perguntas sobre planos, entregas, pausas, trocas e reembolsos, e as regras estão em um manual de 6 páginas e 45 seções. O problema é conhecido de quem já trabalhou com atendimento. Quem está há pouco tempo na equipe demora a achar a regra, duas pessoas respondem de formas diferentes, e as exceções são esquecidas. Queremos um assistente que encontre a regra e diga em que seção ela está, para a pessoa conferir antes de responder ao cliente.
 
 [Modelos de linguagem]{.termo v="modelo-de-linguagem"}, sozinhos, não conhecem os documentos internos de uma empresa e podem inventar respostas plausíveis, mas erradas. A técnica de RAG (*Retrieval-Augmented Generation*, ou geração aumentada por recuperação) reduz esse risco em duas etapas. Primeiro, recupera os trechos do documento relacionados à pergunta e, depois, pede ao modelo que gere a resposta usando apenas esses trechos.
 
@@ -138,7 +138,7 @@ import pandas as pd
 
 # ---- parâmetros do estudo de caso ----
 CAMINHO_PDF = "data/manual_clube_cafe.pdf"
-PUBLICO = "a equipe de atendimento do Clube Vereda Café"   # quem usa o assistente
+PUBLICO = "a equipe de atendimento do Grão Magnum"   # quem usa o assistente
 DOCUMENTO = "o manual de atendimento"                      # o que está sendo consultado
 
 # ---- perguntas usadas nos testes ----
@@ -469,7 +469,7 @@ print()
 print(paginas[0].page_content[:600])
 ```
 
-A extração de texto de PDFs nem sempre é perfeita. Tabelas perdem a forma, colunas se misturam e símbolos podem ser trocados, e por isso é preciso olhar o texto extraído antes de seguir. Aqui, ele está legível, e os títulos das seções (como `1.1 O que é o Clube Vereda Café`) aparecem em linhas próprias, o que vamos aproveitar.
+A extração de texto de PDFs nem sempre é perfeita. Tabelas perdem a forma, colunas se misturam e símbolos podem ser trocados, e por isso é preciso olhar o texto extraído antes de seguir. Aqui, ele está legível, e os títulos das seções (como `1.1 O que é o Grão Magnum`) aparecem em linhas próprias, o que vamos aproveitar.
 
 ### Dividindo em pedaços
 
@@ -677,7 +677,7 @@ from langchain.chat_models import init_chat_model
 llm = init_chat_model(MODELO_CHAT, temperature=0)
 
 INSTRUCOES_SEM_DOCUMENTO = (
-    "Você ajuda a equipe de atendimento do Clube Vereda Café. "
+    "Você ajuda a equipe de atendimento do Grão Magnum. "
     "Responda em português do Brasil, de forma objetiva. "
     "Se você não souber a resposta, responda apenas: \"Não sei.\""
 )
