@@ -14,14 +14,11 @@ knitr::opts_chunk$set(
 
 # Aluguel de apartamentos na cidade de São Paulo
 
-Imagine uma plataforma de anúncios que precisa sugerir um valor de aluguel no momento em que o proprietário cadastra um apartamento. Se a sugestão for alta demais, o imóvel fica semanas vazio e o preço acaba caindo. Se for baixa demais, o proprietário perde dinheiro todo mês. Este capítulo mostra como construir e avaliar modelos que estimam o aluguel de apartamentos na cidade de São Paulo a partir de suas características.
+A MagLar é uma plataforma de anúncios que quer sugerir um valor de aluguel no momento em que o proprietário cadastra um apartamento. Se a sugestão for alta demais, o imóvel fica semanas vazio e o preço acaba caindo. Se for baixa demais, o proprietário perde dinheiro todo mês.
 
-Duas perguntas guiam a análise:
+Para fazer essa sugestão, a empresa precisa entender como o aluguel varia entre as regiões da cidade e de acordo com as características do imóvel, e qual é a distância entre o preço que se pede e o que se fecha. Com isso, é possível construir um modelo que estime, já no cadastro, o valor pelo qual o imóvel será alugado, e medir com que margem de erro ele faz isso.
 
-1. **Descritiva:** como o aluguel varia entre as regiões da cidade e de acordo com a metragem, a quantidade de quartos e as vagas de garagem? E qual é a distância entre o preço que se pede e o que se fecha?
-2. **Preditiva:** é possível prever, no momento do cadastro, o valor pelo qual o imóvel será alugado? Com que margem de erro?
-
-Neste capítulo percorremos, de ponta a ponta, o **pipeline de construção de um modelo preditivo**, seguindo as etapas do **[CRISP-DM]{.termo}** (*Cross-Industry Standard Process for Data Mining*). Todo o trabalho neste capítulo é feito em **R**, com pacotes como `tidyverse`, `rpart` e `randomForest`.
+O trabalho é feito em R, com pacotes como `tidyverse`, `rpart` e `randomForest`. A tabela a seguir indica onde aparece cada etapa do [CRISP-DM]{.termo}.
 
 | Etapa do CRISP-DM | Onde aparece no capítulo |
 |---|---|
@@ -32,20 +29,17 @@ Neste capítulo percorremos, de ponta a ponta, o **pipeline de construção de u
 | Avaliação (*evaluation*) | Comparação na validação, erro de generalização no teste e importância das variáveis |
 | Implantação (*deployment*) | Uso prático e implantação do modelo |
 
-Na prática, essas etapas não são estritamente sequenciais: é comum voltar à preparação dos dados depois de avaliar um modelo, por exemplo. Aqui, por clareza, apresentamos cada uma em sequência.
-
 ## O alvo e o momento da previsão
 
-Antes de abrir os dados, duas definições orientam todo o resto.
+O [alvo]{.termo} do modelo é o valor fechado, isto é, o aluguel que consta no contrato. O preço anunciado é o que o proprietário gostaria de receber, e o valor fechado é o que o mercado aceitou pagar.
 
-- **[Alvo]{.termo}:** o **valor fechado**, isto é, o aluguel que consta no contrato. O preço anunciado é o que o proprietário gostaria de receber, e o valor fechado é o que o mercado aceitou pagar.
-- **Momento da previsão:** o **cadastro do imóvel**, antes de o anúncio ir ao ar. O modelo só pode usar o que já se sabe nesse instante.
+A previsão é feita no cadastro do imóvel, antes de o anúncio ir ao ar, e o modelo só pode usar o que já se sabe nesse instante.
 
-A segunda definição elimina variáveis tentadoras. O tempo que o anúncio ficou no ar e as reduções de preço ajudariam muito a prever o valor fechado, mas só existem depois do cadastro. Até o preço pedido fica de fora: ele é justamente a decisão que o modelo vai apoiar. Usar qualquer uma delas seria um caso de [vazamento de informação]{.termo v="vazamento-de-informacao"}, e mais adiante medimos o tamanho desse engano.
+Isso elimina variáveis tentadoras. O tempo que o anúncio ficou no ar e as reduções de preço ajudariam muito a prever o valor fechado, mas só existem depois do cadastro. Até o preço pedido fica de fora, porque é a decisão que o modelo vai apoiar. Usar qualquer uma dessas informações seria um caso de [vazamento de informação]{.termo v="vazamento-de-informacao"}, e mais adiante medimos o tamanho desse engano.
 
 ## Os dados
 
-Os dados são **simulados**. Eles imitam a extração do sistema de uma plataforma de anúncios em 31 de dezembro de 2025, com os apartamentos anunciados para aluguel em São Paulo desde janeiro de 2024. Bases reais com o valor fechado raramente são públicas, e a simulação permite trabalhar com essa informação sem expor contratos de ninguém.
+A MagLar é fictícia e os dados são simulados. Eles imitam a extração do sistema da plataforma em 31 de dezembro de 2025, com os apartamentos anunciados para aluguel em São Paulo desde janeiro de 2024. Bases reais com o valor fechado raramente são públicas, e a simulação permite trabalhar com essa informação sem expor contratos de ninguém.
 
 ::: {.callout-note title="Como a base foi simulada" collapse="true"}
 As relações entre metragem, quartos, vagas, distrito e preço partem de anúncios reais de abril de 2019. O nível e a evolução dos preços seguem o Índice FipeZAP de locação residencial para a cidade de São Paulo: R$ 57,59 por m² em dezembro de 2024, com altas de 11,51% em 2024 e de 7,98% em 2025. O desconto médio no fechamento, perto de 3%, segue o Índice de Aluguel QuintoAndar Imovelweb. O tempo no ar, as retiradas de anúncios, a renda dos distritos e as taxas de preenchimento dos campos são hipóteses nossas.
@@ -53,7 +47,7 @@ As relações entre metragem, quartos, vagas, distrito e preço partem de anúnc
 As imobiliárias são fictícias, e os resultados não devem ser lidos como medidas do mercado paulistano. O código completo está em [`scripts/gera_aluguel_sp.py`](https://github.com/magnotairone/aplicacoes/blob/main/scripts/gera_aluguel_sp.py).
 :::
 
-Como em um sistema de verdade, a informação está espalhada em cinco tabelas:
+A informação está espalhada em cinco tabelas:
 
 | Tabela | Cada linha é | Colunas principais |
 |---|---|---|
@@ -63,7 +57,7 @@ Como em um sistema de verdade, a informação está espalhada em cinco tabelas:
 | `aluguel_contratos` | um anúncio que terminou em aluguel | anúncio, data do contrato, valor fechado e tipo de garantia |
 | `aluguel_distritos` | um distrito | zona, distância ao centro (km) e renda média domiciliar (R$, simulada) |
 
-As tabelas se ligam por identificadores (@fig-aluguel-tabelas): o anúncio aponta para o imóvel, e o histórico e o contrato apontam para o anúncio. Um mesmo imóvel pode ter mais de um anúncio, por exemplo quando é retirado e volta por outra imobiliária.
+As tabelas se ligam por identificadores (@fig-aluguel-tabelas). O anúncio aponta para o imóvel, e o histórico e o contrato apontam para o anúncio. Um mesmo imóvel pode ter mais de um anúncio, por exemplo quando é retirado e volta por outra imobiliária.
 
 ```{mermaid}
 %%| label: fig-aluguel-tabelas
@@ -120,13 +114,13 @@ anuncios |> slice_head(n = 5)
 generate_table(anuncios |> slice_head(n = 5))
 ```
 
-Nas próximas seções, limpamos cada tabela e montamos a base do modelo, com uma linha por contrato.
+A base do modelo terá uma linha por contrato, e para chegar a ela é preciso limpar cada tabela e juntá-las.
 
 ## Limpeza e junção das tabelas
 
 ### Linhas repetidas
 
-O identificador do anúncio deveria ser único. Não é:
+O identificador do anúncio deveria ser único, mas há repetições:
 
 ```{r}
 n_linhas <- nrow(anuncios)
@@ -176,7 +170,7 @@ stopifnot(!any(is.na(imoveis$distrito)))
 
 ### Áreas impossíveis
 
-A área por quarto revela outro problema:
+A área por quarto mostra outro problema:
 
 ```{r}
 imoveis |> 
@@ -212,7 +206,7 @@ imoveis |>
   pivot_longer(everything(), names_to = "variavel", values_to = "vazias")
 ```
 
-Essa contagem subestima o problema, porque parte dos valores faltantes está **disfarçada** de valor válido. E, para decidir o que fazer com cada um, a pergunta mais útil não é *quantos* faltam, e sim *por que* faltam. A literatura distingue três mecanismos:
+Essa contagem subestima o problema, porque parte dos valores faltantes está disfarçada de valor válido. Para decidir o que fazer com cada um, é preciso entender também por que eles faltam. A literatura distingue três mecanismos:
 
 | Mecanismo | A falta depende | Exemplo nesta base |
 |---|---|---|
@@ -236,7 +230,7 @@ imoveis |> count(problema)
 
 A latitude de São Paulo fica perto de -23,5, e a longitude, perto de -46,6. Um ponto em (0, 0) fica no oceano, perto da costa da África. Já os pontos com latitude abaixo de -40 têm os dois valores trocados, e basta destrocá-los.
 
-Nos demais, a falha não parece ter relação com o imóvel: a proporção é parecida em todas as zonas da cidade.
+Nos demais, a falha não parece ter relação com o imóvel, já que a proporção é parecida em todas as zonas da cidade.
 
 ```{r}
 imoveis |> 
@@ -280,7 +274,7 @@ p_cond_falta    <- mean(is.na(anuncios$condominio))
 
 Assim, `r fmt_n(n_cond_suspeito)` zeros passam a ser tratados como faltantes, e o total sem condomínio sobe para `r fmt_pct(p_cond_falta)` dos anúncios. Os `r fmt_n(n_cond_zero)` zeros em prédios sem elevador e sem piscina foram mantidos. Alguns deles podem ser falsos, mas nada na base permite separá-los.
 
-A @fig-aluguel-condominio mostra que a falta tem dono:
+A @fig-aluguel-condominio mostra quem deixa o campo em branco:
 
 ```{r}
 #| label: fig-aluguel-condominio
@@ -302,7 +296,7 @@ anuncios |>
   labs(x = "Anúncios sem condomínio", y = NULL)
 ```
 
-Três imobiliárias concentram a maior parte do problema. Para a plataforma, o melhor tratamento não é estatístico: é tornar o campo obrigatório ou conversar com essas três. Para os dados que já existem, podemos estimar o valor a partir do que se conhece do imóvel, como a área, o elevador e a piscina.
+Três imobiliárias concentram a maior parte do problema. O melhor que a MagLar pode fazer é tornar o campo obrigatório ou conversar com essas três, o que resolve o problema na origem. Para os dados que já existem, podemos estimar o valor a partir do que se conhece do imóvel, como a área, o elevador e a piscina.
 
 ### IPTU: falta justamente quando é alto
 
@@ -312,16 +306,13 @@ O IPTU também pode ser zero de verdade, pois imóveis de menor valor venal são
 p_iptu_falta <- mean(is.na(anuncios$iptu_mensal))
 ```
 
-São `r fmt_pct(p_iptu_falta)` dos anúncios. Quem anuncia tem um motivo para omitir esse campo: um IPTU pesado espanta interessados. Se for assim, os valores que vemos são, em média, menores que os que faltam, e preencher com a média ou a mediana dos observados **subestima** o IPTU.
+São `r fmt_pct(p_iptu_falta)` dos anúncios. Quem anuncia tem um motivo para omitir esse campo, já que um IPTU pesado espanta interessados. Se for assim, os valores que vemos são, em média, menores que os que faltam, e preencher com a média ou a mediana dos observados subestima o IPTU.
 
-O incômodo desse mecanismo é que os dados, sozinhos, não permitem confirmá-lo, porque a prova está nos valores que não temos. A suspeita precisa vir do conhecimento do negócio. Duas atitudes ajudam:
-
-- registrar que o valor faltava, em uma variável indicadora (`sem_iptu`), já que a omissão pode ser informativa;
-- não tratar o valor preenchido como se fosse uma medida.
+Os dados, sozinhos, não permitem confirmar esse mecanismo, porque a prova está nos valores que não temos. A suspeita precisa vir do conhecimento do negócio. Diante dela, convém registrar que o valor faltava em uma variável indicadora (`sem_iptu`), já que a omissão pode ser informativa, e não tratar o valor preenchido como se fosse uma medida.
 
 ### Como vamos preencher {#sec-aluguel-imputacao}
 
-Para condomínio e IPTU, calculamos a [mediana]{.termo} por metro quadrado entre imóveis parecidos (com ou sem elevador, com ou sem piscina) e multiplicamos pela área. A função abaixo está dividida em duas partes de propósito: uma **aprende** as medianas e a outra as **aplica**.
+Para condomínio e IPTU, calculamos a [mediana]{.termo} por metro quadrado entre imóveis parecidos (com ou sem elevador, com ou sem piscina) e multiplicamos pela área. O código abaixo separa em duas funções o cálculo das medianas e a sua aplicação.
 
 ```{r}
 aprender_medianas <- function(dados) {
@@ -346,7 +337,7 @@ preencher <- function(dados, medianas) {
 As medianas serão aprendidas somente com os dados de treinamento e depois aplicadas à validação e ao teste. Se usássemos a base inteira, informações do teste entrariam na preparação do treinamento.
 
 ::: {.callout-note title="Conferindo com o gabarito" collapse="false"}
-Como a base é simulada, sabemos os valores que foram apagados. Eles estão em `aluguel_gabarito.csv`, que serve apenas para esta conferência e **nunca** entra no modelo.
+Como a base é simulada, sabemos os valores que foram apagados. Eles estão em `aluguel_gabarito.csv`, que serve apenas para esta conferência e nunca entra no modelo.
 
 ```{r}
 gabarito <- read_csv("data/aluguel_gabarito.csv")
@@ -380,7 +371,7 @@ No condomínio, usar imóveis parecidos erra bem menos que as alternativas. No I
 
 ## A base do modelo
 
-Com as tabelas limpas, falta trazer o alvo e resumir a vida de cada anúncio. O tempo no ar e as mudanças de preço não vêm prontos: saem das datas e do histórico.
+Com as tabelas limpas, falta trazer o alvo e resumir a vida de cada anúncio. O tempo no ar e as mudanças de preço são calculados a partir das datas e do histórico.
 
 ```{r}
 mudancas <- historico |> 
@@ -409,7 +400,7 @@ p_alugado <- mean(base$situacao == "alugado")
 
 A verificação com `stopifnot()` garante que as junções não criaram nem perderam linhas.
 
-O alvo existe apenas para os `r fmt_pct(p_alugado, 0)` dos anúncios que terminaram em contrato. Os outros foram retirados ou ainda estavam ativos na data da extração. O valor fechado deles também é um dado faltante, só que na variável que queremos prever, e por isso não o preenchemos: inventar o alvo seria ensinar ao modelo as nossas próprias suposições. Ficamos com os contratos, e voltamos a essa escolha na avaliação.
+O alvo existe apenas para os `r fmt_pct(p_alugado, 0)` dos anúncios que terminaram em contrato. Os outros foram retirados ou ainda estavam ativos na data da extração. O valor fechado deles também é um dado faltante, só que na variável que queremos prever, e por isso não o preenchemos. Se o fizéssemos, o modelo aprenderia as nossas próprias suposições. Ficamos com os contratos, e voltamos a essa escolha na avaliação.
 
 ```{r}
 dados_aluguel <- base |> filter(situacao == "alugado")
@@ -459,11 +450,9 @@ dias_mediana <- median(dados_aluguel$dias_no_ar)
 p_mudou      <- mean(dados_aluguel$n_mudancas > 0)
 ```
 
-Metade dos imóveis alugados sai em até `r dias_mediana` dias. Em média, o contrato fecha `r fmt_pct(desc_medio)` abaixo do preço inicial, e a @fig-aluguel-desconto mostra que essa distância cresce com o tempo no ar. Há duas partes nessa diferença: as reduções feitas no próprio anúncio (`r fmt_pct(p_mudou, 0)` dos contratos passaram por alguma mudança de preço) e o desconto final na negociação, de `r fmt_pct(desc_ultimo)` sobre o último preço.
+Metade dos imóveis alugados sai em até `r dias_mediana` dias. Em média, o contrato fecha `r fmt_pct(desc_medio)` abaixo do preço inicial, e a @fig-aluguel-desconto mostra que essa distância cresce com o tempo no ar. Essa diferença soma as reduções feitas no próprio anúncio (`r fmt_pct(p_mudou, 0)` dos contratos passaram por alguma mudança de preço) e o desconto final na negociação, de `r fmt_pct(desc_ultimo)` sobre o último preço.
 
-::: {.callout-warning title="Atenção" collapse="false"}
-O gráfico não diz que esperar *causa* o desconto. Quem pede um preço alto demais espera mais **e** acaba reduzindo. O excesso inicial explica parte das duas coisas.
-:::
+O gráfico não diz que esperar *causa* o desconto. Quem pede um preço alto demais espera mais e também acaba reduzindo, de modo que o excesso inicial explica parte das duas coisas.
 
 ### Localização dos imóveis
 
@@ -535,7 +524,7 @@ A diferença entre regiões é grande, o que justifica incluir a localização n
 
 ### Relação do aluguel com as características do imóvel
 
-A seguir, comparamos a média e a mediana do aluguel por quantidade de quartos (@fig-aluguel-quartos) e de vagas (@fig-aluguel-vagas) e mostramos o percentual de contratos em cada categoria. Como o gráfico é o mesmo, escrevemos uma função:
+Os próximos gráficos trazem a média e a mediana do aluguel por quantidade de quartos (@fig-aluguel-quartos) e de vagas (@fig-aluguel-vagas), com o percentual de contratos em cada categoria. Como o gráfico é o mesmo, escrevemos uma função:
 
 ```{r}
 grafico_preco <- function(dados, variavel, nome) {
@@ -619,13 +608,11 @@ dados_aluguel |>
   scale_y_log10(labels = scales::label_number(big.mark = ".", decimal.mark = ","))
 ```
 
-::: {.callout-warning title="Atenção" collapse="false"}
-Os boxplots da @fig-aluguel-itens apresentam o eixo y na escala logarítmica. Essa abordagem é útil especialmente quando os valores discrepantes ([outliers]{.termo v="valor-atipico"}) estão muito acima (ou abaixo) dos valores que estão próximos à mediana e ao intervalo interquartílico. Lembre-se também de que o boxplot mostra a mediana, e não a média.
-:::
+O eixo vertical dos boxplots está em escala logarítmica, que facilita a leitura quando os valores discrepantes ([outliers]{.termo v="valor-atipico"}) ficam muito distantes da maior parte dos dados. A linha central da caixa é a mediana, e não a média.
 
 ## Separação dos dados
 
-Vamos usar o modelo para prever aluguéis **futuros** com base nos passados. Por isso, a divisão em [treinamento, validação e teste]{.termo v="treinamento-validacao-e-teste"} segue o calendário, e não um sorteio. Com um sorteio, o modelo treinaria com contratos de dezembro de 2025 para prever aluguéis de janeiro de 2024, situação que nunca acontece no uso real.
+O modelo será usado para prever aluguéis futuros com base nos passados. Por isso, a divisão em [treinamento, validação e teste]{.termo v="treinamento-validacao-e-teste"} segue o calendário, e não um sorteio. Com um sorteio, o modelo treinaria com contratos de dezembro de 2025 para prever aluguéis de janeiro de 2024, situação que nunca acontece no uso real.
 
 ```{r}
 inicio_validacao <- as.Date("2025-05-01")
@@ -641,7 +628,7 @@ dados_teste <- dados_aluguel |>
   filter(data_publicacao >= inicio_teste)
 ```
 
-Repare que o treinamento é cortado pela data do **contrato**, e a validação e o teste, pela data de **publicação**. Em 1º de maio, só conheceríamos o valor dos contratos já assinados. Os imóveis publicados em abril e alugados em junho ficam fora desta primeira divisão.
+O treinamento é cortado pela data do contrato, e a validação e o teste, pela data de publicação. Em 1º de maio, só conheceríamos o valor dos contratos já assinados. Os imóveis publicados em abril e alugados em junho ficam fora desta primeira divisão.
 
 São `r fmt_n(nrow(dados_treinamento))` contratos no treinamento, `r fmt_n(nrow(dados_validacao))` na validação e `r fmt_n(nrow(dados_teste))` no teste.
 
@@ -667,23 +654,15 @@ dados_validacao   <- preparar(dados_validacao, medianas_treino)
 treino <- dados_treinamento |> select(valor_fechado, all_of(preditoras))
 ```
 
-A lista `preditoras` funciona como um contrato: o que não está nela não entra no modelo. Ficam de fora os identificadores, o preço inicial, o tempo no ar e as mudanças de preço.
+Só entra no modelo o que está na lista `preditoras`. Ficam de fora os identificadores, o preço inicial, o tempo no ar e as mudanças de preço.
 
 ## Treinamento de Modelos
 
-Nesta análise, abordaremos três modelos: [regressão linear]{.termo}, [árvore de decisão]{.termo} e [floresta aleatória]{.termo}.
-
-Os dados já foram divididos em conjuntos de treinamento, validação e teste.
-Cada um dos três modelos será treinado utilizando o conjunto de treinamento.
-As métricas de erro serão calculadas usando o conjunto de validação.
-Com isso, poderemos selecionar o melhor modelo, aquele que apresentar o menor erro no conjunto de validação.
-
-Após a escolha do melhor modelo, iremos reestimá-lo utilizando todos os dados dos conjuntos de treinamento e validação combinados.
-Em seguida, avaliaremos o erro deste modelo final no conjunto de teste, fornecendo uma boa estimativa do [erro de generalização]{.termo} esperado para este modelo em novos dados.
+Comparamos três modelos: [regressão linear]{.termo}, [árvore de decisão]{.termo} e [floresta aleatória]{.termo}. Cada um é ajustado no conjunto de treinamento e tem o erro medido no de validação, em que escolhemos o melhor. O modelo escolhido é então reestimado com os dados de treinamento e validação e avaliado no conjunto de teste, o que dá uma estimativa do [erro de generalização]{.termo} esperado em novos dados.
 
 ### Modelo de Regressão Linear
 
-Vamos aplicar o modelo de regressão linear ao conjunto de treinamento e avaliá-lo utilizando o conjunto de validação.
+A regressão linear estima o aluguel como uma soma, em que cada característica do imóvel contribui com um valor fixo por unidade.
 
 ```{r}
 mod_linear <- lm(valor_fechado ~ ., data = treino)
@@ -696,7 +675,7 @@ df_pred <- tibble(id = dados_validacao$id_anuncio,
                   modelo = "linear")
 ```
 
-A @fig-aluguel-linear apresenta o resultado do modelo de regressão linear aplicado aos dados. Cada ponto no gráfico representa uma observação do valor do aluguel, sendo o eixo x o valor observado e o eixo y o valor predito pelo modelo. A linha laranja indica a linha de igualdade, onde os valores observados são iguais aos valores preditos. Idealmente, os pontos devem estar alinhados ao longo dessa linha, indicando uma boa predição do modelo.
+Na @fig-aluguel-linear, cada ponto é um imóvel da validação, com o aluguel observado no eixo x e o previsto pelo modelo no eixo y. Quanto mais perto da linha laranja, em que os dois valores são iguais, melhor a previsão.
 
 ```{r}
 #| label: fig-aluguel-linear
@@ -718,7 +697,7 @@ df_pred |>
 
 #### Interpretando os coeficientes
 
-Uma vantagem da regressão linear é a interpretabilidade: cada coeficiente indica a variação esperada no aluguel associada a um aumento de uma unidade na variável, mantidas as demais constantes.
+A regressão linear é fácil de interpretar, porque cada coeficiente indica a variação esperada no aluguel associada a um aumento de uma unidade na variável, mantidas as demais constantes.
 
 ```{r}
 library(broom)
@@ -734,19 +713,17 @@ coef_lm <- tidy(mod_linear, conf.int = TRUE) |>
 generate_table(coef_lm |> mutate(across(where(is.numeric), ~ round(.x, 2))))
 ```
 
-Por exemplo, cada metro quadrado adicional está associado, em média, a um aluguel `r fmt_brl(unname(coef(mod_linear)["area"]), 2)` maior, e cada vaga de estacionamento adicional a `r fmt_brl(unname(coef(mod_linear)["vagas"]), 2)`, mantidas as demais variáveis constantes. O coeficiente de `mes` capta a alta dos preços ao longo do período: `r fmt_brl(unname(coef(mod_linear)["mes"]), 2)` por mês.
+Por exemplo, cada metro quadrado adicional está associado, em média, a um aluguel `r fmt_brl(unname(coef(mod_linear)["area"]), 2)` maior, e cada vaga de estacionamento adicional a `r fmt_brl(unname(coef(mod_linear)["vagas"]), 2)`, mantidas as demais variáveis constantes. O coeficiente de `mes`, de `r fmt_brl(unname(coef(mod_linear)["mes"]), 2)`, capta a alta mensal dos preços ao longo do período.
 
-O elevador aparece com sinal **negativo**, como se desvalorizasse o imóvel. Na simulação, acontece o contrário: ele aumenta o aluguel. O modelo linear se engana porque os prédios com elevador também têm condomínio mais caro, e as duas variáveis disputam o mesmo efeito em uma relação que não é uma soma simples. O sinal volta a ser positivo se retirarmos `condominio` ou se modelarmos o logaritmo do aluguel. O intervalo de confiança não protege desse erro, pois supõe que a forma do modelo está correta.
+O elevador aparece com sinal negativo, como se desvalorizasse o imóvel. Na simulação acontece o contrário, e ele aumenta o aluguel. O modelo linear se engana porque os prédios com elevador também têm condomínio mais caro, e as duas variáveis disputam o mesmo efeito em uma relação que não é uma soma simples. O sinal volta a ser positivo se retirarmos `condominio` ou se modelarmos o logaritmo do aluguel. O intervalo de confiança não protege desse erro, pois supõe que a forma do modelo está correta.
 
-::: {.callout-warning title="Atenção" collapse="false"}
-Essas são **associações**, e não efeitos causais. Além disso, variáveis como `area`, `condominio`, `suites` e `vagas` são correlacionadas entre si (imóveis maiores tendem a ter mais suítes, mais vagas e condomínio mais caro), o que torna a interpretação isolada de cada coeficiente delicada.
+Os coeficientes são associações, e não efeitos causais. Variáveis como `area`, `condominio`, `suites` e `vagas` são correlacionadas entre si, já que imóveis maiores tendem a ter mais suítes, mais vagas e condomínio mais caro, e por isso é arriscado interpretar cada coeficiente isoladamente.
 
-O modelo também foi ajustado diretamente sobre o preço em reais. Como o aluguel é muito [assimétrico]{.termo v="assimetria"}, uma alternativa comum é modelar o **logaritmo do preço**, o que torna os coeficientes interpretáveis como variações percentuais e costuma melhorar o ajuste. Experimente fazer isso como exercício.
-:::
+O modelo também foi ajustado diretamente sobre o preço em reais. Como o aluguel é muito [assimétrico]{.termo v="assimetria"}, uma alternativa comum é modelar o logaritmo do preço, o que torna os coeficientes interpretáveis como variações percentuais e costuma melhorar o ajuste. O [anexo](03a_anexo_regressao.qmd) segue esse caminho com outros modelos.
 
 ### Modelo de Árvore de Decisão
 
-Vamos aplicar o modelo de árvore de decisão ao conjunto de treinamento e avaliá-lo utilizando o conjunto de validação.
+A árvore de decisão divide os imóveis em grupos por meio de uma sequência de perguntas, como "a área é menor do que certo valor?", e prevê para cada grupo o aluguel médio dos seus imóveis.
 
 ```{r}
 library(rpart)
@@ -778,23 +755,13 @@ raiz_corte <- mod_arvore$splits[1, "index"]
 n_folhas   <- sum(mod_arvore$frame$var == "<leaf>")
 ```
 
-A árvore de decisão gerada para prever o valor do aluguel (`valor_fechado`), utilizando os dados de treinamento, aparece na @fig-aluguel-arvore. Cada nó na árvore representa uma decisão baseada em uma característica do imóvel, e os ramos indicam o resultado dessa decisão, levando a novas decisões ou a um valor de aluguel previsto (nós folha). A porcentagem em cada nó indica a proporção de observações do conjunto de treinamento que se enquadram naquele critério, e o número em destaque é o aluguel médio previsto para esse grupo de imóveis.
+A @fig-aluguel-arvore mostra a árvore ajustada. A leitura começa no topo, que contém todos os imóveis do treinamento. Em cada nó, quem atende à condição segue pela esquerda ("yes"), e quem não atende, pela direita ("no"), até chegar a um nó folha. A porcentagem indica a parcela dos imóveis do treinamento que passa por aquele nó, e o número em destaque é o aluguel médio previsto para eles.
 
 Neste ajuste, a árvore foi construída com `r nrow(treino)` imóveis, tem `r n_folhas` nós folha e a primeira divisão é feita pela variável `r raiz_var` (corte em `r round(raiz_corte)`).
 
-**Como ler a árvore:**
+As variáveis que aparecem no topo são as que mais reduzem a variabilidade do preço nas primeiras divisões, e as dos níveis mais baixos refinam as previsões para grupos específicos. Com os parâmetros padrão do `rpart` (por exemplo, `cp = 0.01`), a árvore tem poucos nós folha, e todos os imóveis de um mesmo nó recebem a mesma previsão, o que limita a precisão do modelo.
 
-* Comece pelo nó raiz (topo), que contém todos os imóveis do treinamento (100%).
-* Em cada nó, a condição indica o critério da divisão: se verdadeira ("yes"), siga o ramo da esquerda; caso contrário ("no"), o da direita.
-* Ao chegar a um nó folha (terminal), o valor exibido é o aluguel médio previsto para todos os imóveis que seguem aquele caminho.
-
-**Observações sobre a árvore de decisão:**
-
-* As variáveis que aparecem no topo da árvore são as que mais reduzem a variabilidade do preço nas primeiras divisões. As que aparecem em níveis mais baixos refinam as previsões para subconjuntos mais específicos de imóveis.
-* A árvore foi ajustada com os parâmetros padrão do `rpart` (por exemplo, `cp = 0.01`), o que resulta em poucos nós folha. Todos os imóveis de um mesmo nó recebem exatamente a mesma previsão, o que limita a precisão do modelo.
-* Em compensação, a árvore é muito fácil de explicar: o caminho até a folha é uma regra de negócio do tipo "imóveis com tal metragem e tal condomínio custam, em média, tanto".
-
-**Para praticar:** escolha um imóvel do conjunto de validação e percorra a árvore até a folha correspondente. Confira se o valor encontrado é o mesmo obtido com `predict(mod_arvore, dados_validacao[1, ])`.
+Em compensação, a árvore é muito fácil de explicar. O caminho até a folha é uma regra de negócio do tipo "imóveis com tal metragem e tal condomínio custam, em média, tanto". Para praticar, escolha um imóvel do conjunto de validação, percorra a árvore até a folha correspondente e confira se o valor é o mesmo obtido com `predict(mod_arvore, dados_validacao[1, ])`.
 
 ```{r}
 #| label: fig-aluguel-arvore-pred
@@ -822,13 +789,11 @@ df_pred |>
        y = "Valor do Aluguel Predito")
 ```
 
-::: {.callout-tip title="Dica" collapse="false"}
-Observe na @fig-aluguel-arvore-pred que os valores preditos pela árvore de decisão apresentam um padrão (linhas horizontais) por conta da forma como o modelo é construído!
-:::
+As linhas horizontais da @fig-aluguel-arvore-pred aparecem porque a árvore só consegue prever um valor para cada nó folha.
 
 ### Modelo de Floresta Aleatória
 
-Vamos aplicar o modelo de floresta aleatória ao conjunto de treinamento e avaliá-lo utilizando o conjunto de validação (@fig-aluguel-floresta).
+A floresta aleatória ajusta centenas de árvores, cada uma com uma amostra diferente dos imóveis e, a cada divisão, com parte das variáveis, e prevê a média das previsões de todas elas. Os erros de uma árvore tendem a ser compensados pelos das outras, ao custo de não haver mais um único caminho para explicar. A @fig-aluguel-floresta traz o resultado na validação.
 
 ```{r}
 #| label: fig-aluguel-floresta
@@ -864,7 +829,7 @@ df_pred |>
 
 #### Comparativo da performance dos modelos na validação
 
-Veja na tabela abaixo os valores preditos por cada modelo para cada observação do conjunto de validação. São esses valores que serão utilizados para calcular o erro de cada modelo e, consequentemente, escolher o melhor entre eles.
+A tabela abaixo traz as previsões de cada modelo para os imóveis da validação, a partir das quais calculamos os erros.
 
 ```{r eval=FALSE}
 df_pred |> 
@@ -892,12 +857,9 @@ if (knitr::is_html_output()){
 }
 ```
 
-Para comparar os modelos, usamos duas métricas, ambas na mesma unidade do aluguel (reais):
+Usamos duas métricas. O erro absoluto médio (MAE) é a média dos erros, sem considerar o sinal, e tem uma leitura direta para quem decide, pois diz quantos reais o modelo erra, em média, para mais ou para menos. A REQM (RMSE), raiz do erro quadrático médio (EQM), também está em reais e penaliza mais os erros grandes.
 
-- **Erro quadrático médio (EQM)** e sua raiz, a **REQM** (RMSE): penaliza mais os erros grandes.
-- **Erro absoluto médio (MAE)**: é a média dos erros em valor absoluto e tem uma leitura direta para quem decide: "em média, o modelo erra X reais para mais ou para menos".
-
-Incluímos também um **modelo de referência (baseline)**, que prevê para todos os imóveis a média do aluguel no treinamento. Ele serve de régua mínima: um modelo só é útil se for claramente melhor do que isso.
+Incluímos também um modelo de referência (baseline), que prevê para todos os imóveis a média do aluguel no treinamento. Um modelo só é útil se for claramente melhor do que isso.
 
 ```{r}
 calcular_metricas <- function(df) {
@@ -938,7 +900,7 @@ rf_val   <- tabela_metricas_val |> filter(modelo == "floresta aleatória")
 base_val <- tabela_metricas_val |> filter(modelo == "baseline (média)")
 ```
 
-O modelo com menor erro no conjunto de validação foi a **`r melhor_modelo`**, com REQM de `r fmt_brl(rf_val$reqm)` e MAE de `r fmt_brl(rf_val$MAE)`. Para comparação, o baseline, que prevê sempre a média, tem REQM de `r fmt_brl(base_val$reqm)` e MAE de `r fmt_brl(base_val$MAE)`.
+O modelo com menor erro no conjunto de validação foi a `r melhor_modelo`, com REQM de `r fmt_brl(rf_val$reqm)` e MAE de `r fmt_brl(rf_val$MAE)`. Para comparação, o baseline, que prevê sempre a média, tem REQM de `r fmt_brl(base_val$reqm)` e MAE de `r fmt_brl(base_val$MAE)`.
 
 A @fig-aluguel-reqm compara os valores da REQM.
 
@@ -962,13 +924,11 @@ tabela_metricas_val |>
   labs(x = NULL, y = "Raiz do Erro Quadrático Médio (R$)")
 ```
 
-::: {.callout-note title="Limitações desta comparação" collapse="false"}
-Os três modelos foram ajustados com seus parâmetros padrão, sem ajuste fino de [hiperparâmetros]{.termo v="hiperparametro"} e sem [validação cruzada]{.termo}. A árvore, em particular, está limitada por `cp = 0.01`. Portanto, a comparação vale para estas configurações específicas, e não para o melhor que cada família de modelos poderia alcançar.
-:::
+Os três modelos foram ajustados com seus parâmetros padrão, sem ajuste fino de [hiperparâmetros]{.termo v="hiperparametro"} e sem [validação cruzada]{.termo}. A comparação vale, portanto, para estas configurações, e não para o melhor que cada família de modelos poderia alcançar.
 
 ### E se o alvo ou as variáveis fossem outros?
 
-No início do capítulo, fizemos duas escolhas: prever o valor fechado e usar só o que se conhece no cadastro. Agora dá para medir o que aconteceria sem elas, com a mesma floresta e a mesma validação.
+No início do capítulo, escolhemos prever o valor fechado e usar só o que se conhece no cadastro. Com a mesma floresta e a mesma validação, dá para medir o que aconteceria sem essas escolhas.
 
 ```{r}
 # (a) aprender com o preço anunciado, e não com o valor fechado
@@ -1003,15 +963,15 @@ comparacao_escolhas <- bind_rows(
 generate_table(comparacao_escolhas, digits = 0)
 ```
 
-**Dados posteriores ao cadastro.** Com o preço inicial, o tempo no ar e as mudanças de preço, o erro médio cai para `r fmt_brl(comparacao_escolhas$MAE[3])`, contra `r fmt_brl(comparacao_escolhas$MAE[1])` do modelo original. O resultado parece ótimo e não serve para nada: no cadastro, essas informações não existem. Um erro bom demais para ser verdade é, muitas vezes, sinal de vazamento.
+Se o modelo usasse também dados posteriores ao cadastro, como o preço inicial, o tempo no ar e as mudanças de preço, o erro médio cairia para `r fmt_brl(comparacao_escolhas$MAE[3])`, contra `r fmt_brl(comparacao_escolhas$MAE[1])` do modelo original. O resultado parece ótimo e não serve para nada, porque essas informações não existem no cadastro. Quando um erro parece bom demais, a primeira suspeita deve ser de vazamento.
 
-**Preço anunciado como alvo.** Os dois primeiros modelos têm quase o mesmo MAE, o que sugeriria que a escolha do alvo é indiferente. O erro com sinal conta outra história. O modelo treinado com o valor fechado prevê, em média, `r fmt_brl(abs(comparacao_escolhas[[3]][1]))` a menos, porque os aluguéis continuaram subindo depois do período de treinamento. O modelo treinado com o preço anunciado prevê valores `r fmt_brl(comparacao_escolhas[[3]][2] - comparacao_escolhas[[3]][1])` mais altos, já que os anúncios costumam pedir mais do que o mercado paga. Nesta validação, os dois desvios se compensam por **coincidência**. Com o retreinamento frequente, a defasagem diminui, e sobraria um modelo que sugere sistematicamente mais do que se consegue fechar.
+Já os modelos treinados com o valor fechado e com o preço anunciado têm quase o mesmo MAE, o que sugeriria que a escolha do alvo é indiferente, mas eles erram em direções diferentes. O modelo treinado com o valor fechado prevê, em média, `r fmt_brl(abs(comparacao_escolhas[[3]][1]))` a menos, porque os aluguéis continuaram subindo depois do período de treinamento. O modelo treinado com o preço anunciado prevê valores `r fmt_brl(comparacao_escolhas[[3]][2] - comparacao_escolhas[[3]][1])` mais altos, já que os anúncios costumam pedir mais do que o mercado paga. Nesta validação, os dois desvios se compensam por coincidência. Com o retreinamento frequente, a defasagem diminui, e sobraria um modelo que sugere sistematicamente mais do que se consegue fechar.
 
 ## Cálculo do erro de generalização
 
-Vamos agora refazer a estimação do melhor modelo com todos os contratos assinados até a véspera do início do teste. Eles incluem o treinamento, a validação já concluída e os anúncios que haviam ficado entre um e outro. As medianas usadas no preenchimento também são reaprendidas.
+Refazemos agora a estimação do melhor modelo com todos os contratos assinados até a véspera do início do teste. Eles incluem o treinamento, a validação já concluída e os anúncios que haviam ficado entre um e outro. As medianas usadas no preenchimento também são reaprendidas.
 
-Em seguida, avaliamos o erro de generalização no conjunto de teste.
+A avaliação é feita uma única vez, no conjunto de teste.
 
 ```{r}
 novo_treinamento <- dados_aluguel |> 
@@ -1043,8 +1003,6 @@ tabela_metricas_teste <- bind_rows(pred_final, baseline_teste) |>
   arrange(reqm)
 ```
 
-Os resultados estão apresentados na tabela abaixo.
-
 ```{r echo=FALSE}
 generate_table(tabela_metricas_teste |> 
   mutate(across(where(is.numeric), ~ round(.x, 2))) |> 
@@ -1057,7 +1015,7 @@ base_teste <- tabela_metricas_teste |> filter(modelo == "baseline (média)")
 mediana_aluguel <- median(dados_teste$valor_fechado)
 ```
 
-De acordo com nossas estimativas, em novos imóveis a floresta aleatória erra, em média, cerca de **`r fmt_brl(rf_teste$MAE)`** (MAE), com REQM de `r fmt_brl(rf_teste$reqm)`. Para dar uma ideia de escala, o aluguel mediano no conjunto de teste é de `r fmt_brl(mediana_aluguel)`, de modo que o erro absoluto médio equivale a cerca de `r round(100 * rf_teste$MAE / mediana_aluguel)`% desse valor. O baseline tem MAE de `r fmt_brl(base_teste$MAE)`.
+Em novos imóveis, a floresta aleatória erra, em média, cerca de `r fmt_brl(rf_teste$MAE)` (MAE), com REQM de `r fmt_brl(rf_teste$reqm)`. O aluguel mediano no conjunto de teste é de `r fmt_brl(mediana_aluguel)`, de modo que o erro absoluto médio equivale a cerca de `r round(100 * rf_teste$MAE / mediana_aluguel)`% desse valor. O baseline tem MAE de `r fmt_brl(base_teste$MAE)`.
 
 Quando a REQM é bem maior do que o MAE, isso indica que há alguns erros muito grandes, tipicamente em imóveis de alto padrão, que são raros e difíceis de prever.
 
@@ -1096,11 +1054,9 @@ Quem não alugou, em média, estava pedindo bem mais do que o imóvel vale. As p
 
 ## Importância das Variáveis
 
-Ao avaliar a importância das variáveis em um modelo de [regressão]{.termo}, como a floresta aleatória utilizada neste estudo, podemos identificar quais características mais contribuem para as previsões do modelo.
+A importância das variáveis indica quais características mais contribuem para as previsões, e permite conferir se elas fazem sentido para quem conhece o mercado.
 
-Isso é fundamental para entender o comportamento do modelo e validar se as variáveis mais importantes fazem sentido do ponto de vista do domínio do problema.
-
-Aqui usamos a **importância por permutação**: para cada variável, embaralhamos seus valores e medimos o quanto o erro do modelo aumenta. Quanto maior o aumento, mais o modelo depende da variável. Todas as variáveis do modelo são exibidas.
+Usamos a importância por permutação. Para cada variável, embaralhamos seus valores e medimos o quanto o erro do modelo aumenta. Quanto maior o aumento, mais o modelo depende da variável.
 
 ```{r}
 #| label: fig-aluguel-importancia
@@ -1125,21 +1081,15 @@ ggplot(imp_df, aes(x = importancia, y = reorder(variavel, importancia))) +
 
 A @fig-aluguel-importancia mostra quatro variáveis bem à frente das demais, com importâncias próximas: `area`, `iptu_mensal`, `renda_media` e `condominio`. As outras contribuem pouco, e algumas quase nada.
 
-Relacionando com o que se espera do mercado imobiliário:
+É esperado que a metragem esteja entre as primeiras. O IPTU pode surpreender, mas o imposto é calculado sobre o valor venal, que a prefeitura estima a partir da área, da localização e da idade do prédio, e por isso resume várias características em um único número. Isso não significa que um IPTU maior *provoque* um aluguel maior. O condomínio indica o padrão do prédio, como os serviços e as áreas comuns, informação que vai além do tamanho.
 
-* **Metragem:** é coerente que o tamanho seja um dos principais determinantes do aluguel, já que define o espaço que está sendo alugado.
-* **IPTU:** pode surpreender entre as primeiras, mas faz sentido. O imposto é calculado sobre o valor venal, que a prefeitura estima a partir da área, da localização e da idade do prédio. Ele funciona como um resumo de várias características em um único número. Isso não significa que um IPTU maior *provoque* um aluguel maior.
-* **Localização:** a renda média do distrito concentra quase toda a informação de localização, e por isso `latitude`, `longitude`, `zona` e `dist_centro_km` acrescentam pouco depois dela.
-* **Condomínio:** funciona como um indicador do padrão do prédio (serviços, áreas comuns, infraestrutura), e por isso carrega informação que vai além do tamanho.
-* **Indicadoras de falta:** `sem_iptu` e `sem_condominio` quase não são usadas. Criá-las custa pouco e, em outras bases, a omissão pode ser um sinal importante. Aqui não foi.
+A renda média do distrito concentra quase toda a informação de localização, e `latitude`, `longitude`, `zona` e `dist_centro_km` acrescentam pouco depois dela. As indicadoras de falta, `sem_iptu` e `sem_condominio`, quase não são usadas. Criá-las custa pouco e, em outras bases, a omissão pode ser um sinal importante.
 
-Do ponto de vista prático, as variáveis que mais importam incluem justamente as duas com mais valores faltantes. Exigir o condomínio e o IPTU no cadastro é uma melhoria que nenhum ajuste de modelo substitui.
+Entre as variáveis que mais importam estão as duas com mais valores faltantes. Antes de investir em um algoritmo mais sofisticado, eu exigiria o condomínio e o IPTU no cadastro.
 
-**Cuidados ao interpretar:**
+A importância mede o quanto o modelo usa a variável para prever, e não o quanto ela "causa" o preço. Dizer, por exemplo, que "inquilinos não valorizam elevador" a partir de uma importância baixa seria uma conclusão além do que os dados permitem.
 
-* Importância mede o quanto o **modelo** usa a variável para prever, e não o quanto ela "causa" o preço. Dizer, por exemplo, que "inquilinos não valorizam elevador" a partir de uma importância baixa seria uma conclusão além do que os dados permitem.
-* Variáveis [correlacionadas]{.termo v="correlacao"} (como `area`, `suites`, `banheiros`, `vagas` e `condominio`) tendem a dividir a importância entre si, o que pode subestimar cada uma individualmente. O mesmo vale para a localização, espalhada entre `latitude`, `longitude`, `zona`, `dist_centro_km` e `renda_media`.
-* Ao embaralhar uma variável, o teste cria combinações pouco realistas (como um imóvel de 30 m² com quatro quartos), o que pode aumentar o erro de forma artificial.
+Variáveis [correlacionadas]{.termo v="correlacao"} (como `area`, `suites`, `banheiros`, `vagas` e `condominio`) tendem a dividir a importância entre si, o que pode subestimar cada uma individualmente. O mesmo vale para a localização, espalhada entre `latitude`, `longitude`, `zona`, `dist_centro_km` e `renda_media`. Além disso, ao embaralhar uma variável, o teste cria combinações pouco realistas (como um imóvel de 30 m² com quatro quartos), o que pode aumentar o erro de forma artificial.
 
 Os gráficos de [dependência parcial]{.termo} (PDP) permitem visualizar como a predição média do aluguel varia em função de uma variável, mantendo-se os valores observados das demais. A @fig-aluguel-pdp traz os gráficos para `area`, `renda_media`, `condominio` e `mes`.
 
@@ -1174,34 +1124,25 @@ grafico_pdp <- function(variavel, nome) {
      grafico_pdp("mes", "Meses desde janeiro de 2024"))
 ```
 
-Os quatro gráficos mostram o aluguel previsto médio quando apenas a variável em questão varia (valores aproximados, lidos do gráfico):
+Os valores a seguir são aproximados, lidos do gráfico. Com a `area`, a previsão sobe de cerca de R$ 3.250 nos menores imóveis para R$ 5.300 por volta de 200 m². Depois, a curva cresce mais devagar até ficar plana, o que reflete a escassez de imóveis grandes, e não um limite real do aluguel. O mesmo acontece com o `condominio`, em que o crescimento se concentra até cerca de R$ 4.500. Com a `renda_media`, a previsão vai de cerca de R$ 3.200 a R$ 5.000, com um salto por volta de R$ 9.000 de renda, onde começam os distritos mais valorizados.
 
-* **`area`:** a previsão sobe de cerca de R$ 3.250 nos menores imóveis para R$ 5.300 por volta de 200 m². Depois, a curva cresce mais devagar até ficar plana, o que reflete a escassez de imóveis grandes, e não um limite real do aluguel.
-* **`renda_media`:** a previsão vai de cerca de R$ 3.200 a R$ 5.000, com um salto por volta de R$ 9.000 de renda, onde começam os distritos mais valorizados.
-* **`condominio`:** o crescimento se concentra até cerca de R$ 4.500 de condomínio. Dali em diante há poucos imóveis, e a curva fica plana.
-* **`mes`:** a previsão sobe de R$ 3.750 para perto de R$ 4.000 em pouco mais de um ano e meio, cerca de 7%. A alta dos preços na base foi maior do que isso: a floresta capta a tendência, mas a **atenua**, porque a cada divisão sorteia só parte das variáveis, e `mes` perde espaço para outras mais fortes.
+Com o `mes`, a previsão sobe de R$ 3.750 para perto de R$ 4.000 em pouco mais de um ano e meio, cerca de 7%. A alta dos preços na base foi maior do que isso. A floresta capta a tendência, mas a atenua, porque a cada divisão sorteia só parte das variáveis, e `mes` perde espaço para outras mais fortes.
 
 O efeito de cada variável isolada parece modesto, já que `area`, `iptu_mensal` e `condominio` andam juntas. Um imóvel maior de verdade teria também IPTU e condomínio maiores, e a previsão subiria bem mais do que o gráfico de `area` sugere.
 
-Ao ler os PDPs, lembre-se de que a floresta não extrapola: fora da faixa de valores observados nos dados de treinamento, a curva fica plana. Isso tem uma consequência prática para `mes`. O modelo não sabe que os aluguéis continuarão subindo, e para os meses futuros ele repete o nível dos últimos meses que viu.
+A floresta também não extrapola, e fora da faixa de valores observados nos dados de treinamento, a curva fica plana. Isso tem uma consequência prática para `mes`. O modelo não sabe que os aluguéis continuarão subindo, e para os meses futuros ele repete o nível dos últimos meses que viu.
 
 ## Uso prático e implantação do modelo
 
-A última etapa do CRISP-DM é a **implantação** (*deployment*): colocar o modelo para apoiar uma decisão real. Um modelo só gera valor quando alguém o usa.
+Com um erro médio de `r fmt_brl(rf_teste$MAE)` no teste, cerca de `r round(100 * rf_teste$MAE / mediana_aluguel)`% do aluguel mediano, o modelo serve como apoio à decisão. A MagLar pode usá-lo para sugerir um valor de partida a quem está cadastrando um imóvel, para sinalizar anúncios com preço muito acima do que o mercado costuma aceitar e para dar uma referência rápida em uma negociação.
 
-**Para que serve este modelo.** Com o erro que estimamos no teste (MAE de `r fmt_brl(rf_teste$MAE)`, cerca de `r round(100 * rf_teste$MAE / mediana_aluguel)`% do aluguel mediano), o modelo é adequado como **apoio à decisão**, por exemplo para:
+Ele não é adequado para fixar o preço final de um imóvel, já que o erro típico ainda é relevante e há imóveis, sobretudo os de alto padrão, em que o erro é bem maior.
 
-* sugerir um valor de partida a quem está cadastrando um imóvel;
-* sinalizar anúncios com preço muito acima do que o mercado costuma aceitar, candidatos a ficar semanas parados;
-* dar uma referência rápida para negociação.
+O modelo estima por quanto o imóvel deve ser alugado. Se o proprietário quiser deixar margem para negociar, o preço do anúncio pode ficar um pouco acima da previsão. Quanto acima é uma decisão do proprietário, que troca valor por tempo no ar.
 
-Ele **não é adequado** para fixar o preço final de um imóvel, já que o erro típico ainda é relevante e há imóveis, sobretudo os de alto padrão, em que o erro é bem maior.
+A floresta aleatória foi a mais precisa, mas é a menos transparente. Quando é preciso justificar o valor a um cliente, dizendo por exemplo quanto vale cada vaga ou cada metro quadrado adicional, a regressão linear pode ser preferível, mesmo com erro maior.
 
-**Valor fechado não é preço de anúncio.** O modelo estima por quanto o imóvel deve ser alugado. Se o proprietário quiser deixar margem para negociar, o preço do anúncio pode ficar um pouco acima da previsão. Quanto acima é uma decisão de negócio, que troca valor por tempo no ar.
-
-**Qual modelo usar.** A floresta aleatória foi a mais precisa, mas é a menos transparente. Quando é preciso justificar o valor a um cliente (por exemplo, "quanto vale cada vaga ou cada m² adicional"), a regressão linear, mais simples e interpretável, pode ser preferível, mesmo com erro maior. A escolha depende do que importa mais para o negócio: precisão ou transparência.
-
-**Como seria o uso em R.** Junto com o modelo, é preciso salvar as medianas do preenchimento. O novo imóvel passa pelo mesmo tratamento dos dados de treinamento, inclusive quando chega com campos vazios:
+Junto com o modelo, é preciso salvar as medianas do preenchimento. O novo imóvel passa pelo mesmo tratamento dos dados de treinamento, inclusive quando chega com campos vazios:
 
 ```{r}
 #| eval: false
@@ -1224,20 +1165,12 @@ previsao_novo <- predict(mod_floresta_final, novo_imovel)
 fmt_brl(previsao_novo)
 ```
 
-**Manutenção do modelo.** Os aluguéis sobem mês a mês, e a floresta não acompanha essa alta sozinha. Em produção, seria preciso retreinar o modelo periodicamente com os contratos mais recentes e monitorar o erro, comparando as previsões com os valores fechados. Mudanças no preenchimento dos dados também merecem atenção: se uma imobiliária deixar de informar o condomínio, a qualidade das previsões cai sem que nada mude no modelo.
+Os aluguéis sobem mês a mês, e a floresta não acompanha essa alta sozinha. Em produção, seria preciso retreinar o modelo periodicamente com os contratos mais recentes e monitorar o erro, comparando as previsões com os valores fechados. Mudanças no preenchimento dos dados também merecem atenção, pois, se uma imobiliária deixar de informar o condomínio, a qualidade das previsões cai sem que nada mude no modelo.
 
 ## Conclusão
 
-Neste estudo, partimos de cinco tabelas de um sistema de anúncios e chegamos a um modelo que estima o valor fechado do aluguel no momento do cadastro, treinado com `r fmt_n(nrow(novo_treinamento))` contratos. Comparamos três modelos (regressão linear, árvore de decisão e floresta aleatória), e a floresta aleatória apresentou o melhor desempenho no conjunto de validação, com REQM de `r fmt_brl(rf_val$reqm)` contra `r fmt_brl(base_val$reqm)` do baseline que prevê sempre a média. No conjunto de teste, o erro absoluto médio estimado é de `r fmt_brl(rf_teste$MAE)`, cerca de `r round(100 * rf_teste$MAE / mediana_aluguel)`% do aluguel mediano.
+A floresta aleatória estima o valor fechado com um erro médio de cerca de `r round(100 * rf_teste$MAE / mediana_aluguel)`% do aluguel mediano. A maior parte do trabalho para chegar a ela veio antes do modelo, ao juntar as tabelas sem perder linhas, encontrar os valores faltantes que se passavam por zeros, entender por que faltavam e separar o que se sabe no cadastro do que só se descobre depois.
 
-Boa parte do trabalho veio antes do modelo: juntar as tabelas sem perder linhas, encontrar os valores faltantes que se passavam por zeros, entender por que faltavam e separar o que se sabe no cadastro do que só se descobre depois.
+O resultado tem limites. Os dados são simulados, com relações plausíveis, mas os números não são medidas do mercado. O teste cobre só os quatro últimos meses da base, e os imóveis publicados nesse período que ainda não tinham sido alugados ficaram de fora, o que favorece os que saem rápido. O preenchimento do IPTU provavelmente subestima os valores que faltam.
 
-**Limitações:**
-
-* Os dados são simulados. As relações são plausíveis, mas os números não são medidas do mercado.
-* O modelo aprende apenas com imóveis que foram alugados.
-* O teste cobre os quatro últimos meses da base. Os imóveis publicados nesse período que ainda não tinham sido alugados ficaram de fora, o que favorece os que saem rápido.
-* O preenchimento do IPTU provavelmente subestima os valores que faltam.
-* Os modelos usam parâmetros padrão, sem ajuste fino nem validação cruzada, e o aluguel foi modelado na escala original, sem transformação logarítmica.
-
-**Próximos passos:** modelar o logaritmo do aluguel, ajustar hiperparâmetros e incluir o distrito como variável explicativa, o que é feito no [próximo capítulo](03a_anexo_regressao.qmd). Outra pergunta que estas tabelas permitem responder é **quanto tempo** um imóvel leva para ser alugado a cada nível de preço.
+Os modelos também usam parâmetros padrão e a escala original do aluguel. O [próximo capítulo](03a_anexo_regressao.qmd) modela o logaritmo do aluguel, ajusta os hiperparâmetros e inclui o distrito como variável. Estas tabelas permitem ainda estudar quanto tempo um imóvel leva para ser alugado a cada nível de preço, pergunta que não tratamos aqui.
