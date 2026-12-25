@@ -40,7 +40,7 @@ pct <- function(x, d = 1) paste0(fmt_dec(100 * x, d), "%")
 txt_lista <- function(x) if (length(x) == 0) "nenhum" else paste(x, collapse = ", ")
 ```
 
-A MagDrinks é uma multinacional de bebidas que atua em dezenas de países, com três linhas de produto: cerveja, vinho e destilados. Definir uma estratégia diferente para cada país é caro e difícil de coordenar, e tratar todos da mesma forma ignora diferenças enormes de hábito. A empresa decidiu, então, organizar os países em poucos grupos de mercado, cada um com um portfólio prioritário e uma postura própria, que pode ser defender, crescer, entrar ou não priorizar.
+A Magnolia Drinks é uma multinacional de bebidas que atua em dezenas de países, com três linhas de produto: cerveja, vinho e destilados. Definir uma estratégia diferente para cada país é caro e difícil de coordenar, e tratar todos da mesma forma ignora diferenças enormes de hábito. A empresa decidiu, então, organizar os países em poucos grupos de mercado, cada um com um portfólio prioritário e uma postura própria, que pode ser defender, crescer, entrar ou não priorizar.
 
 Para isso, ela precisa saber em quais países o hábito de consumo é mais forte, qual linha de produto deve liderar em cada grupo e quanto vale cada grupo de mercados.
 
@@ -50,7 +50,7 @@ O trabalho é feito em R. A tabela a seguir indica onde aparece cada etapa do [C
 
 | Etapa do CRISP-DM | Onde aparece no capítulo |
 |---|---|
-| Entendimento do negócio | Esta introdução: as decisões da MagDrinks |
+| Entendimento do negócio | Esta introdução: as decisões da Magnolia Drinks |
 | Entendimento dos dados | Dados e análise exploratória |
 | Preparação dos dados | Padronização (volume), cálculo das participações (mix) e enriquecimento com dados do Banco Mundial |
 | Modelagem | Como o k-médias funciona; segmentações por volume e por mix; agrupamento hierárquico |
@@ -59,7 +59,7 @@ O trabalho é feito em R. A tabela a seguir indica onde aparece cada etapa do [C
 
 ## Dados
 
-A MagDrinks é fictícia, mas os dados de consumo são reais. A base vem de uma reportagem do site [FiveThirtyEight](https://fivethirtyeight.com/features/dear-mona-followup-where-do-people-drink-the-most-beer-wine-and-spirits/), com dados da Organização Mundial da Saúde (OMS) de 2010, e pode ser baixada [neste repositório](https://github.com/fivethirtyeight/data/tree/master/alcohol-consumption). Para cada país, ela traz:
+A Magnolia Drinks é fictícia, mas os dados de consumo são reais. A base vem de uma reportagem do site [FiveThirtyEight](https://fivethirtyeight.com/features/dear-mona-followup-where-do-people-drink-the-most-beer-wine-and-spirits/), com dados da Organização Mundial da Saúde (OMS) de 2010, e pode ser baixada [neste repositório](https://github.com/fivethirtyeight/data/tree/master/alcohol-consumption). Para cada país, ela traz:
 
 - `cerveja`, `destilados` e `vinho`: consumo médio anual por pessoa, em porções (uma lata de cerveja, uma dose de destilado ou uma taça de vinho);
 - `litros_alcool`: consumo médio anual por pessoa, em litros de álcool puro, somando todas as bebidas.
@@ -303,7 +303,7 @@ n_grupo <- function(col, nome) sum(dados[[col]] == nome)
 n_baixo_volume <- n_grupo("grupo_volume", "Baixo consumo")
 ```
 
-O grupo de baixo consumo reúne `r n_baixo_volume` países (`r pct(n_baixo_volume / n_paises, 0)` da base): são mercados em que se bebe pouco por pessoa. Os três grupos de consumo alto têm perfis bem diferentes, cada um puxado por uma bebida. O nome indica a bebida que mais diferencia o grupo, e não a única consumida: o grupo de alto consumo de vinho, por exemplo, também bebe bastante cerveja. Para a MagDrinks, esta segmentação responde onde o hábito de consumo é forte, mas não diz, por si só, o que vender em cada lugar: um país do grupo de baixo consumo pode beber quase só destilados, e outro, quase só cerveja.
+O grupo de baixo consumo reúne `r n_baixo_volume` países (`r pct(n_baixo_volume / n_paises, 0)` da base): são mercados em que se bebe pouco por pessoa. Os três grupos de consumo alto têm perfis bem diferentes, cada um puxado por uma bebida. O nome indica a bebida que mais diferencia o grupo, e não a única consumida: o grupo de alto consumo de vinho, por exemplo, também bebe bastante cerveja. Para a Magnolia Drinks, esta segmentação responde onde o hábito de consumo é forte, mas não diz, por si só, o que vender em cada lugar: um país do grupo de baixo consumo pode beber quase só destilados, e outro, quase só cerveja.
 
 ## Segmentação 2: mix (o que se bebe?)
 
@@ -330,7 +330,7 @@ crit_mix <- avalia_k(x_mix)
 grafico_k(crit_mix)
 ```
 
-Na @fig-bebidas-k-mix, o silhouette médio com $k=4$ é `r fmt_dec(sil(crit_mix, 4), 2)` (o maior valor testado é `r fmt_dec(sil_max(crit_mix), 2)`, com $k=$ `r k_sil_max(crit_mix)`). A escolha de $k$ também é uma decisão de negócio. Com três linhas de produto, a MagDrinks quer saber em quais mercados cada uma lidera e em quais duas bebidas dividem o consumo. Ficamos com 4 grupos.
+Na @fig-bebidas-k-mix, o silhouette médio com $k=4$ é `r fmt_dec(sil(crit_mix, 4), 2)` (o maior valor testado é `r fmt_dec(sil_max(crit_mix), 2)`, com $k=$ `r k_sil_max(crit_mix)`). A escolha de $k$ também é uma decisão de negócio. Com três linhas de produto, a Magnolia Drinks quer saber em quais mercados cada uma lidera e em quais duas bebidas dividem o consumo. Ficamos com 4 grupos.
 
 ```{r}
 set.seed(42)
@@ -490,7 +490,7 @@ Cada ramo corresponde a um grupo do k-médias, e `r n_concorda` dos `r nrow(x_mi
 
 ### Com quem o Brasil se parece?
 
-A vantagem do dendrograma é permitir olhar dentro de um grupo. Suponha que a MagDrinks teve sucesso com um portfólio no Brasil e quer saber em que países testá-lo primeiro. O grupo do Brasil tem dezenas de países. Cortando a árvore mais embaixo, em 10 grupos, chegamos a um ramo menor, com os mercados de mix mais parecido com o brasileiro:
+A vantagem do dendrograma é permitir olhar dentro de um grupo. Suponha que a Magnolia Drinks teve sucesso com um portfólio no Brasil e quer saber em que países testá-lo primeiro. O grupo do Brasil tem dezenas de países. Cortando a árvore mais embaixo, em 10 grupos, chegamos a um ramo menor, com os mercados de mix mais parecido com o brasileiro:
 
 ```{r}
 grupos_10 <- cutree(hc_mix, k = 10)
@@ -716,7 +716,7 @@ Os grupos formam regiões no mapa, embora o algoritmo não tenha recebido nenhum
 
 ## Uso prático
 
-As duas segmentações organizam a estratégia internacional da MagDrinks em poucos blocos. O mix define a linha de produto que lidera o portfólio em cada grupo de mercados (e, com isso, campanhas, distribuição e lançamentos). O volume, combinado com a população e a renda, ajuda a decidir onde priorizar investimentos e com que posicionamento de preço.
+As duas segmentações organizam a estratégia internacional da Magnolia Drinks em poucos blocos. O mix define a linha de produto que lidera o portfólio em cada grupo de mercados (e, com isso, campanhas, distribuição e lançamentos). O volume, combinado com a população e a renda, ajuda a decidir onde priorizar investimentos e com que posicionamento de preço.
 
 Os grupos não substituem o estudo de cada país antes de uma decisão de entrada, porque regulação, impostos, concorrência e canais de distribuição podem inviabilizar um mercado que parece atraente na segmentação. E os países "Fora do escopo" não são uma oportunidade de expansão, já que, em muitos deles, o consumo é baixo por razões culturais, religiosas ou legais que devem ser respeitadas.
 
@@ -726,7 +726,7 @@ As segmentações devem ser refeitas sempre que houver dados novos de consumo, e
 
 ## Conclusão
 
-As duas segmentações, feitas com o mesmo algoritmo e os mesmos dados, apontam direções diferentes, e a MagDrinks precisa das duas. O mix indica a linha de produto que deve liderar, e o volume, combinado com a população, a prioridade de cada mercado. Sem os dados do Banco Mundial, mercados grandes com consumo baixo por pessoa, como `r maior_baixo$pais`, ficariam escondidos no fim da lista.
+As duas segmentações, feitas com o mesmo algoritmo e os mesmos dados, apontam direções diferentes, e a Magnolia Drinks precisa das duas. O mix indica a linha de produto que deve liderar, e o volume, combinado com a população, a prioridade de cada mercado. Sem os dados do Banco Mundial, mercados grandes com consumo baixo por pessoa, como `r maior_baixo$pais`, ficariam escondidos no fim da lista.
 
 Os dados de consumo são de 2010, não distinguem marcas, preço ou qualidade e podem não captar bem as bebidas produzidas e vendidas de forma informal, que são relevantes em vários países. Alguns países ficaram sem dados do Banco Mundial e não entram nos totais. O k-médias, por sua vez, assume grupos aproximadamente esféricos, e não testamos a estabilidade dos grupos com outras sementes e valores de $k$.
 

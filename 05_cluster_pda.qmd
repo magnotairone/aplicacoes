@@ -37,7 +37,7 @@ knitr::opts_chunk$set(
 ```
 
 
-O MagMercado, uma rede de supermercados, envia as mesmas ofertas para todos os seus clientes. Quem compra toda semana recebe o mesmo cupom de quem não aparece há meses, e a verba de marketing se divide sem critério entre os dois. A equipe quer organizar a base em poucos grupos de clientes parecidos, para saber quem são os mais valiosos e como mantê-los, quais estão pouco ativos e poderiam receber uma oferta de reativação e onde o orçamento tem maior potencial de retorno.
+O Super Magno, uma rede de supermercados, envia as mesmas ofertas para todos os seus clientes. Quem compra toda semana recebe o mesmo cupom de quem não aparece há meses, e a verba de marketing se divide sem critério entre os dois. A equipe quer organizar a base em poucos grupos de clientes parecidos, para saber quem são os mais valiosos e como mantê-los, quais estão pouco ativos e poderiam receber uma oferta de reativação e onde o orçamento tem maior potencial de retorno.
 
 Esse é um problema de [agrupamento]{.termo}, um tipo de [aprendizado não supervisionado]{.termo}, porque nenhum cliente vem com um rótulo que diga a que grupo pertence. Usamos o [k-médias]{.termo v="k-medias"} (*k-means*), cujo funcionamento foi apresentado no capítulo anterior (@sec-kmeans), junto com a [padronização]{.termo} das variáveis e os critérios para escolher o número de grupos.
 
@@ -56,7 +56,7 @@ O trabalho é feito em Python. A tabela a seguir indica onde aparece cada etapa 
 
 ## Dados disponíveis
 
-O MagMercado e seus clientes são fictícios, e a base é simulada. O comportamento de compra foi gerado semana a semana (visitas e gasto por visita), de forma que as variáveis sejam coerentes entre si, pelo script `scripts/gera_clientes_mercado.py`.
+O Super Magno e seus clientes são fictícios, e a base é simulada. O comportamento de compra foi gerado semana a semana (visitas e gasto por visita), de forma que as variáveis sejam coerentes entre si, pelo script `scripts/gera_clientes_mercado.py`.
 
 A base é uma foto tirada em uma data de referência, como as que um mercado extrai do seu sistema de CRM, e inclui os clientes com pelo menos uma compra nos 12 meses anteriores. Os gastos e a frequência referem-se a uma janela menor, de 6 meses (26 semanas). Por isso, um cliente cuja última compra foi há mais de 182 dias não comprou nada na janela, e seus gastos são zero.
 
@@ -284,7 +284,7 @@ df_norm = (df - media) / desvio
 # df_norm = (df - df.min()) / (df.max() - df.min())
 ```
 
-Fixamos inicialmente $k=4$, um número de segmentos que o time de marketing do MagMercado consegue operar, e verificamos essa escolha ao final desta seção.
+Fixamos inicialmente $k=4$, um número de segmentos que o time de marketing do Super Magno consegue operar, e verificamos essa escolha ao final desta seção.
 
 O algoritmo é executado 10 vezes com inicializações diferentes (`n_init = 10`), e o melhor resultado é mantido. Como os rótulos numéricos que ele atribui aos grupos são arbitrários e podem mudar de uma execução para outra, ordenamos os clusters pelo gasto mediano em 6 meses, do maior para o menor. O cluster A é sempre o de maior valor.
 
@@ -412,7 +412,7 @@ A tabela e a figura permitem descrever cada grupo e pensar em uma ação para el
 
 O cluster A, que chamamos de Fiel do Dia a Dia, tem `r py$num$A_n` clientes (`r py$num$A_pct`). A renda é moderada (mediana de R\$ `r py$num$A_renda`) e o score de crédito, intermediário (`r py$num$A_score_serasa`), mas é o grupo que mais gasta no semestre (mediana de R\$ `r py$num$A_vlr_tran_total_6m`). Seus clientes compram em quase todas as semanas (interesse de `r py$num$A_interesse`), fizeram a última compra há `r py$num$A_dias_ult_compra` dias (mediana) e concentram no mercado o abastecimento da casa. Lideram com folga os gastos em mercearia (R\$ `r py$num$A_gasto_mercearia_6m`), FLV (R\$ `r py$num$A_gasto_flv_6m`) e cerveja (R\$ `r py$num$A_gasto_cerveja_6m`), e quase não compram vinhos. A prioridade é mantê-los, por exemplo com um programa de pontos ou benefícios em perecíveis, que sustentam a visita semanal.
 
-O cluster B, Alta Renda Seletivo, tem `r py$num$B_n` clientes (`r py$num$B_pct`), com a maior renda da base (mediana de R\$ `r py$num$B_renda`), o melhor score (`r py$num$B_score_serasa`) e a maior idade mediana (`r py$num$B_idade` anos). Eles compram em cerca de 4 a cada 10 semanas (interesse de `r py$num$B_interesse`) e gastam R\$ `r py$num$B_vlr_tran_total_6m` no semestre, menos do que o cluster A apesar da renda muito maior. É o único grupo com gasto mediano relevante em vinhos (R\$ `r py$num$B_gasto_vinho_6m`) e queijos (R\$ `r py$num$B_gasto_queijo_6m`), mas gasta pouco em mercearia (R\$ `r py$num$B_gasto_mercearia_6m`, menos até que o cluster C), e provavelmente abastece a casa em outro lugar. Ofertas de adega, queijos especiais e importados combinam com o que ele já compra, e incentivos para trazer a compra do mês aumentariam a parte do orçamento que fica no MagMercado.
+O cluster B, Alta Renda Seletivo, tem `r py$num$B_n` clientes (`r py$num$B_pct`), com a maior renda da base (mediana de R\$ `r py$num$B_renda`), o melhor score (`r py$num$B_score_serasa`) e a maior idade mediana (`r py$num$B_idade` anos). Eles compram em cerca de 4 a cada 10 semanas (interesse de `r py$num$B_interesse`) e gastam R\$ `r py$num$B_vlr_tran_total_6m` no semestre, menos do que o cluster A apesar da renda muito maior. É o único grupo com gasto mediano relevante em vinhos (R\$ `r py$num$B_gasto_vinho_6m`) e queijos (R\$ `r py$num$B_gasto_queijo_6m`), mas gasta pouco em mercearia (R\$ `r py$num$B_gasto_mercearia_6m`, menos até que o cluster C), e provavelmente abastece a casa em outro lugar. Ofertas de adega, queijos especiais e importados combinam com o que ele já compra, e incentivos para trazer a compra do mês aumentariam a parte do orçamento que fica no Super Magno.
 
 O cluster C, Consumidor Esporádico, é o maior e o mais jovem, com `r py$num$C_n` clientes (`r py$num$C_pct`) e idade mediana de `r py$num$C_idade` anos. A renda (R\$ `r py$num$C_renda`) e o score (`r py$num$C_score_serasa`) são intermediários. Ele compra em cerca de 1 a cada 3 semanas (interesse de `r py$num$C_interesse`), com recência mediana de `r py$num$C_dias_ult_compra` dias. O gasto semestral é baixo (R\$ `r py$num$C_vlr_tran_total_6m`) e se concentra em compras rápidas de mercearia (R\$ `r py$num$C_gasto_mercearia_6m`), cerveja (R\$ `r py$num$C_gasto_cerveja_6m`) e um pouco de FLV (R\$ `r py$num$C_gasto_flv_6m`). Para esse grupo, o objetivo é aumentar a frequência, por exemplo com um desconto na segunda visita do mês, enviado pelo aplicativo.
 
@@ -655,7 +655,7 @@ Com 11 variáveis, dois componentes dificilmente explicam toda a variabilidade d
 
 ## Uso prático da segmentação
 
-A segmentação dá ao MagMercado quatro públicos com objetivos distintos e ajuda a definir a mensagem, o canal e a verba de cada campanha.
+A segmentação dá ao Super Magno quatro públicos com objetivos distintos e ajuda a definir a mensagem, o canal e a verba de cada campanha.
 
 Os grupos descrevem o comportamento passado e não preveem a resposta a uma oferta. Saber que um cliente está no cluster D não diz se ele vai voltar com um cupom. Também não devem ser usados para negar crédito ou condições a um cliente com base em renda ou score (veja o aviso sobre a [LGPD]{.termo}).
 

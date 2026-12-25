@@ -424,7 +424,7 @@ sim
 As frases com o mesmo sentido (as duas primeiras, e as duas seguintes) têm similaridade maior entre si do que com as demais, mesmo compartilhando poucas palavras. A separação nem sempre é grande, e o valor absoluto da similaridade importa menos do que a ordem, porque a busca devolve os trechos mais parecidos.
 
 ::: {.callout-tip collapse="true" title="Visualizando embeddings com o PCA"}
-Vetores de 1536 dimensões não podem ser desenhados, mas podemos projetá-los em duas dimensões com o [PCA]{.termo}, como no [capítulo de clientes do MagMercado](05_cluster_pda.qmd). Frases de assuntos parecidos tendem a formar grupos no gráfico.
+Vetores de 1536 dimensões não podem ser desenhados, mas podemos projetá-los em duas dimensões com o [PCA]{.termo}, como no [capítulo de clientes do Super Magno](05_cluster_pda.qmd). Frases de assuntos parecidos tendem a formar grupos no gráfico.
 
 ```{python}
 #| eval: false

@@ -32,7 +32,7 @@ fmt <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",
 pct <- function(x, d = 1) paste0(fmt(100 * x, d), "%")
 ```
 
-A gerência de categoria do MagMercado, a rede de supermercados do capítulo anterior, precisa decidir quais produtos colocar em promoção conjunta, expor lado a lado ou recomendar no "compre junto". As compras já registradas ajudam nessa decisão, porque mostram o que os clientes costumam levar na mesma cesta. Com dezenas de categorias, porém, há milhares de combinações possíveis, e é preciso separar as que têm evidência suficiente e relevância comercial.
+A gerência de categoria do Super Magno, a rede de supermercados do capítulo anterior, precisa decidir quais produtos colocar em promoção conjunta, expor lado a lado ou recomendar no "compre junto". As compras já registradas ajudam nessa decisão, porque mostram o que os clientes costumam levar na mesma cesta. Com dezenas de categorias, porém, há milhares de combinações possíveis, e é preciso separar as que têm evidência suficiente e relevância comercial.
 
 Neste capítulo, usamos o algoritmo [Apriori]{.termo} para encontrar associações entre produtos. Partimos das notas fiscais, como elas saem do caixa, e fazemos o tratamento necessário para chegar às cestas de compra que o algoritmo espera. Depois de gerar as regras, verificamos se elas valem o tempo todo ou só em certos dias, se vêm do comportamento do cliente ou de uma ação do próprio mercado e quanto cada uma pode render.
 
@@ -67,7 +67,7 @@ O [lift]{.termo} mede co-ocorrência nas cestas, e não o efeito de uma oferta. 
 
 ## Os dados do mercado
 
-Os dados são de uma loja de bairro do MagMercado e cobrem três meses de vendas (setembro a novembro de 2025). Eles estão em três tabelas:
+Os dados são de uma loja de bairro do Super Magno e cobrem três meses de vendas (setembro a novembro de 2025). Eles estão em três tabelas:
 
 - `mercado_notas.csv`: os itens das notas fiscais. Cada linha é um item de uma compra, com a data e a hora, o cliente (quando ele informa o CPF), o código do produto, a quantidade, o valor unitário e o valor total.
 - `mercado_produtos.csv`: o catálogo de produtos, com a descrição, a marca, a categoria, a seção da loja, a unidade de venda (unidade ou quilo) e o preço de tabela.
@@ -481,7 +481,7 @@ cc <- comparacao_clientes |> arrange(grupo == "compradores de fralda")
 
 Os `r cc$clientes[2]` clientes identificados que compraram fralda no período levaram café em `r fmt(cc[["% com café"]][2], 0)`% das compras sem fralda, contra `r fmt(cc[["% com café"]][1], 0)`% dos demais clientes. No energético, a diferença é ainda maior: `r fmt(cc[["% com energético"]][2], 1)`% contra `r fmt(cc[["% com energético"]][1], 1)`%. O padrão acompanha o cliente, e não apenas a cesta em que a fralda aparece, o que reforça a hipótese de um hábito da família.
 
-Isso muda o tipo de ação possível. Além de colocar o energético perto das fraldas, o MagMercado pode oferecer cupons de café e energético aos clientes identificados que compram fralda, por exemplo em um programa de fidelidade. O efeito dessa ação precisa ser medido com um grupo de controle.
+Isso muda o tipo de ação possível. Além de colocar o energético perto das fraldas, o Super Magno pode oferecer cupons de café e energético aos clientes identificados que compram fralda, por exemplo em um programa de fidelidade. O efeito dessa ação precisa ser medido com um grupo de controle.
 
 ## Quando a associação depende do contexto
 
