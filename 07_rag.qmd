@@ -56,15 +56,13 @@ sys.path.insert(0, "scripts")
 import saidas_salvas_rag
 ```
 
-Em muitas empresas, a resposta para a dúvida de uma pessoa já existe em algum documento (um manual, uma política, um contrato), mas encontrá-la leva tempo, e o resultado depende de quem procura. Um assistente que responde perguntas com base nesses documentos, indicando de qual página tirou a informação, pode reduzir esse tempo e padronizar as respostas.
+O Clube Vereda Café é um clube de assinatura de cafés. A equipe de atendimento recebe perguntas sobre planos, entregas, pausas, trocas e reembolsos, e as regras estão em um manual de 6 páginas e 45 seções. O problema é conhecido de quem já trabalhou com atendimento. Quem está há pouco tempo na equipe demora a achar a regra, duas pessoas respondem de formas diferentes, e as exceções são esquecidas. Queremos um assistente que encontre a regra e diga em que seção ela está, para a pessoa conferir antes de responder ao cliente.
 
-[Modelos de linguagem]{.termo v="modelo-de-linguagem"}, sozinhos, não conhecem os documentos internos de uma empresa e podem inventar respostas plausíveis, mas erradas. A técnica de **RAG** (*Retrieval-Augmented Generation*, ou geração aumentada por recuperação) reduz esse risco em duas etapas: primeiro **recupera** os trechos do documento relacionados à pergunta e depois pede ao modelo que **gere** a resposta usando apenas esses trechos.
+[Modelos de linguagem]{.termo v="modelo-de-linguagem"}, sozinhos, não conhecem os documentos internos de uma empresa e podem inventar respostas plausíveis, mas erradas. A técnica de RAG (*Retrieval-Augmented Generation*, ou geração aumentada por recuperação) reduz esse risco em duas etapas. Primeiro, recupera os trechos do documento relacionados à pergunta e, depois, pede ao modelo que gere a resposta usando apenas esses trechos.
 
-Neste capítulo construímos um assistente de RAG do início ao fim, seguindo as etapas do [CRISP-DM]{.termo} apresentadas na introdução do livro. Antes de usar as ferramentas prontas, explicamos com exemplos pequenos dois conceitos que sustentam tudo: a **[tokenização]{.termo v="token"}** e os **[embeddings]{.termo v="embedding"}**. Todo o trabalho é feito em **Python**, com a biblioteca LangChain.
+O clube e o manual são fictícios. Se usássemos um documento público, o modelo de linguagem poderia já conhecê-lo, e não saberíamos se ele acertou por causa do documento ou do que viu no treinamento. Com regras inventadas, essa dúvida desaparece, e a situação fica parecida com a de um documento interno de empresa.
 
-O estudo de caso é um **clube de assinatura de cafés**, o Clube Vereda Café. A equipe de atendimento recebe perguntas sobre planos, entregas, pausas, trocas e reembolsos, e as regras estão em um manual de 6 páginas e 45 seções. O problema é conhecido de quem já trabalhou com atendimento: quem está há pouco tempo na equipe demora a achar a regra, duas pessoas respondem de formas diferentes, e as exceções são esquecidas. Queremos um assistente que encontre a regra e diga em que seção ela está, para a pessoa conferir antes de responder ao cliente.
-
-O clube e o manual são **fictícios** e foram criados para este capítulo. Há uma razão para isso: se usássemos um documento público, o modelo de linguagem poderia já conhecê-lo, e não saberíamos se ele acertou por causa do documento ou do que viu no treinamento. Com regras inventadas, essa dúvida desaparece, e a situação fica parecida com a de um documento interno de empresa. Nas seções de tokenização e embeddings, usamos frases curtas sobre o mesmo tema.
+O trabalho é feito em Python, com a biblioteca LangChain. Antes de usar as ferramentas prontas, explicamos com exemplos pequenos a [tokenização]{.termo v="token"} e os [embeddings]{.termo v="embedding"}, que permitem ao computador lidar com texto. Quem tem interesse apenas na aplicação pode ler "Como o RAG funciona" e seguir direto para "O assistente" e "Avaliação". A tabela a seguir indica onde aparece cada etapa do [CRISP-DM]{.termo}.
 
 | Etapa do CRISP-DM | Onde aparece no capítulo |
 |---|---|
@@ -77,7 +75,7 @@ O clube e o manual são **fictícios** e foram criados para este capítulo. Há 
 
 ## Como o RAG funciona
 
-O processo tem duas fases, mostradas na @fig-rag-fases. A **indexação** é feita uma vez (ou quando o documento muda): o documento é dividido em [pedaços]{.termo v="pedaco"}, cada pedaço é transformado em um vetor numérico (embedding) e os vetores são guardados em um [banco vetorial]{.termo}. A **consulta** acontece a cada pergunta: a pergunta também vira um vetor, o banco devolve os pedaços mais parecidos, e o modelo de linguagem responde com base neles.
+O processo tem duas fases, mostradas na @fig-rag-fases. A indexação é feita uma vez (ou quando o documento muda). Nela, o documento é dividido em [pedaços]{.termo v="pedaco"}, cada pedaço é transformado em um vetor numérico (embedding) e os vetores são guardados em um [banco vetorial]{.termo}. A consulta acontece a cada pergunta, que também vira um vetor. Em seguida, o banco devolve os pedaços mais parecidos, e o modelo de linguagem responde com base neles.
 
 ```{mermaid}
 %%| eval: true
@@ -106,11 +104,11 @@ flowchart TB
   IND -->|"a busca usa o banco vetorial"| CON
 ```
 
-::: {.callout-note title="O que mudou em relação às versões anteriores do LangChain"}
-O LangChain mudou bastante desde as primeiras versões. Neste capítulo usamos a API atual (série 1.x):
+::: {.callout-note collapse="true" title="O que mudou em relação às versões anteriores do LangChain"}
+Quem já usou o LangChain encontrará diferenças, porque este capítulo usa a API atual (série 1.x):
 
-- as cadeias `RetrievalQA`, `create_retrieval_chain` e `create_history_aware_retriever` deram lugar a **[agentes]{.termo v="agente"}** criados com `create_agent`, que recebem uma ferramenta de busca (as cadeias antigas foram para um pacote de legado, o `langchain-classic`; confira o guia de migração da documentação);
-- o histórico de conversa passa a ser guardado por um **checkpointer** (`InMemorySaver`) e identificado por `thread_id`, em vez de `RunnableWithMessageHistory`;
+- as cadeias `RetrievalQA`, `create_retrieval_chain` e `create_history_aware_retriever` deram lugar a [agentes]{.termo v="agente"} criados com `create_agent`, que recebem uma ferramenta de busca (as cadeias antigas foram para um pacote de legado, o `langchain-classic`; confira o guia de migração da documentação);
+- o histórico de conversa passa a ser guardado por um checkpointer (`InMemorySaver`) e identificado por `thread_id`, em vez de `RunnableWithMessageHistory`;
 - os divisores de texto ficam no pacote `langchain-text-splitters`, e o recomendado é o `RecursiveCharacterTextSplitter`;
 - o modelo de embeddings `text-embedding-ada-002` deu lugar à família `text-embedding-3`;
 - o pacote do Pinecone agora se chama `pinecone` (antes `pinecone-client`).
@@ -118,7 +116,7 @@ O LangChain mudou bastante desde as primeiras versões. Neste capítulo usamos a
 
 ## Configuração
 
-Para executar o código deste capítulo, é preciso ter uma chave de API da OpenAI e, para usar o Pinecone como banco vetorial, também uma chave do Pinecone. As chaves devem ficar em variáveis de ambiente (`OPENAI_API_KEY` e `PINECONE_API_KEY`), nunca no código nem no repositório.
+Para executar o código deste capítulo, é preciso ter uma chave de API da OpenAI e, para usar o Pinecone como banco vetorial, também uma chave do Pinecone. As chaves devem ficar em variáveis de ambiente (`OPENAI_API_KEY` e `PINECONE_API_KEY`), e nunca no código ou no repositório.
 
 Os pacotes de Python são instalados uma única vez, pelo terminal:
 
@@ -163,27 +161,25 @@ NOME_INDICE = "rag-documento"
 
 ### Modelos não leem palavras, leem números
 
-Um modelo de linguagem não recebe texto: recebe uma sequência de números inteiros. O **tokenizador** é quem faz a conversão. Ele divide o texto em pedaços (os *tokens*) que podem ser uma palavra inteira, parte de uma palavra ou até um único caractere, e troca cada pedaço pelo seu número em um vocabulário fixo.
+Um modelo de linguagem recebe uma sequência de números inteiros, e quem converte o texto nessa sequência é o tokenizador. Ele divide o texto em pedaços (os *tokens*) que podem ser uma palavra inteira, parte de uma palavra ou até um único caractere, e troca cada pedaço pelo seu número em um vocabulário fixo.
 
-Isso importa na prática por três motivos: o **custo** é cobrado por token, a **[janela de contexto]{.termo}** do modelo é limitada em tokens, e o tamanho dos pedaços em que dividimos o documento deve levar isso em conta.
+Na prática, o uso do modelo é cobrado por token, e a [janela de contexto]{.termo}, isto é, a quantidade de texto que ele consegue receber de uma vez, também é medida em tokens. O tamanho dos pedaços em que dividimos o documento deve levar isso em conta.
 
 ### Construindo um tokenizador do zero
 
-A maioria dos modelos atuais usa variações do algoritmo **BPE** (*Byte Pair Encoding*). A ideia é simples: começar com cada caractere como um token e, repetidamente, **juntar o par de símbolos vizinhos mais frequente** em um novo símbolo. Pares comuns viram pedaços de palavra, e palavras muito frequentes acabam virando um único token.
+A maioria dos modelos atuais usa variações do algoritmo BPE (*Byte Pair Encoding*). O algoritmo começa com cada caractere como um token e passa a, repetidamente, juntar o par de símbolos vizinhos mais frequente em um novo símbolo. Pares comuns viram pedaços de palavra, e palavras muito frequentes acabam virando um único token.
 
-O BPE tem duas fases: o **treinamento**, que aprende uma lista de regras de fusão a partir de um texto, e a **aplicação**, que usa essas regras para quebrar qualquer palavra em tokens.
-
-**Treinamento, passo a passo:**
+O BPE tem duas fases. No treinamento, ele aprende uma lista de regras de fusão a partir de um texto:
 
 1. Separe o texto em palavras e conte quantas vezes cada uma aparece.
 2. Escreva cada palavra como uma sequência de caracteres e acrescente um marcador de fim de palavra (aqui, `_`). O marcador permite distinguir, por exemplo, um `a` no meio de uma palavra de um `a` no final.
-3. Conte todos os pares de símbolos vizinhos, ponderando pela frequência da palavra: um par que aparece em uma palavra repetida 10 vezes conta 10.
+3. Conte todos os pares de símbolos vizinhos, ponderando pela frequência da palavra. Um par que aparece em uma palavra repetida 10 vezes conta 10.
 4. Escolha o par mais frequente e junte-o em um único símbolo em todas as palavras. Guarde essa fusão como uma nova regra.
 5. Volte ao passo 3 e repita até atingir o número de fusões desejado. Esse número controla o tamanho do vocabulário.
 
-**Aplicação:** para tokenizar uma palavra, escreva-a como caracteres seguidos de `_` e aplique as regras aprendidas **na mesma ordem em que foram aprendidas**. O que sobrar no fim são os tokens.
+Na aplicação, usa essas regras para quebrar qualquer palavra em tokens. Para tokenizar uma palavra, escreva-a como caracteres seguidos de `_` e aplique as regras aprendidas na mesma ordem em que foram aprendidas. O que sobrar no fim são os tokens.
 
-**Um exemplo à mão.** Considere o texto "casa casas caso casa". As palavras e suas frequências são `casa` (2), `casas` (1) e `caso` (1), que começam assim:
+Considere, por exemplo, o texto "casa casas caso casa". As palavras e suas frequências são `casa` (2), `casas` (1) e `caso` (1), que começam assim:
 
 | Palavra | Frequência | Símbolos |
 |---|---|---|
@@ -191,13 +187,11 @@ O BPE tem duas fases: o **treinamento**, que aprende uma lista de regras de fus�
 | casas | 1 | `c a s a s _` |
 | caso | 1 | `c a s o _` |
 
-- **Fusão 1:** o par mais frequente é `a` + `s`, com 5 ocorrências (2 em `casa`, 2 em `casas` e 1 em `caso`). Ele vira o símbolo `as`: `c as a _`, `c as as _`, `c as o _`.
-- **Fusão 2:** agora o mais frequente é `c` + `as`, com 4 ocorrências, e vira `cas`: `cas a _`, `cas as _`, `cas o _`.
-- **Fusão 3:** há um empate entre `cas` + `a` e `a` + `_`, com 2 ocorrências cada. Nesse caso fica o primeiro par encontrado, `cas` + `a`, e `casa` vira um único símbolo: `casa _`.
+O par mais frequente é `a` + `s`, com 5 ocorrências (2 em `casa`, 2 em `casas` e 1 em `caso`). Na primeira fusão, ele vira o símbolo `as`, e as palavras ficam `c as a _`, `c as as _` e `c as o _`. Agora o mais frequente é `c` + `as`, com 4 ocorrências, e a segunda fusão produz `cas a _`, `cas as _` e `cas o _`. Na terceira, há um empate entre `cas` + `a` e `a` + `_`, com 2 ocorrências cada. Nesse caso fica o primeiro par encontrado, `cas` + `a`, e `casa` vira `casa _`.
 
-Com essas três regras, a palavra `casas` vira `cas as _`, e não `casa s _`, como talvez se esperasse. As regras são aplicadas na ordem em que foram aprendidas: a regra 1 junta os dois pares `a` + `s` de `casas`, e a palavra fica `c as as _`; a regra 2 a transforma em `cas as _`. Quando chega a vez da regra 3 (`cas` + `a`), não há mais um `a` sozinho depois de `cas`, e ela não se aplica. O BPE junta pares de forma "gulosa", na ordem das regras, e por isso nem sempre divide as palavras como uma pessoa dividiria.
+Com essas três regras, a palavra `casas` vira `cas as _`, e não `casa s _`, como talvez se esperasse. Isso acontece por causa da ordem das regras. A regra 1 junta os dois pares `a` + `s` de `casas`, e a palavra fica `c as as _`; a regra 2 a transforma em `cas as _`. Quando chega a vez da regra 3 (`cas` + `a`), não há mais um `a` sozinho depois de `cas`, e ela não se aplica. Por isso, o BPE nem sempre divide as palavras como uma pessoa dividiria.
 
-Uma palavra que não estava no texto, como `casinha`, aproveita o que já foi aprendido e vira `cas i n h a _`: as partes conhecidas viram pedaços maiores, e o resto fica letra a letra.
+Uma palavra que não estava no texto, como `casinha`, aproveita o que já foi aprendido e vira `cas i n h a _`. As partes conhecidas viram pedaços maiores, e o resto fica letra a letra.
 
 O código abaixo implementa essas duas fases, usando um texto um pouco maior, sobre atendimento. A função `treinar_bpe()` faz os passos 1 a 5, e a função `tokenizar_bpe()` faz a aplicação.
 
@@ -267,11 +261,11 @@ for p in ["cancelamento", "cancelamentos", "atendentes", "contratos", "pix"]:
     print(f"{p:15s}", tokenizar_bpe(p, fusoes))
 ```
 
-As primeiras regras juntam pares muito frequentes de letras (como `e` + `n`), e aos poucos aparecem pedaços de palavra como `cancela` e `ment`. Palavras do texto de treinamento, como `cancelamento`, ficam com poucos tokens. Palavras nunca vistas, como `pix`, são quebradas em letras. Uma palavra nova (`cancelamentos`) reaproveita os pedaços já aprendidos. Esta versão didática, porém, não representa qualquer texto: o `x` de `pix` não aparece no texto de treinamento, e um vocabulário fixo, formado só por ele, não teria um número para esse símbolo. Os tokenizadores reais resolvem isso partindo dos *bytes*, e não das letras: como só existem 256 bytes possíveis e todos estão no vocabulário, qualquer texto pode ser representado.
+As primeiras regras juntam pares muito frequentes de letras (como `e` + `n`), e aos poucos aparecem pedaços de palavra como `cancela` e `ment`. Palavras do texto de treinamento, como `cancelamento`, ficam com poucos tokens. Palavras nunca vistas, como `pix`, são quebradas em letras. Uma palavra nova (`cancelamentos`) reaproveita os pedaços já aprendidos. Esta versão didática, porém, não representa qualquer texto. O `x` de `pix` não aparece no texto de treinamento, e um vocabulário fixo, formado só por ele, não teria um número para esse símbolo. Os tokenizadores reais resolvem isso partindo dos *bytes*, e não das letras. Como só existem 256 bytes possíveis e todos estão no vocabulário, qualquer texto pode ser representado.
 
 ### Um tokenizador real
 
-Os tokenizadores reais seguem a mesma lógica, mas são treinados com enormes volumes de texto, operam sobre *bytes* e têm vocabulários de dezenas ou centenas de milhares de tokens. A biblioteca `tiktoken` implementa os usados pelos modelos da OpenAI: o `cl100k_base` é o dos modelos de embedding da família `text-embedding-3`, e o `o200k_base` é o de modelos de chat mais novos, como o GPT-4o.
+Os tokenizadores reais seguem a mesma lógica, mas são treinados com enormes volumes de texto, operam sobre *bytes* e têm vocabulários de dezenas ou centenas de milhares de tokens. A biblioteca `tiktoken` implementa os usados pelos modelos da OpenAI. O `cl100k_base` é o dos modelos de embedding da família `text-embedding-3`, e o `o200k_base` é o de modelos de chat mais novos, como o GPT-4o.
 
 ```{python}
 import tiktoken
@@ -286,7 +280,7 @@ print("Pedaços:", [enc.decode_single_token_bytes(i).decode("utf-8", errors="rep
 print("Tokens:", len(ids), "| caracteres:", len(frase))
 ```
 
-O mesmo conteúdo costuma gerar mais tokens em português do que em inglês, e termos técnicos, números e emojis podem ser quebrados em vários pedaços. Compare:
+O mesmo conteúdo costuma gerar mais tokens em português do que em inglês, e termos técnicos, números e emojis podem ser quebrados em vários pedaços, como mostra a comparação abaixo:
 
 ```{python}
 exemplos = [
@@ -304,7 +298,7 @@ for t in exemplos:
 
 ### Do texto ao vetor
 
-Um **embedding** é um vetor de números que representa o significado de um texto. A propriedade que nos interessa é que textos com significado parecido ficam **próximos** no espaço dos vetores. Medimos a proximidade com a **similaridade do cosseno**, que compara a direção de dois vetores $a$ e $b$:
+Um embedding é um vetor de números que representa o significado de um texto. A propriedade que nos interessa é que textos com significado parecido ficam próximos no espaço dos vetores. Medimos a proximidade com a similaridade do cosseno, que compara a direção de dois vetores $a$ e $b$:
 
 $$
 \cos(\theta) = \frac{a \cdot b}{\lVert a \rVert \, \lVert b \rVert}.
@@ -314,7 +308,7 @@ O valor é 1 quando os vetores apontam na mesma direção, e 0 quando não têm 
 
 ### Um exemplo simples: contando palavras
 
-Para entender a ideia, começamos com o vetor mais simples possível: um vetor com uma posição para cada palavra do vocabulário, contando quantas vezes cada palavra aparece em cada trecho. Usamos cinco trechos curtos, inspirados no manual do clube.
+O vetor mais simples possível tem uma posição para cada palavra do vocabulário, contando quantas vezes cada palavra aparece em cada trecho. Usamos cinco trechos curtos, inspirados no manual do clube.
 
 ```{python}
 import re, unicodedata
@@ -375,11 +369,11 @@ for p in perguntas_exemplo:
         print(f"  {s:5.3f} | {t}")
 ```
 
-A primeira pergunta encontra o trecho certo, porque compartilha palavras com ele (`cancelar` e `assinatura`). As outras duas falham: "encerrar meu plano" significa quase o mesmo que "cancelar a assinatura", e "pausar" é o que o clube chama de "repouso", mas, para um vetor de contagem, **palavras diferentes são coisas totalmente diferentes**, e a similaridade com todos os trechos é zero.
+A primeira pergunta encontra o trecho certo, porque compartilha palavras com ele (`cancelar` e `assinatura`). As outras duas falham. "Encerrar meu plano" significa quase o mesmo que "cancelar a assinatura", e "pausar" é o que o clube chama de "repouso", mas um vetor de contagem trata palavras diferentes como coisas totalmente diferentes, e a similaridade com todos os trechos é zero.
 
 ### O RAG em poucas linhas
 
-Com a busca por similaridade já temos a etapa de recuperação. Falta só a etapa de geração: montar um *[prompt]{.termo}* que junta os trechos encontrados e a pergunta e entregá-lo a um modelo de linguagem.
+Com a busca por similaridade já temos a etapa de recuperação. Falta a etapa de geração, que consiste em montar um *[prompt]{.termo}* que junta os trechos encontrados e a pergunta e entregá-lo a um modelo de linguagem.
 
 ```{python}
 def montar_prompt(pergunta, k=2):
@@ -393,7 +387,7 @@ def montar_prompt(pergunta, k=2):
 print(montar_prompt("Como cancelar a assinatura?"))
 ```
 
-Esse é, em essência, todo o RAG. O restante do capítulo troca cada peça por uma versão mais robusta: embeddings que capturam o **significado** (e não só as palavras) e um modelo de linguagem de verdade, que responde. A tokenização, nesse caso, acontece dentro dos modelos: nós só usamos o `tiktoken` para contar tokens e estimar custos.
+O restante do capítulo troca cada peça por uma versão mais completa, com embeddings que capturam o significado, e não só as palavras, e um modelo de linguagem de verdade, que responde. A tokenização, nesse caso, acontece dentro dos modelos, e só usamos o `tiktoken` para contar tokens e estimar custos.
 
 ### Embeddings que capturam o significado
 
@@ -427,10 +421,10 @@ sim = pd.DataFrame(cosine_similarity(vetores).round(2), index=frases, columns=ra
 sim
 ```
 
-As frases com o mesmo sentido (as duas primeiras, e as duas seguintes) têm similaridade maior entre si do que com as demais, mesmo compartilhando poucas palavras. A separação nem sempre é grande, e o valor absoluto da similaridade importa menos do que a **ordem**: o que a busca usa é quais trechos são os mais parecidos.
+As frases com o mesmo sentido (as duas primeiras, e as duas seguintes) têm similaridade maior entre si do que com as demais, mesmo compartilhando poucas palavras. A separação nem sempre é grande, e o valor absoluto da similaridade importa menos do que a ordem, porque a busca devolve os trechos mais parecidos.
 
-::: {.callout-tip title="Visualizando embeddings com o PCA"}
-Vetores de 1536 dimensões não podem ser desenhados, mas podemos projetá-los em duas dimensões com o **[PCA]{.termo}**, como no capítulo de agrupamento. Frases de assuntos parecidos tendem a formar grupos no gráfico.
+::: {.callout-tip collapse="true" title="Visualizando embeddings com o PCA"}
+Vetores de 1536 dimensões não podem ser desenhados, mas podemos projetá-los em duas dimensões com o [PCA]{.termo}, como no [capítulo de clientes do MagMercado](05_cluster_pda.qmd). Frases de assuntos parecidos tendem a formar grupos no gráfico.
 
 ```{python}
 #| eval: false
@@ -462,7 +456,7 @@ plt.show()
 
 ### Lendo o PDF
 
-O `PyPDFLoader` lê o PDF e devolve uma lista com um objeto por página, que traz o texto (`page_content`) e metadados, entre eles o número da página. Esses metadados são o que permitirá ao assistente **citar a fonte**.
+O `PyPDFLoader` lê o PDF e devolve uma lista com um objeto por página, que traz o texto (`page_content`) e metadados, entre eles o número da página. Com esses metadados, o assistente poderá citar a fonte.
 
 ```{python}
 from langchain_community.document_loaders import PyPDFLoader
@@ -475,16 +469,13 @@ print()
 print(paginas[0].page_content[:600])
 ```
 
-A extração de texto de PDFs nem sempre é perfeita: tabelas perdem a forma, colunas se misturam e símbolos podem ser trocados. Antes de seguir, vale sempre olhar o texto extraído. Aqui, ele está legível, e os títulos das seções (como `1.1 O que é o Clube Vereda Café`) aparecem em linhas próprias, o que vamos aproveitar.
+A extração de texto de PDFs nem sempre é perfeita. Tabelas perdem a forma, colunas se misturam e símbolos podem ser trocados, e por isso é preciso olhar o texto extraído antes de seguir. Aqui, ele está legível, e os títulos das seções (como `1.1 O que é o Clube Vereda Café`) aparecem em linhas próprias, o que vamos aproveitar.
 
 ### Dividindo em pedaços
 
-Páginas inteiras são grandes demais para uma busca precisa e misturam assuntos. Por isso, dividimos o texto em pedaços (*chunks*). Dois parâmetros importam:
+Páginas inteiras são grandes demais para uma busca precisa e misturam assuntos. Por isso, dividimos o texto em pedaços (*chunks*). Pedaços pequenos tornam a busca mais precisa, mas podem separar uma regra de suas exceções, e pedaços grandes carregam mais contexto, mas misturam assuntos. Também se define uma sobreposição, em que parte do final de um pedaço é repetida no início do seguinte, para que uma ideia cortada no meio não se perca.
 
-- **tamanho do pedaço:** pedaços pequenos tornam a busca mais precisa, mas podem separar uma regra de suas exceções; pedaços grandes carregam mais contexto, mas misturam assuntos;
-- **sobreposição:** parte do final de um pedaço é repetida no início do seguinte, para que uma ideia cortada no meio não se perca.
-
-A forma mais comum de dividir é por **tamanho fixo**. O `RecursiveCharacterTextSplitter` tenta cortar primeiro em parágrafos (linhas em branco), depois em quebras de linha e em espaços, e só em último caso no meio de uma palavra. Por padrão, ele não procura o fim das frases.
+A forma mais comum de dividir é por tamanho fixo. O `RecursiveCharacterTextSplitter` tenta cortar primeiro em parágrafos (linhas em branco), depois em quebras de linha e em espaços, e só em último caso no meio de uma palavra. Por padrão, ele não procura o fim das frases.
 
 ```{python}
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -500,7 +491,7 @@ print()
 print(partes_fixas[4].page_content)
 ```
 
-O pedaço impresso mostra dois problemas. O corte ignora os assuntos: um mesmo pedaço pode começar no fim de uma seção e terminar no começo de outra. E um pedaço do meio de uma seção não diz **de que assunto trata**. Além disso, como a divisão é feita página a página, a sobreposição não atravessa páginas, e uma regra que continua na página seguinte fica partida.
+O pedaço impresso mostra dois problemas. O corte ignora os assuntos, e um mesmo pedaço pode começar no fim de uma seção e terminar no começo de outra. E um pedaço do meio de uma seção não diz de que assunto trata. Além disso, como a divisão é feita página a página, a sobreposição não atravessa páginas, e uma regra que continua na página seguinte fica partida.
 
 ### Dividindo por seção
 
@@ -550,13 +541,13 @@ print("Tokens enviados para a indexação:", total_tokens)
 print(f"Custo estimado dos embeddings: US$ {total_tokens / 1e6 * preco_por_milhao:.6f}")
 ```
 
-Para um manual curto, o custo é desprezível. Para milhares de documentos, vale fazer essa conta antes de indexar.
+Para um manual curto, o custo é desprezível. Para milhares de documentos, essa conta deve ser feita antes de indexar.
 
 ## O banco vetorial
 
-Cada pedaço é transformado em um embedding e guardado em um **banco vetorial**, que devolve os vetores mais próximos de uma consulta. Há duas opções neste capítulo. O banco em **memória** não exige nenhuma conta e compara a consulta com **todos** os vetores, o que funciona bem para poucos milhares de pedaços, mas desaparece quando a sessão termina. O **Pinecone** é um serviço na nuvem que mantém os vetores guardados e usa busca aproximada, mais rápida quando há milhões de vetores.
+Cada pedaço é transformado em um embedding e guardado em um banco vetorial, que devolve os vetores mais próximos de uma consulta. O capítulo oferece duas opções. O banco em memória não exige nenhuma conta e compara a consulta com todos os vetores, o que funciona bem para poucos milhares de pedaços, mas desaparece quando a sessão termina. O Pinecone é um serviço na nuvem que mantém os vetores guardados e usa busca aproximada, mais rápida quando há milhões de vetores.
 
-O objeto `embeddings`, criado na seção anterior, é o mesmo usado aqui: o modelo que transforma o documento em vetores será usado também para transformar as perguntas.
+As perguntas precisam ser transformadas em vetores pelo mesmo modelo usado no documento, com a mesma dimensão. Por isso, reaproveitamos o objeto `embeddings`, criado na seção anterior. Se o modelo de embedding for trocado, é preciso refazer o índice.
 
 ```{python}
 if BANCO_VETORIAL == "pinecone":
@@ -593,13 +584,9 @@ else:
 print("Banco vetorial pronto.")
 ```
 
-::: {.callout-warning title="Use o mesmo modelo na indexação e na consulta"}
-A pergunta precisa ser transformada em vetor pelo **mesmo** modelo usado para o documento, com a mesma dimensão. Se trocar o modelo de embedding, é preciso refazer o índice.
-:::
-
 ### Testando a busca
 
-Antes de chamar um modelo de linguagem, vale testar apenas a recuperação: os trechos devolvidos fazem sentido para a pergunta? Quanto maior a pontuação, mais parecido é o trecho. A pergunta é *“`r py$PERGUNTA`”*. O manual não usa a palavra "bolor".
+Antes de chamar um modelo de linguagem, testamos apenas a recuperação, para ver se os trechos devolvidos fazem sentido. Quanto maior a pontuação, mais parecido é o trecho. A pergunta é *“`r py$PERGUNTA`”*. O manual não usa a palavra "bolor".
 
 ```{python}
 def mostrar_busca(consulta, k=K):
@@ -617,7 +604,7 @@ mostrar_busca(PERGUNTA)
 primeiro = vector_store.similarity_search(PERGUNTA, k=1)[0].metadata
 rag = {}
 rag["busca"] = (
-    "O trecho mais parecido é o da seção 10.3, que fala em \"mofo\": a busca por significado aproximou palavras diferentes."
+    "O trecho mais parecido é o da seção 10.3, que fala em \"mofo\". A busca por significado aproximou palavras diferentes."
     if primeiro["secao"] == "10.3" else
     f"O trecho mais parecido é o da seção {primeiro['secao']}, e não o da seção 10.3, que traz a regra.")
 ```
@@ -632,9 +619,9 @@ Fazemos agora uma busca que não tem nenhuma relação com o manual: *“`r py$P
 mostrar_busca(PERGUNTA_FORA_DO_ESCOPO)
 ```
 
-A busca devolve `r py$K` trechos mesmo assim: ela procura os **mais parecidos**, e sempre há algum mais parecido do que os outros. Ela não sabe dizer "não há nada sobre isso". Por isso, o *prompt* precisa instruir o modelo a se abster.
+A busca devolve `r py$K` trechos mesmo assim, porque procura os mais parecidos, e sempre há algum mais parecido do que os outros. Ela não sabe dizer "não há nada sobre isso". Por isso, o *prompt* precisa instruir o modelo a se abster.
 
-Uma ideia natural é exigir uma **pontuação mínima** e descartar os trechos abaixo dela. Para ver se isso funciona, calculamos a pontuação do melhor trecho para as 40 perguntas da avaliação, apresentadas adiante.
+Uma alternativa seria exigir uma pontuação mínima e descartar os trechos abaixo dela. Para ver se isso funciona, calculamos a pontuação do melhor trecho para as 40 perguntas da avaliação, apresentadas adiante.
 
 ```{python}
 perguntas = pd.read_csv("data/perguntas_manual.csv", keep_default_na=False)
@@ -668,12 +655,12 @@ rag["limiar"] = (
     f"entre {num(dentro.min())} e {num(dentro.max())}. "
     + ("Para esse grupo, um limiar separaria os casos. " if longe.max() < dentro.min() else
        "Mesmo nesse grupo, as faixas se cruzam. ")
-    + f"O difícil são as perguntas **próximas** do assunto, mas que o manual não responde: elas ficam entre "
+    + f"O difícil são as perguntas próximas do assunto, mas que o manual não responde. Elas ficam entre "
     f"{num(perto.min())} e {num(perto.max())}"
     + (", dentro da faixa das respondidas. Nenhum limiar separa os dois grupos: um valor alto descartaria respostas "
        "válidas, e um valor baixo deixaria passar perguntas sem resposta."
        if perto.max() > dentro.min() else ". Nestes dados, um limiar também separaria esses casos.")
-    + " Se usar um limiar, escolha-o com perguntas do seu documento: a escala muda com o modelo de embedding.")
+    + " Se usar um limiar, escolha-o com perguntas do seu documento, porque a escala muda com o modelo de embedding.")
 ```
 
 `r py$rag$limiar`
@@ -682,7 +669,7 @@ rag["limiar"] = (
 
 ### O modelo sozinho
 
-Como ponto de partida, fazemos a pergunta ao modelo de linguagem **sem** o manual: *“`r py$PERGUNTA`”*.
+Como ponto de partida, fazemos a pergunta ao modelo de linguagem sem o manual: *“`r py$PERGUNTA`”*.
 
 ```{python}
 from langchain.chat_models import init_chat_model
@@ -698,11 +685,11 @@ INSTRUCOES_SEM_DOCUMENTO = (
 print(llm.invoke([("system", INSTRUCOES_SEM_DOCUMENTO), ("human", PERGUNTA)]).text)
 ```
 
-Compare com a regra do manual (seção 10.3): orientar o cliente a **não consumir** o produto e a **guardar** o pacote, registrar como Nível Vermelho, acionar a Qualidade pelo ramal 4417 e **não oferecer troca nem reembolso** antes da orientação dela. O modelo não conhece essas regras. O que ele pode produzir é uma resposta genérica, com boa aparência, que pode orientar o contrário do que a empresa determina.
+A regra do manual (seção 10.3) é outra. A equipe deve orientar o cliente a não consumir o produto e a guardar o pacote, registrar como Nível Vermelho, acionar a Qualidade pelo ramal 4417 e não oferecer troca nem reembolso antes da orientação dela. O modelo não conhece essas regras e produz uma resposta genérica, com boa aparência, que pode orientar o contrário do que a empresa determina.
 
 ### RAG de duas etapas
 
-A forma mais simples de RAG tem três passos: **buscar** os trechos, **montar** o *prompt* com eles e **chamar** o modelo. Há uma única chamada ao modelo por pergunta.
+A forma mais simples de RAG busca os trechos, monta o *prompt* com eles e chama o modelo uma única vez por pergunta.
 
 ```{python}
 FRASE_ABSTENCAO = "Não encontrei essa informação no manual."
@@ -728,13 +715,13 @@ print(texto)
 print("Seções recuperadas:", [d.metadata["secao"] for d in trechos])
 ```
 
-Agora a resposta traz a regra da empresa, com a seção e a página para conferir. Para ver o mecanismo completo, imprimimos o início do que foi enviado ao modelo: ele não "leu o manual", apenas recebeu estes trechos junto com a pergunta.
+Agora a resposta traz a regra da empresa, com a seção e a página para conferir. Para ver o mecanismo completo, imprimimos o início do que foi enviado ao modelo, que não leu o manual e apenas recebeu estes trechos junto com a pergunta.
 
 ```{python}
 print(formatar(trechos)[:700], "...")
 ```
 
-Esse formato é rápido, barato e previsível. Suas limitações aparecem em dois casos. O primeiro é a pergunta que só faz sentido no meio de uma conversa, como "e se ele já tiver consumido?": a busca usa o texto exatamente como foi escrito. O segundo é a pergunta cuja resposta depende de **mais de uma regra**. Veja: *“`r py$PERGUNTA_EXCECAO`”*. A regra geral (seção 6.6) prevê 2 tentativas, mas a seção 11.3 traz uma exceção para endereços comerciais, com 3.
+Esse formato é rápido, barato e previsível. Suas limitações aparecem em dois casos. O primeiro é a pergunta que só faz sentido no meio de uma conversa, como "e se ele já tiver consumido?", já que a busca usa o texto exatamente como foi escrito. O segundo é a pergunta cuja resposta depende de mais de uma regra, como *“`r py$PERGUNTA_EXCECAO`”*. A regra geral (seção 6.6) prevê 2 tentativas, mas a seção 11.3 traz uma exceção para endereços comerciais, com 3.
 
 ```{python}
 texto, trechos = rag_duas_etapas(PERGUNTA_EXCECAO)
@@ -747,7 +734,7 @@ print("Seções recuperadas:", [d.metadata["secao"] for d in trechos])
 tem_excecao = "11.3" in [d.metadata["secao"] for d in trechos]
 certo = re.search(r"\b3\b|três", texto) is not None
 if tem_excecao and not certo:
-    rag["excecao"] = ("A busca **recuperou** a seção 11.3, com a exceção, e mesmo assim a resposta está errada: o modelo se "
+    rag["excecao"] = ("A busca recuperou a seção 11.3, com a exceção, e mesmo assim a resposta está errada. O modelo se "
                       "apoiou na regra geral, citou uma seção que existe e foi recuperada, e deixou a exceção de lado. "
                       "Recuperar o trecho certo é necessário, mas não garante a resposta certa, e uma citação "
                       "verdadeira pode acompanhar uma resposta errada.")
@@ -755,16 +742,16 @@ elif not tem_excecao:
     rag["excecao"] = ("A busca não trouxe a seção 11.3, com a exceção. Sem esse trecho, o modelo não tem como acertar.")
 else:
     rag["excecao"] = ("Nesta execução, a resposta considerou a exceção. Na avaliação, adiante, há casos em que isso não "
-                      "acontece: recuperar o trecho certo é necessário, mas não garante a resposta certa.")
+                      "acontece. Recuperar o trecho certo é necessário, mas não garante a resposta certa.")
 ```
 
 `r py$rag$excecao`
 
 ### RAG com agente e memória
 
-Na versão seguinte, a busca vira uma **ferramenta** que o modelo aciona. É ele quem escreve a consulta, e por isso consegue reformular perguntas de acompanhamento usando o histórico, trocar palavras e fazer **mais de uma busca** quando a resposta depende de várias regras.
+Na versão seguinte, a busca vira uma ferramenta que o modelo aciona. É ele quem escreve a consulta, e por isso consegue reformular perguntas de acompanhamento usando o histórico, trocar palavras e fazer mais de uma busca quando a resposta depende de várias regras.
 
-Pedir no *prompt* que o modelo "use a ferramenta" é só um pedido: ele pode responder sem buscar. Para garantir ao menos uma busca por pergunta, usamos um *middleware*, uma função executada antes de cada chamada ao modelo. Quando a última mensagem é da pessoa, isto é, quando a pergunta acabou de chegar, ele **obriga** o uso da ferramenta (`tool_choice`). Depois da primeira busca, o modelo decide se busca de novo ou responde.
+Pedir no *prompt* que o modelo "use a ferramenta" não garante nada, e ele pode responder sem buscar. Para garantir ao menos uma busca por pergunta, usamos um *middleware*, uma função executada antes de cada chamada ao modelo. Quando a última mensagem é da pessoa, isto é, quando a pergunta acabou de chegar, ele obriga o uso da ferramenta (`tool_choice`). Depois da primeira busca, o modelo decide se busca de novo ou responde.
 
 A ferramenta devolve ao modelo o texto dos trechos e, separadamente, os documentos originais (o *artifact*), que não vão para o modelo e que usaremos para mostrar as fontes.
 
@@ -836,7 +823,7 @@ mostrar(perguntar(PERGUNTA_EXCECAO))
 mostrar(perguntar(PERGUNTA_ACOMPANHAMENTO))
 ```
 
-Repare nas consultas: elas foram escritas pelo modelo. A pergunta de acompanhamento não diz do que trata, e a consulta precisou ser montada a partir do histórico. As seções listadas são só as recuperadas para cada pergunta: como o *checkpointer* devolve a conversa inteira, consideramos apenas as mensagens a partir da última pergunta.
+As consultas foram escritas pelo modelo. A pergunta de acompanhamento não diz do que trata, e a consulta precisou ser montada a partir do histórico. As seções listadas são só as recuperadas para cada pergunta. Como o *checkpointer* devolve a conversa inteira, consideramos apenas as mensagens a partir da última pergunta.
 
 Por fim, uma pergunta fora do escopo, *“`r py$PERGUNTA_FORA_DO_ESCOPO`”*, em uma conversa nova.
 
@@ -844,18 +831,13 @@ Por fim, uma pergunta fora do escopo, *“`r py$PERGUNTA_FORA_DO_ESCOPO`”*, em
 mostrar(perguntar(PERGUNTA_FORA_DO_ESCOPO, id_sessao="conversa-2"))
 ```
 
-::: {.callout-warning title="O prompt não é uma garantia"}
-Instruir o modelo a "responder somente com base nos trechos" reduz, mas não elimina, respostas inventadas ou incorretas. Por isso mostramos sempre as seções recuperadas (para que a pessoa confira) e medimos o comportamento do sistema na seção de avaliação.
-:::
+Instruir o modelo a "responder somente com base nos trechos" reduz, mas não elimina, respostas inventadas ou incorretas. Por isso, mostramos sempre as seções recuperadas, para que a pessoa confira, e medimos o comportamento do sistema na avaliação.
 
 ### Por que não enviar o manual inteiro?
 
-O manual deste capítulo é curto e caberia inteiro no *prompt* de um modelo atual. Nesse caso, **a busca não é obrigatória**: enviar o documento completo é uma alternativa legítima e mais simples, que também vamos avaliar. O RAG passa a valer a pena quando:
+O manual deste capítulo é curto e caberia inteiro no *prompt* de um modelo atual. Enviar o documento completo é, nesse caso, uma alternativa legítima e mais simples, que também vamos avaliar.
 
-- os documentos **não cabem** no contexto do modelo, ou são muitos (manuais, contratos, históricos de chamados);
-- o **custo** e o **tempo** importam: no documento inteiro, paga-se por todos os tokens a cada pergunta;
-- é preciso **mostrar a fonte** de forma verificável: no RAG, sabemos quais trechos o modelo recebeu;
-- cada pessoa só pode ver **parte dos documentos**: a busca pode filtrar por permissão.
+O RAG passa a valer a pena quando os documentos são muitos ou não cabem no contexto do modelo, como acontece com contratos e históricos de chamados. Também compensa quando o custo e o tempo importam, já que, com o documento inteiro, paga-se por todos os tokens a cada pergunta. A busca ainda permite mostrar quais trechos o modelo recebeu e filtrar os documentos de acordo com a permissão de cada pessoa.
 
 ### Conversando pelo console
 
@@ -897,7 +879,7 @@ print(rag_duas_etapas(PERGUNTA, modelo=maritaca)[0])
 
 ## Avaliação
 
-Um assistente que "parece funcionar" em duas ou três perguntas ainda não foi avaliado. A avaliação tem duas partes: a **recuperação** (a busca traz os trechos necessários?) e a **resposta** (o modelo responde corretamente ou se abstém quando deve?).
+Um assistente que "parece funcionar" em duas ou três perguntas ainda não foi avaliado. Medimos separadamente a recuperação, para saber se a busca traz os trechos necessários, e a resposta, para saber se o modelo responde corretamente ou se abstém quando deve.
 
 ### Perguntas com gabarito
 
@@ -913,20 +895,15 @@ exemplos_tipo = (perguntas.groupby("tipo", sort=False)
 tabela(py$exemplos_tipo, "Tipos de pergunta usados na avaliação")
 ```
 
-- **Fato direto:** um número ou nome que está em uma única seção.
-- **Outro vocabulário:** a pergunta usa palavras diferentes das do manual ("bolor", "pontos", "sumiu").
-- **Exceção:** a resposta certa depende de uma regra especial, que muda a regra geral.
-- **Combinação:** é preciso juntar duas regras ou fazer uma conta.
-- **Próxima, não coberta:** o assunto é do clube, mas o manual não responde.
-- **Sem relação:** nada a ver com o manual.
+As perguntas de fato direto pedem um número ou nome que está em uma única seção. As de outro vocabulário usam palavras diferentes das do manual ("bolor", "pontos", "sumiu"). Nas de exceção, a resposta depende de uma regra especial, que muda a regra geral, e nas de combinação é preciso juntar duas regras ou fazer uma conta. Entre as que o manual não responde, as próximas tratam de assuntos do clube, e as demais não têm relação com ele.
 
-Para cada pergunta respondida pelo manual, o gabarito tem duas informações. As **evidências** são as frases do manual necessárias para responder, copiadas literalmente. Os **fatos** são padrões que uma resposta correta precisa conter (por exemplo, `172` no total do plano Cafezal). Como as regras do manual são inventadas, o modelo não tem como acertá-las pelo que viu no treinamento: um acerto veio do documento ou da sorte.
+Para cada pergunta respondida pelo manual, o gabarito tem duas informações. As evidências são as frases do manual necessárias para responder, copiadas literalmente. Os fatos são padrões que uma resposta correta precisa conter (por exemplo, `172` no total do plano Cafezal). Como as regras do manual são inventadas, o modelo não tem como acertá-las pelo que viu no treinamento.
 
 O ideal é que as perguntas sejam escritas por pessoas diferentes, e não por quem escreveu o manual, como fizemos aqui. Perguntas de atendimentos reais são ainda melhores.
 
 ### A busca traz o que é preciso?
 
-A medida é a **taxa de recuperação completa**: a proporção de perguntas em que **todas** as evidências estão entre os $k$ trechos recuperados. Como o conjunto é pequeno, reportamos o [intervalo de confiança]{.termo} de Wilson para proporções. Comparamos as duas formas de dividir o manual, por tamanho fixo e por seção, com a busca direta (a pergunta como foi escrita).
+A medida é a taxa de recuperação completa, isto é, a proporção de perguntas em que todas as evidências estão entre os $k$ trechos recuperados. Como o conjunto é pequeno, reportamos o [intervalo de confiança]{.termo} de Wilson para proporções. Comparamos as duas formas de dividir o manual, por tamanho fixo e por seção, com a busca direta (a pergunta como foi escrita).
 
 ```{python}
 def normalizar_espacos(texto):
@@ -969,9 +946,9 @@ tab_k = pd.DataFrame(resultados).round(2)
 tabela(py$tab_k, "Recuperação completa das evidências, por forma de divisão e número de trechos (IC de 95%)")
 ```
 
-Variar $k$ mostra o *trade-off*: recuperar mais trechos aumenta a chance de trazer tudo, mas também a quantidade de texto (e de tokens) enviada ao modelo e a chance de o trecho certo se perder no meio dos outros.
+Recuperar mais trechos, com um $k$ maior, aumenta a chance de trazer tudo, mas também a quantidade de texto (e de tokens) enviada ao modelo e a chance de o trecho certo se perder no meio dos outros.
 
-As duas divisões são avaliadas com as **mesmas** perguntas. Por isso, comparar os intervalos de cada uma não é o caminho: intervalos que se sobrepõem não provam que as opções são equivalentes, e eles ignoram que os dados são pareados. A comparação adequada olha só para as perguntas em que uma opção acertou e a outra não, com o **teste exato de McNemar**: se as duas fossem equivalentes, cada uma dessas perguntas teria a mesma chance de favorecer um lado ou o outro.
+As duas divisões são avaliadas com as mesmas perguntas. Os intervalos de cada uma não servem para compará-las, porque ignoram que os dados são pareados, e a sobreposição entre eles não prova que as opções são equivalentes. A comparação adequada olha só para as perguntas em que uma opção acertou e a outra não, com o teste exato de McNemar. Se as duas fossem equivalentes, cada uma dessas perguntas teria a mesma chance de favorecer um lado ou o outro.
 
 ```{python}
 from scipy.stats import binomtest
@@ -991,27 +968,20 @@ rag["divisao"] = (
     f"Com k = {K}, só a divisão por seção trouxe todas as evidências em {so_secao} perguntas, e só a de tamanho fixo, "
     f"em {so_fixo} (p = {num(p_divisao, 3)}). "
     + ("A diferença é maior do que se esperaria do acaso. " if p_divisao < 0.05 else
-       "Essa diferença não é suficiente para afirmar que uma divisão recupera melhor do que a outra: com 32 perguntas, "
+       "Essa diferença não é suficiente para afirmar que uma divisão recupera melhor do que a outra, pois, com 32 perguntas, "
        "diferenças pequenas não aparecem. ")
-    + "A divisão por seção tem ainda uma vantagem que a tabela não mede: permite citar a seção.")
+    + "A divisão por seção tem ainda a vantagem, que a tabela não mede, de permitir citar a seção.")
 ```
 
 `r py$rag$divisao`
 
-::: {.callout-note title="RAG não exige embeddings"}
-A etapa de recuperação pode usar outros métodos. A busca por **palavras-chave** (como o BM25) é forte quando a pergunta traz um termo exato, como um código ou o nome de um produto, e a **busca híbrida** combina as duas. O que define o RAG é recuperar trechos e gerar a resposta com base neles.
-:::
+A etapa de recuperação também pode usar outros métodos. A busca por palavras-chave (como o BM25) funciona bem quando a pergunta traz um termo exato, como um código ou o nome de um produto, e a busca híbrida a combina com a busca por significado.
 
 ### O documento melhora as respostas?
 
-A pergunta central do capítulo é se o documento melhora as respostas. Comparamos quatro sistemas, com o mesmo modelo (`gpt-4o-mini`):
+Comparamos quatro sistemas, com o mesmo modelo (`gpt-4o-mini`). No primeiro, sem documento, ele responde só com o que aprendeu no treinamento, com a opção de dizer "Não sei". No segundo, o manual completo vai no *prompt*, sem busca. O terceiro é o RAG de duas etapas, que busca os `r py$K` trechos mais parecidos com a pergunta, e o quarto é o agente, que escreve as consultas e pode buscar mais de uma vez.
 
-- **sem documento:** o modelo responde só com o que aprendeu no treinamento, com a opção de dizer "Não sei";
-- **documento inteiro:** o manual completo vai no *prompt*, sem busca;
-- **RAG de duas etapas:** busca os `r py$K` trechos mais parecidos com a pergunta;
-- **agente:** escreve as consultas e pode buscar mais de uma vez.
-
-Uma resposta é considerada **correta** quando contém todos os fatos do gabarito, e, nas perguntas que o manual não responde, quando o assistente se abstém. A correção é automática, por padrões de texto. Ela é uma aproximação: pode aceitar uma resposta que contém o número certo, mas explica errado, ou recusar uma formulação inesperada.
+Uma resposta é considerada correta quando contém todos os fatos do gabarito, e, nas perguntas que o manual não responde, quando o assistente se abstém. A correção é automática, por padrões de texto. Trata-se de uma aproximação, que pode aceitar uma resposta que contém o número certo, mas explica errado, ou recusar uma formulação inesperada.
 
 A avaliação faz cerca de 200 chamadas à API. Para não repeti-la a cada renderização, com custo e resultados diferentes, ela roda em um script separado, `scripts/avaliacao_rag.py`, que grava os resultados e as respostas completas em `data/avaliacao_rag.csv`.
 
@@ -1067,21 +1037,21 @@ p_ag_rag = mcnemar(ok["agente"], ok["RAG de duas etapas"])[2]
 p_ag_doc = mcnemar(ok["agente"], ok["documento inteiro"])[2]
 p_rag_doc = mcnemar(ok["RAG de duas etapas"], ok["documento inteiro"])[2]
 rag["sistemas"] = (
-    f"**O documento faz toda a diferença.** Sem ele, o modelo acertou {int(ok['sem documento'].sum())} das {len(sem)} "
+    f"Sem o documento, o modelo acertou {int(ok['sem documento'].sum())} das {len(sem)} "
     f"perguntas. Na maior parte, disse que não sabia, o que é o comportamento desejável, mas em {inventou} delas "
-    f"**inventou uma regra**. Ao perguntar em quanto tempo o WhatsApp deve responder, por exemplo, recebemos "
+    f"inventou uma regra. Ao perguntar em quanto tempo o WhatsApp deve responder, por exemplo, recebemos "
     f"“*{sem.loc[sem['id'] == 6, 'resposta'].iloc[0]}*”. O manual diz 25 minutos. O RAG de duas etapas acertou "
     f"{int(ok['RAG de duas etapas'].sum())}, e o agente, {int(ok['agente'].sum())}.")
 rag["alternativas"] = (
-    f"**Entre as formas de usar o documento, as diferenças são menores.** O documento inteiro acertou "
+    f"Entre as formas de usar o documento, as diferenças são menores. O documento inteiro acertou "
     f"{int(ok['documento inteiro'].sum())}. "
     + ("Nenhuma das comparações entre as três formas mostra uma diferença maior do que se esperaria do acaso, o que "
-       "não quer dizer que elas sejam equivalentes: com 32 perguntas, diferenças pequenas não aparecem. "
+       "não quer dizer que elas sejam equivalentes, já que, com 32 perguntas, diferenças pequenas não aparecem. "
        if min(p_ag_rag, p_ag_doc, p_rag_doc) >= 0.05 else "Veja na tabela quais diferenças vão além do acaso. ")
-    + f"O que muda claramente é o **custo**: o documento inteiro usou, em média, {t_in['documento inteiro']:.0f} tokens "
+    + f"O que muda claramente é o custo. O documento inteiro usou, em média, {t_in['documento inteiro']:.0f} tokens "
     f"de entrada por pergunta, contra {t_in['RAG de duas etapas']:.0f} do RAG de duas etapas e {t_in['agente']:.0f} do "
-    "agente. Em um manual de 6 páginas, a diferença em dinheiro é pequena; em centenas de documentos, enviar tudo "
-    "deixa de ser possível. Note também que o agente tem mais chances de acertar, porque pode buscar várias vezes, e "
+    "agente. Em um manual de 6 páginas, a diferença em dinheiro é pequena, mas, em centenas de documentos, enviar tudo "
+    "deixa de ser possível. O agente tem mais chances de acertar, porque pode buscar várias vezes, e "
     "o RAG de duas etapas busca uma vez só.")
 ```
 
@@ -1111,9 +1081,9 @@ tab_tipos = tab_tipos.reset_index()
 tabela(py$tab_tipos, "Respostas corretas por tipo de pergunta (nos dois últimos, acertar é se abster)")
 ```
 
-Os fatos diretos são fáceis para todos. As dificuldades estão nas **exceções** e nas **combinações**, que exigem juntar regras. São poucas perguntas por tipo, então a tabela serve para orientar onde olhar, e não para concluir qual sistema é melhor em cada tipo.
+Os fatos diretos são fáceis para todos. As dificuldades estão nas exceções e nas combinações, que exigem juntar regras. São poucas perguntas por tipo, então a tabela serve para orientar onde olhar, e não para concluir qual sistema é melhor em cada tipo.
 
-Para separar os erros de **busca** dos erros de **geração**, cruzamos a recuperação com a resposta.
+Para separar os erros de busca dos erros de geração, cruzamos a recuperação com a resposta.
 
 ```{python}
 com_busca = mini_manual[mini_manual["sistema"].isin(["RAG de duas etapas", "agente"])].copy()
@@ -1136,76 +1106,62 @@ falhas = com_busca[~com_busca["acertou"]]
 falha_ger = falhas[falhas["evidências"] == "todas recuperadas"]
 falha_busca = falhas[falhas["evidências"] == "faltou alguma"]
 rag["cruzada"] = (
-    f"Das {len(falhas)} respostas não corretas dos dois sistemas, {len(falha_ger)} ocorreram **com todas as evidências em "
-    f"mãos**: são falhas de geração, e não de busca. Em {int(falha_ger['absteve'].sum())} delas, o modelo disse que não "
+    f"Das {len(falhas)} respostas não corretas dos dois sistemas, {len(falha_ger)} ocorreram com todas as evidências em "
+    f"mãos e são falhas de geração, e não de busca. Em {int(falha_ger['absteve'].sum())} delas, o modelo disse que não "
     "encontrou uma informação que estava nos trechos. Nas outras "
     f"{len(falha_busca)}, faltou alguma evidência.")
 def resp(i, s):
     return mini.loc[(mini["id"] == i) & (mini["sistema"] == s), "resposta"].iloc[0].replace("\n", " ")
 boleto = res[(res["id"] == 15) & (res["sistema"] != "sem documento")]
 rag["casos"] = (
-    f"- **A citação existe, mas a resposta está errada.** À pergunta sobre a esposa encerrar a assinatura, o RAG de duas "
+    f"No primeiro, a citação existe, mas a resposta está errada. À pergunta sobre a esposa encerrar a assinatura, o RAG de duas "
     f"etapas respondeu: “*{resp(16, 'RAG de duas etapas')}*”. A seção 7.5 existe e foi recuperada, mas trata de "
-    f"**falecimento**. A regra correta está na seção 3.3.\n"
-    f"- **Resposta inventada sobre assunto próximo.** O manual não fala em retirada na torrefação, mas o agente "
-    f"respondeu: “*{resp(34, 'agente')}*”. Ele misturou essa pergunta com a retirada depois de tentativas de entrega.\n"
-    f"- **Abstenção indevida.** O manual diz que o boleto não é aceito (seção 4.1), mas "
-    + ("nenhum dos sistemas com documento respondeu: todos disseram não ter encontrado a informação. "
+    f"falecimento. A regra correta está na seção 3.3.\n\n"
+    f"No segundo, a resposta foi inventada a partir de um assunto próximo. O manual não fala em retirada na torrefação, mas o agente "
+    f"respondeu: “*{resp(34, 'agente')}*”. Ele misturou essa pergunta com a retirada depois de tentativas de entrega.\n\n"
+    f"No terceiro, houve abstenção indevida. O manual diz que o boleto não é aceito (seção 4.1), mas "
+    + ("nenhum dos sistemas com documento respondeu, e todos disseram não ter encontrado a informação. "
        if boleto["absteve"].all() else "parte dos sistemas disse não ter encontrado a informação. ")
     + "A busca não trouxe essa seção, cujo assunto principal são os planos, e nem o documento inteiro resolveu.")
 ```
 
 `r py$rag$cruzada`
 
-Ler as respostas ensina mais do que as tabelas. Três casos:
+A leitura das respostas mostra erros que as tabelas não mostram, como nos três casos a seguir.
 
 `r py$rag$casos`
 
-Um assistente que se abstém demais é menos útil, mas um que responde errado com aparência de certeza é mais perigoso. O equilíbrio entre os dois depende do custo de cada erro para o negócio.
+O equilíbrio entre abster-se e arriscar uma resposta depende do custo de cada erro para o negócio. Em um atendimento, eu prefiro um assistente que se abstenha demais, porque quem recebe um "não encontrei" vai consultar o manual, e quem recebe uma resposta errada, com a seção citada, tende a repassá-la ao cliente.
 
 ### O que a avaliação automática não vê
 
-A correção por padrões de texto não substitui a **leitura humana**. Para cada resposta, uma pessoa que conhece o manual deve verificar se ela:
+A correção por padrões de texto não substitui a leitura humana. Uma pessoa que conhece o manual deve verificar se cada resposta está correta e completa, sem omitir uma exceção importante, se a seção citada sustenta o que foi dito e se o modelo se absteve quando a informação não estava no documento.
 
-- está **correta** em relação ao documento;
-- está **completa** (não omite uma exceção importante);
-- **cita a seção certa**, e se a seção citada sustenta o que foi dito;
-- **se abstém** quando a informação não está no documento.
-
-Há também um cuidado com o desenho da avaliação: alguns padrões do gabarito foram ajustados depois da leitura das primeiras respostas, para corrigir erros da própria correção automática. O procedimento mais rigoroso é ajustar o gabarito em um conjunto de perguntas e medir o resultado em outro, nunca visto. Ferramentas como o LangSmith, da própria LangChain, ajudam a guardar os testes e os rastros de cada execução.
+Alguns padrões do gabarito também foram ajustados depois da leitura das primeiras respostas, para corrigir erros da própria correção automática. O procedimento mais rigoroso é ajustar o gabarito em um conjunto de perguntas e medir o resultado em outro, nunca visto. Ferramentas como o LangSmith, da própria LangChain, ajudam a guardar os testes e os rastros de cada execução.
 
 ## Uso prático e implantação
 
-A última etapa do CRISP-DM é a implantação: colocar o assistente nas mãos da equipe de atendimento. Alguns pontos práticos:
+O assistente pode ser oferecido à equipe em um aplicativo web (por exemplo, com Shiny ou Streamlit) ou na ferramenta que ela já usa, como Slack ou Teams, sempre com as seções recuperadas à vista. Ele apoia quem atende e não fala diretamente com o cliente. Em respostas de impacto, que envolvam valores, prazos ou saúde, a pessoa deve conferir a regra na fonte.
 
-- **Interface:** o assistente pode ser exposto em um aplicativo web (por exemplo, com Shiny ou Streamlit) ou na ferramenta que a equipe já usa, como Slack ou Teams. Mostre sempre as seções recuperadas, para que a resposta possa ser conferida.
-- **Pessoa no circuito:** o assistente apoia quem atende e não fala diretamente com o cliente. Em respostas de impacto (valores, prazos, alçadas, saúde), a pessoa deve conferir a regra na fonte.
-- **Custos e latência:** os embeddings do documento são pagos uma vez. A cada pergunta, paga-se o modelo de linguagem pelos tokens da pergunta, dos trechos e da resposta. O agente faz mais de uma chamada por pergunta e, por isso, custa mais e demora mais.
-- **Dados pessoais e [LGPD]{.termo}:** as perguntas e os trechos são enviados ao provedor do modelo. Oriente a equipe a não incluir dados pessoais de clientes, verifique os termos de uso e de tratamento de dados do provedor e registre a base legal para o tratamento.
-- **Segurança:** documentos recuperados podem conter textos que parecem instruções, e o modelo pode segui-las (*injeção indireta de comandos*). Não existe defesa completa; trate o conteúdo recuperado como dado, valide as respostas antes de agir sobre elas e limite o que o assistente é capaz de fazer.
-- **Manutenção:** quando o manual muda, o índice precisa ser refeito. Guarde a versão do documento e a data da indexação, e repita a avaliação a cada mudança de documento, de modelo ou de parâmetros. Uma resposta baseada em uma versão antiga é um erro difícil de perceber.
-- **O manual também melhora:** perguntas em que o assistente se abstém mostram o que falta no manual, e erros recorrentes mostram regras mal escritas ou espalhadas demais.
-- **Medir o impacto:** se o objetivo é reduzir o tempo de busca por informação, meça isso (por exemplo, o tempo médio de atendimento e a consistência das respostas) comparando um grupo que usa o assistente com um [grupo de controle]{.termo}.
+Os embeddings do documento são pagos uma vez, e, a cada pergunta, paga-se o modelo de linguagem pelos tokens da pergunta, dos trechos e da resposta. O agente faz mais de uma chamada por pergunta e, por isso, custa mais e demora mais.
+
+As perguntas e os trechos são enviados ao provedor do modelo, o que exige atenção à [LGPD]{.termo}. Oriente a equipe a não incluir dados pessoais de clientes, verifique os termos de uso e de tratamento de dados do provedor e registre a base legal para o tratamento. Há também um risco de segurança, porque documentos recuperados podem conter textos que parecem instruções, e o modelo pode segui-las (*injeção indireta de comandos*). Não existe defesa completa contra isso. Trate o conteúdo recuperado como dado, valide as respostas antes de agir sobre elas e limite o que o assistente é capaz de fazer.
+
+Quando o manual muda, o índice precisa ser refeito. Guarde a versão do documento e a data da indexação e repita a avaliação a cada mudança de documento, de modelo ou de parâmetros, pois uma resposta baseada em uma versão antiga é um erro difícil de perceber. O uso também ajuda a melhorar o próprio manual, já que as abstenções mostram o que falta nele, e os erros recorrentes, as regras mal escritas ou espalhadas demais.
+
+Se o objetivo é reduzir o tempo de busca por informação, é isso que deve ser medido, por exemplo com o tempo médio de atendimento e a consistência das respostas, comparando um grupo que usa o assistente com um [grupo de controle]{.termo}.
 
 ## Conclusão
 
-Neste capítulo percorremos todas as etapas de um assistente de RAG: entendemos como o texto vira números (tokenização) e como números representam significado (embeddings), preparamos o manual (leitura, divisão em pedaços e banco vetorial), construímos duas versões do assistente (de duas etapas e com agente e memória) e medimos se o documento melhora as respostas.
+Com o manual, o modelo passou de `r sum(py$ok[["sem documento"]])` para `r sum(py$ok[["agente"]])` respostas corretas, em 32 perguntas, na versão com agente. Os erros que restaram são de dois tipos. Em alguns, o trecho certo não chegou ao modelo, e em outros ele chegou, mas o modelo não o usou corretamente. Por isso, a citação da seção e a conferência por quem atende fazem parte da solução.
 
-**Limitações:**
-
-* A qualidade das respostas depende da recuperação: se o trecho certo não chega ao modelo, ele não tem como acertar com base no documento.
-* O modelo pode errar mesmo com o contexto correto, e o *prompt* não é uma garantia de que ele responderá apenas com base nos trechos.
-* O manual é fictício, curto e bem estruturado. Documentos reais são mais longos, têm tabelas e imagens, se contradizem e ficam desatualizados.
-* São 40 perguntas, escritas por quem escreveu o manual, e uma única rodada de avaliação. Os resultados dependem de escolhas (divisão, $k$, modelos, *prompt*).
-* O uso envolve custos e o envio de dados a um provedor externo.
-
-**Próximos passos:** combinar a busca por significado com a busca por palavras-chave, reordenar os trechos recuperados antes de enviá-los ao modelo, testar perguntas escritas por atendentes e automatizar parte da leitura das respostas.
+O manual deste capítulo é curto e bem estruturado. Documentos reais são mais longos, têm tabelas e imagens, se contradizem e ficam desatualizados. São também apenas 40 perguntas, escritas por quem escreveu o manual, em uma única rodada, e os resultados dependem da divisão, de $k$, dos modelos e do *prompt*. Antes de colocar o assistente em uso, seria preciso testá-lo com perguntas escritas pelos atendentes. Combinar a busca por significado com a busca por palavras-chave e reordenar os trechos antes de enviá-los ao modelo são melhorias a avaliar.
 
 ## Anexo: comparação entre dois modelos de linguagem {.unnumbered}
 
-::: {.callout-note collapse="true" title="gpt-4o-mini contra gpt-5.5 (clique para expandir)"}
+::: {.callout-note collapse="true" title="gpt-4o-mini e gpt-5.5"}
 
-O assistente deste capítulo usa o `gpt-4o-mini`, um modelo pequeno e barato. Um modelo mais recente e maior responde melhor? Repetimos a avaliação do **agente** com o `gpt-5.5`, com o mesmo manual, os mesmos pedaços, o mesmo modelo de embeddings, o mesmo *prompt* e as mesmas 40 perguntas. Restam duas diferenças além do modelo: o `gpt-4o-mini` foi usado com `temperature = 0`, parâmetro que o `gpt-5.5` não aceita, e as respostas variam entre execuções (esta é uma única rodada).
+O assistente deste capítulo usa o `gpt-4o-mini`, um modelo pequeno e barato. Para saber se um modelo mais recente e maior responde melhor, repetimos a avaliação do agente com o `gpt-5.5`, com o mesmo manual, os mesmos pedaços, o mesmo modelo de embeddings, o mesmo *prompt* e as mesmas 40 perguntas. Restam duas diferenças além do modelo: o `gpt-4o-mini` foi usado com `temperature = 0`, parâmetro que o `gpt-5.5` não aceita, e as respostas variam entre execuções (esta é uma única rodada).
 
 ```{python}
 ag = res[res["sistema"] == "agente"]
@@ -1254,7 +1210,7 @@ rag["modelos"] = (
     + ("A diferença é maior do que se esperaria do acaso. " if p_mod < 0.05 else
        "Com tão poucas perguntas, a diferença ainda pode ser obra do acaso. ")
     + f"Das {int(ganhas.sum())} perguntas em que só o `{b}` acertou, em {com_mesmo} o `{a}` também tinha recuperado todas "
-    "as evidências: nesses casos, a vantagem está em **usar** os trechos (perceber a exceção, fazer a conta), e não em "
+    "as evidências. Nesses casos, a vantagem está em usar os trechos (perceber a exceção, fazer a conta), e não em "
     "encontrá-los.")
 rag["previo"] = (
     "Como as regras do manual são inventadas, a vantagem não pode ser explicada por o modelo já conhecer o documento. "
@@ -1274,7 +1230,7 @@ rag["custo"] = (
 
 `r py$rag$custo`
 
-**Cuidados na leitura:** é uma única rodada, com 40 perguntas sobre um único manual, e a correção é automática. As respostas completas estão no arquivo `data/avaliacao_rag.csv`, para conferência.
+É preciso lembrar que esta é uma única rodada, com 40 perguntas sobre um único manual, e que a correção é automática. As respostas completas estão no arquivo `data/avaliacao_rag.csv`, para conferência.
 
 #### O script da avaliação {.unnumbered}
 
