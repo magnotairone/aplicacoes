@@ -14,7 +14,7 @@ knitr::opts_chunk$set(
 
 # Aluguel de apartamentos na cidade de São Paulo
 
-A MagLar é uma plataforma de anúncios que quer sugerir um valor de aluguel no momento em que o proprietário cadastra um apartamento. Se a sugestão for alta demais, o imóvel fica semanas vazio e o preço acaba caindo. Se for baixa demais, o proprietário perde dinheiro todo mês.
+A Chave Magna é uma plataforma de anúncios que quer sugerir um valor de aluguel no momento em que o proprietário cadastra um apartamento. Se a sugestão for alta demais, o imóvel fica semanas vazio e o preço acaba caindo. Se for baixa demais, o proprietário perde dinheiro todo mês.
 
 Para fazer essa sugestão, a empresa precisa entender como o aluguel varia entre as regiões da cidade e de acordo com as características do imóvel, e qual é a distância entre o preço que se pede e o que se fecha. Com isso, é possível construir um modelo que estime, já no cadastro, o valor pelo qual o imóvel será alugado, e medir com que margem de erro ele faz isso.
 
@@ -39,7 +39,7 @@ Isso elimina variáveis tentadoras. O tempo que o anúncio ficou no ar e as redu
 
 ## Os dados
 
-A MagLar é fictícia e os dados são simulados. Eles imitam a extração do sistema da plataforma em 31 de dezembro de 2025, com os apartamentos anunciados para aluguel em São Paulo desde janeiro de 2024. Bases reais com o valor fechado raramente são públicas, e a simulação permite trabalhar com essa informação sem expor contratos de ninguém.
+A Chave Magna é fictícia e os dados são simulados. Eles imitam a extração do sistema da plataforma em 31 de dezembro de 2025, com os apartamentos anunciados para aluguel em São Paulo desde janeiro de 2024. Bases reais com o valor fechado raramente são públicas, e a simulação permite trabalhar com essa informação sem expor contratos de ninguém.
 
 ::: {.callout-note title="Como a base foi simulada" collapse="true"}
 As relações entre metragem, quartos, vagas, distrito e preço partem de anúncios reais de abril de 2019. O nível e a evolução dos preços seguem o Índice FipeZAP de locação residencial para a cidade de São Paulo: R$ 57,59 por m² em dezembro de 2024, com altas de 11,51% em 2024 e de 7,98% em 2025. O desconto médio no fechamento, perto de 3%, segue o Índice de Aluguel QuintoAndar Imovelweb. O tempo no ar, as retiradas de anúncios, a renda dos distritos e as taxas de preenchimento dos campos são hipóteses nossas.
@@ -296,7 +296,7 @@ anuncios |>
   labs(x = "Anúncios sem condomínio", y = NULL)
 ```
 
-Três imobiliárias concentram a maior parte do problema. O melhor que a MagLar pode fazer é tornar o campo obrigatório ou conversar com essas três, o que resolve o problema na origem. Para os dados que já existem, podemos estimar o valor a partir do que se conhece do imóvel, como a área, o elevador e a piscina.
+Três imobiliárias concentram a maior parte do problema. O melhor que a Chave Magna pode fazer é tornar o campo obrigatório ou conversar com essas três, o que resolve o problema na origem. Para os dados que já existem, podemos estimar o valor a partir do que se conhece do imóvel, como a área, o elevador e a piscina.
 
 ### IPTU: falta justamente quando é alto
 
@@ -1134,7 +1134,7 @@ A floresta também não extrapola, e a curva fica plana fora da faixa de valores
 
 ## Uso prático e implantação do modelo
 
-Com um erro médio de `r fmt_brl(rf_teste$MAE)` no teste, cerca de `r round(100 * rf_teste$MAE / mediana_aluguel)`% do aluguel mediano, o modelo serve como apoio à decisão. A MagLar pode usá-lo para sugerir um valor de partida a quem está cadastrando um imóvel, para sinalizar anúncios com preço muito acima do que o mercado costuma aceitar e para dar uma referência rápida em uma negociação.
+Com um erro médio de `r fmt_brl(rf_teste$MAE)` no teste, cerca de `r round(100 * rf_teste$MAE / mediana_aluguel)`% do aluguel mediano, o modelo serve como apoio à decisão. A Chave Magna pode usá-lo para sugerir um valor de partida a quem está cadastrando um imóvel, para sinalizar anúncios com preço muito acima do que o mercado costuma aceitar e para dar uma referência rápida em uma negociação.
 
 Ele não é adequado para fixar o preço final de um imóvel, já que o erro típico ainda é relevante e há imóveis, sobretudo os de alto padrão, em que o erro é bem maior.
 

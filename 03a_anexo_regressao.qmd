@@ -14,7 +14,7 @@ knitr::opts_chunk$set(
 
 # Um modelo otimizado para sugerir o aluguel
 
-O capítulo anterior mostrou que é possível estimar o valor fechado do aluguel a partir do que se sabe no cadastro, mas com um erro típico ainda relevante para fixar um preço. Neste anexo, melhoramos aquele modelo para que a MagLar possa sugerir, na hora do cadastro, um preço e também uma faixa em que o aluguel provavelmente vai ficar.
+O capítulo anterior mostrou que é possível estimar o valor fechado do aluguel a partir do que se sabe no cadastro, mas com um erro típico ainda relevante para fixar um preço. Neste anexo, melhoramos aquele modelo para que a Chave Magna possa sugerir, na hora do cadastro, um preço e também uma faixa em que o aluguel provavelmente vai ficar.
 
 O anexo é mais técnico que os capítulos e pode ser pulado por quem tem interesse apenas na aplicação. O resultado principal está na seção de avaliação no [conjunto de teste]{.termo v="treinamento-validacao-e-teste"} e na função que sugere o aluguel de um novo imóvel.
 
@@ -249,4 +249,4 @@ sugerir_aluguel(novo_imovel) |>
 
 Os dados são simulados, e os erros medidos aqui não devem ser esperados no mercado real. A faixa pressupõe que o novo imóvel se pareça com os da base, e para imóveis atípicos, muito grandes ou de altíssimo padrão, o erro tende a ser maior. Como no capítulo anterior, o modelo aprende apenas com imóveis que foram alugados. A sugestão apoia a decisão de quem define o preço, mas não a substitui.
 
-Modelos de árvores também não projetam a alta dos aluguéis para os meses seguintes, e sem retreinamento as sugestões ficam defasadas. Por isso, a MagLar precisaria retreinar o modelo com frequência e comparar o valor sugerido com o aluguel fechado. Uma alternativa a testar é corrigir os valores por um índice de preços antes do treinamento. Informações de vizinhança, como a distância ao metrô e a serviços, também poderiam ajudar, porque o distrito as capta apenas em parte.
+Modelos de árvores também não projetam a alta dos aluguéis para os meses seguintes, e sem retreinamento as sugestões ficam defasadas. Por isso, a Chave Magna precisaria retreinar o modelo com frequência e comparar o valor sugerido com o aluguel fechado. Uma alternativa a testar é corrigir os valores por um índice de preços antes do treinamento. Informações de vizinhança, como a distância ao metrô e a serviços, também poderiam ajudar, porque o distrito as capta apenas em parte.
