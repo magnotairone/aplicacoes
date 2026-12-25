@@ -37,24 +37,13 @@ knitr::opts_chunk$set(
 ```
 
 
-No cenário atual do varejo, tratar todos os clientes de forma idêntica é uma estratégia ineficiente e dispendiosa. Cada consumidor possui hábitos de compra, preferências e frequências distintas. A Análise de [Agrupamento]{.termo} (Clustering) surge como uma ferramenta estatística para transformar bases de dados brutas em inteligência de negócio, permitindo a identificação de padrões ocultos sem a necessidade de rótulos prévios ([Aprendizado Não Supervisionado]{.termo}).
+O MagMercado, uma rede de supermercados, envia as mesmas ofertas para todos os seus clientes. Quem compra toda semana recebe o mesmo cupom de quem não aparece há meses, e a verba de marketing se divide sem critério entre os dois. A equipe quer organizar a base em poucos grupos de clientes parecidos, para saber quem são os mais valiosos e como mantê-los, quais estão pouco ativos e poderiam receber uma oferta de reativação e onde o orçamento tem maior potencial de retorno.
 
-O objetivo deste capítulo é aplicar o algoritmo [K-Means]{.termo v="k-medias"} para segmentar uma base de clientes de um mercado, permitindo que a equipe de marketing responda a perguntas como:
+Esse é um problema de [agrupamento]{.termo}, um tipo de [aprendizado não supervisionado]{.termo}, porque nenhum cliente vem com um rótulo que diga a que grupo pertence. Usamos o [k-médias]{.termo v="k-medias"} (*k-means*), cujo funcionamento foi apresentado no capítulo anterior (@sec-kmeans), junto com a [padronização]{.termo} das variáveis e os critérios para escolher o número de grupos.
 
-- Quem são os nossos clientes "Premium" e como retê-los?
+O capítulo de bebidas tinha poucos casos e poucas variáveis, e o objetivo era entender o método. Aqui são 60 mil clientes e 11 variáveis, e o foco está em usar a segmentação. Para isso, visualizamos os grupos com o [PCA]{.termo}, medimos o valor de cada um para o negócio e classificamos novos clientes. Com uma base desse tamanho, o agrupamento hierárquico (@sec-hierarquico) deixa de ser prático, e usamos só o k-médias.
 
-- Quais clientes estão pouco ativos e talvez precisem de uma oferta de reativação?
-
-- Como otimizar o orçamento de marketing focando nos grupos com maior potencial de retorno?
-
-O funcionamento do k-médias, a [padronização]{.termo} das variáveis e os critérios para escolher o número de grupos foram apresentados no capítulo anterior (@sec-kmeans), e não são repetidos aqui. Os dois capítulos se complementam:
-
-- **Mercados de bebidas:** dados reais, com poucos casos e poucas variáveis. O objetivo era **entender o método** e comparar segmentações e algoritmos.
-- **Clientes do mercado:** dados simulados, com 60 mil clientes e 11 variáveis. O objetivo é **colocar a segmentação em uso**: visualizar os grupos com o [PCA]{.termo}, medir o valor de cada um para o negócio e classificar novos clientes.
-
-Com uma base desse tamanho, o agrupamento hierárquico (@sec-hierarquico) deixa de ser prático, e usamos só o k-médias.
-
-Seguimos as etapas do [CRISP-DM]{.termo} apresentadas na introdução do livro. Todo o trabalho é feito em **Python**.
+O trabalho é feito em Python. A tabela a seguir indica onde aparece cada etapa do [CRISP-DM]{.termo}.
 
 | Etapa do CRISP-DM | Onde aparece no capítulo |
 |---|---|
@@ -67,63 +56,33 @@ Seguimos as etapas do [CRISP-DM]{.termo} apresentadas na introdução do livro. 
 
 ## Dados disponíveis
 
-::: {.callout-note title="Sobre os dados"}
-A base é **simulada** para fins didáticos: os clientes são fictícios, mas o comportamento de compra foi gerado semana a semana (visitas e gasto por visita), de forma que as variáveis sejam coerentes entre si. O script que gera os dados está em `scripts/gera_clientes_mercado.py`.
+O MagMercado e seus clientes são fictícios, e a base é simulada. O comportamento de compra foi gerado semana a semana (visitas e gasto por visita), de forma que as variáveis sejam coerentes entre si, pelo script `scripts/gera_clientes_mercado.py`.
 
-A base é uma **foto tirada em uma data de referência**, como as que um mercado extrai do seu sistema de CRM:
+A base é uma foto tirada em uma data de referência, como as que um mercado extrai do seu sistema de CRM, e inclui os clientes com pelo menos uma compra nos 12 meses anteriores. Os gastos e a frequência referem-se a uma janela menor, de 6 meses (26 semanas). Por isso, um cliente cuja última compra foi há mais de 182 dias não comprou nada na janela, e seus gastos são zero.
 
-- inclui os clientes com pelo menos uma compra nos **12 meses** anteriores à data de referência;
-- os gastos e o `interesse` referem-se aos **6 meses (26 semanas)** anteriores a essa data;
-- a recência (`dias_ult_compra`) é contada em dias até a data de referência.
+As 11 variáveis descrevem quem é o cliente, como ele compra e o que ele compra:
 
-Por isso, um cliente cuja última compra foi há mais de 182 dias não comprou nada na janela de 6 meses, e seus gastos são zero.
-:::
+| Variável | Significado |
+|---|---|
+| `idade` | idade em anos |
+| `renda` | renda mensal declarada |
+| `score_serasa` | risco de crédito, de 0 a 1.000 (quanto maior, menor o risco) |
+| `dias_ult_compra` | recência, em dias desde a última compra, de 0 a 364 |
+| `interesse` | frequência, como proporção das 26 semanas com pelo menos uma compra, de 0 a 1 |
+| `vlr_tran_total_6m` | gasto total na janela, somando todas as categorias |
+| `gasto_vinho_6m` | gasto em vinhos e espumantes |
+| `gasto_queijo_6m` | gasto em queijos e laticínios finos |
+| `gasto_cerveja_6m` | gasto em cervejas e bebidas de malte |
+| `gasto_flv_6m` | gasto em frutas, legumes e verduras (FLV) |
+| `gasto_mercearia_6m` | gasto em itens de despensa, como arroz, feijão e produtos de limpeza |
 
-Os dados disponíveis para esta análise contemplam 11 variáveis que podem ser agrupadas em três pilares fundamentais para a segmentação de clientes no varejo:
+A recência, a frequência e o valor formam o modelo RFM (*Recency, Frequency, Monetary*), uma das formas mais tradicionais de segmentar clientes no varejo. Um `interesse` de 0,5 indica compras em metade das semanas. O gasto total mede o valor recente do cliente, e não o seu valor de vida (LTV), que exigiria uma visão de longo prazo e da margem de lucro.
 
-1. **Perfil Demográfico e de Crédito**
-
-Fornecem o contexto socioeconômico do cliente, fundamentais para entender o poder de compra e o risco.
-
-- `idade`: Idade do cliente em anos.
-
-- `renda`: Renda mensal declarada.
-
-- `score_serasa`: Indicador de comportamento financeiro e risco de crédito, de 0 a 1.000 (essencial para ofertas de prazo ou cartões fidelidade).
-
-2. **Comportamento de Compra (RFM)**
-
-Variáveis que capturam a Recência, Frequência e Valor (modelo RFM), o "coração" da análise de CRM.
-
-- `dias_ult_compra` (Recência): Quantidade de dias entre a última compra e a data de referência, de 0 a 364. Clientes com valores baixos são ativos; valores altos indicam menor atividade recente.
-
-- `interesse` (Frequência): Proporção das 26 semanas da janela em que o cliente fez pelo menos uma compra, de 0 a 1. Um valor de 0,5 indica compras em metade das semanas (em média, a cada duas semanas); 1 indica compras toda semana.
-
-- `vlr_tran_total_6m` (Valor): Gasto total nos 6 meses da janela (o "M" de *monetary* do RFM), somando todas as categorias de produto. Mede o valor **recente** do cliente, e não o seu valor de vida (LTV), que exigiria uma visão de longo prazo e da margem de lucro.
-
-3. **Mix de Consumo (Categorias)**
-
-Permitem identificar as preferências e o estilo de vida do cliente (ex: o sommelier, o fã de churrasco, o focado em saúde). Todas as variáveis abaixo referem-se ao gasto nos 6 meses da janela. Elas cobrem apenas cinco categorias, e por isso a soma delas é menor que o gasto total: a diferença corresponde às demais compras do cliente (carnes, higiene, padaria etc.), que não estão na base.
-
-- `gasto_vinho_6m`: Consumo na categoria de vinhos e espumantes.
-
-- `gasto_queijo_6m`: Consumo em queijos e laticínios finos.
-
-- `gasto_cerveja_6m`: Consumo em cervejas e bebidas de malte.
-
-- `gasto_flv_6m`: Gasto em Frutas, Legumes e Verduras (indica perfil focado em perecíveis e saudabilidade).
-
-- `gasto_mercearia_6m`: Gasto em itens de despensa (arroz, feijão, limpeza), o núcleo do consumo doméstico.
-
-::: {.callout-tip title="Insight de Negócio"}
-A combinação dessas variáveis permitirá criar Personas. Por exemplo: um cliente com alto `gasto_vinho_6m` e alto `score_serasa` possui um perfil radicalmente diferente de um cliente com alto `gasto_flv_6m` e baixa `idade`. O K-Means nos ajudará a encontrar esses grupos de forma automatizada.
-:::
+As cinco categorias não cobrem todas as compras, e por isso a soma delas é menor do que o gasto total. A diferença corresponde a carnes, higiene, padaria e outros itens que não estão na base.
 
 ::: {.callout-warning title="Dados pessoais e LGPD"}
-Usar dados demográficos e de crédito (como renda e score) para segmentar clientes e direcionar ofertas exige atenção à Lei Geral de Proteção de Dados (Lei nº 13.709/2018): é preciso ter base legal para o tratamento, informar o cliente sobre a finalidade e evitar que a segmentação leve a tratamentos discriminatórios.
+Usar dados demográficos e de crédito (como renda e score) para segmentar clientes e direcionar ofertas exige atenção à Lei Geral de Proteção de Dados (Lei nº 13.709/2018). É preciso ter base legal para o tratamento, informar o cliente sobre a finalidade e evitar que a segmentação leve a tratamentos discriminatórios.
 :::
-
-A análise será feita usando Python. Começamos fazendo o carregamento das bibliotecas necessárias.
 
 ```{python}
 #| include: false
@@ -173,16 +132,14 @@ num["corr_freq_valor"] = fmt_dec(rfm.loc["interesse", "vlr_tran_total_6m"], 2)
 
 ## Análise Exploratória de Dados
 
-Antes de aplicarmos qualquer algoritmo de agrupamento, precisamos conhecer a "matéria-prima" do nosso estudo. A análise exploratória nos ajuda a entender a dimensão dos dados, identificar [valores atípicos]{.termo v="valor-atipico"} (outliers) e observar como as variáveis de consumo se relacionam entre si.
-
-Primeiro, verificamos o tamanho da nossa base para garantir que temos volume suficiente para uma segmentação estatisticamente relevante.
+Primeiro, verificamos o tamanho da base.
 
 ```{python}
 n_linhas = df.shape[0]
 print(f"Número de linhas na base: {n_linhas}.")
 ```
 
-Em seguida, visualizamos uma amostra aleatória dos dados para validar a estrutura das colunas e o formato das informações (tipos de dados e preenchimento).
+Uma amostra aleatória ajuda a conferir o formato e o preenchimento das colunas.
 
 ```{python}
 amostra = df.sample(10, random_state=42).reset_index(drop=True)
@@ -193,7 +150,7 @@ amostra = df.sample(10, random_state=42).reset_index(drop=True)
 tabela(py$amostra, rolagem = TRUE)
 ```
 
-A função describe() é fundamental para entender a distribuição de cada variável. Note os [percentis]{.termo v="percentil"} extremos (1% e 99%): eles revelam a presença de clientes com comportamento muito fora da média, o que pode influenciar a posição dos [centroides]{.termo v="centroide"} no K-Means. Observe também se as variáveis de gasto por categoria têm muitos zeros: nem todo cliente compra em todas as categorias, o que torna as distribuições [assimétricas]{.termo v="assimetria"}, algo que o K-Means, baseado em distâncias, não trata bem.
+A função `describe()` resume a distribuição de cada variável. Os [percentis]{.termo v="percentil"} extremos (1% e 99%) mostram clientes muito distantes da maioria, [valores atípicos]{.termo v="valor-atipico"} que podem deslocar os [centroides]{.termo v="centroide"} do k-médias. As variáveis de gasto por categoria têm muitos zeros, porque nem todo cliente compra em todas as categorias. Isso torna as distribuições [assimétricas]{.termo v="assimetria"}, o que o k-médias, baseado em distâncias, não trata bem.
 
 ```{python}
 desc = df.describe(percentiles = [.01, .1, .25, .5, .75, .9, .99]).T.round(2)
@@ -205,9 +162,7 @@ desc = desc.drop(columns="count").reset_index().rename(columns={"index": "Variá
 tabela(py$desc, rolagem = TRUE)
 ```
 
-A matriz de [correlação]{.termo} (@fig-clientes-correlacao) nos permite identificar quais variáveis "caminham juntas". No contexto de um mercado, é comum observarmos correlações positivas entre categorias complementares (ex: Vinho e Queijo).
-
-Variáveis com altíssima correlação (acima de 0.9) podem indicar redundância, enquanto variáveis com baixa correlação entre si são excelentes candidatas para diferenciar grupos de clientes (clusters) distintos.
+A matriz de [correlação]{.termo} (@fig-clientes-correlacao) mostra quais variáveis variam juntas, como costuma acontecer com categorias complementares, a exemplo de vinho e queijo. Uma correlação muito alta (acima de 0,9) indicaria redundância, pois as duas variáveis dariam peso dobrado à mesma informação no cálculo das distâncias.
 
 ```{python}
 #| label: fig-clientes-correlacao
@@ -228,9 +183,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-Após uma visão geral, vale a pena isolar as variáveis que descrevem a dinâmica de engajamento do cliente: Interesse (frequência), Recência (dias desde a última compra) e Valor (gasto total).
-
-Este "trio" é a base do modelo RFM (Recency, Frequency, Monetary), uma das técnicas de segmentação mais clássicas do varejo. Esperamos ver na @fig-clientes-rfm se clientes que compram com mais frequência (`interesse`) tendem a gastar mais (`vlr_tran_total_6m`) e se o tempo de inatividade (`dias_ult_compra`) tem uma correlação negativa com o valor total gasto.
+A @fig-clientes-rfm isola as três variáveis do RFM. Esperamos que clientes que compram com mais frequência (`interesse`) gastem mais (`vlr_tran_total_6m`) e que o tempo desde a última compra (`dias_ult_compra`) tenha correlação negativa com o gasto.
 
 ```{python}
 #| label: fig-clientes-rfm
@@ -252,13 +205,9 @@ plt.tight_layout()
 plt.show()
 ```
 
-::: {.callout-note title="O que observar?"}
-Observe a correlação entre `dias_ult_compra` e `vlr_tran_total_6m`, de `r py$num$corr_rec_valor`, e a entre `interesse` e `vlr_tran_total_6m`, de `r py$num$corr_freq_valor`.
+A correlação entre `dias_ult_compra` e `vlr_tran_total_6m` é de `r py$num$corr_rec_valor`, e a correlação entre `interesse` e `vlr_tran_total_6m`, de `r py$num$corr_freq_valor`. Clientes que estão há mais tempo sem comprar tendem a ter gasto menos nos últimos 6 meses, e quem compra em mais semanas gasta mais. Além disso, `r py$num$pct_sem_compra` dos clientes não compraram nada na janela de 6 meses.
 
-Elas indicam que clientes que estão há mais tempo sem comprar tendem a ter gasto menos nos últimos 6 meses, e que quem compra em mais semanas gasta mais. Note que `r py$num$pct_sem_compra` dos clientes não compraram nada na janela de 6 meses (recência acima de 182 dias e gasto zero). Cuidado com a interpretação: as duas variáveis medem aspectos do mesmo comportamento (quem compra pouco tem, naturalmente, mais dias desde a última compra), e a correlação, por si só, não mostra que o cliente vai abandonar o mercado.
-
-Para a equipe de marketing, a recência é um bom **indicador de alerta** para campanhas de win-back (re-engajamento), mas a janela de dias deve ser calibrada pelo ciclo normal de compra dos clientes, e o abandono (*churn*) só pode ser confirmado observando o que acontece depois.
-:::
+As duas variáveis medem aspectos do mesmo comportamento, já que quem compra pouco tem, naturalmente, mais dias desde a última compra, e a correlação não mostra que o cliente vai abandonar o mercado. Para a equipe de marketing, a recência é um bom indicador de alerta para campanhas de reativação, desde que o número de dias seja calibrado pelo ciclo normal de compra. O abandono (*churn*) só pode ser confirmado observando o que acontece depois.
 
 Os códigos abaixo geram histogramas e boxplots de cada variável e gráficos de dispersão para cada par de variáveis. Eles não são executados aqui para não alongar o capítulo, mas podem ser úteis em sua própria análise.
 
@@ -322,9 +271,9 @@ plt.show()
 
 ## Algoritmo k-médias
 
-Nesta etapa, aplicamos o K-Means aos clientes. Antes, padronizamos as variáveis (@sec-padronizar). Aqui, isso é ainda mais importante do que no capítulo anterior, porque as escalas são muito diferentes: sem padronização, a renda (na casa dos milhares) dominaria o `interesse` (de 0 a 1) apenas pela magnitude dos números.
+Antes de aplicar o k-médias, padronizamos as variáveis (@sec-padronizar). Isso é ainda mais importante do que no capítulo anterior, porque as escalas são muito diferentes. Sem padronização, a renda (na casa dos milhares) dominaria o `interesse` (de 0 a 1) apenas pela magnitude dos números.
 
-Guardamos a média e o desvio padrão de cada variável, pois serão necessários para classificar novos clientes no futuro. Mantemos **duas versões** dos dados: `df` (valores originais, usados para interpretar os grupos) e `df_norm` (valores padronizados, usados pelo K-Means, pelo [cotovelo]{.termo v="metodo-do-cotovelo"}, pela [silhouette]{.termo} e pelo PCA).
+Guardamos a média e o desvio padrão de cada variável, pois serão necessários para classificar novos clientes no futuro. Mantemos duas versões dos dados, `df` (valores originais, usados para interpretar os grupos) e `df_norm` (valores padronizados, usados pelo k-médias, pelo [cotovelo]{.termo v="metodo-do-cotovelo"}, pela [silhouette]{.termo} e pelo PCA).
 
 ```{python}
 media = df.mean()
@@ -335,11 +284,9 @@ df_norm = (df - media) / desvio
 # df_norm = (df - df.min()) / (df.max() - df.min())
 ```
 
-::: {.callout-note title="Hiperparâmetro k"}
-Inicialmente, fixamos $k=4$ com base em uma premissa de negócio: um número de segmentos que o time de marketing consegue operar. Verificamos essa escolha ao final desta seção.
-:::
+Fixamos inicialmente $k=4$, um número de segmentos que o time de marketing do MagMercado consegue operar, e verificamos essa escolha ao final desta seção.
 
-O algoritmo é executado 10 vezes com inicializações diferentes (`n_init = 10`), e o melhor resultado é mantido. Como os rótulos numéricos que o K-Means atribui aos grupos são arbitrários (podem mudar de uma execução para outra), ordenamos os clusters pelo **gasto mediano em 6 meses**, do maior para o menor: o cluster A é sempre o de maior valor.
+O algoritmo é executado 10 vezes com inicializações diferentes (`n_init = 10`), e o melhor resultado é mantido. Como os rótulos numéricos que ele atribui aos grupos são arbitrários e podem mudar de uma execução para outra, ordenamos os clusters pelo gasto mediano em 6 meses, do maior para o menor. O cluster A é sempre o de maior valor.
 
 ```{python}
 kmeans = KMeans(n_clusters = 4, random_state=42, init = 'k-means++', n_init = 10)
@@ -352,11 +299,7 @@ df_cluster = df.copy()
 df_cluster["cluster"] = [mapa[k] for k in rotulos_brutos]
 ```
 
-Após a convergência do algoritmo, precisamos "dar nome aos bois". Para isso, usamos os valores originais (não padronizados) para observar as [medianas]{.termo v="mediana"} reais de cada grupo e entender o volume de clientes em cada um.
-
-::: {.callout-tip title="Dica Analítica"}
-Observe a linha Clientes. Clusters muito pequenos (ex: menos de 5% da base) podem indicar nichos muito específicos ou até mesmo outliers que o algoritmo isolou.
-:::
+Para interpretar os grupos, usamos os valores originais (não padronizados) e calculamos as [medianas]{.termo v="mediana"} e o número de clientes em cada um. O tamanho também importa, porque um cluster muito pequeno, com menos de 5% da base, por exemplo, pode ser um nicho específico ou apenas um conjunto de valores atípicos que o algoritmo isolou.
 
 ```{python}
 df_cluster_info = df_cluster.groupby("cluster").median().reset_index()
@@ -392,7 +335,7 @@ for c in med.index:
 num["D_pct_sem_compra"] = pct((df_cluster.loc[df_cluster["cluster"] == "D", "vlr_tran_total_6m"] == 0).mean(), 0)
 ```
 
-Definição da função utilizada para construção dos gráficos spider.
+A função abaixo desenha os gráficos de radar.
 
 ```{python}
 def make_spider(df_plot, n_cols = None):
@@ -465,31 +408,15 @@ A @fig-clientes-radar mostra essas características em um gráfico de radar (*sp
 make_spider(df_cluster_info, n_cols=2)
 ```
 
-Com base na tabela e na @fig-clientes-radar, podemos desenhar o perfil comportamental de cada grupo. Esta etapa é fundamental para que o time de marketing saiba o que oferecer para quem.
+A tabela e a figura permitem descrever cada grupo e pensar em uma ação para ele.
 
-- **Cluster A: O "Fiel do Dia a Dia" (*Heavy User*) — `r py$num$A_n` clientes (`r py$num$A_pct`)**
-    - **Perfil:** Renda moderada (mediana de R\$ `r py$num$A_renda`) e score de crédito intermediário (`r py$num$A_score_serasa`), mas é quem gera o maior gasto no semestre (mediana de R\$ `r py$num$A_vlr_tran_total_6m`).
-    - **Comportamento:** É o cliente mais engajado da base. Compra em quase todas as semanas (interesse de `r py$num$A_interesse`) e fez a última compra há `r py$num$A_dias_ult_compra` dias (mediana). Concentra no mercado suas compras de abastecimento e lidera com folga os gastos em mercearia (R\$ `r py$num$A_gasto_mercearia_6m`), FLV (R\$ `r py$num$A_gasto_flv_6m`) e cerveja (R\$ `r py$num$A_gasto_cerveja_6m`). Quase não compra vinhos: a mediana é zero.
-    - **Estratégia:** Manutenção de fidelidade e blindagem contra a concorrência.
-    - **Ação:** Programa de pontos ou benefícios em perecíveis (FLV) para manter a recorrência semanal.
+O cluster A, que chamamos de Fiel do Dia a Dia, tem `r py$num$A_n` clientes (`r py$num$A_pct`). A renda é moderada (mediana de R\$ `r py$num$A_renda`) e o score de crédito, intermediário (`r py$num$A_score_serasa`), mas é o grupo que mais gasta no semestre (mediana de R\$ `r py$num$A_vlr_tran_total_6m`). Seus clientes compram em quase todas as semanas (interesse de `r py$num$A_interesse`), fizeram a última compra há `r py$num$A_dias_ult_compra` dias (mediana) e concentram no mercado o abastecimento da casa. Lideram com folga os gastos em mercearia (R\$ `r py$num$A_gasto_mercearia_6m`), FLV (R\$ `r py$num$A_gasto_flv_6m`) e cerveja (R\$ `r py$num$A_gasto_cerveja_6m`), e quase não compram vinhos. A prioridade é mantê-los, por exemplo com um programa de pontos ou benefícios em perecíveis, que sustentam a visita semanal.
 
-- **Cluster B: O "Alta Renda Seletivo" — `r py$num$B_n` clientes (`r py$num$B_pct`)**
-    - **Perfil:** Tem o maior poder aquisitivo da base (renda mediana de R\$ `r py$num$B_renda`), o melhor score Serasa (`r py$num$B_score_serasa`) e é o grupo mais velho (mediana de `r py$num$B_idade` anos).
-    - **Comportamento:** Compra em cerca de 4 a cada 10 semanas (interesse de `r py$num$B_interesse`), com gasto semestral de R\$ `r py$num$B_vlr_tran_total_6m`, abaixo do Cluster A apesar da renda muito maior. É o único grupo com gasto mediano relevante em vinhos (R\$ `r py$num$B_gasto_vinho_6m`) e queijos (R\$ `r py$num$B_gasto_queijo_6m`), mas gasta pouco em mercearia (R\$ `r py$num$B_gasto_mercearia_6m`, menos até que o Cluster C): faz no mercado as compras de conveniência e de itens especiais, e provavelmente o abastecimento da casa em outro lugar.
-    - **Estratégia:** Aumento de *share of wallet* e venda cruzada (*cross-sell*) de itens de maior margem.
-    - **Ação:** Ofertas direcionadas de adega, queijos especiais e produtos importados, além de incentivos para trazer a "compra do mês" para o mercado.
+O cluster B, Alta Renda Seletivo, tem `r py$num$B_n` clientes (`r py$num$B_pct`), com a maior renda da base (mediana de R\$ `r py$num$B_renda`), o melhor score (`r py$num$B_score_serasa`) e a maior idade mediana (`r py$num$B_idade` anos). Eles compram em cerca de 4 a cada 10 semanas (interesse de `r py$num$B_interesse`) e gastam R\$ `r py$num$B_vlr_tran_total_6m` no semestre, menos do que o cluster A apesar da renda muito maior. É o único grupo com gasto mediano relevante em vinhos (R\$ `r py$num$B_gasto_vinho_6m`) e queijos (R\$ `r py$num$B_gasto_queijo_6m`), mas gasta pouco em mercearia (R\$ `r py$num$B_gasto_mercearia_6m`, menos até que o cluster C), e provavelmente abastece a casa em outro lugar. Ofertas de adega, queijos especiais e importados combinam com o que ele já compra, e incentivos para trazer a compra do mês aumentariam a parte do orçamento que fica no MagMercado.
 
-- **Cluster C: O "Consumidor Esporádico" — `r py$num$C_n` clientes (`r py$num$C_pct`)**
-    - **Perfil:** O maior grupo da base e o mais jovem (mediana de `r py$num$C_idade` anos), com renda (R\$ `r py$num$C_renda`) e score (`r py$num$C_score_serasa`) intermediários.
-    - **Comportamento:** Compra em cerca de 1 a cada 3 semanas (interesse de `r py$num$C_interesse`), e a mediana de recência é de `r py$num$C_dias_ult_compra` dias. O gasto semestral é baixo (R\$ `r py$num$C_vlr_tran_total_6m`) e se concentra em compras rápidas de mercearia (R\$ `r py$num$C_gasto_mercearia_6m`), cerveja (R\$ `r py$num$C_gasto_cerveja_6m`) e um pouco de FLV (R\$ `r py$num$C_gasto_flv_6m`), com gasto mediano zero em vinhos e queijos.
-    - **Estratégia:** Aumento de frequência e construção de hábito.
-    - **Ação:** Campanhas via aplicativo com gatilhos de recorrência (ex.: descontos progressivos na segunda visita do mês) para encurtar o intervalo entre as compras.
+O cluster C, Consumidor Esporádico, é o maior e o mais jovem, com `r py$num$C_n` clientes (`r py$num$C_pct`) e idade mediana de `r py$num$C_idade` anos. A renda (R\$ `r py$num$C_renda`) e o score (`r py$num$C_score_serasa`) são intermediários. Ele compra em cerca de 1 a cada 3 semanas (interesse de `r py$num$C_interesse`), com recência mediana de `r py$num$C_dias_ult_compra` dias. O gasto semestral é baixo (R\$ `r py$num$C_vlr_tran_total_6m`) e se concentra em compras rápidas de mercearia (R\$ `r py$num$C_gasto_mercearia_6m`), cerveja (R\$ `r py$num$C_gasto_cerveja_6m`) e um pouco de FLV (R\$ `r py$num$C_gasto_flv_6m`). Para esse grupo, o objetivo é aumentar a frequência, por exemplo com um desconto na segunda visita do mês, enviado pelo aplicativo.
 
-- **Cluster D: O "Inativo" (*Churn* / Hibernando) — `r py$num$D_n` clientes (`r py$num$D_pct`)**
-    - **Perfil:** Menor renda (R\$ `r py$num$D_renda`) e menor score Serasa (`r py$num$D_score_serasa`) da base.
-    - **Comportamento:** A mediana de recência é de `r py$num$D_dias_ult_compra` dias, bem além da janela de 6 meses: `r py$num$D_pct_sem_compra` dos clientes do grupo não compraram nada no período, e os demais fizeram poucas compras no início da janela (em geral, há mais de quatro meses) e pararam. O gasto mediano no semestre é zero. A foto da base não permite afirmar se são ex-clientes perdidos para a concorrência ou clientes ocasionais (de compra única, por exemplo).
-    - **Estratégia:** Reativação seletiva e de baixo custo (evitando subsidiar clientes sem potencial de retorno).
-    - **Ação:** Testar uma campanha automatizada de reativação (e-mail/push) com [grupo de controle]{.termo} antes de investir em cupons agressivos.
+O cluster D, Inativo, tem `r py$num$D_n` clientes (`r py$num$D_pct`), a menor renda (R\$ `r py$num$D_renda`) e o menor score (`r py$num$D_score_serasa`). A recência mediana é de `r py$num$D_dias_ult_compra` dias. No grupo, `r py$num$D_pct_sem_compra` dos clientes não compraram nada na janela, e os demais fizeram poucas compras no início dela e pararam. A base não permite dizer se são clientes perdidos para a concorrência ou pessoas que compraram uma única vez. Por isso, a reativação deve ser barata e testada com um [grupo de controle]{.termo}, em uma campanha automatizada por e-mail ou aplicativo, antes de qualquer investimento em cupons.
 
 ```{python include=FALSE}
 # <!-- Interpretação dos grupos -->
@@ -564,15 +491,11 @@ num["CD_pct_gasto"] = pct(resumo.loc[["C", "D"], "% do gasto"].sum() / 100)
 num["razao_A_D"] = fmt_int(resumo.loc["A", "gasto_total"] / resumo.loc["D", "gasto_total"])
 ```
 
-Os números revelam uma forte concentração de receita: o Cluster A reúne apenas `r py$num$A_pct` dos clientes (`r py$num$A_n` pessoas), mas responde por `r py$num$A_pct_gasto` de todo o gasto do semestre (cerca de R\$ `r py$num$A_gasto_mi` milhões). Juntos, os clusters A e B representam `r py$num$AB_pct` da base e geram `r py$num$AB_pct_gasto` da receita.
+A receita é concentrada. O cluster A reúne `r py$num$A_pct` dos clientes, mas responde por `r py$num$A_pct_gasto` de todo o gasto do semestre (cerca de R\$ `r py$num$A_gasto_mi` milhões). Juntos, os clusters A e B representam `r py$num$AB_pct` da base e geram `r py$num$AB_pct_gasto` da receita.
 
-No extremo oposto, o Cluster D representa `r py$num$D_pct` dos clientes (`r py$num$D_n` pessoas), mas contribui com apenas `r py$num$D_pct_gasto` do gasto total (cerca de R\$ `r py$num$D_gasto_mil` mil no semestre inteiro). Já o Cluster C, o maior grupo da base (`r py$num$C_pct` dos clientes), responde por `r py$num$C_pct_gasto` do gasto.
+O cluster D representa `r py$num$D_pct` dos clientes e contribui com `r py$num$D_pct_gasto` do gasto total (cerca de R\$ `r py$num$D_gasto_mil` mil no semestre inteiro). O cluster C, o maior da base (`r py$num$C_pct` dos clientes), responde por `r py$num$C_pct_gasto` do gasto. Um grupo grande e de baixo gasto pode dar um retorno imediato menor do que um pequeno grupo de clientes de alto valor, mas também pode ter mais espaço para crescer. A escolha depende do custo e do efeito esperado de cada ação.
 
-Essa comparação é fundamental para priorizar o orçamento de marketing: um grupo grande, mas de baixo gasto (como o Cluster C), pode ter um potencial de retorno imediato menor do que um grupo pequeno de clientes de alto valor (como o Cluster A). Ao mesmo tempo, um grupo volumoso de gasto moderado a baixo pode ter mais espaço para crescer, e a decisão depende do custo e do efeito esperado de cada ação.
-
-::: {.callout-important title="Reflexão importante"}
-Os clusters A e D têm tamanhos parecidos (`r py$num$A_n` e `r py$num$D_n` clientes), mas o Cluster A gera cerca de `r py$num$razao_A_D` vezes o gasto do Cluster D! Vale a pena investir a mesma verba e energia de marketing nos dois grupos, ou devemos proteger intensamente o Cluster A enquanto usamos canais automatizados de baixo custo para tentar reativar o D? Essa é a base da segmentação estratégica!
-:::
+Os clusters A e D têm tamanhos parecidos, mas o A gera cerca de `r py$num$razao_A_D` vezes o gasto do D. Eu não dividiria a verba igualmente entre os dois. Protegeria primeiro o A, porque perder um cliente que compra toda semana custa muito mais do que deixar de reativar alguém que talvez nunca tenha sido cliente de fato, e usaria com o D apenas canais automatizados e baratos.
 
 
 ### Escolha do melhor valor de $k$
@@ -626,12 +549,11 @@ for k, (ine, sil) in crit.items():
     num[f"sil_{k}"] = fmt_dec(sil, 2)
 ```
 
-Na @fig-clientes-k, os dois critérios não apontam para o mesmo $k$:
+Na @fig-clientes-k, os dois critérios não apontam para o mesmo $k$. A inércia cai de `r py$num$inercia_2` mil ($k=2$) para `r py$num$inercia_4` mil ($k=4$) e diminui de forma mais suave a partir daí, sem um "cotovelo" nítido.
 
-- **Cotovelo:** a inércia cai de `r py$num$inercia_2` mil ($k=2$) para `r py$num$inercia_4` mil ($k=4$) e diminui de forma mais suave a partir daí, sem um "cotovelo" nítido.
-- **Silhouette:** o maior valor ocorre em **$k=3$** (`r py$num$sil_3`). Com $k=4$, cai para `r py$num$sil_4`, ainda acima dos valores de $k=5$ a $k=7$ (de `r py$num$sil_7` a `r py$num$sil_5`). Valores entre 0,2 e 0,4 são comuns em bases de clientes, em que os grupos se tocam nas bordas.
+O maior valor da silhouette ocorre em $k=3$ (`r py$num$sil_3`). Com $k=4$, cai para `r py$num$sil_4`, ainda acima dos valores de $k=5$ a $k=7$ (de `r py$num$sil_7` a `r py$num$sil_5`). Valores entre 0,2 e 0,4 são comuns em bases de clientes, em que os grupos se tocam nas bordas.
 
-Por que a silhouette prefere 3 grupos? Para descobrir, rodamos o K-Means também com $k=3$ e comparamos as duas segmentações. Na tabela abaixo, **cada linha é um grupo encontrado com $k=3$**, e as colunas mostram de qual cluster da segmentação com $k=4$ (A, B, C ou D) vêm os seus clientes. O nome de cada linha resume essa composição.
+Para entender por que a silhouette prefere 3 grupos, rodamos o k-médias também com $k=3$ e comparamos as duas segmentações. Na tabela abaixo, cada linha é um grupo encontrado com $k=3$, e as colunas mostram de qual cluster da segmentação com $k=4$ (A, B, C ou D) vêm os seus clientes. O nome de cada linha resume essa composição.
 
 ```{python}
 rotulos_k3 = KMeans(n_clusters=3, random_state=42, init='k-means++', n_init=10).fit_predict(df_norm)
@@ -652,15 +574,13 @@ tab_k3 = tab_k3.sort_index(key=lambda s: s.str.replace("≈ ", "")).reset_index(
 tabela(py$tab_k3)
 ```
 
-As duas primeiras linhas mostram que dois dos grupos de $k=3$ são praticamente os clusters A e B. A terceira reúne quase todos os clientes do C e do D: ao pedir só 3 grupos, o algoritmo **junta o Esporádico (C) e o Inativo (D)**. Do ponto de vista estatístico, faz sentido: os dois têm renda, score e gasto baixos e ficam próximos no espaço das variáveis. Do ponto de vista do negócio, porém, são clientes muito diferentes: o C compra com regularidade e precisa de estímulo para **comprar mais vezes**, enquanto o D **parou de comprar** e precisa de uma ação de reativação. Juntá-los levaria a uma única campanha para dois problemas distintos.
+As duas primeiras linhas mostram que dois dos grupos de $k=3$ são praticamente os clusters A e B. A terceira reúne quase todos os clientes do C e do D. Do ponto de vista estatístico, faz sentido, porque os dois têm renda, score e gasto baixos e ficam próximos no espaço das variáveis. Do ponto de vista do negócio, porém, são clientes muito diferentes. O C compra com regularidade e precisa de estímulo para comprar mais vezes, enquanto o D parou de comprar e precisa de uma ação de reativação. Juntá-los levaria a uma única campanha para dois problemas distintos.
 
-Por isso, mantemos **$k=4$**: a separação estatística é um pouco menor, mas cada grupo corresponde a uma ação de marketing diferente. A decisão final equilibra o critério estatístico com a **viabilidade operacional** do time de marketing, como discutimos mais adiante.
+Por isso, mantemos $k=4$. A separação estatística é um pouco menor, mas cada grupo corresponde a uma ação de marketing diferente.
 
 ## Visualização dos Clusters através do PCA
 
-O PCA (Análise de Componentes Principais) é uma técnica de redução de dimensionalidade que nos permite visualizar dados de alta dimensão em um espaço 2D, preservando a maior parte possível da variância dos dados. Ao aplicar o PCA aos nossos dados padronizados, podemos plotar os clientes em um gráfico onde cada ponto representa um cliente e a cor indica a qual cluster ele pertence.
-
-Por que PCA aqui? O K-Means calculou os clusters em um espaço de 11 dimensões, que não conseguimos visualizar. O PCA projeta essas 11 dimensões em 2 novas (PC1 e PC2), que são as combinações das variáveis que capturam a maior variabilidade dos dados. Para que a projeção represente o mesmo espaço em que o K-Means trabalhou, o PCA é aplicado aos dados **padronizados**. A @fig-clientes-pca mostra o resultado.
+O k-médias formou os grupos em um espaço de 11 dimensões, que não conseguimos visualizar. O PCA (análise de componentes principais) resume essas variáveis em duas novas, PC1 e PC2, que são as combinações das originais que preservam a maior parte possível da variabilidade dos dados. Para que a projeção represente o mesmo espaço em que o k-médias trabalhou, ele é aplicado aos dados padronizados. Na @fig-clientes-pca, cada ponto é um cliente, e a cor indica o seu cluster.
 
 ```{python}
 #| label: fig-clientes-pca
@@ -715,7 +635,7 @@ plt.ylabel(f'Componente Principal 2 ({var_explicada[1]*100:.1f}% var)'.replace('
 plt.show()
 ```
 
-Para saber o que cada componente representa, veja o peso (*loading*) de cada variável original em PC1 e PC2: quanto maior o valor absoluto, maior a contribuição da variável.
+O peso (*loading*) de cada variável original em PC1 e PC2 indica o que cada componente representa. Quanto maior o valor absoluto, maior a contribuição da variável.
 
 ```{python}
 loadings = pd.DataFrame(pca.components_.T, index=cols, columns=['PC1', 'PC2'])
@@ -727,24 +647,19 @@ tab_loadings = loadings.round(2).reset_index().rename(columns={"index": "Variáv
 tabela(py$tab_loadings)
 ```
 
-Os pesos permitem dar nome aos eixos da @fig-clientes-pca:
+Os pesos permitem dar nome aos eixos da @fig-clientes-pca. A PC1 mede o engajamento, com pesos positivos para o gasto total, o `interesse` e os gastos em FLV e mercearia, e negativo para a recência. Da esquerda para a direita, vamos dos clientes inativos (D) aos mais engajados (A).
 
-- **PC1 (engajamento):** tem pesos positivos para o gasto total, o `interesse` e os gastos em FLV e mercearia, e negativo para a recência. Da esquerda para a direita, vamos dos clientes inativos (D) aos mais engajados (A).
-- **PC2 (renda e mix gourmet):** tem pesos positivos para renda, score, vinhos e queijos, e negativos para mercearia e cerveja. Ele separa o Alta Renda Seletivo (B, acima) do Fiel do Dia a Dia (A, abaixo), dois grupos que gastam bastante, mas de formas diferentes.
+A PC2 combina renda e produtos especiais, com pesos positivos para renda, score, vinhos e queijos, e negativos para mercearia e cerveja. Ele separa o Alta Renda Seletivo (B, acima) do Fiel do Dia a Dia (A, abaixo), dois grupos que gastam bastante, mas de formas diferentes.
 
-::: {.callout-note title="Como interpretar o gráfico"}
-Com 11 variáveis, dois componentes dificilmente explicam toda a variabilidade dos dados. A variância explicada (mostrada nos eixos) indica o quanto da informação original foi preservada na projeção. Se ela for baixa, é esperado que alguns grupos pareçam se sobrepor no gráfico, e essa sobreposição visual não significa, por si só, que os clusters estejam mal separados nas 11 dimensões originais.
-:::
+Com 11 variáveis, dois componentes dificilmente explicam toda a variabilidade dos dados. A variância explicada, mostrada nos eixos, indica quanto da informação original foi preservada na projeção. Se ela for baixa, alguns grupos podem parecer sobrepostos no gráfico mesmo estando separados nas 11 dimensões originais.
 
 ## Uso prático da segmentação
 
-A última etapa do CRISP-DM é a **implantação**: transformar os grupos em ações.
+A segmentação dá ao MagMercado quatro públicos com objetivos distintos e ajuda a definir a mensagem, o canal e a verba de cada campanha.
 
-**Para que serve.** A segmentação organiza a base em quatro públicos com ações distintas: fidelizar o A, aumentar a participação no orçamento do B, criar hábito no C e reativar o D. Ela ajuda a definir a mensagem, o canal e a verba de cada campanha.
+Os grupos descrevem o comportamento passado e não preveem a resposta a uma oferta. Saber que um cliente está no cluster D não diz se ele vai voltar com um cupom. Também não devem ser usados para negar crédito ou condições a um cliente com base em renda ou score (veja o aviso sobre a [LGPD]{.termo}).
 
-**Para que não serve.** Os grupos descrevem o comportamento passado e não preveem a resposta a uma oferta: saber que um cliente está no Cluster D não diz se ele vai voltar com um cupom. Também não devem ser usados para negar crédito ou condições a um cliente com base em renda ou score (veja o aviso sobre a [LGPD]{.termo}).
-
-**Como usar em produção.** Em vez de refazer o agrupamento, guardamos o modelo, a média, o desvio padrão e o mapa de rótulos, e usamos a mesma padronização para atribuir novos clientes a um dos grupos. As variáveis do novo cliente precisam ser calculadas da mesma forma: janela de 6 meses e recência contada até a data de referência.
+Em produção, em vez de refazer o agrupamento, guardamos o modelo, a média, o desvio padrão e o mapa de rótulos, e usamos a mesma padronização para atribuir novos clientes a um dos grupos. As variáveis do novo cliente precisam ser calculadas da mesma forma, com janela de 6 meses e recência contada até a data de referência.
 
 ```{python eval=FALSE}
 import joblib
@@ -760,27 +675,19 @@ def classificar_clientes(novos, artefatos):
     return [artefatos["mapa"][k] for k in rotulos]
 ```
 
-**Manutenção.**
-
-- Refazer a foto da base periodicamente (por exemplo, a cada mês) e acompanhar quantos clientes **migram** entre grupos: um cliente que passa do A para o C é um alerta antes que ele chegue ao D.
-- Refazer o agrupamento de tempos em tempos e verificar se o tamanho e o perfil dos grupos permanecem estáveis.
-- Testar cada campanha por segmento com um grupo de controle, para saber se o resultado vem da ação ou do comportamento que o cliente já teria.
+A foto da base precisa ser refeita periodicamente, por exemplo a cada mês, para acompanhar quantos clientes migram entre grupos. Um cliente que passa do A para o C é um alerta antes que ele chegue ao D. O próprio agrupamento também deve ser refeito de tempos em tempos, para verificar se o tamanho e o perfil dos grupos permanecem estáveis. E cada campanha deve ser testada com um grupo de controle, para saber se o resultado vem da ação ou do comportamento que o cliente já teria.
 
 ## Discussão
 
-Os critérios estatísticos são um guia, e não uma regra: na prática, o número de clusters ($k$) muitas vezes é definido fora do modelo.
+Os critérios estatísticos ajudam, mas o número de clusters muitas vezes é definido fora do modelo.
 
 #### O "K" Estatístico vs. O "K" de Negócio
 
-A escolha final do número de segmentos deve considerar o equilíbrio entre precisão e operacionalidade:
+Se o time de marketing só consegue criar 3 campanhas, encontrar 10 clusters bem separados não ajuda. Cada novo segmento exige catálogo, artes, cupons e logística próprios, e, quando a redução da inércia ao aumentar $k$ é pequena, o custo de manter mais um grupo dificilmente se paga.
 
-- Capacidade de Execução: De que adianta identificar 10 clusters estatisticamente puros se o time de marketing só tem braço para criar 3 campanhas diferentes? Um modelo com muitos grupos pode se tornar difícil de gerenciar.
+O critério que considero mais útil é perguntar o que a empresa faria de diferente com cada grupo. Se dois clusters recebem a mesma oferta, eles são, na prática, um único segmento, qualquer que seja o valor da silhouette. Foi esse raciocínio que nos levou a manter separados o C e o D.
 
-- Custo de Implementação: Cada novo segmento exige personalização de catálogo, artes, cupons e logística. Se o ganho em inércia ao aumentar $k$ é marginal, o custo operacional de gerenciar um grupo adicional provavelmente não se paga.
-
-- Diferenciação Estratégica: O agrupamento só faz sentido se os grupos resultantes exigirem ações de negócio distintas. Se dois clusters identificados pelo algoritmo recebem a mesma oferta de "Desconto em Vinhos", eles deveriam, na prática, ser tratados como um único segmento.
-
-O algoritmo K-Means nos ofereceu um mapa, mas quem navega é a equipe de marketing. Identificamos que `r py$num$CD_pct` da base são clientes esporádicos (**Cluster C**, `r py$num$C_pct`) ou inativos (**Cluster D**, `r py$num$D_pct`), que respondem juntos por apenas `r py$num$CD_pct_gasto` do gasto. Este é um insight técnico com uma implicação estratégica relevante, mas que precisa ser lido junto com a tabela de valor de cada grupo: reativar ou estimular esses clientes só compensa se o retorno esperado superar o custo da ação, e isso deve ser testado antes de ser ampliado.
+O tamanho dos grupos também precisa ser lido junto com o seu valor. Os clientes esporádicos (C, `r py$num$C_pct`) e inativos (D, `r py$num$D_pct`) somam `r py$num$CD_pct` da base, mas respondem por apenas `r py$num$CD_pct_gasto` do gasto. Estimular ou reativar esses clientes só compensa se o retorno superar o custo da ação, o que deve ser testado em pequena escala. Como exercício, pense em qual dos quatro grupos você deixaria de atender primeiro se o orçamento de marketing fosse cortado pela metade.
 
 ::: {.callout-tip title="Desafio Próximo"}
 Como exercício de reflexão: se o orçamento de marketing fosse cortado pela metade, quais desses 4 clusters você deixaria de atender primeiro? Por quê?
@@ -788,18 +695,8 @@ Como exercício de reflexão: se o orçamento de marketing fosse cortado pela me
 
 ## Conclusão
 
-Neste estudo, exploramos o comportamento de uma base de clientes do varejo utilizando o algoritmo $K$-means para transformar dados transacionais e demográficos em segmentos acionáveis. Chegamos a quatro perfis (o fiel do dia a dia, o alta renda seletivo, o consumidor esporádico e o inativo) e discutimos uma ação diferente para cada um.
+Quatro grupos bastaram para separar clientes que pedem ações diferentes. A silhouette indicava três, mas a solução de três grupos juntaria quem compra pouco com quem parou de comprar, e a equipe perderia a distinção mais útil para definir a campanha.
 
-O agrupamento bem-sucedido não é aquele que apenas minimiza a inércia, mas aquele que é operacionalizável. De nada adianta uma perfeição estatística se o time de marketing não possui recursos para gerenciar a complexidade de múltiplos segmentos. Portanto, ao implementar esses modelos na prática, deve-se sempre equilibrar a precisão do algoritmo com a capacidade de execução da empresa, garantindo que os insights gerados se convertam em decisões que tragam retorno real sobre o investimento.
+Os perfis foram construídos para ilustrar o método, e em uma base real os grupos tendem a ser menos nítidos. A base é uma foto em uma única data e não mostra como cada cliente evolui, o que exigiria repeti-la em datas sucessivas. Também não há informação de margem, e um grupo que gasta mais não é, necessariamente, o mais lucrativo.
 
-**Limitações:**
-
-* A base é simulada. Os perfis foram construídos para ilustrar o método, e em uma base real os grupos tendem a ser menos nítidos.
-* A base é uma foto em uma única data de referência: não mostra como cada cliente evolui ao longo do tempo.
-* As categorias de produto cobrem só parte do gasto, e não há informação de margem: um grupo que gasta mais não é, necessariamente, o mais lucrativo.
-* O K-Means assume grupos aproximadamente esféricos e é sensível a valores atípicos e a variáveis muito assimétricas ou com muitos zeros, como os gastos por categoria. Transformações (como o logaritmo) ou outros algoritmos podem ser alternativas.
-* Não avaliamos a estabilidade dos grupos (por exemplo, com outras sementes ou subamostras da base).
-* Os perfis são descritivos: eles não provam que uma ação específica terá o efeito esperado sobre cada grupo, o que só pode ser verificado com testes.
-* O uso de dados demográficos e de crédito exige atenção à LGPD.
-
-**Próximos passos:** aplicar o logaritmo aos gastos antes do agrupamento e comparar os grupos; avaliar a estabilidade da segmentação com outras sementes e subamostras; incluir a margem por categoria para medir o valor de cada grupo em lucro, e não só em faturamento; repetir a foto em datas sucessivas para acompanhar a migração de clientes entre os grupos; e testar uma campanha por segmento com grupo de controle.
+O k-médias assume grupos aproximadamente esféricos e é sensível a valores atípicos e a variáveis com muitos zeros, como os gastos por categoria. Aplicar o logaritmo aos gastos antes do agrupamento é uma alternativa a testar, assim como avaliar a estabilidade dos grupos com outras sementes e subamostras, o que não fizemos aqui.
