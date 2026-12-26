@@ -18,16 +18,7 @@ A Chave Magna é uma plataforma de anúncios que quer sugerir um valor de alugue
 
 Para fazer essa sugestão, a empresa precisa entender como o aluguel varia entre as regiões da cidade e de acordo com as características do imóvel, e qual é a distância entre o preço que se pede e o que se fecha. Com isso, é possível construir um modelo que estime, já no cadastro, o valor pelo qual o imóvel será alugado, e medir com que margem de erro ele faz isso.
 
-O trabalho é feito em R, com pacotes como `tidyverse`, `rpart` e `randomForest`. A tabela a seguir indica onde aparece cada etapa do [CRISP-DM]{.termo}.
-
-| Etapa do CRISP-DM | Onde aparece no capítulo |
-|---|---|
-| Entendimento do negócio (*business understanding*) | Esta introdução: o problema, o alvo e o momento da previsão |
-| Entendimento dos dados (*data understanding*) | As cinco tabelas e a análise descritiva |
-| Preparação dos dados (*data preparation*) | Limpeza, junção das tabelas, dados faltantes e separação em treinamento, validação e teste |
-| Modelagem (*modeling*) | Regressão linear, árvore de decisão e floresta aleatória |
-| Avaliação (*evaluation*) | Comparação na validação, erro de generalização no teste e importância das variáveis |
-| Implantação (*deployment*) | Uso prático e implantação do modelo |
+O capítulo começa pela definição do alvo e do momento da previsão. Depois, limpa e junta as cinco tabelas da plataforma, trata os dados faltantes conforme o motivo de cada falta e faz a análise descritiva. Na modelagem, compara a regressão linear, a árvore de decisão e a floresta aleatória, estima o erro em imóveis novos e examina a importância das variáveis antes de discutir o uso do modelo no cadastro. Essa sequência segue as etapas do [CRISP-DM]{.termo}, e o trabalho é feito em R, com pacotes como `tidyverse`, `rpart` e `randomForest`.
 
 ## O alvo e o momento da previsão
 
@@ -1169,8 +1160,10 @@ Os aluguéis sobem mês a mês, e a floresta não acompanha essa alta sozinha. E
 
 ## Conclusão
 
-A floresta aleatória estima o valor fechado com um erro médio de cerca de `r round(100 * rf_teste$MAE / mediana_aluguel)`% do aluguel mediano. A maior parte do trabalho para chegar a ela veio antes do modelo, ao juntar as tabelas sem perder linhas, encontrar os valores faltantes que se passavam por zeros, entender por que faltavam e separar o que se sabe no cadastro do que só se descobre depois.
+A parte mais trabalhosa de um modelo de regressão costuma ficar antes dele. Juntar as tabelas sem perder linhas, perceber que parte dos zeros era valor faltante e entender por que cada campo faltava dependeram mais de conhecer o negócio do que de qualquer técnica. O motivo da falta muda o tratamento, porque um IPTU omitido justamente quando é alto não se corrige com a mediana, e os dados sozinhos não mostram isso. Como as duas variáveis com mais valores faltantes estão entre as mais importantes do modelo, tornar esses campos obrigatórios no cadastro pode valer mais do que um algoritmo mais sofisticado.
 
-O resultado tem limites. Os dados são simulados, com relações plausíveis, mas os números não são medidas do mercado. O teste cobre só os quatro últimos meses da base, e os imóveis publicados nesse período que ainda não tinham sido alugados ficaram de fora, o que favorece os que saem rápido. O preenchimento do IPTU provavelmente subestima os valores que faltam.
+A escolha do alvo e do momento da previsão define o que o modelo consegue fazer. Com o tempo no ar e as reduções de preço, o erro cairia bastante, mas essas informações só existem depois do cadastro, quando a sugestão já não tem uso. Já os modelos treinados com o valor fechado e com o preço anunciado tiveram erro médio parecido e erraram em direções diferentes, o que mostra que uma métrica igual não garante que dois modelos sirvam para a mesma decisão.
 
-Os modelos também usam parâmetros padrão e a escala original do aluguel. O [próximo capítulo](03a_anexo_regressao.qmd) modela o logaritmo do aluguel, ajusta os hiperparâmetros e inclui o distrito como variável. Estas tabelas permitem ainda estudar quanto tempo um imóvel leva para ser alugado a cada nível de preço, pergunta que não tratamos aqui.
+O erro também precisa ser traduzido para quem decide. Um erro médio de cerca de `r round(100 * rf_teste$MAE / mediana_aluguel)`% do aluguel mediano basta para sugerir um valor de partida, mas não para fixar o preço, sobretudo nos imóveis de alto padrão, em que os erros são maiores. A importância das variáveis e os gráficos de dependência parcial ajudam a conferir se o modelo faz sentido para quem conhece o mercado, desde que não sejam lidos como efeitos causais.
+
+Os números deste capítulo vêm de dados simulados e de um teste que cobre só os quatro últimos meses da base, sem os imóveis desse período que ainda não tinham sido alugados, o que favorece os que saem rápido. Os modelos usaram parâmetros padrão e a escala original do aluguel, e o [próximo capítulo](03a_anexo_regressao.qmd) retoma o problema com o logaritmo do aluguel, o ajuste de hiperparâmetros e o distrito como variável.

@@ -46,16 +46,7 @@ Para isso, ela precisa saber em quais países o hábito de consumo é mais forte
 
 As duas primeiras questões são tratadas com o k-médias (*k-means*), um dos algoritmos de [agrupamento]{.termo} mais usados. Este capítulo apresenta a técnica em detalhes, com uma base pequena em que é possível ver o que o algoritmo faz, e a compara com uma alternativa, o [agrupamento hierárquico]{.termo}. O capítulo seguinte aplica o k-médias a uma base de clientes, com mais variáveis e foco na implantação. Para medir o valor dos grupos, enriquecemos a base com dados externos de população e renda.
 
-O trabalho é feito em R. A tabela a seguir indica onde aparece cada etapa do [CRISP-DM]{.termo}.
-
-| Etapa do CRISP-DM | Onde aparece no capítulo |
-|---|---|
-| Entendimento do negócio | Esta introdução: as decisões da Magnolia Drinks |
-| Entendimento dos dados | Dados e análise exploratória |
-| Preparação dos dados | Padronização (volume), cálculo das participações (mix) e enriquecimento com dados do Banco Mundial |
-| Modelagem | Como o k-médias funciona; segmentações por volume e por mix; agrupamento hierárquico |
-| Avaliação | Cotovelo, silhouette, perfil dos grupos, comparação das duas segmentações e dos dois algoritmos |
-| Implantação | Quanto vale cada grupo, mapa e uso prático |
+Depois de apresentar os dados e a análise exploratória, o capítulo explica como o k-médias funciona e faz duas segmentações, uma pelo volume consumido e outra pelo mix de bebidas. Em seguida, compara o resultado com o do agrupamento hierárquico, junta dados de população e renda do Banco Mundial para calcular quanto vale cada grupo e termina com o mapa dos grupos e o uso prático da segmentação. O trabalho é feito em R.
 
 ## Dados
 
@@ -726,8 +717,10 @@ As segmentações devem ser refeitas sempre que houver dados novos de consumo, e
 
 ## Conclusão
 
-As duas segmentações, feitas com o mesmo algoritmo e os mesmos dados, apontam direções diferentes, e a Magnolia Drinks precisa das duas. O mix indica a linha de produto que deve liderar, e o volume, combinado com a população, a prioridade de cada mercado. Sem os dados do Banco Mundial, mercados grandes com consumo baixo por pessoa, como `r maior_baixo$pais`, ficariam escondidos no fim da lista.
+Uma segmentação responde à pergunta para a qual as variáveis foram preparadas. Com o mesmo algoritmo e os mesmos dados, agrupar os países pelo volume e pelo mix levou a grupos diferentes, e a Magnolia Drinks precisava dos dois, um para saber onde o hábito de consumo é forte e outro para escolher a linha de produto. Antes de agrupar, convém definir que decisão os grupos vão orientar, porque é ela que diz quais variáveis entram, como são transformadas e quantos grupos fazem sentido.
 
-Os dados de consumo são de 2010, não distinguem marcas, preço ou qualidade e podem não captar bem as bebidas produzidas e vendidas de forma informal, que são relevantes em vários países. Alguns países ficaram sem dados do Banco Mundial e não entram nos totais. O k-médias, por sua vez, assume grupos aproximadamente esféricos, e não testamos a estabilidade dos grupos com outras sementes e valores de $k$.
+O cotovelo e a silhouette ajudam a escolher o número de grupos, mas a escolha final também é de negócio. Comparar os resultados de dois algoritmos dá mais segurança de que os grupos refletem os dados e não uma particularidade do método. Aqui, o agrupamento hierárquico manteve a maior parte dos países no grupo correspondente do k-médias e permitiu olhar dentro de cada grupo, por exemplo para encontrar os países com o mix mais parecido com o do Brasil.
 
-Com uma base mais recente da OMS, seria possível acompanhar a evolução do consumo e separar mercados em crescimento e em queda. Para decidir onde investir, a empresa precisaria ainda de dados de preço, impostos, regulação e da sua participação em cada mercado.
+Variáveis que medem o tamanho de cada caso, como a população, costumam servir melhor na priorização do que no agrupamento. Se entrassem no k-médias, China e Índia formariam um grupo só por serem grandes. Usadas depois, elas mostraram quanto vale cada grupo e trouxeram para o topo da lista mercados grandes com consumo baixo por pessoa, como `r maior_baixo$pais`. Juntar bases de fontes diferentes exige uma chave comum e o registro do que não casou.
+
+A segmentação organiza a estratégia, mas não substitui o estudo de cada mercado. Os dados de consumo são de 2010, não distinguem marcas, preço ou qualidade e podem não captar bem as bebidas produzidas e vendidas de forma informal, e alguns países ficaram sem dados do Banco Mundial. A estabilidade dos grupos com outras sementes e valores de $k$ não foi testada, e, para decidir onde investir, a empresa precisaria ainda de dados de preço, impostos, regulação e da sua participação em cada mercado.

@@ -36,16 +36,7 @@ A gerência de categoria do Super Magno, a rede de supermercados do capítulo an
 
 Neste capítulo, usamos o algoritmo [Apriori]{.termo} para encontrar associações entre produtos. Partimos das notas fiscais, como elas saem do caixa, e fazemos o tratamento necessário para chegar às cestas de compra que o algoritmo espera. Depois de gerar as regras, verificamos se elas valem o tempo todo ou só em certos dias, se vêm do comportamento do cliente ou de uma ação do próprio mercado e quanto cada uma pode render.
 
-O trabalho é feito em R, com o pacote `arules` [@hahsler2005arules]. A tabela a seguir indica onde aparece cada etapa do [CRISP-DM]{.termo}.
-
-| Etapa do CRISP-DM | Onde aparece no capítulo |
-|---|---|
-| Entendimento do negócio | Esta introdução: as decisões da gerência de categoria |
-| Entendimento dos dados | Os dados do mercado; diagnóstico da operação |
-| Preparação dos dados | Da nota fiscal à cesta: categorias, sacolas, linhas repetidas e conversão para `transactions` |
-| Modelagem | O algoritmo *apriori* |
-| Avaliação | Evidência por trás das regras, confiança versus lift, uma associação inesperada, o papel do tempo e das promoções |
-| Implantação | Do lift ao valor e uso prático das regras |
+Antes do algoritmo, o capítulo apresenta os conceitos básicos e os dados da loja e transforma as notas fiscais em cestas. Depois das regras e das verificações, as últimas seções estimam quanto cada regra pode render e mostram como usá-las na loja e no comércio eletrônico. A sequência segue as etapas do [CRISP-DM]{.termo}, e o trabalho é feito em R, com o pacote `arules` [@hahsler2005arules].
 
 ## Conceitos básicos
 
@@ -788,7 +779,11 @@ Em `r pct(mean(tem_recomendacao), 1)` das cestas há alguma regra aplicável com
 
 ## Conclusão
 
-Das `r fmt(n_notas, 0)` notas fiscais saíram milhares de combinações, e poucas delas servem de base para uma ação. Boa parte das regras de alta confiança reflete a popularidade do pão francês, e as de maior lift são receitas que a gerência já conhece. As mais interessantes, como a da fralda com o energético e a da vela com a pilha, só apareceram quando relaxamos os parâmetros ou separamos os dias. A do achocolatado com o biscoito recheado, que parecia uma boa oportunidade, era efeito de um encarte. Na minha opinião, investigar a origem de cada regra é a parte do trabalho que mais evita decisões ruins, e o algoritmo não faz isso por nós.
+Um algoritmo de regras de associação produz muito mais combinações do que uma loja consegue usar. Das `r fmt(n_notas, 0)` notas fiscais saíram milhares de regras, e poucas servem de base para uma ação. As de maior confiança refletiam a popularidade do pão francês, e as de maior lift eram receitas que a gerência já conhece. Nenhuma medida isolada ordena bem as regras, porque a confiança favorece os itens populares e o lift favorece associações fortes que alcançam poucas cestas. Para decidir, é preciso estimar também quantas cestas têm o antecedente sem o consequente e quanto se gasta com ele.
+
+As associações mais interessantes apareceram quando os dados foram abertos. A da fralda com o energético surgiu ao olhar os pares com suporte menor, e a da vela com a pilha só existia nos dias de temporal, diluída entre os demais dias na base inteira. Separar as cestas por dia da semana, clima ou datas do calendário comercial pode revelar regras que o conjunto esconde.
+
+Antes de transformar uma regra em ação, é preciso saber de onde ela vem. A associação entre o achocolatado e o biscoito recheado, que parecia uma boa oportunidade, era efeito de um encarte do próprio mercado, e isso só apareceu quando voltamos às notas fiscais, com marca e preço. Na minha opinião, investigar a origem de cada regra é a parte do trabalho que mais evita decisões ruins, e o algoritmo não faz isso por nós. Mesmo uma regra estável mede apenas a compra conjunta, e o efeito de uma oferta só se conhece com um teste com grupo de controle.
 
 Os dados são simulados e cobrem três meses de uma única loja. Ao agregar os produtos em categorias, perdemos as associações entre marcas, que podem interessar a fornecedores. Os resultados também dependem do suporte e da confiança mínimos escolhidos, e, com tantas combinações possíveis, algumas regras aparecem por acaso.
 

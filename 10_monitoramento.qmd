@@ -24,7 +24,7 @@ tabela <- function(df, caption = NULL) {
 }
 ```
 
-No capítulo de [manutenção preditiva](02_classificacao_manutencao_preventiva.qmd), a MagPlast, uma fábrica de embalagens plásticas, construiu um modelo que aponta, a cada segunda-feira, quais das suas 200 injetoras têm maior risco de quebrar nos sete dias seguintes. O teste e o [backtest]{.termo} indicaram que as inspeções orientadas pelo modelo custariam menos do que manter só a preventiva, e a fábrica decidiu colocá-lo em uso em janeiro de 2025.
+No capítulo de [manutenção preditiva](02_classificacao_manutencao_preventiva.qmd), a Polímeros Magnus, uma fábrica de embalagens plásticas, construiu um modelo que aponta, a cada segunda-feira, quais das suas 200 injetoras têm maior risco de quebrar nos sete dias seguintes. O teste e o [backtest]{.termo} indicaram que as inspeções orientadas pelo modelo custariam menos do que manter só a preventiva, e a fábrica decidiu colocá-lo em uso em janeiro de 2025.
 
 Seis meses depois, a gerência pede um balanço. A equipe calcula as mesmas métricas do teste e encontra uma queda grande. A maior parte das máquinas apontadas não quebrou, e a maior parte das quebras aconteceu em máquinas que o modelo não apontou. Esses números não bastam para concluir que o modelo piorou, porque as inspeções mudaram o resultado que ele tentava prever.
 
@@ -61,7 +61,7 @@ O modelo foi treinado com os dados até dezembro de 2024 e não foi atualizado n
 
 Antes de começar, a fábrica sorteou 40 das 200 máquinas para formar um [grupo de controle]{.termo}. O modelo também calcula o risco delas, mas ninguém é avisado, e elas seguem apenas a manutenção preventiva. As outras 160 formam o grupo do modelo.
 
-A MagPlast é fictícia, e os dados são simulados. Eles continuam a história das mesmas máquinas. Usamos quatro arquivos:
+A Polímeros Magnus é fictícia, e os dados são simulados. Eles continuam a história das mesmas máquinas. Usamos quatro arquivos:
 
 - `injetoras_previsoes.csv` guarda o que o sistema registrou a cada segunda-feira, com as variáveis usadas, a probabilidade prevista, o grupo da máquina e o resultado da inspeção.
 - `injetoras_ordens_monitoramento.csv` traz as ordens de serviço de 2025, com dois tipos novos, a inspeção e o reparo planejado.
@@ -580,11 +580,13 @@ Além das previsões, é preciso guardar a versão do modelo e do limiar, as var
 
 ## Conclusão
 
-A recomendação para a gerência é manter o modelo em uso, com o grupo de controle por mais um semestre, e deixar de avaliá-lo pela precisão das máquinas inspecionadas. O grupo de controle precisa ser planejado antes da implantação, porque depois dela não há como recuperar o que teria acontecido sem as inspeções.
+Quando a previsão leva a uma ação que muda o resultado, as métricas do teste deixam de medir a qualidade do modelo. Na Polímeros Magnus, a precisão e o *recall* caíram porque as inspeções evitavam as quebras que o modelo apontava, e um modelo ruim produziria números parecidos. A mesma situação aparece em um banco que nega crédito aos clientes de maior risco ou em uma empresa que oferece desconto a quem está prestes a cancelar.
 
-A equipe também deve corrigir as leituras de Tampas, levar à gerência os dados sobre a preventiva de 120 dias e testar um modelo atualizado.
+O grupo de controle permite separar os dois casos e precisa ser planejado antes da implantação, porque depois dela não há como recuperar o que teria acontecido sem a ação. Ele também exige tempo. Com 40 máquinas e `r py$num$q_controle` quebras no controle, o efeito medido em seis meses é inconclusivo, e as vinte versões simuladas do semestre mostraram quanto o acaso pesa nessa estimativa. Por isso, a recomendação à gerência é manter o modelo em uso, com o controle por mais um semestre. Deixar máquinas em risco sem aviso só é aceitável quando a quebra traz apenas prejuízo financeiro. Se houver risco para pessoas, todas as máquinas apontadas devem ser inspecionadas, e o efeito precisa ser avaliado de outra forma, por exemplo com a implantação gradual por setor.
 
-O efeito medido é inconclusivo, com 40 máquinas e `r py$num$q_controle` quebras no grupo de controle, e os dados simulados representam uma única fábrica. Os limites do PSI são convenções e não consideram o custo de cada mudança. Além disso, deixar máquinas em risco sem aviso só é aceitável quando a quebra traz apenas prejuízo financeiro. Se houver risco para pessoas, todas as máquinas apontadas devem ser inspecionadas, e o efeito precisa ser avaliado de outra forma, por exemplo com a implantação gradual por setor.
+Uma mudança nos dados pede primeiro a investigação da causa. Na Polímeros Magnus, o alerta da temperatura vinha da comparação entre estações, a vibração de Tampas era um problema de medição, a ser corrigido no dado, e a preventiva de 120 dias era uma mudança na rotina da fábrica, cuja decisão cabe à gerência de manutenção. Em nenhum dos casos o primeiro passo foi treinar o modelo de novo. Os limites do PSI são convenções e não consideram o custo de cada mudança, e funcionam melhor como ponto de partida para essa investigação do que como gatilho automático.
+
+Todo esse acompanhamento depende de registros. É preciso guardar o que foi previsto, com que versão do modelo e do limiar, e o que aconteceu depois de cada ação. Sem o resultado das inspeções, um novo treinamento aprenderia que os sinais de uma máquina consertada a tempo são inofensivos. Os dados deste capítulo são simulados e representam uma única fábrica.
 
 ::: {.callout-note collapse="true" title="Como os dados foram simulados"}
 O script `scripts/gera_producao_manutencao.py` continua, dia a dia, a história das 200 injetoras criada para o capítulo de manutenção. O modelo faz as previsões dentro da simulação, com os dados registrados até cada domingo, e as inspeções alteram o estado das máquinas.

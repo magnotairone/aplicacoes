@@ -62,16 +62,7 @@ O Grão Magnum é um clube de assinatura de cafés. A equipe de atendimento rece
 
 O clube e o manual são fictícios. Se usássemos um documento público, o modelo de linguagem poderia já conhecê-lo, e não saberíamos se ele acertou por causa do documento ou do que viu no treinamento. Com regras inventadas, essa dúvida desaparece, e a situação fica parecida com a de um documento interno de empresa.
 
-O trabalho é feito em Python, com a biblioteca LangChain. Antes de usar as ferramentas prontas, explicamos com exemplos pequenos a [tokenização]{.termo v="token"} e os [embeddings]{.termo v="embedding"}, que permitem ao computador lidar com texto. Quem tem interesse apenas na aplicação pode ler "Como o RAG funciona" e seguir direto para "O assistente" e "Avaliação". A tabela a seguir indica onde aparece cada etapa do [CRISP-DM]{.termo}.
-
-| Etapa do CRISP-DM | Onde aparece no capítulo |
-|---|---|
-| Entendimento do negócio | Esta introdução: quem consulta o manual e que respostas precisa |
-| Entendimento dos dados | Tokenização, embeddings e leitura do documento |
-| Preparação dos dados | Divisão em pedaços, cálculo de custo e criação do banco vetorial |
-| Modelagem | Recuperação e geração: o assistente |
-| Avaliação | Perguntas com gabarito, taxa de recuperação e respostas com e sem o documento |
-| Implantação | Uso prático, custos, segurança e manutenção |
+Depois de explicar como o RAG funciona, o capítulo apresenta com exemplos pequenos a [tokenização]{.termo v="token"} e os [embeddings]{.termo v="embedding"}, que permitem ao computador lidar com texto. Em seguida, lê e divide o manual, monta o banco vetorial e constrói o assistente, primeiro em duas etapas e depois com um agente. A avaliação compara as respostas com e sem o documento, e a última seção trata de custos, segurança e manutenção. Quem tem interesse apenas na aplicação pode ler "Como o RAG funciona" e seguir direto para "O assistente" e "Avaliação". O trabalho é feito em Python, com a biblioteca LangChain.
 
 ## Como o RAG funciona
 
@@ -1153,9 +1144,13 @@ Se o objetivo é reduzir o tempo de busca por informação, é isso que deve ser
 
 ## Conclusão
 
-Com o manual, o modelo passou de `r sum(py$ok[["sem documento"]])` para `r sum(py$ok[["agente"]])` respostas corretas, em 32 perguntas, na versão com agente. Os erros que restaram são de dois tipos. Em alguns, o trecho certo não chegou ao modelo, e em outros ele chegou, mas o modelo não o usou corretamente. Por isso, a citação da seção e a conferência por quem atende fazem parte da solução.
+Avaliar um assistente baseado em documentos exige um conjunto de perguntas com gabarito, de preferência escritas por quem vai usá-lo, e medidas separadas para a busca e para a resposta. Com o manual, o modelo passou de `r sum(py$ok[["sem documento"]])` para `r sum(py$ok[["agente"]])` respostas corretas, em 32 perguntas, na versão com agente. Em parte dos erros que restaram, o trecho certo não chegou ao modelo, e em outra parte ele chegou, mas não foi usado corretamente. Separar os dois casos mostra se a melhoria deve vir da divisão do documento e da busca ou do *prompt* e do modelo.
 
-O manual deste capítulo é curto e bem estruturado. Documentos reais são mais longos, têm tabelas e imagens, se contradizem e ficam desatualizados. São também apenas 40 perguntas, escritas por quem escreveu o manual, em uma única rodada, e os resultados dependem da divisão, de $k$, dos modelos e do *prompt*. Antes de colocar o assistente em uso, seria preciso testá-lo com perguntas escritas pelos atendentes. Combinar a busca por significado com a busca por palavras-chave e reordenar os trechos antes de enviá-los ao modelo são melhorias a avaliar.
+A busca sempre devolve algum trecho, mesmo quando o documento não trata do assunto, e o modelo pode responder com segurança a partir de um trecho errado. Por isso, a citação da seção e a conferência por quem atende fazem parte da solução. O quanto o assistente deve se abster depende do custo de cada erro. No atendimento, um "não encontrei" leva a pessoa a consultar o manual, enquanto uma regra inventada chega ao cliente.
+
+O RAG também não é a única forma de usar um documento. O manual deste capítulo caberia inteiro no *prompt* de um modelo atual, e enviá-lo completo é uma alternativa mais simples. O RAG passa a compensar quando os documentos são muitos ou não cabem no contexto do modelo, ou quando o custo e o tempo de cada resposta pesam.
+
+O manual usado aqui é curto e bem estruturado. Documentos reais são mais longos, têm tabelas e imagens, se contradizem e ficam desatualizados. São também apenas 40 perguntas, escritas por quem escreveu o manual, em uma única rodada, e os resultados dependem da divisão, de $k$, dos modelos e do *prompt*. Antes de colocar o assistente em uso, seria preciso testá-lo com perguntas escritas pelos atendentes e repetir a avaliação a cada mudança de documento, de modelo ou de parâmetros. Combinar a busca por significado com a busca por palavras-chave e reordenar os trechos antes de enviá-los ao modelo são melhorias a avaliar.
 
 ## Anexo: comparação entre dois modelos de linguagem {.unnumbered}
 

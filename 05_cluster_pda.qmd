@@ -43,16 +43,7 @@ Esse é um problema de [agrupamento]{.termo}, um tipo de [aprendizado não super
 
 O capítulo de bebidas tinha poucos casos e poucas variáveis, e o objetivo era entender o método. Aqui são 60 mil clientes e 11 variáveis, e o foco está em usar a segmentação. Para isso, visualizamos os grupos com o [PCA]{.termo}, medimos o valor de cada um para o negócio e classificamos novos clientes. Com uma base desse tamanho, o agrupamento hierárquico (@sec-hierarquico) deixa de ser prático, e usamos só o k-médias.
 
-O trabalho é feito em Python. A tabela a seguir indica onde aparece cada etapa do [CRISP-DM]{.termo}.
-
-| Etapa do CRISP-DM | Onde aparece no capítulo |
-|---|---|
-| Entendimento do negócio | Esta introdução: as perguntas da equipe de marketing |
-| Entendimento dos dados | Dados disponíveis e análise exploratória |
-| Preparação dos dados | Padronização (Z-score) das variáveis |
-| Modelagem | Algoritmo k-médias e escolha de $k$ |
-| Avaliação | Perfil dos grupos, valor de cada grupo, cotovelo, silhouette e PCA |
-| Implantação | Uso prático da segmentação |
+O capítulo apresenta os dados e a análise exploratória, padroniza as variáveis e aplica o k-médias com quatro grupos. Depois descreve o perfil e o valor de cada grupo, confere a escolha de $k$ com o cotovelo e a silhouette e visualiza os grupos com o PCA. As seções finais tratam do uso da segmentação nas campanhas e da diferença entre o número de grupos indicado pela estatística e o que o negócio consegue operar. O trabalho é feito em Python.
 
 ## Dados disponíveis
 
@@ -691,8 +682,10 @@ O tamanho dos grupos também precisa ser lido junto com o seu valor. Os clientes
 
 ## Conclusão
 
-Quatro grupos bastaram para separar clientes que pedem ações diferentes. A silhouette indicava três, mas a solução de três grupos juntaria quem compra pouco com quem parou de comprar, e a equipe perderia a distinção mais útil para definir a campanha.
+O número de segmentos de clientes depende tanto da estatística quanto do que a empresa consegue fazer com eles. A silhouette indicava três grupos no Super Magno, mas essa solução juntaria quem compra pouco com quem parou de comprar, dois públicos que pedem campanhas diferentes. Quando dois grupos receberiam a mesma ação, eles formam, na prática, um só segmento, e quando um grupo reúne públicos que pedem ações diferentes, vale separá-lo mesmo com uma silhouette um pouco menor.
 
-Os perfis foram construídos para ilustrar o método, e em uma base real os grupos tendem a ser menos nítidos. A base é uma foto em uma única data e não mostra como cada cliente evolui, o que exigiria repeti-la em datas sucessivas. Também não há informação de margem, e um grupo que gasta mais não é, necessariamente, o mais lucrativo.
+O tamanho de um grupo também não diz quanto ele vale. Os clientes esporádicos e inativos somam `r py$num$CD_pct` da base e `r py$num$CD_pct_gasto` do gasto, enquanto o Fiel do Dia a Dia reúne `r py$num$A_pct` dos clientes e `r py$num$A_pct_gasto` do gasto. A verba de cada campanha deve levar isso em conta e, se houver dados de margem, considerar o lucro, já que um grupo que gasta mais não é necessariamente o mais lucrativo.
 
-O k-médias assume grupos aproximadamente esféricos e é sensível a valores atípicos e a variáveis com muitos zeros, como os gastos por categoria. Aplicar o logaritmo aos gastos antes do agrupamento é uma alternativa a testar, assim como avaliar a estabilidade dos grupos com outras sementes e subamostras, o que não fizemos aqui.
+Os grupos descrevem o comportamento passado e não preveem a resposta a uma oferta. Saber que um cliente está entre os inativos não diz se ele volta com um cupom, e só um teste com grupo de controle mostra o efeito da campanha. A base também é uma foto em uma única data, e repeti-la periodicamente permite acompanhar quem muda de grupo. Um cliente que deixa de ser fiel e passa a esporádico é um alerta antes que se torne inativo.
+
+Os perfis foram construídos para ilustrar o método, e em uma base real os grupos tendem a ser menos nítidos. O k-médias assume grupos aproximadamente esféricos e é sensível a valores atípicos e a variáveis com muitos zeros, como os gastos por categoria. Aplicar o logaritmo aos gastos antes do agrupamento e avaliar a estabilidade dos grupos com outras sementes e subamostras são verificações que ficaram de fora.
