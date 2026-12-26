@@ -49,8 +49,8 @@ A maioria dos casos pode ser lida de forma independente, e a @tbl-casos ajuda a 
 | Caso | Problema de negócio | Técnica | Linguagem |
 |:--|:--|:--|:--|
 | [Eu preciso de um modelo?](00_preciso_de_um_modelo.qmd) | Encontrar clientes profissionais fora do programa criado para eles | Capítulo conceitual | — |
-| [Atrasos de voos](01_analise_descritiva.qmd) | Saber onde e quando os atrasos acontecem | Análise descritiva | R |
 | [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd) | Traduzir um problema de negócio em um problema de dados | Capítulo conceitual | — |
+| [Atrasos de voos](01_analise_descritiva.qmd) | Saber onde e quando os atrasos acontecem | Análise descritiva | R |
 | [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd) | Escolher quais máquinas inspecionar a cada semana | Classificação | Python |
 | [Aluguel de apartamentos](03_regressao.qmd) | Sugerir o valor do aluguel no cadastro do imóvel | Regressão | R |
 | [Modelo otimizado de aluguel](03a_anexo_regressao.qmd) | Levar o modelo de aluguel para perto do uso real | Regressão | R |
@@ -78,9 +78,9 @@ Para reproduzir as análises, baixe da pasta os arquivos do capítulo e extraia-
 
 Este livro foi preparado com o apoio de inteligência artificial generativa, em três usos:
 
-- Criação de dados simulados. Algumas bases de dados foram simuladas para fins didáticos. A inteligência artificial ajudou a criar essas bases, e cada capítulo que usa dados simulados indica isso e descreve como eles foram gerados.
-- Revisão dos textos. A redação dos capítulos foi revisada com o apoio de inteligência artificial, em aspectos como clareza, correção gramatical e consistência de termos.
-- Acessibilidade. A inteligência artificial ajudou a escrever os textos alternativos que descrevem cada gráfico e diagrama, para que o conteúdo visual possa ser acompanhado por quem usa leitores de tela.
+- *Criação de dados simulados.* Algumas bases de dados foram simuladas para fins didáticos. A inteligência artificial ajudou a criar essas bases, e cada capítulo que usa dados simulados indica isso e descreve como eles foram gerados.
+- *Revisão dos textos.* A redação dos capítulos foi revisada com o apoio de inteligência artificial, em aspectos como clareza, correção gramatical e consistência de termos.
+- *Acessibilidade.* A inteligência artificial ajudou a escrever os textos alternativos que descrevem cada gráfico e diagrama, para que o conteúdo visual possa ser acompanhado por quem usa leitores de tela.
 
 
 ## Licença
