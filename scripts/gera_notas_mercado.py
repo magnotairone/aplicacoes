@@ -8,15 +8,21 @@ São três tabelas, gravadas em `data/`:
   seção, unidade e preço de tabela);
 - `clima_diario.csv`: a chuva diária (em mm) registrada na cidade do mercado.
 
+A loja fica em Belo Horizonte, e por isso o catálogo e as receitas são de Minas
+Gerais. O clima também é simulado, e não os dados observados na cidade.
+
 Cada nota nasce de uma "missão de compra" (compra do mês, café da manhã,
-churrasco, feijoada etc.), que define os itens mais prováveis, mais alguns
+churrasco, feijão tropeiro etc.), que define os itens mais prováveis, mais alguns
 itens avulsos sorteados pela popularidade. Sobre esse comportamento de base, a
-simulação planta três padrões que o capítulo procura recuperar:
+simulação planta cinco padrões que o capítulo procura recuperar:
 
 1. famílias com bebê levam, além de fraldas, mais café e energético;
 2. em dias de temporal, parte das compras é de vela, pilha, fósforo e água;
 3. em uma semana de outubro, um encarte "leve o achocolatado e ganhe 50% no
-   biscoito recheado" junta duas marcas específicas na mesma cesta.
+   biscoito recheado" junta duas marcas específicas na mesma cesta;
+4. quem manda encomenda para parentes de fora leva doce de leite, goiabada,
+   cachaça e café, em mais de uma unidade, junto com fita adesiva;
+5. quem cria passarinho ou galinha leva canjiquinha com alpiste, como ração.
 
 As marcas são fictícias. Uso, a partir da raiz do projeto:
 
@@ -33,6 +39,7 @@ INICIO, FIM = "2025-09-01", "2025-11-30"
 N_CLIENTES = 6_000
 PROP_CLIENTES_CPF = 0.60        # clientes que informam o CPF na nota
 PROP_FAMILIA_BEBE = 0.06        # clientes com bebê em casa
+PROP_CRIACAO = 0.05             # clientes que criam passarinho ou galinha
 DIAS_TEMPORAL = 7               # dias de chuva forte no período
 PROMO_INICIO, PROMO_FIM = "2025-10-20", "2025-10-26"
 PROMO_ADESAO = 0.22             # cestas da semana que levam o combo do encarte
@@ -53,9 +60,13 @@ CATALOGO = {
     "pao_de_forma": ("padaria", "un", 2, 0.1, [
         ("Pão de Forma Tradicional 500g", "Trigal", 8.49),
         ("Pão de Forma Integral 400g", "Trigal", 9.79)]),
-    "bolo_pronto": ("padaria", "un", 1, 0, [
-        ("Bolo de Fubá 300g", "Padaria da Casa", 12.90),
-        ("Bolo de Cenoura com Chocolate 300g", "Padaria da Casa", 14.90)]),
+    "broa_de_fuba": ("padaria", "un", 1, 0, [
+        ("Broa de Fubá 300g", "Padaria da Casa", 11.90),
+        ("Broa de Fubá com Erva-Doce 300g", "Padaria da Casa", 12.90)]),
+    "pao_de_queijo": ("padaria", "un", 2, 0, [
+        ("Pão de Queijo Congelado 400g", "Serra Mineira", 14.90),
+        ("Pão de Queijo Congelado 1kg", "Serra Mineira", 29.90),
+        ("Pão de Queijo Congelado 1kg", "Leve Bem", 23.90)]),
     # laticínios e frios
     "leite": ("laticinios", "un", 7, 1.5, [
         ("Leite Integral 1L", "Vale Leiteiro", 5.49),
@@ -69,20 +80,18 @@ CATALOGO = {
     "requeijao": ("laticinios", "un", 2, 0, [
         ("Requeijão Cremoso 200g", "Serra Mineira", 9.49),
         ("Requeijão Cremoso 200g", "Leve Bem", 7.29)]),
-    "queijo_mussarela": ("laticinios", "kg", 2, 0.3, [
-        ("Queijo Mussarela Fatiado", "Serra Mineira", 54.90)]),
-    "presunto": ("laticinios", "kg", 2, 0.25, [
-        ("Presunto Cozido Fatiado", "Sabor do Sítio", 39.90)]),
+    "queijo_minas": ("laticinios", "kg", 2.5, 0.4, [
+        ("Queijo Minas Frescal", "Serra Mineira", 44.90),
+        ("Queijo Minas Padrão", "Serra Mineira", 59.90),
+        ("Queijo Minas Artesanal Meia Cura", "Fazenda do Alto", 79.90)]),
     "queijo_parmesao": ("laticinios", "un", 0.5, 0, [
         ("Queijo Parmesão Ralado 50g", "Serra Mineira", 7.99)]),
     "iogurte": ("laticinios", "un", 3, 0.5, [
         ("Iogurte Morango 170g", "Vale Leiteiro", 3.49),
         ("Bebida Láctea Morango 900g", "Vale Leiteiro", 8.99)]),
-    "leite_condensado": ("laticinios", "un", 1, 0.3, [
-        ("Leite Condensado 395g", "Vale Leiteiro", 7.49),
-        ("Leite Condensado 395g", "Leve Bem", 5.99)]),
-    "creme_de_leite": ("laticinios", "un", 1, 0.2, [
-        ("Creme de Leite 200g", "Vale Leiteiro", 3.99)]),
+    "doce_de_leite": ("mercearia", "un", 0.6, 0.1, [
+        ("Doce de Leite Pastoso 400g", "Vale Leiteiro", 14.90),
+        ("Doce de Leite em Barra 500g", "Tacho de Cobre", 19.90)]),
     "ovos": ("laticinios", "un", 3, 0, [
         ("Ovos Brancos 12 un", "Granja Boa Vista", 11.90),
         ("Ovos Vermelhos 20 un", "Granja Boa Vista", 21.90)]),
@@ -94,8 +103,14 @@ CATALOGO = {
     "feijao": ("mercearia", "un", 2, 0.3, [
         ("Feijão Carioca 1kg", "Grão Nobre", 7.99),
         ("Feijão Carioca 1kg", "Leve Bem", 6.79)]),
-    "feijao_preto": ("mercearia", "un", 0.5, 0.3, [
-        ("Feijão Preto 1kg", "Grão Nobre", 8.49)]),
+    "canjiquinha": ("mercearia", "un", 0.15, 0.2, [
+        ("Canjiquinha de Milho 500g", "Casa da Roça", 4.49)]),
+    "fuba": ("mercearia", "un", 0.8, 0.1, [
+        ("Fubá Mimoso 1kg", "Casa da Roça", 4.99),
+        ("Fubá de Moinho d'Água 1kg", "Casa da Roça", 8.90)]),
+    "polvilho": ("mercearia", "un", 0.25, 0.3, [
+        ("Polvilho Azedo 500g", "Casa da Roça", 9.49),
+        ("Polvilho Doce 500g", "Casa da Roça", 8.49)]),
     "oleo": ("mercearia", "un", 1.5, 0.3, [
         ("Óleo de Soja 900ml", "Campo Dourado", 7.49)]),
     "acucar": ("mercearia", "un", 1.5, 0, [
@@ -112,10 +127,9 @@ CATALOGO = {
     "achocolatado": ("mercearia", "un", 1.5, 0, [
         ("Achocolatado em Pó 400g", "Cacauzinho", 9.99),
         ("Achocolatado em Pó 370g", "Choco Mais", 8.79)]),
-    "chocolate_po": ("mercearia", "un", 0.3, 0, [
-        ("Chocolate em Pó 50% Cacau 200g", "Choco Mais", 12.90)]),
-    "granulado": ("mercearia", "un", 0.2, 0, [
-        ("Chocolate Granulado 150g", "Choco Mais", 5.49)]),
+    "goiabada": ("mercearia", "un", 0.4, 0, [
+        ("Goiabada Cascão 600g", "Tacho de Cobre", 16.90),
+        ("Goiabada 300g", "Doce Lar", 6.99)]),
     "macarrao": ("mercearia", "un", 2, 0.3, [
         ("Macarrão Espaguete 500g", "Nonna Rosa", 4.99),
         ("Macarrão Parafuso 500g", "Nonna Rosa", 4.99),
@@ -133,8 +147,6 @@ CATALOGO = {
         ("Biscoito Recheado Chocolate 140g", "Delícia", 3.59)]),
     "biscoito_agua_sal": ("mercearia", "un", 1.5, 0, [
         ("Biscoito Água e Sal 350g", "Delícia", 6.49)]),
-    "atum": ("mercearia", "un", 0.8, 0.5, [
-        ("Atum Ralado em Óleo 170g", "Mar Azul", 8.99)]),
     "sardinha": ("mercearia", "un", 0.6, 0.5, [
         ("Sardinha em Óleo 125g", "Mar Azul", 5.49)]),
     # açougue
@@ -148,10 +160,10 @@ CATALOGO = {
     "linguica": ("acougue", "kg", 0.8, 1.0, [
         ("Linguiça Toscana", "Sabor do Sítio", 24.90),
         ("Linguiça Calabresa", "Sabor do Sítio", 29.90)]),
-    "carne_seca": ("acougue", "kg", 0.2, 0.5, [
-        ("Carne Seca Dianteiro", "Sabor do Sítio", 59.90)]),
-    "paio": ("acougue", "un", 0.1, 0, [
-        ("Paio 400g", "Sabor do Sítio", 17.90)]),
+    "costelinha": ("acougue", "kg", 0.3, 1.1, [
+        ("Costelinha de Porco", "Açougue da Casa", 32.90)]),
+    "torresmo": ("acougue", "un", 0.3, 0.1, [
+        ("Barriga para Torresmo 500g", "Sabor do Sítio", 21.90)]),
     "bacon": ("acougue", "un", 0.5, 0, [
         ("Bacon em Cubos 250g", "Sabor do Sítio", 12.90)]),
     # hortifrúti
@@ -166,7 +178,9 @@ CATALOGO = {
     "maca": ("hortifruti", "kg", 2, 0.8, [("Maçã Gala", "Hortifrúti", 11.90)]),
     "mamao": ("hortifruti", "un", 1, 0, [("Mamão Formosa", "Hortifrúti", 9.90)]),
     "limao": ("hortifruti", "kg", 1.5, 0.5, [("Limão Taiti", "Hortifrúti", 5.99)]),
-    "couve": ("hortifruti", "un", 0.4, 0, [("Couve Manteiga Maço", "Hortifrúti", 3.99)]),
+    "couve": ("hortifruti", "un", 0.5, 0, [("Couve Manteiga Maço", "Hortifrúti", 3.99)]),
+    "quiabo": ("hortifruti", "kg", 0.5, 0.4, [("Quiabo", "Hortifrúti", 12.90)]),
+    "ora_pro_nobis": ("hortifruti", "un", 0.1, 0, [("Ora-pro-nóbis Maço", "Hortifrúti", 5.99)]),
     # bebidas
     "cerveja": ("bebidas", "un", 4, 6, [
         ("Cerveja Pilsen Lata 350ml", "Gelada", 3.49),
@@ -185,7 +199,8 @@ CATALOGO = {
     "energetico": ("bebidas", "un", 0.6, 0.5, [
         ("Energético Lata 250ml", "Volt", 7.99)]),
     "cachaca": ("bebidas", "un", 0.3, 0, [
-        ("Cachaça Prata 1L", "Engenho Velho", 19.90)]),
+        ("Cachaça Prata 1L", "Engenho Velho", 19.90),
+        ("Cachaça Artesanal de Alambique 700ml", "Engenho Velho", 49.90)]),
     "gelo": ("bebidas", "un", 0.8, 0.5, [("Gelo em Cubos 5kg", "Polar", 12.90)]),
     "carvao": ("bebidas", "un", 0.4, 0.2, [("Carvão Vegetal 3kg", "Brasa Viva", 19.90)]),
     "pao_de_alho": ("padaria", "un", 0.3, 0, [("Pão de Alho 400g", "Brasa Viva", 14.90)]),
@@ -212,6 +227,9 @@ CATALOGO = {
     "vela": ("utilidades", "un", 0.03, 0.5, [("Vela Branca 8 un", "Luz", 8.99)]),
     "pilha": ("utilidades", "un", 0.1, 0.3, [("Pilha Alcalina AA 4 un", "Energia", 16.90)]),
     "fosforo": ("utilidades", "un", 0.05, 0, [("Fósforo 10 caixas", "Chama", 4.99)]),
+    "fita_adesiva": ("utilidades", "un", 0.1, 0.1, [
+        ("Fita Adesiva para Embalagem 45mm", "Firme", 8.49)]),
+    "alpiste": ("utilidades", "un", 0.1, 0.2, [("Alpiste 500g", "Canto Livre", 9.90)]),
 }
 
 SACOLA = ("Sacola Plástica", "Leve Bem", 0.10)
@@ -224,21 +242,27 @@ MISSOES = {
         "sal": .20, "macarrao": .40, "molho_tomate": .30, "leite": .55,
         "papel_higienico": .50, "sabao_po": .40, "detergente": .45,
         "creme_dental": .30, "sabonete": .35, "carne_moida": .30, "frango": .45,
-        "ovos": .40, "biscoito_agua_sal": .20}),
+        "ovos": .40, "fuba": .30, "biscoito_agua_sal": .20}),
     "cafe_da_manha": dict(avulsos=1, itens={
-        "pao_frances": .92, "leite": .50, "manteiga": .30, "margarina": .25,
-        "requeijao": .30, "presunto": .35, "queijo_mussarela": .40, "cafe": .25,
-        "achocolatado": .15, "mamao": .12, "banana": .20, "bolo_pronto": .10}),
+        "pao_frances": .88, "leite": .50, "manteiga": .30, "margarina": .20,
+        "requeijao": .25, "queijo_minas": .40, "pao_de_queijo": .25, "cafe": .40,
+        "achocolatado": .15, "mamao": .12, "banana": .20, "broa_de_fuba": .20}),
     "compra_rapida": dict(avulsos=2.5, itens={"pao_frances": .35, "refrigerante": .15}),
     "churrasco": dict(avulsos=1.5, itens={
         "carvao": .75, "picanha": .55, "linguica": .65, "frango": .25,
         "pao_de_alho": .40, "farofa_pronta": .45, "cerveja": .75,
-        "refrigerante": .40, "gelo": .40, "sal_grosso": .50, "limao": .30,
+        "cachaca": .10, "refrigerante": .40, "gelo": .40, "sal_grosso": .50, "limao": .30,
         "cebola": .20, "tomate": .20}),
-    "feijoada": dict(avulsos=1.5, itens={
-        "feijao_preto": .85, "carne_seca": .60, "paio": .55, "linguica": .45,
-        "bacon": .50, "couve": .55, "laranja": .50, "farinha_mandioca": .45,
-        "arroz": .25, "cachaca": .15, "limao": .20}),
+    "tropeiro": dict(avulsos=1.5, itens={
+        "feijao": .85, "farinha_mandioca": .75, "torresmo": .65, "linguica": .65,
+        "couve": .60, "ovos": .50, "bacon": .30, "arroz": .45, "cebola": .30,
+        "alho": .25, "cachaca": .15, "laranja": .20}),
+    "frango_com_quiabo": dict(avulsos=1.5, itens={
+        "frango": .90, "quiabo": .85, "fuba": .60, "ora_pro_nobis": .25,
+        "alho": .35, "cebola": .35, "arroz": .30, "tomate": .20}),
+    "canjiquinha": dict(avulsos=1.5, itens={
+        "canjiquinha": .90, "costelinha": .80, "couve": .45, "ora_pro_nobis": .20,
+        "alho": .35, "cebola": .30, "cachaca": .10}),
     "jantar_massa": dict(avulsos=1.5, itens={
         "macarrao": .85, "molho_tomate": .70, "carne_moida": .45,
         "queijo_parmesao": .35, "cebola": .30, "alho": .30, "refrigerante": .20}),
@@ -246,16 +270,21 @@ MISSOES = {
         "agua_sanitaria": .50, "detergente": .55, "sabao_po": .50,
         "amaciante": .45, "esponja": .40, "desinfetante": .45,
         "papel_higienico": .35, "saco_lixo": .40}),
-    "doce": dict(avulsos=1.5, itens={
-        "leite_condensado": .90, "chocolate_po": .65, "creme_de_leite": .50,
-        "granulado": .45, "manteiga": .20}),
+    "sobremesa": dict(avulsos=1.5, itens={
+        "goiabada": .75, "queijo_minas": .85, "doce_de_leite": .45}),
+    "quitanda": dict(avulsos=1.5, itens={
+        "polvilho": .85, "queijo_minas": .75, "ovos": .65, "leite": .50,
+        "oleo": .30, "fuba": .35, "cafe": .35}),
+    "encomenda": dict(avulsos=0.8, itens={
+        "doce_de_leite": .75, "goiabada": .45, "cachaca": .40, "cafe": .40,
+        "queijo_minas": .30, "fita_adesiva": .75}),
     "hortifruti": dict(avulsos=1.5, itens={
         "banana": .55, "tomate": .50, "cebola": .45, "batata": .45,
         "alface": .35, "laranja": .30, "maca": .30, "alho": .25,
         "limao": .20, "cenoura": .35}),
     "lanche": dict(avulsos=1.5, itens={
         "biscoito_recheado": .55, "iogurte": .45, "suco": .35,
-        "pao_de_forma": .30, "refrigerante": .25, "bolo_pronto": .15}),
+        "pao_de_forma": .30, "refrigerante": .25, "pao_de_queijo": .20}),
     "temporal": dict(avulsos=1.5, itens={
         "vela": .80, "pilha": .55, "fosforo": .50, "agua_mineral": .55,
         "pao_frances": .30}),
@@ -265,12 +294,16 @@ MISSOES = {
 PESO_MISSAO = {
     "compra_do_mes": [10, 10, 9, 9, 10, 12, 8],
     "cafe_da_manha": [22, 22, 22, 22, 20, 18, 22],
-    "compra_rapida": [22, 22, 22, 22, 22, 16, 18],
+    "compra_rapida": [20, 20, 20, 20, 19, 13, 15],
     "churrasco":     [2, 2, 2, 3, 8, 14, 14],
-    "feijoada":      [1, 1, 5, 1, 1, 7, 2],
+    "tropeiro":      [2, 2, 3, 2, 2, 6, 6],
+    "frango_com_quiabo": [2, 2, 2, 2, 2, 4, 6],
+    "canjiquinha":   [1, 1, 2, 2, 2, 4, 3],
     "jantar_massa":  [9, 9, 9, 9, 8, 6, 8],
     "limpeza":       [7, 7, 7, 7, 6, 6, 4],
-    "doce":          [3, 3, 3, 3, 3, 4, 5],
+    "sobremesa":     [2, 2, 2, 2, 3, 4, 4],
+    "quitanda":      [2, 2, 2, 2, 3, 4, 3],
+    "encomenda":     [2, 2, 2, 2, 2, 1, 1],
     "hortifruti":    [13, 13, 13, 13, 12, 10, 10],
     "lanche":        [8, 8, 8, 8, 8, 6, 7],
 }
@@ -280,6 +313,13 @@ QUEDA_MOVIMENTO_CHUVA = 0.75
 
 # famílias com bebê: chance de levar cada item, em qualquer missão
 ITENS_BEBE = {"fralda": .55, "lenco_umedecido": .30, "cafe": .45, "energetico": .30}
+
+# clientes que criam passarinho ou galinha: levam canjiquinha como ração
+ITENS_CRIACAO = {"alpiste": .45, "canjiquinha": .35}
+
+# na encomenda para quem mora longe, vai mais de uma unidade de cada produto
+ITENS_ENCOMENDA = ["doce_de_leite", "goiabada", "cachaca", "cafe"]
+UNIDADES_A_MAIS = 2.0
 
 PROMO = {"achocolatado": "Cacauzinho", "biscoito_recheado": "Crocantinho"}
 PROMO_PRODUTOS = {"achocolatado": "Achocolatado em Pó 400g",
@@ -303,17 +343,17 @@ def monta_catalogo():
 def simula_clima(rng, datas):
     n = len(datas)
     mes = datas.month.to_numpy()
-    chance = np.select([mes == 9, mes == 10], [0.20, 0.35], 0.45)  # primavera: mais chuva em novembro
+    chance = np.select([mes == 9, mes == 10], [0.10, 0.30], 0.50)  # em Belo Horizonte, a chuva volta em outubro
     chove = rng.random(n) < chance
     chuva = np.where(chove, rng.gamma(1.2, 7, n), 0.0)
     # dias de temporal, ao menos uma semana de distância entre eles
     # (fora da semana do encarte, para não misturar os dois efeitos)
     promo = (datas >= PROMO_INICIO) & (datas <= PROMO_FIM)
-    candidatos = np.flatnonzero(~promo)
+    candidatos = np.flatnonzero(~promo & (datas >= "2025-09-20"))   # antes disso, ainda é seca
     candidatos = candidatos[(candidatos >= 3) & (candidatos < n - 3)]
     temporal = []
     while len(temporal) < DIAS_TEMPORAL:
-        d = rng.choice(candidatos, p=(chance[candidatos] / chance[candidatos].sum()))
+        d = rng.choice(candidatos, p=(chance[candidatos] ** 2 / (chance[candidatos] ** 2).sum()))
         if all(abs(d - t) >= 7 for t in temporal):
             temporal.append(d)
     chuva[temporal] = rng.uniform(45, 90, DIAS_TEMPORAL)
@@ -342,6 +382,7 @@ def main():
     freq /= freq.sum()
     informa_cpf = rng.random(N_CLIENTES) < PROP_CLIENTES_CPF
     tem_bebe = rng.random(N_CLIENTES) < PROP_FAMILIA_BEBE
+    tem_criacao = rng.random(N_CLIENTES) < PROP_CRIACAO
     ids_clientes = np.array([f"C{i:05d}" for i in range(1, N_CLIENTES + 1)])
 
     preco_tabela = dict(zip(catalogo.cod_produto, catalogo.preco))
@@ -374,6 +415,8 @@ def main():
                 cesta |= set(rng.choice(categorias, size=n_avulsos, replace=False, p=popularidade))
             if tem_bebe[cli]:
                 cesta |= {c for c, p in ITENS_BEBE.items() if rng.random() < p}
+            if tem_criacao[cli]:
+                cesta |= {c for c, p in ITENS_CRIACAO.items() if rng.random() < p}
             combo = em_promo and rng.random() < PROMO_ADESAO
             if combo:
                 cesta |= set(PROMO)
@@ -408,6 +451,8 @@ def main():
                     itens_nota.append((cod, qtd, preco))
                 else:
                     qtd = 1 + rng.poisson(qtd_media)
+                    if missao == "encomenda" and c in ITENS_ENCOMENDA:
+                        qtd += rng.poisson(UNIDADES_A_MAIS)
                     if c == "cerveja":
                         qtd = int(rng.choice([1, 2, 6, 12], p=[.15, .15, .4, .3]))
                     if qtd > 1 and rng.random() < PROB_LINHA_DUPLICADA:
