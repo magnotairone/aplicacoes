@@ -16,3 +16,6 @@ TODO.txt
 
 # Cache do Python
 __pycache__/
+
+# Arquivos brutos baixados pelos scripts
+scripts/.cache_voos/
