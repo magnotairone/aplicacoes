@@ -1,4 +1,4 @@
-# Atrasos de voos nos aeroportos de São Paulo
+# Atrasos de voos nos aeroportos de São Paulo {#sec-voos}
 
 ```{r include=FALSE}
 knitr::opts_chunk$set(
@@ -952,7 +952,7 @@ Os números agregados escondem padrões que só aparecem quando os dados são ab
 
 Também é preciso separar o que é persistente do que é extremo. Dezembro foi o pior mês, e a série diária mostrou que isso não se devia só aos dois dias extremos de `r data_br(piores_dias$data[1])` e `r data_br(piores_dias$data[2])`. Em outra base, um mês ruim pode ser resultado de poucos dias, e a resposta adequada muda conforme o caso. Algo parecido vale para a priorização. Um grupo com taxa muito alta pode pesar pouco no total se tiver poucos casos, como dezembro e os voos com tempo ruim, enquanto um grupo grande com taxa moderadamente alta, como Guarulhos, pode concentrar o maior potencial de melhora. Dimensionar cada frente antes de recomendar ações evita gastar esforço onde o efeito é pequeno.
 
-Por fim, saber o que os dados não contêm é tão útil quanto saber o que eles mostram. O campo de justificativa vazio, a falta de identificação das aeronaves e a ausência do clima nos destinos limitaram o que a Magnitude Consultoria pôde afirmar, mas também apontaram que dados pedir e que perguntas ficam em aberto. Uma boa análise descritiva termina com hipóteses claras, e algumas delas, como prever quais voos vão atrasar, só se respondem com um modelo. O [próximo capítulo](01a_problemas_de_negocio.qmd) trata de como transformar perguntas assim em problemas de ciência de dados.
+Por fim, saber o que os dados não contêm é tão útil quanto saber o que eles mostram. O campo de justificativa vazio, a falta de identificação das aeronaves e a ausência do clima nos destinos limitaram o que a Magnitude Consultoria pôde afirmar, mas também apontaram que dados pedir e que perguntas ficam em aberto. Uma boa análise descritiva termina com hipóteses claras, e algumas delas, como prever quais voos vão atrasar, só se respondem com um modelo. O @sec-problemas-negocio mostrou como transformar perguntas assim em problemas de ciência de dados, e os capítulos seguintes constroem esses modelos, começando por um problema de classificação.
 
 ## Referências e materiais complementares
 

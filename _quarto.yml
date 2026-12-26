@@ -22,9 +22,13 @@ book:
         href: https://tinyurl.com/3f8ez3hz
   chapters:
     - index.qmd
-    - 00_preciso_de_um_modelo.qmd
-    - 01_analise_descritiva.qmd
-    - 01a_problemas_de_negocio.qmd
+    - part: Fundamentos
+      chapters:
+        - 00_preciso_de_um_modelo.qmd
+        - 01a_problemas_de_negocio.qmd
+    - part: Análise descritiva
+      chapters:
+        - 01_analise_descritiva.qmd
     - part: Classificação
       chapters:
         # - 02_classificacao.qmd
