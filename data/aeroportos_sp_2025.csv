@@ -1,0 +1,173 @@
+icao,iata,nome,cidade,regiao,pais,latitude,longitude
+CYUL,YUL,Montreal / Pierre Elliott Trudeau International Airport,Montréal,CA-QC,CA,45.467837,-73.742294
+CYYZ,YYZ,Toronto Pearson International Airport,Toronto,CA-ON,CA,43.675935,-79.629421
+DIAP,ABJ,Félix-Houphouët-Boigny International Airport,Abidjan,CI-AB,CI,5.26139,-3.92629
+DNMM,LOS,Murtala Muhammed International Airport,Lagos,NG-LA,NG,6.57737,3.32116
+EDDF,FRA,Frankfurt Main Airport,Frankfurt am Main,DE-HE,DE,50.026706,8.55835
+EDDM,MUC,Munich Airport,Munich,DE-BY,DE,48.353802,11.7861
+EDDP,LEJ,Leipzig/Halle Airport,Schkeuditz,DE-SN,DE,51.420657,12.232705
+EGLL,LHR,London Heathrow Airport,London,GB-ENG,GB,51.470748,-0.459909
+EHAM,AMS,Amsterdam Airport Schiphol,Amsterdam,NL-NH,NL,52.308601,4.76389
+FACT,CPT,Cape Town International Airport,Cape Town,ZA-WC,ZA,-33.97403,18.604333
+FAOR,JNB,O.R. Tambo International Airport,Johannesburg,ZA-GT,ZA,-26.140081,28.246801
+FNBJ,NBJ,Dr. Antonio Agostinho Neto International Airport,Luanda (Ícolo e Bengo),AO-LUA,AO,-9.050734,13.499078
+FNLU,LAD,Quatro de Fevereiro International Airport,Luanda,AO-LUA,AO,-8.85837,13.2312
+GMMN,CMN,Mohammed V International Airport,Casablanca,MA-06,MA,33.3675,-7.58997
+GOBD,DSS,Blaise Diagne International Airport,Dakar,SN-DK,SN,14.670878,-17.072829
+HAAB,ADD,Addis Ababa Bole International Airport,Addis Ababa,ET-AA,ET,8.97789,38.799301
+KAFW,AFW,Perot Field/Fort Worth Alliance Airport,Fort Worth,US-TX,US,32.99044,-97.31947
+KATL,ATL,Hartsfield Jackson Atlanta International Airport,Atlanta,US-GA,US,33.6367,-84.428101
+KBOS,BOS,Boston Logan International Airport,Boston,US-MA,US,42.36197,-71.0079
+KCLT,CLT,Charlotte Douglas International Airport,Charlotte,US-NC,US,35.2140007019043,-80.94309997558594
+KDFW,DFW,Dallas Fort Worth International Airport,Dallas-Fort Worth,US-TX,US,32.896801,-97.038002
+KEWR,EWR,Newark Liberty International Airport,Newark,US-NJ,US,40.6894,-74.170545
+KFLL,FLL,Fort Lauderdale Hollywood International Airport,Fort Lauderdale,US-FL,US,26.072599,-80.152702
+KIAD,IAD,Washington Dulles International Airport,Dulles,US-VA,US,38.9445,-77.455803
+KIAH,IAH,George Bush Intercontinental Airport,Houston,US-TX,US,29.9844,-95.3414
+KJFK,JFK,John F. Kennedy International Airport,New York,US-NY,US,40.639447,-73.779317
+KLAX,LAX,Los Angeles International Airport,Los Angeles,US-CA,US,33.942501,-118.407997
+KMCI,MCI,Kansas City International Airport,Kansas City,US-MO,US,39.301699,-94.713893
+KMCO,MCO,Orlando International Airport,Orlando,US-FL,US,28.429399490356445,-81.30899810791016
+KMIA,MIA,Miami International Airport,Miami,US-FL,US,25.796011,-80.289751
+KORD,ORD,Chicago O'Hare International Airport,Chicago,US-IL,US,41.9786,-87.9048
+KPHL,PHL,Philadelphia International Airport,Philadelphia,US-PA,US,39.871899,-75.241096
+KSFO,SFO,San Francisco International Airport,San Francisco,US-CA,US,37.619806,-122.374821
+LEBL,BCN,Josep Tarradellas Barcelona-El Prat Airport,Barcelona,ES-CT,ES,41.2971,2.07846
+LEMD,MAD,Adolfo Suárez Madrid–Barajas Airport,Madrid,ES-MD,ES,40.493407,-3.572249
+LFLX,CHR,Châteauroux Déols airport,Châteauroux,FR-CVL,FR,46.860221,1.728326
+LFPG,CDG,Charles de Gaulle International Airport,"Paris (Roissy-en-France, Val-d'Oise)",FR-IDF,FR,49.00896,2.554117
+LFPO,ORY,Paris-Orly Airport,"Paris (Orly, Val-de-Marne)",FR-IDF,FR,48.729499,2.358963
+LIMC,MXP,Milan Malpensa International Airport,Ferno (VA),IT-25,IT,45.6306,8.72811
+LIRF,FCO,Rome–Fiumicino Leonardo da Vinci International Airport,Rome,IT-62,IT,41.804532,12.251998
+LMML,MLA,Malta International Airport,Valletta,MT-25,MT,35.845932,14.491546
+LPPR,OPO,Francisco de Sá Carneiro Airport,Porto,PT-13,PT,41.2481002808,-8.68138980865
+LPPT,LIS,Lisbon Humberto Delgado Airport,Lisbon,PT-11,PT,38.7813,-9.13592
+LSZH,ZRH,Zürich Airport,Zurich,CH-ZH,CH,47.458056,8.548056
+LTFM,IST,İstanbul Airport,Istanbul,TR-34,TR,41.274874,28.732136
+MDPC,PUJ,Punta Cana International Airport,Punta Cana,DO-11,DO,18.567093,-68.364558
+MMMX,MEX,Mexico City Benito Juárez International Airport,Mexico City,MX-DIF,MX,19.435822,-99.07033
+MMMY,MTY,Monterrey International Airport,Monterrey,MX-NLE,MX,25.778521,-100.106989
+MPTO,PTY,Tocumen International Airport,Tocumen,PA-8,PA,9.07136,-79.383499
+MROC,SJO,Juan Santamaría International Airport,San José (Alajuela),CR-A,CR,9.99386,-84.208801
+NTAA,PPT,Fa'a'ā International Airport,Papeete,PF-U-A,PF,-17.553472,-149.606936
+OMAA,AUH,Zayed International Airport,Abu Dhabi,AE-AZ,AE,24.440966,54.649237
+OMDB,DXB,Dubai International Airport,Dubai,AE-DU,AE,25.24979,55.370992
+OTHH,DOH,Hamad International Airport,Doha,QA-DA,QA,25.273056,51.608056
+SAAR,ROS,Rosario Islas Malvinas International Airport,Rosario,AR-S,AR,-32.9036,-60.785
+SABE,AEP,Aeroparque Jorge Newbery,Buenos Aires,AR-C,AR,-34.559419,-58.415536
+SACO,COR,Ingeniero Aeronáutico Ambrosio L.V. Taravella International Airport,Cordoba,AR-X,AR,-31.312346,-64.208329
+SAEZ,EZE,Ezeiza International Airport - Ministro Pistarini,Buenos Aires (Ezeiza),AR-B,AR,-34.8222,-58.5358
+SAME,MDZ,Governor Francisco Gabrielli International Airport,Mendoza,AR-M,AR,-32.831699,-68.7929
+SANT,TUC,Teniente Benjamín Matienzo International Airport,San Miguel de Tucumán,AR-T,AR,-26.837397,-65.104195
+SARI,IGR,Cataratas Del Iguazú International Airport,Puerto Iguazu,AR-N,AR,-25.737301,-54.4734
+SASA,SLA,Martín Miguel de Güemes International Airport,Salta,AR-A,AR,-24.856001,-65.486198
+SAZS,BRC,Teniente Luis Candelaria International Airport,San Carlos de Bariloche,AR-R,AR,-41.151199,-71.157501
+SBAE,JTC,Bauru/Arealva–Moussa Nakhal Tobias State Airport,Bauru,BR-SP,BR,-22.160755,-49.070325
+SBAQ,AQA,Araraquara Airport,Araraquara,BR-SP,BR,-21.812,-48.132999
+SBAR,AJU,Aracaju - Santa Maria Airport,Aracaju,BR-SE,BR,-10.98394,-37.072873
+SBAT,AFL,Piloto Osvaldo Marques Dias Airport,Alta Floresta,BR-MT,BR,-9.866389,-56.106298
+SBAU,ARU,Araçatuba Airport,Araçatuba,BR-SP,BR,-21.141479,-50.424575
+SBAX,AAX,Romeu Zema Airport,Araxá,BR-MG,BR,-19.5632,-46.9604
+SBBE,BEL,Val de Cans/Júlio Cezar Ribeiro International Airport,Belém,BR-PA,BR,-1.379279,-48.476207
+SBBR,BSB,Presidente Juscelino Kubitschek International Airport,Brasília,BR-DF,BR,-15.869167,-47.920834
+SBBV,BVB,Atlas Brasil Cantanhede International Airport,Boa Vista,BR-RR,BR,2.84615,-60.690648
+SBCA,CAC,Coronel Adalberto Mendes da Silva Airport,Cascavel,BR-PR,BR,-25.000323,-53.501208
+SBCF,CNF,Tancredo Neves International Airport,Belo Horizonte,BR-MG,BR,-19.63571,-43.966928
+SBCG,CGR,Campo Grande Airport,Campo Grande,BR-MS,BR,-20.469998,-54.673988
+SBCH,XAP,Serafin Enoss Bertaso Airport,Chapecó,BR-SC,BR,-27.134199,-52.656601
+SBCN,CLV,Nelson Ribeiro Guimarães Airport,Caldas Novas,BR-GO,BR,-17.725096,-48.606324
+SBCP,CAW,Bartolomeu Lisandro Airport,Campos dos Goytacazes,BR-RJ,BR,-21.698299,-41.301701
+SBCR,CMG,Corumbá International Airport,Corumbá,BR-MS,BR,-19.01193,-57.672772
+SBCT,CWB,Curitiba-Afonso Pena International Airport,Curitiba,BR-PR,BR,-25.5285,-49.1758
+SBCX,CXJ,Hugo Cantergiani Regional Airport,Caxias do Sul,BR-RS,BR,-29.197183,-51.187647
+SBCY,CGB,Várzea Grande–Marechal Rondon International Airport,Cuiabá,BR-MT,BR,-15.6529,-56.116699
+SBDB,BYO,Bonito Airport,Bonito,BR-MS,BR,-21.2473,-56.452399
+SBDN,PPB,Presidente Prudente Airport,Presidente Prudente,BR-SP,BR,-22.1751,-51.424599
+SBDO,DOU,Dourados Airport,Dourados,BR-MS,BR,-22.203355,-54.928049
+SBEG,MAO,Eduardo Gomes International Airport,Manaus,BR-AM,BR,-3.03861,-60.049702
+SBFI,IGU,Cataratas International Airport,Foz do Iguaçu,BR-PR,BR,-25.594167,-54.489444
+SBFL,FLN,Hercílio Luz International Airport,Florianópolis,BR-SC,BR,-27.670279,-48.552502
+SBFN,FEN,Fernando de Noronha Airport,Fernando de Noronha,BR-PE,BR,-3.854534,-32.423017
+SBFZ,FOR,Pinto Martins International Airport,Fortaleza,BR-CE,BR,-3.776177,-38.533197
+SBGL,GIG,Rio de Janeiro Galeão – Tom Jobim International Airport,Rio De Janeiro,BR-RJ,BR,-22.809999,-43.250557
+SBGO,GYN,Santa Genoveva International Airport,Goiânia,BR-GO,BR,-16.632,-49.220699
+SBGR,GRU,São Paulo/Guarulhos–Governor André Franco Montoro International Airport,São Paulo,BR-SP,BR,-23.431274,-46.469954
+SBIL,IOS,Bahia - Jorge Amado Airport,Ilhéus,BR-BA,BR,-14.815929,-39.033458
+SBIP,IPN,Usiminas Airport,Ipatinga,BR-MG,BR,-19.470699,-42.487598
+SBIZ,IMP,Prefeito Renato Moreira Airport,Imperatriz,BR-MA,BR,-5.53129,-47.459999
+SBJA,JJG,Humberto Ghizzo Bortoluzzi Regional Airport,Jaguaruna,BR-SC,BR,-28.6753,-49.0596
+SBJE,JJD,Comandante Ariston Pessoa Airport,Cruz,BR-CE,BR,-2.906425,-40.357338
+SBJI,JPR,Ji-Paraná Airport,Ji-Paraná,BR-RO,BR,-10.870743,-61.846675
+SBJP,JPA,Presidente Castro Pinto International Airport,João Pessoa,BR-PB,BR,-7.148691,-34.950554
+SBJR,RRJ,Jacarepaguá - Roberto Marinho Airport,Rio de Janeiro,BR-RJ,BR,-22.986773,-43.372194
+SBJU,JDO,Orlando Bezerra de Menezes Airport,Juazeiro do Norte,BR-CE,BR,-7.21932,-39.269096
+SBJV,JOI,Lauro Carneiro de Loyola Airport,Joinville,BR-SC,BR,-26.224501,-48.797401
+SBKP,VCP,Viracopos International Airport,Campinas,BR-SP,BR,-23.007404,-47.134502
+SBLO,LDB,Governor José Richa Airport,Londrina,BR-PR,BR,-23.334375,-51.128365
+SBMG,MGF,Regional de Maringá - Sílvio Name Júnior Airport,Maringá,BR-PR,BR,-23.47606,-52.016187
+SBMI,JMR,Maricá Airport,Maricá,BR-RJ,BR,-22.9195,-42.830898
+SBMK,MOC,Mário Ribeiro Airport,Montes Claros,BR-MG,BR,-16.706919,-43.818901
+SBML,MII,Frank Miloye Milenkowichi–Marília State Airport,Marília,BR-SP,BR,-22.196899,-49.926485
+SBMO,MCZ,Zumbi dos Palmares International Airport,Maceió,BR-AL,BR,-9.512559,-35.791839
+SBMQ,MCP,Macapá - Alberto Alcolumbre International Airport,Macapá,BR-AP,BR,0.050664,-51.072201
+SBNF,NVT,Ministro Victor Konder International Airport,Navegantes,BR-SC,BR,-26.879431,-48.650979
+SBNM,GEL,Santo Ângelo Airport,Santo Ângelo,BR-RS,BR,-28.282503,-54.169623
+SBPA,POA,Porto Alegre-Salgado Filho International Airport,Porto Alegre,BR-RS,BR,-29.993984,-51.167482
+SBPF,PFB,Lauro Kurtz Airport,Passo Fundo,BR-RS,BR,-28.243976,-52.32777
+SBPG,PGZ,Ponta Grossa Airport - Comandante Antonio Amilton Beraldo,Ponta Grossa,BR-PR,BR,-25.184476,-50.143822
+SBPJ,PMW,Brigadeiro Lysias Rodrigues Airport,Palmas,BR-TO,BR,-10.2915,-48.356998
+SBPK,PET,João Simões Lopes Neto International Airport,Pelotas,BR-RS,BR,-31.717189,-52.327796
+SBPL,PNZ,Senador Nilo Coelho Airport,Petrolina,BR-PE,BR,-9.362422,-40.569098
+SBPO,PTO,Juvenal Loureiro Cardoso Airport,Pato Branco,BR-PR,BR,-26.217184,-52.694463
+SBPP,PMG,Ponta Porã Airport,Ponta Porã,BR-MS,BR,-22.549601,-55.702599
+SBPS,BPS,Porto Seguro International Airport,Porto Seguro,BR-BA,BR,-16.438426,-39.080584
+SBPV,PVH,Governador Jorge Teixeira de Oliveira International Airport,Porto Velho,BR-RO,BR,-8.708491,-63.902338
+SBRB,RBR,Rio Branco-Plácido de Castro International Airport,Rio Branco,BR-AC,BR,-9.869031,-67.893984
+SBRD,ROO,Maestro Marinho Franco Airport,Rondonópolis,BR-MT,BR,-16.584292,-54.724803
+SBRF,REC,Recife/Guararapes - Gilberto Freyre International Airport,Recife,BR-PE,BR,-8.12747,-34.922961
+SBRJ,SDU,Santos Dumont Airport,Rio de Janeiro,BR-RJ,BR,-22.910397,-43.16282
+SBRP,RAO,Leite Lopes Airport,Ribeirão Preto,BR-SP,BR,-21.134314,-47.774053
+SBSG,NAT,Rio Grande do Norte/São Gonçalo do Amarante–Governador Aluízio Alves International Airport,Natal,BR-RN,BR,-5.769822,-35.36661
+SBSI,OPS,Presidente João Batista Figueiredo Airport,Sinop,BR-MT,BR,-11.885001,-55.586109
+SBSL,SLZ,Marechal Cunha Machado International Airport,São Luís,BR-MA,BR,-2.586386,-44.235008
+SBSM,RIA,Santa Maria Airport,Santa Maria,BR-RS,BR,-29.711399,-53.688202
+SBSP,CGH,Congonhas–Deputado Freitas Nobre Airport,São Paulo,BR-SP,BR,-23.627657,-46.654601
+SBSR,SJP,Prof. Eribelto Manoel Reino State Airport,São José do Rio Preto,BR-SP,BR,-20.817113,-49.406963
+SBSV,SSA,Deputado Luiz Eduardo Magalhães International Airport,Salvador,BR-BA,BR,-12.908611,-38.322498
+SBTC,UNA,Una-Comandatuba Airport,Una,BR-BA,BR,-15.354358,-38.998729
+SBTE,THE,Senador Petrônio Portela Airport,Teresina,BR-PI,BR,-5.06025,-42.823712
+SBTG,TJL,Plínio Alarcom Airport,Três Lagoas,BR-MS,BR,-20.752643,-51.682026
+SBUL,UDI,Ten. Cel. Aviador César Bombonato Airport,Uberlândia,BR-MG,BR,-18.883579,-48.225936
+SBUR,UBA,Mário de Almeida Franco Airport,Uberaba,BR-MG,BR,-19.765036,-47.964805
+SBVC,VDC,Glauber de Andrade Rocha Airport,Vitória da Conquista,BR-BA,BR,-14.907885,-40.914804
+SBVH,BVH,Brigadeiro Camarão Airport,Vilhena,BR-RO,BR,-12.6944,-60.098301
+SBVT,VIX,Eurico de Aguiar Salles International Airport,Vitória,BR-ES,BR,-20.258,-40.285
+SBZM,IZA,Presidente Itamar Franco Airport,Juiz de Fora,BR-MG,BR,-21.513086,-43.173069
+SCEL,SCL,Comodoro Arturo Merino Benítez International Airport,Santiago,CL-RM,CL,-33.390252,-70.794697
+SDCO,SOD,Sorocaba Airport,Sorocaba,BR-SP,BR,-23.478001,-47.490002
+SEGU,GYE,José Joaquín de Olmedo International Airport,Guayaquil,EC-G,EC,-2.15742,-79.883598
+SEQM,UIO,Mariscal Sucre International Airport,Quito,EC-P,EC,-0.125399,-78.354306
+SGAS,ASU,Silvio Pettirossi International Airport,Asunción,PY-11,PY,-25.240156,-57.519227
+SIMK,FRC,Tenente Lund Pressoto Airport,Franca,BR-SP,BR,-20.592199,-47.3829
+SKBG,BGA,Palonegro Airport,Bucaramanga,CO-SAN,CO,7.1265,-73.1848
+SKBO,BOG,El Dorado International Airport,Bogota,CO-DC,CO,4.70159,-74.1469
+SKCL,CLO,Alfonso Bonilla Aragon International Airport,Cali,CO-VAC,CO,3.542717,-76.381898
+SKRG,MDE,Jose Maria Córdova International Airport,Medellín,CO-ANT,CO,6.16454,-75.4231
+SLCB,CBB,Jorge Wilsterman International Airport,Cochabamba,BO-C,BO,-17.421105,-66.177102
+SLLP,LPB,El Alto International Airport,La Paz / El Alto,BO-L,BO,-16.510272,-68.189416
+SLVR,VVI,Viru Viru International Airport,Santa Cruz,BO-S,BO,-17.6448,-63.135399
+SNBA,BAT,Chafei Amsei Airport,Barretos,BR-SP,BR,-20.584631,-48.594125
+SNCP,EEA,Planalto Serrano Regional Airport,Correia Pinto,BR-SC,BR,-27.634128,-50.358253
+SNDV,DIQ,Brigadeiro Antônio Cabral Airport,Divinópolis,BR-MG,BR,-20.180574,-44.870977
+SNGX,,Guaxupé Airport,Guaxupé,BR-MG,BR,-21.325766,-46.730835
+SPJC,LIM,Jorge Chávez International Airport,Lima,PE-LIM,PE,-12.0219,-77.114305
+SPSO,PIO,Captain Renán Elías Olivera International Airport,Pisco,PE-ICA,PE,-13.7449,-76.220299
+SSGG,GPB,Tancredo Thomas de Faria Airport,Guarapuava,BR-PR,BR,-25.388327,-51.52349
+SSKW,OAL,Cacoal Airport,Cacoal,BR-RO,BR,-11.496,-61.4508
+SSVL,TEC,Telêmaco Borba Airport,Telêmaco Borba,BR-PR,BR,-24.317801,-50.6516
+SULS,PDP,Capitan Corbeta CA Curbelo International Airport,Punta del Este,UY-MA,UY,-34.855099,-55.094299
+SUMU,MVD,Carrasco General Cesáreo L. Berisso International Airport,Ciudad de la Costa,UY-CA,UY,-34.835647,-56.026497
+SVMI,CCS,Maiquetía Simón Bolívar International Airport,Maiquetía,VE-X,VE,10.602214,-66.991174
+SWLC,RVD,General Leite de Castro Airport,Rio Verde,BR-GO,BR,-17.834723,-50.956112
+TFFF,FDF,Martinique Aimé Césaire International Airport,Fort-de-France,MQ-U-A,MQ,14.591,-61.003201
+TNCA,AUA,Queen Beatrix International Airport,Oranjestad,AW-U-A,AW,12.501056,-70.014281

@@ -2,3 +2,11 @@
 
 ::: {#refs}
 :::
+
+## Bases de dados {.unnumbered}
+
+As bases públicas usadas nos exemplos do livro estão listadas abaixo, com o capítulo em que aparecem.
+
+- Agência Nacional de Aviação Civil (ANAC). *Voo Regular Ativo (VRA)*. Dados de janeiro a dezembro de 2025. Disponível em <https://siros.anac.gov.br/siros/registros/diversos/vra/>. Usada em [Atrasos de voos nos aeroportos de São Paulo](01_analise_descritiva.qmd).
+- Iowa Environmental Mesonet, Iowa State University. *ASOS-AWOS-METAR Data Download*. Observações METAR de Guarulhos, Congonhas e Viracopos em 2025. Disponível em <https://mesonet.agron.iastate.edu/request/download.phtml>. Usada em [Atrasos de voos nos aeroportos de São Paulo](01_analise_descritiva.qmd).
+- OurAirports. *Airports*. Base de domínio público. Disponível em <https://ourairports.com/data/>. Usada em [Atrasos de voos nos aeroportos de São Paulo](01_analise_descritiva.qmd).
