@@ -40,24 +40,17 @@ Atrasos custam caro. O passageiro que perde a conexão precisa ser remarcado, a 
 
 Suponha que a Magnitude Consultoria tenha sido contratada para fazer esse diagnóstico nos três aeroportos que atendem a cidade de São Paulo: Guarulhos (GRU), Congonhas (CGH) e Viracopos (VCP), em Campinas.^[A consultoria é fictícia. Os voos, os aeroportos e as companhias aéreas são reais.] A equipe analisa todos os voos domésticos que partiram desses aeroportos em 2025 e procura responder em que rotas e companhias os atrasos se concentram, se há diferença entre os aeroportos e entre os horários do dia, como a época do ano e o dia da semana afetam a operação e quanto o tempo ruim piora a pontualidade. No fim, olha à parte para os voos internacionais, que partem quase todos de Guarulhos.
 
-A ferramenta é a análise descritiva, que resume e visualiza os dados para encontrar padrões, sem construir modelos. Ela é o ponto de partida de qualquer projeto de dados e muitas vezes já basta para orientar decisões. As ferramentas básicas da estatística descritiva, que são os tipos de variáveis, as medidas resumo e os gráficos, aparecem ao longo do capítulo, cada uma aplicada a uma pergunta do caso. O trabalho segue as etapas do [CRISP-DM]{.termo} apresentadas na introdução do livro e é todo feito em R.
+A ferramenta é a análise descritiva, que resume e visualiza os dados para encontrar padrões, sem construir modelos. Ela é o ponto de partida de qualquer projeto de dados e muitas vezes já basta para orientar decisões. As ferramentas básicas da estatística descritiva, que são os tipos de variáveis, as medidas resumo e os gráficos, aparecem ao longo do capítulo, cada uma aplicada a uma pergunta do caso.
 
-| Etapa do CRISP-DM | Onde aparece no capítulo |
-|---|---|
-| Entendimento do negócio | Esta introdução, com as perguntas do diagnóstico |
-| Entendimento dos dados | Dados e ferramentas da análise descritiva |
-| Preparação dos dados | Seleção das partidas, tratamento dos voos cancelados e junção com os dados de clima |
-| Modelagem | Não se aplica, porque o capítulo é descritivo |
-| Avaliação | Estudo de caso, com gargalos, aeroportos e horários, sazonalidade, clima e o cenário internacional |
-| Implantação | Uso prático, com um painel de indicadores de pontualidade |
+O capítulo segue as etapas do [CRISP-DM]{.termo} apresentadas na introdução do livro, com exceção da modelagem e da avaliação, já que não há modelo. Primeiro apresenta as fontes e a preparação dos dados, depois as ferramentas da análise descritiva, e em seguida as aplica no diagnóstico dos atrasos, que trata das rotas e companhias, dos aeroportos e horários, da sazonalidade, do clima e dos voos internacionais. A seção de uso prático mostra como os resultados podem virar um painel de indicadores de pontualidade. Toda a análise é feita em R.
 
 ## Dados
 
 Os voos vêm do [Voo Regular Ativo (VRA)](https://siros.anac.gov.br/siros/registros/diversos/vra/), base pública da Agência Nacional de Aviação Civil (ANAC) com um registro para cada etapa de voo regular operada no Brasil. Cada registro traz a companhia aérea, o número do voo, os aeroportos de origem e de destino, os horários previstos e realizados de partida e de chegada, o modelo da aeronave, o número de assentos e a situação do voo, realizado ou cancelado. Os horários estão no horário de Brasília. As condições do tempo vêm das observações meteorológicas que cada aeroporto emite de hora em hora, conhecidas pela sigla METAR, obtidas no arquivo do [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/request/download.phtml), da Iowa State University. Os nomes e as coordenadas dos aeroportos vêm da base aberta [OurAirports](https://ourairports.com/data/).
 
-O script `scripts/baixa_dados_voos_sp.py`, no repositório do livro, baixa as três fontes e grava quatro tabelas. A tabela de voos tem um registro para cada voo de passageiros, nacional ou internacional, que partiu de um dos três aeroportos ou chegou a um deles em 2025. Ficaram de fora os voos cargueiros e os voos extras, que não têm horário previsto. A tabela de clima traz as condições do tempo hora a hora em cada aeroporto, a de companhias traz o nome de cada companhia aérea, e a de aeroportos traz o nome, a cidade e as coordenadas de cada aeroporto que aparece nos voos.
+Os dados das três fontes foram baixados e processados em quatro tabelas no formato CSV. A de voos, compactada em gzip, tem um registro para cada voo de passageiros, nacional ou internacional, que partiu de um dos três aeroportos ou chegou a um deles em 2025. A de clima tem um registro por aeroporto e hora, e as de companhias e de aeroportos têm um registro para cada companhia aérea e cada aeroporto que aparece nos voos.
 
-A base inclui as chegadas, mas este capítulo usa só as partidas, que medem a operação no aeroporto de origem. As variáveis de atraso mais usadas são `atraso_partida`, a diferença em minutos entre o horário real e o previsto da partida, e `atraso_chegada`, a mesma diferença na chegada, que é o atraso sentido pelo passageiro. Valores negativos indicam voos que partiram ou chegaram adiantados.
+A base inclui as chegadas, mas este capítulo usa só as partidas, que medem a operação no aeroporto de origem. A variável de atraso usada em toda a análise é `atraso_partida`, a diferença em minutos entre o horário real e o previsto da partida, com valores negativos para os voos que saíram adiantados. A tabela também traz o atraso na chegada, mas ele depende das condições no aeroporto de destino, que estão fora do escopo do diagnóstico.
 
 ```{r}
 voos_sp <- read_csv("data/voos_sp_2025.csv.gz")
@@ -71,8 +64,11 @@ sp <- c(SBGR = "GRU", SBSP = "CGH", SBKP = "VCP")
 partidas <- voos_sp |>
   filter(origem %in% names(sp)) |>
   left_join(select(companhias, companhia, nome_companhia = nome), by = "companhia") |>
-  left_join(select(aeroportos, icao, destino_iata = iata), by = c("destino" = "icao")) |>
-  mutate(aeroporto = factor(sp[origem], levels = sp))
+  left_join(select(aeroportos, icao, destino_iata = iata, cidade, regiao),
+            by = c("destino" = "icao")) |>
+  mutate(aeroporto = factor(sp[origem], levels = sp),
+         destino_nome = paste0(cidade, ", ", str_remove(regiao, "BR-"))) |>
+  select(-cidade, -regiao)
 
 voos <- filter(partidas, !internacional)
 ```
@@ -81,7 +77,7 @@ voos <- filter(partidas, !internacional)
 #| echo: false
 voos |>
   select(mes, dia, hora, minuto, companhia, voo, aeroporto, destino_iata,
-         atraso_partida, atraso_chegada, tempo_voo, distancia, aeronave, assentos) |>
+         atraso_partida, tempo_voo, distancia, aeronave, assentos) |>
   slice_head(n = 5) |>
   tabela(rolagem = TRUE)
 ```
@@ -97,10 +93,9 @@ n_cancelados <- sum(voos$cancelado)
 Em 2025, partiram dos três aeroportos `r fmt_int(n_partidas)` voos de passageiros, dos quais `r fmt_int(n_internacionais)` foram internacionais. Os `r fmt_int(n_voos)` voos domésticos formam a base da maior parte do capítulo. Desses, `r fmt_int(n_cancelados)` (`r pct(n_cancelados / n_voos)`) foram cancelados e não têm horário real de partida. Eles ficam de fora das médias de atraso, mas não devem ser esquecidos, porque um voo cancelado costuma ser pior para o passageiro do que um voo atrasado.
 
 ::: {.callout-warning title="Dados e limitações"}
-Os dados cobrem um único ano, 2025. O clima está disponível só para os três aeroportos de São Paulo, e o tempo nos aeroportos de destino, que também afeta a chegada, não entra na análise. O VRA tem um campo para a justificativa de cada atraso ou cancelamento, mas ele está vazio em todos os voos de 2025, de modo que a causa informada pelas companhias não está disponível. A análise é descritiva e mostra onde e quando os atrasos acontecem e o que vem associado a eles, sem provar causas.
+Os dados cobrem um único ano, 2025. O clima está disponível só para os três aeroportos de São Paulo, e o tempo nos aeroportos de onde vêm as aeronaves, que pode atrasar as partidas seguintes, não entra na análise. O VRA tem um campo para a justificativa de cada atraso ou cancelamento, mas ele está vazio em todos os voos de 2025, de modo que a causa informada pelas companhias não está disponível. A análise é descritiva e mostra onde e quando os atrasos acontecem e o que vem associado a eles, sem provar causas.
 :::
 
-### Para onde vão os voos
 
 A @fig-voos-rotas mostra a malha doméstica de cada aeroporto. Cada linha liga o aeroporto a um destino, com espessura proporcional ao número de voos no ano, e as rotas dos outros dois aeroportos aparecem em cinza, para comparação. As coordenadas vêm da tabela de aeroportos.
 
@@ -167,7 +162,7 @@ Os voos domésticos vão para `r n_distinct(voos$destino)` destinos, e a malha m
 
 ## Ferramentas da análise descritiva
 
-As ferramentas apresentadas a seguir são usadas no estudo de caso, e cada uma vem aplicada a uma pergunta sobre os voos.
+A escolha da medida resumo e do gráfico depende do tipo de variável, por isso a seção começa pela classificação das variáveis.
 
 ### Tipos de variáveis
 
@@ -216,7 +211,7 @@ Por causa da assimetria, o capítulo acompanha também uma medida mais próxima 
 Para um primeiro resumo de várias variáveis de uma vez, a função `skim()`, do pacote `skimr`, mostra a contagem de valores faltantes, as medidas resumo e um pequeno histograma de cada variável.
 
 ```{r}
-skim(select(voos, atraso_partida, atraso_chegada, tempo_voo, distancia, assentos, hora,
+skim(select(voos, atraso_partida, tempo_voo, distancia, assentos, hora,
             aeroporto, companhia))
 ```
 
@@ -372,25 +367,27 @@ voos |>
   filter(!is.na(tempo_voo)) |>
   slice_sample(n = 5000) |>
   ggplot(aes(distancia, tempo_voo)) +
-  geom_point(alpha = 0.3) +
+  geom_point(alpha = 0.1) +
   scale_x_continuous(labels = scales::label_number(big.mark = ".")) +
   labs(x = "Distância (km)", y = "Tempo de voo (minutos)")
 ```
 
-Uma relação menos óbvia aparece quando os voos são resumidos por destino. A @fig-voos-destinos mostra a distância média e o atraso médio na chegada de cada destino com pelo menos 300 voos no ano.
+Uma relação menos óbvia aparece quando os voos são resumidos por destino. A @fig-voos-destinos mostra a distância média e o atraso médio na partida dos voos para cada destino com pelo menos 300 voos no ano.
 
 ```{r}
 #| label: fig-voos-destinos
-#| fig-cap: "Distância média e atraso médio na chegada, por destino. O tamanho do ponto indica o número de voos."
+#| fig-cap: "Distância média e atraso médio na partida, por destino. O tamanho do ponto indica o número de voos."
 #| fig-alt: >-
-#|   Gráfico de bolhas da distância média pelo atraso médio na chegada, com um ponto por
-#|   destino e tamanho proporcional ao número de voos. A maioria dos destinos tem atraso
-#|   médio entre zero e oito minutos, sem tendência visível com a distância. Seis destinos
-#|   com os atrasos médios mais extremos aparecem identificados pela sigla.
+#|   Gráfico de bolhas da distância média pelo atraso médio na partida, com um ponto por
+#|   destino e tamanho proporcional ao número de voos. A maioria dos destinos a menos de
+#|   mil quilômetros tem atraso médio entre 6 e 10 minutos, e os destinos a mais de 2 mil
+#|   quilômetros ficam entre 8 e 16 minutos, formando uma tendência crescente. Os seis
+#|   destinos com os maiores atrasos médios aparecem identificados pela sigla, com Porto
+#|   Velho (PVH) e São Luís (SLZ) no topo, perto de 15 minutos.
 por_destino <- voos |>
-  filter(!is.na(atraso_chegada)) |>
+  filter(!is.na(atraso_partida)) |>
   group_by(destino_iata) |>
-  summarise(distancia = mean(distancia), atraso = mean(atraso_chegada), n = n()) |>
+  summarise(distancia = mean(distancia), atraso = mean(atraso_partida), n = n()) |>
   filter(n >= 300)
 
 por_destino |>
@@ -401,32 +398,41 @@ por_destino |>
                   aes(label = destino_iata), size = 3) +
   scale_x_continuous(labels = scales::label_number(big.mark = ".")) +
   scale_size_continuous(labels = scales::label_number(big.mark = ".")) +
-  labs(x = "Distância média (km)", y = "Atraso médio na chegada (minutos)",
+  labs(x = "Distância média (km)", y = "Atraso médio na partida (minutos)",
        size = "Voos")
 ```
 
 ```{r}
 #| include: false
 cor_dist <- cor(por_destino$distancia, por_destino$atraso)
+pct_longos_gru <- voos |> filter(distancia > 1500) |> summarise(p = mean(aeroporto == "GRU")) |> pull(p)
+cor_aeroporto <- voos |>
+  filter(!is.na(atraso_partida)) |>
+  group_by(aeroporto, destino_iata) |>
+  summarise(distancia = mean(distancia), atraso = mean(atraso_partida), n = n(), .groups = "drop") |>
+  filter(n >= 300) |>
+  group_by(aeroporto) |>
+  summarise(r = cor(distancia, atraso)) |>
+  (\(d) split(d, d$aeroporto))()
 ```
 
-A [correlação]{.termo} entre as duas variáveis é de `r fmt_dec(cor_dist, 2)`. Um valor tão perto de zero indica que, entre os destinos domésticos, a distância quase não se relaciona com o atraso na chegada. A correlação mede só a tendência linear média, e o gráfico continua útil para mostrar os destinos que fogem do padrão, que são os candidatos a uma investigação.
+A [correlação]{.termo} entre as duas variáveis é de `r fmt_dec(cor_dist, 2)`, o que indica uma relação positiva moderada, e os voos para destinos mais distantes tendem a partir com mais atraso. Isso não quer dizer que a distância cause o atraso. Dos voos domésticos com mais de 1.500 quilômetros, `r pct(pct_longos_gru, 0)` saem de Guarulhos, o aeroporto com mais atrasos, e a distância pode estar apenas acompanhando o aeroporto de origem. Quando a correlação é calculada separadamente em cada aeroporto, ela praticamente desaparece em Congonhas (`r fmt_dec(cor_aeroporto$CGH$r, 2)`) e em Viracopos (`r fmt_dec(cor_aeroporto$VCP$r, 2)`) e cai para `r fmt_dec(cor_aeroporto$GRU$r, 2)` em Guarulhos. Uma terceira variável ligada às duas pode criar uma correlação que não existe dentro de cada grupo, e esse é um dos motivos para não ler uma correlação como causa.
 
-## Estudo de caso
+## O diagnóstico dos atrasos
 
-Com as ferramentas apresentadas, a análise volta às perguntas do diagnóstico.
+A análise retoma as perguntas da Magnitude Consultoria na ordem em que foram apresentadas, começando pelas rotas e companhias com mais atrasos e passando pelos aeroportos e horários, pela época do ano, pelo clima e, por fim, pelos voos internacionais.
 
 ### Gargalos: rotas e companhias
 
-Para encontrar os gargalos, a equipe calcula, para cada rota (origem e destino), o atraso médio na chegada, que é o atraso sentido pelo passageiro, e o percentual de voos com mais de 15 minutos de atraso. Entram só as rotas com pelo menos 300 voos no ano, para que a média não dependa de poucos voos.
+Para encontrar os gargalos, a equipe calcula, para cada rota (origem e destino), o atraso médio na partida e o percentual de voos com mais de 15 minutos de atraso. Entram só as rotas com pelo menos 300 voos no ano, para que a média não dependa de poucos voos.
 
 ```{r}
 rotas <- voos |>
-  filter(!is.na(atraso_chegada)) |>
-  group_by(aeroporto, destino_iata) |>
+  filter(!is.na(atraso_partida)) |>
+  group_by(aeroporto, destino_iata, destino_nome) |>
   summarise(voos = n(),
-            atraso_medio = mean(atraso_chegada),
-            pct_15 = mean(atraso_chegada > 15),
+            atraso_medio = mean(atraso_partida),
+            pct_15 = mean(atraso_partida > 15),
             companhias = paste(names(sort(table(companhia), decreasing = TRUE)), collapse = ", "),
             .groups = "drop") |>
   filter(voos >= 300) |>
@@ -438,7 +444,7 @@ rotas_criticas <- slice_head(rotas, n = 10)
 ```{r}
 #| echo: false
 rotas_criticas |>
-  transmute(Rota = paste(aeroporto, "→", destino_iata), Voos = voos,
+  transmute(Rota = paste0(aeroporto, " → ", destino_iata, " (", destino_nome, ")"), Voos = voos,
             `Atraso médio (min)` = round(atraso_medio, 1),
             `% com mais de 15 min` = pct(pct_15, 0),
             Companhias = companhias) |>
@@ -449,14 +455,13 @@ rotas_criticas |>
 #| include: false
 n_rotas <- nrow(rotas)
 n_criticas_gru <- sum(rotas_criticas$aeroporto == "GRU")
-n_criticas_uma <- sum(!str_detect(rotas_criticas$companhias, ","))
-n_uma_tam <- sum(rotas_criticas$companhias == "TAM")
+rotas_uma <- filter(rotas_criticas, !str_detect(companhias, ","))
 pct_voos_criticos <- voos |>
   semi_join(rotas_criticas, by = c("aeroporto", "destino_iata")) |>
   nrow() / n_voos
 ```
 
-Das `r n_rotas` rotas analisadas, as dez com maior atraso médio na chegada têm atrasos médios modestos, de `r fmt_dec(min(rotas_criticas$atraso_medio))` a `r fmt_dec(max(rotas_criticas$atraso_medio))` minutos, e `r n_criticas_gru` delas partem de Guarulhos. Na coluna de companhias, `r n_criticas_uma` são operadas por uma única companhia, e em `r n_uma_tam` delas é a LATAM (código TAM). Nessas rotas, o efeito da rota não pode ser separado do efeito da companhia. O atraso pode vir da operação da companhia, do aeroporto, da rota ou de tudo isso junto, e os dados descritivos não dizem qual. Também vale dimensionar o problema. Essas dez rotas somam `r pct(pct_voos_criticos)` dos voos domésticos, e resolver os atrasos delas não muda o quadro geral.
+Das `r n_rotas` rotas analisadas, as dez com maior atraso médio na partida têm atrasos médios de `r fmt_dec(min(rotas_criticas$atraso_medio))` a `r fmt_dec(max(rotas_criticas$atraso_medio))` minutos, e `r n_criticas_gru` delas partem de Guarulhos. Na coluna de companhias, `r nrow(rotas_uma)` são operadas só pela LATAM (código TAM), `r paste(paste(rotas_uma$aeroporto, "→", rotas_uma$destino_iata), collapse = " e ")`. Nessas duas rotas, o efeito da rota não pode ser separado do efeito da companhia. O atraso pode vir da operação da companhia, do aeroporto, da rota ou de tudo isso junto, e os dados descritivos não dizem qual. Também vale dimensionar o problema. Essas dez rotas somam `r pct(pct_voos_criticos)` dos voos domésticos, e resolver os atrasos delas não muda o quadro geral.
 
 A comparação entre as companhias completa o quadro (@fig-voos-atraso-companhia). Entram as companhias com pelo menos 500 voos no ano.
 
@@ -694,7 +699,7 @@ n_sem_clima <- sum(is.na(voos_clima$visibilidade))
 pct_horas_trovoada <- mean(clima$trovoada)
 ```
 
-`r if (n_sem_clima == 0) "Todos os voos encontram" else paste("Só", fmt_int(n_sem_clima), "voos não encontram")` um registro de clima correspondente. O METAR não informa a quantidade de chuva, mas registra os fenômenos observados na hora, com códigos padronizados internacionalmente. A partir deles, a tabela de clima indica se havia chuva ou chuvisco, trovoada ou nevoeiro e névoa. A comparação a seguir separa os voos que partiram com e sem cada uma dessas condições, além de visibilidade abaixo de 5 quilômetros e vento médio de 30 km/h ou mais.
+O METAR não informa a quantidade de chuva, mas registra os fenômenos observados na hora, com códigos padronizados internacionalmente. A partir deles, a tabela de clima indica se havia chuva ou chuvisco, trovoada ou nevoeiro e névoa. A comparação a seguir separa os voos que partiram com e sem cada uma dessas condições, além de visibilidade abaixo de 5 quilômetros e vento médio de 30 km/h ou mais.
 
 ```{r}
 compara <- function(condicao, nome) {
@@ -764,6 +769,62 @@ pct_dom_noite <- mean(voos$hora >= 18 | voos$hora <= 2)
 
 Os `r fmt_int(n_int)` voos internacionais têm uma lógica diferente dos domésticos e por isso são analisados à parte. Eles partem quase todos de Guarulhos (`r pct(pct_int_gru, 0)`), para `r n_distinct(internacionais$destino)` destinos em `r n_distinct(internacionais$pais)` países, e os principais são a Argentina, os Estados Unidos e o Chile. Boa parte dos voos de longa distância sai à noite, e `r pct(pct_int_noite, 0)` das partidas internacionais estão previstas entre 18h e 2h, contra `r pct(pct_dom_noite, 0)` das domésticas. No conjunto, `r pct(pct_int_15, 0)` dos voos internacionais partiram com mais de 15 minutos de atraso.
 
+A @fig-voos-malha-internacional mostra a malha internacional de Guarulhos e de Viracopos, no mesmo formato do mapa dos voos domésticos. Para destacar os voos regulares, o mapa mostra só as rotas com pelo menos 50 voos no ano, cerca de um por semana.
+
+```{r}
+#| label: fig-voos-malha-internacional
+#| fig-cap: "Rotas internacionais com pelo menos 50 voos no ano que partem de Guarulhos e de Viracopos, em 2025."
+#| fig-height: 7.5
+#| out-width: "100%"
+#| grade: mapa
+#| paleta: petroleo, limao
+#| fig-alt: >-
+#|   Dois mapas-múndi, um para Guarulhos e outro para Viracopos, cortados entre as
+#|   Américas, a Europa, a África e o Oriente Médio, com curvas que ligam o aeroporto a
+#|   cada destino internacional e espessura proporcional ao número de voos no ano.
+#|   Guarulhos tem rotas para toda a América do Sul, a América do Norte, a Europa, a
+#|   África e o Oriente Médio, com as mais grossas para Buenos Aires e Santiago. Viracopos
+#|   tem sete rotas, para Lisboa, Porto, Madri, Paris, Orlando, Fort Lauderdale e Assunção.
+malha_int <- internacionais |>
+  filter(aeroporto %in% c("GRU", "VCP")) |>
+  mutate(aeroporto = droplevels(aeroporto)) |>
+  count(aeroporto, origem, destino, name = "voos") |>
+  filter(voos >= 50) |>
+  inner_join(select(aeroportos, icao, lat_o = latitude, lon_o = longitude), by = c("origem" = "icao")) |>
+  inner_join(select(aeroportos, icao, lat_d = latitude, lon_d = longitude), by = c("destino" = "icao")) |>
+  arrange(desc(voos))
+
+mundo <- map_data("world") |> filter(region != "Antarctica")
+
+ggplot() +
+  geom_polygon(data = mundo, aes(long, lat, group = group),
+               fill = "grey95", color = "grey80", linewidth = 0.1) +
+  geom_curve(data = select(malha_int, -aeroporto),
+             aes(x = lon_o, y = lat_o, xend = lon_d, yend = lat_d),
+             curvature = 0.2, color = "grey80", linewidth = 0.2) +
+  geom_curve(data = malha_int,
+             aes(x = lon_o, y = lat_o, xend = lon_d, yend = lat_d,
+                 color = aeroporto, linewidth = voos),
+             curvature = 0.2, alpha = 0.7) +
+  geom_point(data = malha_int, aes(lon_d, lat_d, color = aeroporto), size = 0.8) +
+  facet_wrap(~ aeroporto, ncol = 1) +
+  scale_linewidth_continuous(range = c(0.15, 1.5),
+                             labels = scales::label_number(big.mark = ".")) +
+  coord_quickmap(xlim = c(-125, 60), ylim = c(-56, 62)) +
+  guides(color = "none") +
+  labs(linewidth = "Voos no ano")
+```
+
+```{r}
+#| include: false
+int_aer <- internacionais |>
+  group_by(aeroporto) |>
+  summarise(voos = n(), destinos = n_distinct(destino), paises = n_distinct(pais)) |>
+  (\(d) split(d, d$aeroporto))()
+```
+
+Guarulhos tem `r fmt_int(int_aer$GRU$voos)` voos internacionais no ano, para `r int_aer$GRU$destinos` destinos em `r int_aer$GRU$paises` países, e liga São Paulo a todos os continentes que aparecem no mapa. Viracopos tem `r fmt_int(int_aer$VCP$voos)` voos, com uma malha regular concentrada em Portugal, na Flórida e em Paris, e alguns voos isolados que não passam do filtro do mapa.
+
 A maior parte desses voos é operada por companhias estrangeiras, e a diferença entre elas é grande (@fig-voos-internacionais).
 
 ```{r}
@@ -798,17 +859,84 @@ O percentual de voos atrasados vai de `r pct(min(int_companhia$pct_15), 0)`, na 
 
 ## Uso prático
 
-A análise indica onde concentrar os esforços. Os atrasos se propagam ao longo do dia e pesam mais no fim da tarde e à noite, Guarulhos tem o pior desempenho, sobretudo nos voos da companhia que tem lá seu centro de conexões, e os meses de verão combinam as trovoadas com o movimento de fim de ano. Também mostra que `r pct(taxa_bom, 0)` dos voos atrasam mais de 15 minutos mesmo quando saem com tempo bom, e esses atrasos merecem ser investigados com as companhias.
+```{r}
+#| echo: false
+base_cenarios <- voos_clima |>
+  filter(!is.na(atraso_partida)) |>
+  mutate(atrasado = atraso_partida > 15,
+         tempo_ruim = chuva | trovoada | nevoeiro | visibilidade < 5 | vento >= 30)
+taxa_ano <- mean(base_cenarios$atrasado)
 
-A análise descritiva mostra associações, e não causas. Ela não diz, por exemplo, se os voos da LATAM em Guarulhos atrasam por causa da companhia, do aeroporto ou das conexões, nem garante que uma ação específica vai reduzir os atrasos. Essas perguntas exigem investigar a operação e, quando possível, testar as mudanças.
+# taxa de atraso no ano se os voos do grupo tivessem a taxa da referência
+cenario <- function(grupo, em_grupo, referencia, em_referencia) {
+  em_referencia <- em_referencia %in% TRUE
+  taxa_ref <- mean(base_cenarios$atrasado[em_referencia])
+  tibble(grupo, parte = mean(em_grupo),
+         taxa_grupo = mean(base_cenarios$atrasado[em_grupo]),
+         referencia, taxa_ref,
+         total = mean(if_else(em_grupo, taxa_ref, base_cenarios$atrasado)),
+         reducao = taxa_ano - total)
+}
 
-Os resultados podem virar um painel de indicadores de pontualidade, com o percentual de voos com mais de 15 minutos de atraso e o percentual de cancelamentos por aeroporto, horário, rota e companhia. Acompanhados mês a mês e comparados com o mesmo período do ano anterior, esses números mostram se as ações estão funcionando sem confundir a sazonalidade com uma melhora ou piora real. A série diária, ao lado dos números mensais, ajuda a separar os dias extremos das tendências.
+cenarios <- with(base_cenarios, bind_rows(
+  cenario("Guarulhos", aeroporto == "GRU", "Congonhas", aeroporto == "CGH"),
+  cenario("LATAM em Guarulhos", aeroporto == "GRU" & companhia == "TAM",
+          "LATAM em Congonhas", aeroporto == "CGH" & companhia == "TAM"),
+  cenario("Partidas a partir das 15h", hora >= 15, "Média do dia", TRUE),
+  cenario("Dezembro", mes == 12, "Demais meses", mes != 12),
+  cenario("Voos com tempo ruim", tempo_ruim %in% TRUE, "Voos com tempo bom", !tempo_ruim)
+))
+```
+
+```{r}
+#| include: false
+atrasados_dia <- sum(base_cenarios$atrasado) / 365
+cen <- split(cenarios, cenarios$grupo)
+```
+
+Em 2025, uma média de `r fmt_int(atrasados_dia)` voos domésticos por dia saiu dos três aeroportos com mais de 15 minutos de atraso. Para decidir por onde começar, a equipe da Magnitude Consultoria estimou quanto o percentual de voos atrasados no ano todo, hoje de `r pct(taxa_ano)`, cairia se um grupo de voos passasse a ter a taxa de atraso de um grupo comparável, chamado aqui de referência. O efeito no total depende de duas coisas, de quanto a taxa do grupo cai e de quantos voos o grupo tem.
+
+```{r}
+#| echo: false
+cenarios |>
+  transmute(Grupo = grupo, `Parte dos voos` = pct(parte), `Taxa atual do grupo` = pct(taxa_grupo),
+            Referência = referencia, `Taxa da referência` = pct(taxa_ref),
+            `Total do ano com a taxa da referência` = pct(total),
+            `Redução no total` = paste(fmt_dec(100 * reducao), if_else(reducao < 0.02, "ponto", "pontos"))) |>
+  tabela(rolagem = TRUE)
+```
+
+Dezembro mostra bem essa diferença. A taxa do mês cairia `r fmt_dec(100 * (cen$Dezembro$taxa_grupo - cen$Dezembro$taxa_ref), 0)` pontos, mas, como dezembro tem menos de um décimo dos voos do ano, o total cai só `r fmt_dec(100 * cen$Dezembro$reducao)` `r if_else(cen$Dezembro$reducao < 0.02, "ponto", "pontos")`. Guarulhos tem uma redução menor na própria taxa, mas concentra `r pct(cen$Guarulhos$parte, 0)` dos voos. Os cenários se sobrepõem, porque boa parte dos voos da LATAM em Guarulhos também sai à tarde, e por isso as reduções não podem ser somadas. Eles servem para ordenar as frentes. As de maior potencial são Guarulhos, em especial a operação da companhia que tem lá seu centro de conexões, e o acúmulo de atrasos ao longo do dia. O clima, que costuma ser apontado primeiro como causa dos atrasos, é a frente de menor efeito, e `r pct(cen[["Voos com tempo ruim"]]$taxa_ref, 0)` dos voos atrasam mais de 15 minutos mesmo saindo com tempo bom.
+
+Em Guarulhos, o primeiro passo é um grupo de trabalho entre a administração do aeroporto e a LATAM, que atrasa `r pct(ca[["LATAM Brasil GRU"]]$pct_15, 0)` dos voos lá e `r pct(ca[["LATAM Brasil CGH"]]$pct_15, 0)` em Congonhas. Comparar o tempo de solo nos dois aeroportos, do desembarque ao embarque, ajudaria a localizar a diferença nos processos de pátio, nas posições de embarque ou nas conexões. Para o acúmulo ao longo do dia, as medidas naturais são proteger as primeiras partidas, que quase não atrasam, negociar com as companhias folgas maiores entre voos nas faixas da tarde e reforçar as equipes de solo e de inspeção de segurança a partir das 15h. Dezembro pede um plano de alta temporada preparado com antecedência, porque o mês foi ruim em `r dias_dez_acima` dos seus 31 dias, e não apenas nos dias de tempestade. Para o clima, basta um protocolo de contingência acionado pela previsão do tempo, já que `r pct(trovoada_verao, 0)` das horas com trovoada caem entre dezembro e março. As rotas com maior atraso médio merecem acompanhamento, mas não prioridade, porque as dez piores somam só `r pct(pct_voos_criticos, 0)` dos voos.
+
+O diagnóstico também deixa hipóteses que a análise descritiva sugere mas não consegue testar sozinha, e cada uma delas cria a demanda por um modelo.
+
+A primeira é que boa parte do atraso de uma partida vem do atraso com que a aeronave chegou, o que explicaria por que a taxa de atrasos sobe ao longo do dia. A tabela de voos traz as chegadas, mas o VRA não identifica cada aeronave, de modo que ligar uma chegada à partida seguinte exige aproximações ou dados das próprias companhias. Com essa ligação, um modelo que estime o atraso na partida a partir do atraso da chegada anterior, da hora e do aeroporto mostraria quanto tempo de folga entre voos seria necessário em cada faixa do dia.
+
+A segunda é que Guarulhos atrasa mais mesmo quando se comparam voos da mesma companhia, no mesmo horário e na mesma rota. A comparação da LATAM entre Guarulhos e Congonhas aponta nessa direção, mas controla uma variável de cada vez. Um modelo que considere todas essas variáveis juntas separaria melhor o que cabe ao aeroporto e o que cabe à companhia, ao horário e à rota, e ajudaria a decidir se o esforço deve ir para os processos do aeroporto ou para a operação de cada companhia. O resultado continuaria sendo uma associação, ainda que mais bem controlada.
+
+A terceira é que os voos com maior risco de atraso podem ser apontados na véspera, a partir da programação, da companhia, da rota e da previsão do tempo. Uma lista diária desses voos permitiria reforçar equipes e posições antes do problema. Para isso, é preciso um modelo que estime a chance de cada voo atrasar, e o ponto de corte da lista dependeria da comparação entre o custo de reforçar sem necessidade e o custo de não reforçar quando o atraso acontece.
+
+A quarta é que os dias de operação se dividem em poucos tipos, como o dia comum, o de alta demanda, o de tempestade e o de colapso, como `r data_br(piores_dias$data[1])` e `r data_br(piores_dias$data[2])`. Agrupar os dias pelo perfil de atrasos e cancelamentos ao longo das horas mostraria se esses tipos existem e permitiria preparar um plano de contingência para cada um.
+
+Se algum desses modelos passar a ser usado na operação, ele vai precisar de acompanhamento, porque a malha, as companhias e o clima mudam de um ano para outro, e um modelo treinado com 2025 pode perder qualidade em 2026.
+
+Para acompanhar as ações e as hipóteses, os resultados podem virar um painel de indicadores de pontualidade. Os indicadores principais seriam o percentual de partidas com mais de 15 minutos de atraso, o percentual de cancelamentos e o atraso médio dos voos atrasados, que mostra a gravidade dos atrasos e não só a frequência. Cada um seria aberto por aeroporto, companhia, faixa horária e rota. A operação usaria a visão diária, e a gestão, a mensal, comparada com o mesmo mês do ano anterior para não confundir a sazonalidade com uma melhora ou piora real. Um alerta para os dias em que a taxa de atrasos passa do dobro da média ajudaria a separar os eventos extremos das tendências.
+
+Nada disso dispensa cautela na leitura. A análise descritiva mostra associações, e não causas, e não garante que uma ação específica vai reduzir os atrasos. Como o campo de justificativa do VRA está vazio, um próximo passo concreto é pedir às companhias as causas que elas registram para os atrasos e os tempos de solo de cada voo, que permitiriam testar as hipóteses acima com mais segurança.
 
 ## Conclusão
 
-A análise descritiva dos `r fmt_int(n_voos)` voos domésticos que partiram dos aeroportos de São Paulo em 2025 mostrou que a média engana em distribuições assimétricas, e por isso o capítulo acompanhou também o percentual de voos com mais de 15 minutos de atraso. Os atrasos se acumulam ao longo do dia, Guarulhos tem o pior desempenho, dezembro foi o pior mês, com atrasos acima da média em quase todos os dias, e a trovoada é a condição do tempo mais associada aos atrasos e aos cancelamentos, embora atinja poucos voos. A comparação da mesma companhia em aeroportos diferentes mostrou que parte da diferença entre os aeroportos acompanha as companhias que concentram suas conexões neles.
+Algumas lições deste capítulo valem para qualquer análise exploratória, descritiva ou de diagnóstico. A primeira é que a escolha da medida faz parte da análise. Na minha experiência no mercado, vi muitas decisões serem tomadas olhando apenas para a média, em situações em que a mediana descreveria melhor o caso típico. Isso aparece com frequência em indicadores usados para entender o que aconteceu, como tempo de atendimento, valor de compra, prazo de entrega ou atraso, que costumam ter distribuições assimétricas, com muitos valores pequenos e alguns muito grandes. Nesses casos, poucos valores extremos puxam a média para cima, e uma decisão baseada nela pode reagir a exceções em vez de ao comportamento mais comum. Nos voos deste capítulo, a mediana do atraso foi de `r fmt_dec(mediana_atraso, 0)` minuto e a média, de `r fmt_dec(media_atraso)`. Por isso, vale olhar a média ao lado da mediana e de um percentil alto, como o 90, ou acompanhar uma medida como o percentual de casos acima de um limite, que conversa com a forma como o negócio avalia o desempenho. E essa escolha deve ser feita cedo, junto com quem vai usar os resultados.
 
-Há vários próximos passos possíveis. O clima nos aeroportos de destino e a base de chegadas permitiriam medir diretamente a propagação dos atrasos de um voo para o seguinte. Outra pergunta é prever a chance de atraso de um voo, e ela já não se responde olhando para o passado. Saber se o voo de amanhã vai atrasar exige um modelo, e o [próximo capítulo](01a_problemas_de_negocio.qmd) mostra como transformar uma pergunta como essa em um problema de ciência de dados.
+Antes de resumir, convém olhar os extremos. O voo registrado quase `r fmt_int(-min_atraso / 60)` horas adiantado não mudava as medidas do capítulo, mas mostrou que a base tem erros de registro e que valores impossíveis precisam ser conferidos antes de entrar em qualquer conta. Olhar o mínimo, o máximo e os valores atípicos de cada variável é um passo rápido que evita conclusões construídas sobre erros.
+
+Os números agregados escondem padrões que só aparecem quando os dados são abertos. A taxa geral de atrasos não mostra que ela sobe ao longo do dia em Congonhas e Viracopos, nem que Guarulhos tem uma curva irregular. E a comparação entre aeroportos só ganha sentido quando se compara a mesma companhia em lugares diferentes. Na mesma linha, uma correlação calculada sobre todos os dados pode refletir uma terceira variável. A relação entre a distância e o atraso praticamente desapareceu quando foi calculada dentro de cada aeroporto. Sempre que um padrão aparecer no agregado, vale perguntar se ele se mantém nos grupos que compõem o total.
+
+Também é preciso separar o que é persistente do que é extremo. Dezembro foi o pior mês, e a série diária mostrou que isso não se devia só aos dois dias extremos de `r data_br(piores_dias$data[1])` e `r data_br(piores_dias$data[2])`. Em outra base, um mês ruim pode ser resultado de poucos dias, e a resposta adequada muda conforme o caso. Algo parecido vale para a priorização. Um grupo com taxa muito alta pode pesar pouco no total se tiver poucos casos, como dezembro e os voos com tempo ruim, enquanto um grupo grande com taxa moderadamente alta, como Guarulhos, pode concentrar o maior potencial de melhora. Dimensionar cada frente antes de recomendar ações evita gastar esforço onde o efeito é pequeno.
+
+Por fim, saber o que os dados não contêm é tão útil quanto saber o que eles mostram. O campo de justificativa vazio, a falta de identificação das aeronaves e a ausência do clima nos destinos limitaram o que a Magnitude Consultoria pôde afirmar, mas também apontaram que dados pedir e que perguntas ficam em aberto. Uma boa análise descritiva termina com hipóteses claras, e algumas delas, como prever quais voos vão atrasar, só se respondem com um modelo. O [próximo capítulo](01a_problemas_de_negocio.qmd) trata de como transformar perguntas assim em problemas de ciência de dados.
 
 ## Referências e materiais complementares
 
