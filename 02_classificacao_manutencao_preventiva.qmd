@@ -1356,6 +1356,8 @@ lista.columns = ['Máquina', 'Risco (%)', 'Tendência da vibração', 'Tendênci
 tabela(py$lista)
 ```
 
+O risco é a probabilidade estimada de quebra na semana. Entram na lista todas as máquinas acima do limiar de `r py$num$limiar_final`, que foi o de menor custo na validação, mesmo quando o risco parece baixo. As demais colunas indicam por onde começar a inspeção, embora não mostrem como o modelo chegou a cada risco. Uma tendência positiva da vibração ou negativa da pressão sugere desgaste recente, o atraso do ciclo aponta lentidão em relação ao padrão do molde e o número de quebras em 180 dias mostra se a máquina já vinha dando problema. Quando a manutenção foi feita há poucos dias, as tendências aparecem zeradas porque ainda não há semanas anteriores para comparar, e o risco vem sobretudo do histórico e do atraso do ciclo.
+
 O modelo não substitui inspeções de segurança obrigatórias nem a manutenção preventiva. Todo o histórico foi observado com a preventiva em vigor, e não sabemos o que aconteceria sem ela. Além disso, mais da metade das quebras do teste ocorreu sem aviso do modelo.
 
 Para usar o modelo em produção, basta salvá-lo com o limiar, já que o preenchimento de faltantes e a padronização estão dentro do pipeline. A cada segunda-feira, repete-se o cálculo das variáveis da @sec-variaveis com os dados disponíveis até o domingo.
