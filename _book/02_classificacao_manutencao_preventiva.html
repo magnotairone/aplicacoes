@@ -453,7 +453,7 @@ window.Quarto = {
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>ordens <span class="op">=</span> pd.read_csv(<span class="st">'data/injetoras_ordens.csv'</span>,</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>                     parse_dates<span class="op">=</span>[<span class="st">'data_ocorrencia'</span>, <span class="st">'data_registro'</span>, <span class="st">'data_conclusao'</span>])</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>As tabelas a seguir mostram as primeiras linhas de dois desses arquivos, com as leituras de uma das injetoras e algumas ordens de quebra.</p>
+<p>A <a href="#tbl-manut-leituras" class="quarto-xref">Tabela&nbsp;<span>4.1</span></a> mostra as primeiras leituras de uma das injetoras, e a <a href="#tbl-manut-ordens" class="quarto-xref">Tabela&nbsp;<span>4.2</span></a>, algumas ordens de quebra.</p>
 <div class="cell">
 <div id="tbl-manut-leituras" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -638,7 +638,13 @@ Tabela&nbsp;4.2: Exemplo de ordens de serviço
 </section>
 <section id="sec-variaveis" class="level3" data-number="4.2.2">
 <h3 data-number="4.2.2" class="anchored" data-anchor-id="sec-variaveis"><span class="header-section-number">4.2.2</span> As variáveis</h3>
-<p>A evolução das leituras descreve o estado de uma máquina melhor do que um único dia. Para cada segunda-feira, resumimos as semanas anteriores nas variáveis da tabela abaixo.</p>
+<p>A evolução das leituras descreve o estado de uma máquina melhor do que um único dia. Para cada segunda-feira, resumimos as semanas anteriores nas variáveis da <a href="#tbl-manut-variaveis" class="quarto-xref">Tabela&nbsp;<span>4.3</span></a>.</p>
+<div id="tbl-manut-variaveis" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-manut-variaveis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;4.3: Variáveis que descrevem cada máquina em uma segunda-feira
+</figcaption>
+<div aria-describedby="tbl-manut-variaveis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -690,6 +696,9 @@ Tabela&nbsp;4.2: Exemplo de ordens de serviço
 </tr>
 </tbody>
 </table>
+</div>
+</figure>
+</div>
 <p>A tendência existe para comparar a máquina com ela mesma. Uma vibração de 3 mm/s pode ser normal em uma injetora antiga e indicar um problema em uma nova, e a média de 7 dias sozinha não distingue os dois casos.</p>
 <p>O cálculo começa por um calendário com uma linha por máquina e dia. As janelas são reiniciadas a cada manutenção, porque a máquina consertada volta a um estado próximo do normal e uma média que misturasse leituras de antes e de depois do conserto não descreveria nenhum dos dois períodos.</p>
 <div class="cell">
@@ -921,7 +930,7 @@ Figura&nbsp;4.3: Taxa de quebra nos sete dias seguintes, por faixa de cada vari�
 <div id="tbl-manut-conjuntos" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-manut-conjuntos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;4.3: Semanas, observações e quebras em cada conjunto
+Tabela&nbsp;4.4: Semanas, observações e quebras em cada conjunto
 </figcaption>
 <div aria-describedby="tbl-manut-conjuntos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -964,7 +973,7 @@ Tabela&nbsp;4.3: Semanas, observações e quebras em cada conjunto
 </figure>
 </div>
 </div>
-<p>O treino reúne 10.323 observações, cerca de quatro vezes mais do que cada um dos outros conjuntos. A proporção de semanas com quebra é de 3,6% no treino, 4,2% na validação e 3,2% no teste.</p>
+<p>Na <a href="#tbl-manut-conjuntos" class="quarto-xref">Tabela&nbsp;<span>4.4</span></a>, o treino reúne 10.323 observações, cerca de quatro vezes mais do que cada um dos outros conjuntos. A proporção de semanas com quebra é de 3,6% no treino, 4,2% na validação e 3,2% no teste.</p>
 <p>A <a href="#fig-manut-separacao" class="quarto-xref">Figura&nbsp;<span>4.4</span></a> mostra como os quatro períodos se sucedem no calendário, com o número de quebras de cada semana. O ano de 2023 inteiro serve para o treino, cada trimestre seguinte forma um conjunto, e o segundo semestre de 2024 é o período do backtest.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>por_semana <span class="op">=</span> pd.concat([semanas, reserva]).groupby(<span class="st">'segunda'</span>)[<span class="st">'quebra_7d'</span>].<span class="bu">sum</span>()</span>
@@ -1069,7 +1078,7 @@ Figura&nbsp;4.4: Quebras por semana e divisão dos dados pelo calendário.
 <div id="tbl-manut-metricas" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-manut-metricas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;4.4: Métricas na validação (corte = 0,50)
+Tabela&nbsp;4.5: Métricas na validação (corte = 0,50)
 </figcaption>
 <div aria-describedby="tbl-manut-metricas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1138,7 +1147,7 @@ Tabela&nbsp;4.4: Métricas na validação (corte = 0,50)
 </figure>
 </div>
 </div>
-<p>Com o corte de 0,50, os modelos quase não apontam máquinas. O maior <em>recall</em> é de 6%, e a acurácia (até 96,0%) praticamente repete a de quem nunca prevê uma quebra (95,8%). Quem olhasse só para a acurácia acharia o resultado excelente.</p>
+<p>Com o corte de 0,50, os modelos quase não apontam máquinas (<a href="#tbl-manut-metricas" class="quarto-xref">Tabela&nbsp;<span>4.5</span></a>). O maior <em>recall</em> é de 6%, e a acurácia (até 96,0%) praticamente repete a de quem nunca prevê uma quebra (95,8%). Quem olhasse só para a acurácia acharia o resultado excelente.</p>
 <p>A ordenação das máquinas, por outro lado, é bem melhor do que a de um sorteio. A AUC-PR da Random Forest, a maior das quatro, é de 0,27, enquanto um sorteio teria 0,04. Os modelos sabem, portanto, distinguir as máquinas de maior risco, e o que não funciona é o corte de 0,50. Esse valor é apenas o padrão do software e não leva em conta quanto custa cada erro, assunto da <a href="#sec-custos" class="quarto-xref"><span>Seção 4.6</span></a>.</p>
 </section>
 <section id="quanto-vale-preparar-as-variáveis" class="level3" data-number="4.5.3">
@@ -1159,7 +1168,7 @@ Tabela&nbsp;4.4: Métricas na validação (corte = 0,50)
 <span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">'+ tendência, uso e histórico'</span>: numericas,</span>
 <span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Para cada descrição, treinamos a floresta com o treino e medimos, na validação, a AUC-PR e a parte das quebras alcançadas com 20 inspeções por semana.</p>
+<p>Para cada descrição, treinamos a floresta com o treino e medimos, na validação, a AUC-PR e a parte das quebras alcançadas com 20 inspeções por semana (<a href="#tbl-manut-etapas" class="quarto-xref">Tabela&nbsp;<span>4.6</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>tr, va <span class="op">=</span> semanas.loc[treino.index], semanas.loc[validacao.index]</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>linhas <span class="op">=</span> []</span>
@@ -1175,7 +1184,7 @@ Tabela&nbsp;4.4: Métricas na validação (corte = 0,50)
 <div id="tbl-manut-etapas" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-manut-etapas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;4.5: Efeito da preparação das variáveis, na validação
+Tabela&nbsp;4.6: Efeito da preparação das variáveis, na validação
 </figcaption>
 <div aria-describedby="tbl-manut-etapas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1247,12 +1256,12 @@ Figura&nbsp;4.5: Taxa de quebra real por decil de risco, na validação.
 </div>
 </div>
 </div>
-<p>A capacidade da equipe de manutenção, porém, é contada em máquinas por semana. Para medir o que cada modelo entrega nessa condição, montamos para cada segunda-feira da validação a lista das 20 máquinas com maior probabilidade, 10% das 200 injetoras, e contamos quantas delas quebraram nos sete dias seguintes. Somando as semanas, obtemos quantas das 107 quebras da validação a equipe teria alcançado com as inspeções.</p>
+<p>A capacidade da equipe de manutenção, porém, é contada em máquinas por semana. Para medir o que cada modelo entrega nessa condição, montamos para cada segunda-feira da validação a lista das 20 máquinas com maior probabilidade, 10% das 200 injetoras, e contamos quantas delas quebraram nos sete dias seguintes. Somando as semanas, obtemos quantas das 107 quebras da validação a equipe teria alcançado com as inspeções (<a href="#tbl-manut-capacidade" class="quarto-xref">Tabela&nbsp;<span>4.7</span></a>).</p>
 <div class="cell">
 <div id="tbl-manut-capacidade" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-manut-capacidade-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;4.6: Quebras alcançadas com 20 inspeções por semana, na validação
+Tabela&nbsp;4.7: Quebras alcançadas com 20 inspeções por semana, na validação
 </figcaption>
 <div aria-describedby="tbl-manut-capacidade-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1360,7 +1369,7 @@ Figura&nbsp;4.6: Custo na validação em função do limiar, por modelo.
 <span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>lim_dias <span class="op">=</span> <span class="bu">min</span>(<span class="bu">range</span>(<span class="dv">20</span>, <span class="dv">125</span>, <span class="dv">5</span>),</span>
 <span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>               key<span class="op">=</span><span class="kw">lambda</span> n: custo(y_treino, treino[<span class="st">'dias_desde_manut'</span>] <span class="op">&gt;=</span> n))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Na tabela de custos, cada modelo aparece com o limiar de menor custo da <a href="#fig-manut-limiar" class="quarto-xref">Figura&nbsp;<span>4.6</span></a>, e as duas regras, com os limites encontrados no treino. Também entram os dois extremos, que são manter só a preventiva e inspecionar todas as máquinas toda semana. As inspeções por semana são a média das 13 semanas da validação, e o custo é o total desses três meses.</p>
+<p>Na <a href="#tbl-manut-custos" class="quarto-xref">Tabela&nbsp;<span>4.8</span></a>, cada modelo aparece com o limiar de menor custo da <a href="#fig-manut-limiar" class="quarto-xref">Figura&nbsp;<span>4.6</span></a>, e as duas regras, com os limites encontrados no treino. Também entram os dois extremos, que são manter só a preventiva e inspecionar todas as máquinas toda semana. As inspeções por semana são a média das 13 semanas da validação, e o custo é o total desses três meses.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>regras <span class="op">=</span> {</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Só a preventiva'</span>: <span class="kw">lambda</span> d: np.zeros(<span class="bu">len</span>(d), dtype<span class="op">=</span><span class="bu">bool</span>),</span>
@@ -1373,7 +1382,7 @@ Figura&nbsp;4.6: Custo na validação em função do limiar, por modelo.
 <div id="tbl-manut-custos" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-manut-custos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;4.7: Custo na validação, com o melhor limiar de cada modelo
+Tabela&nbsp;4.8: Custo na validação, com o melhor limiar de cada modelo
 </figcaption>
 <div aria-describedby="tbl-manut-custos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1467,12 +1476,12 @@ Tabela&nbsp;4.7: Custo na validação, com o melhor limiar de cada modelo
 </section>
 <section id="sec-precisao-recall" class="level3" data-number="4.6.2">
 <h3 data-number="4.6.2" class="anchored" data-anchor-id="sec-precisao-recall"><span class="header-section-number">4.6.2</span> Precisão ou <em>recall</em></h3>
-<p>O limiar também define o equilíbrio entre a precisão e o <em>recall</em>. Quando ele diminui, a lista cresce e alcança mais quebras, mas traz mais máquinas que não iam quebrar. Quando aumenta, a lista fica curta e certeira, e mais quebras passam sem aviso. A tabela mostra essa troca para o modelo de menor custo.</p>
+<p>O limiar também define o equilíbrio entre a precisão e o <em>recall</em>. Quando ele diminui, a lista cresce e alcança mais quebras, mas traz mais máquinas que não iam quebrar. Quando aumenta, a lista fica curta e certeira, e mais quebras passam sem aviso. A <a href="#tbl-manut-troca" class="quarto-xref">Tabela&nbsp;<span>4.9</span></a> mostra essa troca para o modelo de menor custo.</p>
 <div class="cell">
 <div id="tbl-manut-troca" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-manut-troca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;4.8: Precisão, recall e custo na validação, conforme o limiar
+Tabela&nbsp;4.9: Precisão, recall e custo na validação, conforme o limiar
 </figcaption>
 <div aria-describedby="tbl-manut-troca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1555,7 +1564,7 @@ Tabela&nbsp;4.8: Precisão, recall e custo na validação, conforme o limiar
 <div id="tbl-manut-teste" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-manut-teste-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;4.9: Desempenho nos três meses de teste
+Tabela&nbsp;4.10: Desempenho nos três meses de teste
 </figcaption>
 <div aria-describedby="tbl-manut-teste-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1626,7 +1635,7 @@ Tabela&nbsp;4.9: Desempenho nos três meses de teste
 </figure>
 </div>
 </div>
-<p>No teste, o modelo custa R$ 657 mil em três meses, contra R$ 830 mil de manter só a preventiva.</p>
+<p>No teste, o modelo custa R$ 657 mil em três meses, contra R$ 830 mil de manter só a preventiva (<a href="#tbl-manut-teste" class="quarto-xref">Tabela&nbsp;<span>4.10</span></a>).</p>
 <p>Para saber quanto essa economia depende das máquinas observadas, sorteamos 200 máquinas com reposição mil vezes e refazemos a conta. Sorteamos máquinas inteiras, com todas as suas semanas, porque as semanas de uma mesma injetora não são independentes.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> custo_por_maquina(inspeciona):</span>
@@ -1670,7 +1679,7 @@ Tabela&nbsp;4.9: Desempenho nos três meses de teste
 <div id="tbl-manut-novas" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-manut-novas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;4.10: Validação em máquinas presentes e ausentes no treino
+Tabela&nbsp;4.11: Validação em máquinas presentes e ausentes no treino
 </figcaption>
 <div aria-describedby="tbl-manut-novas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1703,7 +1712,7 @@ Tabela&nbsp;4.10: Validação em máquinas presentes e ausentes no treino
 </figure>
 </div>
 </div>
-<p>O desempenho cai pouco nas máquinas que o modelo nunca viu. A AUC-PR passa de 0,27 para 0,26, e o custo, de R$ 765 mil para R$ 790 mil, o que indica que os padrões aprendidos valem também para outras injetoras da fábrica. Uma máquina recém-instalada teria ainda a dificuldade de não possuir semanas anteriores para calcular as tendências.</p>
+<p>O desempenho cai pouco nas máquinas que o modelo nunca viu (<a href="#tbl-manut-novas" class="quarto-xref">Tabela&nbsp;<span>4.11</span></a>). A AUC-PR passa de 0,27 para 0,26, e o custo, de R$ 765 mil para R$ 790 mil, o que indica que os padrões aprendidos valem também para outras injetoras da fábrica. Uma máquina recém-instalada teria ainda a dificuldade de não possuir semanas anteriores para calcular as tendências.</p>
 </section>
 </section>
 <section id="sec-backtest" class="level2" data-number="4.8">
@@ -1755,12 +1764,12 @@ Figura&nbsp;4.7: Custo acumulado de cada estratégia no backtest, de julho a dez
 </div>
 </div>
 </div>
-<p>A tabela seguinte separa o resultado do modelo por mês, com a economia em relação a manter só a preventiva.</p>
+<p>A <a href="#tbl-manut-backtest" class="quarto-xref">Tabela&nbsp;<span>4.12</span></a> separa o resultado do modelo por mês, com a economia em relação a manter só a preventiva.</p>
 <div class="cell">
 <div id="tbl-manut-backtest" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-manut-backtest-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;4.11: Resultado mensal do modelo no backtest, em relação a manter só a preventiva
+Tabela&nbsp;4.12: Resultado mensal do modelo no backtest, em relação a manter só a preventiva
 </figcaption>
 <div aria-describedby="tbl-manut-backtest-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1859,7 +1868,7 @@ Tabela&nbsp;4.11: Resultado mensal do modelo no backtest, em relação a manter 
 <div id="tbl-manut-natureza" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-manut-natureza-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;4.12: Quebras do teste apontadas pelo modelo, por natureza
+Tabela&nbsp;4.13: Quebras do teste apontadas pelo modelo, por natureza
 </figcaption>
 <div aria-describedby="tbl-manut-natureza-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1892,7 +1901,7 @@ Tabela&nbsp;4.12: Quebras do teste apontadas pelo modelo, por natureza
 </figure>
 </div>
 </div>
-<p>O modelo aponta 46% das quebras graduais e 6% das súbitas. Este último percentual é próximo do que se obteria por acaso, já que o modelo inspeciona 6% das máquinas a cada semana e há apenas 18 quebras súbitas no teste. Outro algoritmo não resolveria o problema com esses dados, porque os sensores não trazem sinal dessas quebras.</p>
+<p>O modelo aponta 46% das quebras graduais e 6% das súbitas (<a href="#tbl-manut-natureza" class="quarto-xref">Tabela&nbsp;<span>4.13</span></a>). Este último percentual é próximo do que se obteria por acaso, já que o modelo inspeciona 6% das máquinas a cada semana e há apenas 18 quebras súbitas no teste. Outro algoritmo não resolveria o problema com esses dados, porque os sensores não trazem sinal dessas quebras.</p>
 <p>Com essa informação, podemos corrigir a suposição feita na <a href="#sec-custos" class="quarto-xref"><span>Seção 4.6</span></a>. Uma inspeção não encontra nada em uma máquina que terá uma quebra súbita, e a fábrica paga pela inspeção e também pela quebra. Feita a correção, o custo no teste sobe de R$ 657 mil para R$ 665 mil, e a economia passa de 21% para 20%.</p>
 <p>Também podemos calcular o menor custo possível. Quem soubesse de antemão todas as quebras graduais gastaria R$ 343 mil, uma economia de 59%. O modelo captura cerca de 34% dessa economia. A diferença vem das quebras graduais que ele não aponta e das inspeções que não encontram problema.</p>
 </section>
@@ -1954,7 +1963,7 @@ Figura&nbsp;4.8: Taxa de quebra gradual nos sete dias seguintes, pela proporçã
 <div id="tbl-manut-reciclado" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-manut-reciclado-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;4.13: Efeito de incluir a informação sobre o reciclado, na validação
+Tabela&nbsp;4.14: Efeito de incluir a informação sobre o reciclado, na validação
 </figcaption>
 <div aria-describedby="tbl-manut-reciclado-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1984,18 +1993,18 @@ Tabela&nbsp;4.13: Efeito de incluir a informação sobre o reciclado, na valida�
 </figure>
 </div>
 </div>
-<p>Embora o reciclado acelere o desgaste, incluir essa informação quase não altera o modelo. Uma explicação provável é que o efeito desse desgaste já aparece nas leituras dos sensores.</p>
+<p>Embora o reciclado acelere o desgaste, incluir essa informação quase não altera o modelo (<a href="#tbl-manut-reciclado" class="quarto-xref">Tabela&nbsp;<span>4.14</span></a>). Uma explicação provável é que o efeito desse desgaste já aparece nas leituras dos sensores.</p>
 <p>Para a Polímeros Magnus, a informação tem outro uso. O modelo indica quais máquinas inspecionar nesta semana, enquanto a relação com o reciclado permite discutir quanto a economia na matéria-prima custa em manutenção. Nenhuma técnica aplicada às três tabelas iniciais chegaria a essa hipótese, que em um projeto real surgiria em uma conversa com as pessoas de compras e de produção. Ela precisaria ainda ser testada com um experimento, por exemplo variando a proporção de reciclado entre máquinas semelhantes.</p>
 </section>
 </section>
 <section id="uso-prático-e-implantação" class="level2" data-number="4.10">
 <h2 data-number="4.10" class="anchored" data-anchor-id="uso-prático-e-implantação"><span class="header-section-number">4.10</span> Uso prático e implantação</h2>
-<p>A cada segunda-feira, a equipe recebe uma lista com as máquinas acima do limiar, em ordem de risco, acompanhadas de algumas variáveis que ajudam a orientar a inspeção. A tabela abaixo mostra as primeiras posições da lista na primeira segunda-feira do teste.</p>
+<p>A cada segunda-feira, a equipe recebe uma lista com as máquinas acima do limiar, em ordem de risco, acompanhadas de algumas variáveis que ajudam a orientar a inspeção. A <a href="#tbl-manut-lista" class="quarto-xref">Tabela&nbsp;<span>4.15</span></a> mostra as primeiras posições da lista na primeira segunda-feira do teste.</p>
 <div class="cell">
 <div id="tbl-manut-lista" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-manut-lista-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;4.14: As máquinas de maior risco na primeira segunda-feira do teste
+Tabela&nbsp;4.15: As máquinas de maior risco na primeira segunda-feira do teste
 </figcaption>
 <div aria-describedby="tbl-manut-lista-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
