@@ -231,6 +231,13 @@ Um risco menos evidente está nas ordens registradas com atraso. Na Polímeros M
 
 ### As variáveis {#sec-variaveis}
 
+```{python}
+#| include: false
+# contagem para o texto, antes de as listas serem criadas no fim da seção:
+# idade e porte, média de 7 dias e tendência de cada sensor e outras 8 variáveis
+num['n_var_txt'] = str(2 + 2 * len(sensores) + 8)
+```
+
 A evolução das leituras descreve o estado de uma máquina melhor do que um único dia. Para cada segunda-feira, resumimos as semanas anteriores nas `r py$num$n_var_txt` variáveis da @tbl-manut-variaveis.
 
 | Grupo | Variáveis | O que captam |
@@ -351,7 +358,8 @@ categoricas = ['porte']
 
 ```{python}
 #| include: false
-num['n_var_txt'] = str(len(numericas) + len(categoricas))
+# confere a contagem usada no início da seção
+assert num['n_var_txt'] == str(len(numericas) + len(categoricas))
 num['n_semanas'] = fmt_int(len(semanas))
 num['n_quebras'] = fmt_int(semanas['quebra_7d'].sum())
 num['taxa'] = pct(semanas['quebra_7d'].mean())
