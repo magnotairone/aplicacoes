@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>2&nbsp; Atrasos de voos nos aeroportos de São Paulo – Ciência de Dados Aplicada</title>
+<title>3&nbsp; Atrasos de voos nos aeroportos de São Paulo – Ciência de Dados Aplicada</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -65,8 +65,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./01a_problemas_de_negocio.html" rel="next">
-<link href="./00_preciso_de_um_modelo.html" rel="prev">
+<link href="./02_classificacao_manutencao_preventiva.html" rel="next">
+<link href="./01a_problemas_de_negocio.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -123,7 +123,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01_analise_descritiva.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de São Paulo</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01_analise_descritiva.html">Análise descritiva</a></li><li class="breadcrumb-item"><a href="./01_analise_descritiva.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de São Paulo</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
@@ -160,33 +160,55 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Introdução</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./00_preciso_de_um_modelo.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Eu preciso de um modelo?</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./01_analise_descritiva.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de São Paulo</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./01a_problemas_de_negocio.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Dos problemas de negócio aos modelos</span></span></a>
-  </div>
-</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Classificação</span></a>
+ <span class="menu-text">Fundamentos</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00_preciso_de_um_modelo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Eu preciso de um modelo?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01a_problemas_de_negocio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Dos problemas de negócio aos modelos</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Análise descritiva</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01_analise_descritiva.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de São Paulo</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Classificação</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02_classificacao_manutencao_preventiva.html" class="sidebar-item-text sidebar-link">
@@ -197,13 +219,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
  <span class="menu-text">Regressão</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03_regressao.html" class="sidebar-item-text sidebar-link">
@@ -220,13 +242,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
  <span class="menu-text">Agrupamento</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04_cluster_538.html" class="sidebar-item-text sidebar-link">
@@ -243,13 +265,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
  <span class="menu-text">Regras de associação</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06_mercado.html" class="sidebar-item-text sidebar-link">
@@ -260,13 +282,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
  <span class="menu-text">Modelos de linguagem</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07_rag.html" class="sidebar-item-text sidebar-link">
@@ -277,13 +299,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
  <span class="menu-text">Modelos em uso</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10_monitoramento.html" class="sidebar-item-text sidebar-link">
@@ -314,34 +336,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Índice</h2>
    
   <ul>
-  <li><a href="#dados" id="toc-dados" class="nav-link active" data-scroll-target="#dados"><span class="header-section-number">2.1</span> Dados</a></li>
-  <li><a href="#ferramentas-da-análise-descritiva" id="toc-ferramentas-da-análise-descritiva" class="nav-link" data-scroll-target="#ferramentas-da-análise-descritiva"><span class="header-section-number">2.2</span> Ferramentas da análise descritiva</a>
+  <li><a href="#dados" id="toc-dados" class="nav-link active" data-scroll-target="#dados"><span class="header-section-number">3.1</span> Dados</a></li>
+  <li><a href="#ferramentas-da-análise-descritiva" id="toc-ferramentas-da-análise-descritiva" class="nav-link" data-scroll-target="#ferramentas-da-análise-descritiva"><span class="header-section-number">3.2</span> Ferramentas da análise descritiva</a>
   <ul class="collapse">
-  <li><a href="#tipos-de-variáveis" id="toc-tipos-de-variáveis" class="nav-link" data-scroll-target="#tipos-de-variáveis"><span class="header-section-number">2.2.1</span> Tipos de variáveis</a></li>
-  <li><a href="#medidas-resumo" id="toc-medidas-resumo" class="nav-link" data-scroll-target="#medidas-resumo"><span class="header-section-number">2.2.2</span> Medidas resumo</a></li>
-  <li><a href="#gráficos-para-uma-variável" id="toc-gráficos-para-uma-variável" class="nav-link" data-scroll-target="#gráficos-para-uma-variável"><span class="header-section-number">2.2.3</span> Gráficos para uma variável</a></li>
-  <li><a href="#gráficos-para-duas-variáveis" id="toc-gráficos-para-duas-variáveis" class="nav-link" data-scroll-target="#gráficos-para-duas-variáveis"><span class="header-section-number">2.2.4</span> Gráficos para duas variáveis</a></li>
+  <li><a href="#tipos-de-variáveis" id="toc-tipos-de-variáveis" class="nav-link" data-scroll-target="#tipos-de-variáveis"><span class="header-section-number">3.2.1</span> Tipos de variáveis</a></li>
+  <li><a href="#medidas-resumo" id="toc-medidas-resumo" class="nav-link" data-scroll-target="#medidas-resumo"><span class="header-section-number">3.2.2</span> Medidas resumo</a></li>
+  <li><a href="#gráficos-para-uma-variável" id="toc-gráficos-para-uma-variável" class="nav-link" data-scroll-target="#gráficos-para-uma-variável"><span class="header-section-number">3.2.3</span> Gráficos para uma variável</a></li>
+  <li><a href="#gráficos-para-duas-variáveis" id="toc-gráficos-para-duas-variáveis" class="nav-link" data-scroll-target="#gráficos-para-duas-variáveis"><span class="header-section-number">3.2.4</span> Gráficos para duas variáveis</a></li>
   </ul></li>
-  <li><a href="#o-diagnóstico-dos-atrasos" id="toc-o-diagnóstico-dos-atrasos" class="nav-link" data-scroll-target="#o-diagnóstico-dos-atrasos"><span class="header-section-number">2.3</span> O diagnóstico dos atrasos</a>
+  <li><a href="#o-diagnóstico-dos-atrasos" id="toc-o-diagnóstico-dos-atrasos" class="nav-link" data-scroll-target="#o-diagnóstico-dos-atrasos"><span class="header-section-number">3.3</span> O diagnóstico dos atrasos</a>
   <ul class="collapse">
-  <li><a href="#gargalos-rotas-e-companhias" id="toc-gargalos-rotas-e-companhias" class="nav-link" data-scroll-target="#gargalos-rotas-e-companhias"><span class="header-section-number">2.3.1</span> Gargalos: rotas e companhias</a></li>
-  <li><a href="#aeroportos-e-horários" id="toc-aeroportos-e-horários" class="nav-link" data-scroll-target="#aeroportos-e-horários"><span class="header-section-number">2.3.2</span> Aeroportos e horários</a></li>
-  <li><a href="#sazonalidade" id="toc-sazonalidade" class="nav-link" data-scroll-target="#sazonalidade"><span class="header-section-number">2.3.3</span> Sazonalidade</a></li>
-  <li><a href="#clima" id="toc-clima" class="nav-link" data-scroll-target="#clima"><span class="header-section-number">2.3.4</span> Clima</a></li>
-  <li><a href="#o-cenário-internacional" id="toc-o-cenário-internacional" class="nav-link" data-scroll-target="#o-cenário-internacional"><span class="header-section-number">2.3.5</span> O cenário internacional</a></li>
+  <li><a href="#gargalos-rotas-e-companhias" id="toc-gargalos-rotas-e-companhias" class="nav-link" data-scroll-target="#gargalos-rotas-e-companhias"><span class="header-section-number">3.3.1</span> Gargalos: rotas e companhias</a></li>
+  <li><a href="#aeroportos-e-horários" id="toc-aeroportos-e-horários" class="nav-link" data-scroll-target="#aeroportos-e-horários"><span class="header-section-number">3.3.2</span> Aeroportos e horários</a></li>
+  <li><a href="#sazonalidade" id="toc-sazonalidade" class="nav-link" data-scroll-target="#sazonalidade"><span class="header-section-number">3.3.3</span> Sazonalidade</a></li>
+  <li><a href="#clima" id="toc-clima" class="nav-link" data-scroll-target="#clima"><span class="header-section-number">3.3.4</span> Clima</a></li>
+  <li><a href="#o-cenário-internacional" id="toc-o-cenário-internacional" class="nav-link" data-scroll-target="#o-cenário-internacional"><span class="header-section-number">3.3.5</span> O cenário internacional</a></li>
   </ul></li>
-  <li><a href="#uso-prático" id="toc-uso-prático" class="nav-link" data-scroll-target="#uso-prático"><span class="header-section-number">2.4</span> Uso prático</a></li>
-  <li><a href="#conclusão" id="toc-conclusão" class="nav-link" data-scroll-target="#conclusão"><span class="header-section-number">2.5</span> Conclusão</a></li>
-  <li><a href="#referências-e-materiais-complementares" id="toc-referências-e-materiais-complementares" class="nav-link" data-scroll-target="#referências-e-materiais-complementares"><span class="header-section-number">2.6</span> Referências e materiais complementares</a></li>
+  <li><a href="#uso-prático" id="toc-uso-prático" class="nav-link" data-scroll-target="#uso-prático"><span class="header-section-number">3.4</span> Uso prático</a></li>
+  <li><a href="#conclusão" id="toc-conclusão" class="nav-link" data-scroll-target="#conclusão"><span class="header-section-number">3.5</span> Conclusão</a></li>
+  <li><a href="#referências-e-materiais-complementares" id="toc-referências-e-materiais-complementares" class="nav-link" data-scroll-target="#referências-e-materiais-complementares"><span class="header-section-number">3.6</span> Referências e materiais complementares</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01_analise_descritiva.html">Análise descritiva</a></li><li class="breadcrumb-item"><a href="./01_analise_descritiva.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de São Paulo</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de São Paulo</span></h1>
+<h1 class="title"><span id="sec-voos" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de São Paulo</span></span></h1>
 </div>
 
 
@@ -362,8 +384,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Suponha que a Magnitude Consultoria tenha sido contratada para fazer esse diagnóstico nos três aeroportos que atendem a cidade de São Paulo: Guarulhos (GRU), Congonhas (CGH) e Viracopos (VCP), em Campinas.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> A equipe analisa todos os voos domésticos que partiram desses aeroportos em 2025 e procura responder em que rotas e companhias os atrasos se concentram, se há diferença entre os aeroportos e entre os horários do dia, como a época do ano e o dia da semana afetam a operação e quanto o tempo ruim piora a pontualidade. No fim, olha à parte para os voos internacionais, que partem quase todos de Guarulhos.</p>
 <p>A ferramenta é a análise descritiva, que resume e visualiza os dados para encontrar padrões, sem construir modelos. Ela é o ponto de partida de qualquer projeto de dados e muitas vezes já basta para orientar decisões. As ferramentas básicas da estatística descritiva, que são os tipos de variáveis, as medidas resumo e os gráficos, aparecem ao longo do capítulo, cada uma aplicada a uma pergunta do caso.</p>
 <p>O capítulo segue as etapas do <a href="./glossario.html#gl-crisp-dm" class="termo" data-definicao="CRISP-DM. Processo que organiza um projeto de dados em seis fases, do entendimento do negócio à implantação, com idas e vindas entre elas.">CRISP-DM</a> apresentadas na introdução do livro, com exceção da modelagem e da avaliação, já que não há modelo. Primeiro apresenta as fontes e a preparação dos dados, depois as ferramentas da análise descritiva, e em seguida as aplica no diagnóstico dos atrasos, que trata das rotas e companhias, dos aeroportos e horários, da sazonalidade, do clima e dos voos internacionais. A seção de uso prático mostra como os resultados podem virar um painel de indicadores de pontualidade. Toda a análise é feita em R.</p>
-<section id="dados" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="dados"><span class="header-section-number">2.1</span> Dados</h2>
+<section id="dados" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="dados"><span class="header-section-number">3.1</span> Dados</h2>
 <p>Os voos vêm do <a href="https://siros.anac.gov.br/siros/registros/diversos/vra/">Voo Regular Ativo (VRA)</a>, base pública da Agência Nacional de Aviação Civil (ANAC) com um registro para cada etapa de voo regular operada no Brasil. Cada registro traz a companhia aérea, o número do voo, os aeroportos de origem e de destino, os horários previstos e realizados de partida e de chegada, o modelo da aeronave, o número de assentos e a situação do voo, realizado ou cancelado. Os horários estão no horário de Brasília. As condições do tempo vêm das observações meteorológicas que cada aeroporto emite de hora em hora, conhecidas pela sigla METAR, obtidas no arquivo do <a href="https://mesonet.agron.iastate.edu/request/download.phtml">Iowa Environmental Mesonet</a>, da Iowa State University. Os nomes e as coordenadas dos aeroportos vêm da base aberta <a href="https://ourairports.com/data/">OurAirports</a>.</p>
 <p>Os dados das três fontes foram baixados e processados em quatro tabelas no formato CSV. A de voos, compactada em gzip, tem um registro para cada voo de passageiros, nacional ou internacional, que partiu de um dos três aeroportos ou chegou a um deles em 2025. A de clima tem um registro por aeroporto e hora, e as de companhias e de aeroportos têm um registro para cada companhia aérea e cada aeroporto que aparece nos voos.</p>
 <p>A base inclui as chegadas, mas este capítulo usa só as partidas, que medem a operação no aeroporto de origem. A variável de atraso usada em toda a análise é <code>atraso_partida</code>, a diferença em minutos entre o horário real e o previsto da partida, com valores negativos para os voos que saíram adiantados. A tabela também traz o atraso na chegada, mas ele depende das condições no aeroporto de destino, que estão fora do escopo do diagnóstico.</p>
@@ -387,10 +409,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>voos <span class="ot">&lt;-</span> <span class="fu">filter</span>(partidas, <span class="sc">!</span>internacional)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>A <a href="#tbl-voos-amostra" class="quarto-xref">Tabela&nbsp;<span>3.1</span></a> mostra as primeiras partidas domésticas, com algumas das variáveis usadas no capítulo.</p>
 <div class="cell">
+<div id="tbl-voos-amostra" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-voos-amostra-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;3.1: Primeiras partidas domésticas da base
+</figcaption>
+<div aria-describedby="tbl-voos-amostra-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <div style="border: 1px solid #ddd; padding: 5px; overflow-x: scroll; width:100%; ">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">mes</th>
@@ -489,6 +518,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+</figure>
+</div>
+</div>
 <p>Em 2025, partiram dos três aeroportos 286.674 voos de passageiros, dos quais 42.624 foram internacionais. Os 244.050 voos domésticos formam a base da maior parte do capítulo. Desses, 3.902 (1,6%) foram cancelados e não têm horário real de partida. Eles ficam de fora das médias de atraso, mas não devem ser esquecidos, porque um voo cancelado costuma ser pior para o passageiro do que um voo atrasado.</p>
 <div class="callout callout-style-default callout-warning callout-titled" title="Dados e limitações">
 <div class="callout-header d-flex align-content-center">
@@ -503,7 +535,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Os dados cobrem um único ano, 2025. O clima está disponível só para os três aeroportos de São Paulo, e o tempo nos aeroportos de onde vêm as aeronaves, que pode atrasar as partidas seguintes, não entra na análise. O VRA tem um campo para a justificativa de cada atraso ou cancelamento, mas ele está vazio em todos os voos de 2025, de modo que a causa informada pelas companhias não está disponível. A análise é descritiva e mostra onde e quando os atrasos acontecem e o que vem associado a eles, sem provar causas.</p>
 </div>
 </div>
-<p>A <a href="#fig-voos-rotas" class="quarto-xref">Figura&nbsp;<span>2.1</span></a> mostra a malha doméstica de cada aeroporto. Cada linha liga o aeroporto a um destino, com espessura proporcional ao número de voos no ano, e as rotas dos outros dois aeroportos aparecem em cinza, para comparação. As coordenadas vêm da tabela de aeroportos.</p>
+<p>A <a href="#fig-voos-rotas" class="quarto-xref">Figura&nbsp;<span>3.1</span></a> mostra a malha doméstica de cada aeroporto. Cada linha liga o aeroporto a um destino, com espessura proporcional ao número de voos no ano, e as rotas dos outros dois aeroportos aparecem em cinza, para comparação. As coordenadas vêm da tabela de aeroportos.</p>
 <div class="cell" data-grade="mapa">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>malha <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(aeroporto, origem, destino, <span class="at">name =</span> <span class="st">"voos"</span>) <span class="sc">|&gt;</span></span>
@@ -537,7 +569,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <img src="01_analise_descritiva_files/figure-html/fig-voos-rotas-1.png" class="img-fluid figure-img" style="width:100.0%" alt="Três mapas do Brasil, um para cada aeroporto de origem (Guarulhos, Congonhas e Viracopos), com curvas que ligam o aeroporto a cada destino doméstico e espessura proporcional ao número de voos no ano. Guarulhos tem muitas rotas longas para o Norte e o Nordeste. Congonhas tem a malha mais curta, concentrada no Sudeste, no Sul e no litoral do Nordeste, com a rota mais grossa para o Rio de Janeiro. Viracopos tem a malha com mais destinos, muitos deles no interior do país.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-rotas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.1: Rotas dos voos domésticos que partem de cada aeroporto de São Paulo, em 2025.
+Figura&nbsp;3.1: Rotas dos voos domésticos que partem de cada aeroporto de São Paulo, em 2025.
 </figcaption>
 </figure>
 </div>
@@ -545,17 +577,17 @@ Figura&nbsp;2.1: Rotas dos voos domésticos que partem de cada aeroporto de São
 </div>
 <p>Os voos domésticos vão para 88 destinos, e a malha mostra que os aeroportos têm perfis diferentes. Viracopos é o que liga São Paulo a mais cidades, 76 destinos, e funciona como centro de conexões da Azul, que faz 93% das partidas de lá. Guarulhos concentra as rotas longas, para o Norte e o Nordeste, com 32% dos voos acima de 1.500 quilômetros, e é o centro de conexões da LATAM Brasil, com 61% das partidas. Congonhas, no meio da cidade, tem pista curta e a malha mais concentrada, com voos de distância mediana de 524 quilômetros, e só a ponte aérea com o Santos Dumont, no Rio de Janeiro, responde por 20% das suas partidas. Essas diferenças de perfil ajudam a entender as diferenças de desempenho que aparecem adiante.</p>
 </section>
-<section id="ferramentas-da-análise-descritiva" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="ferramentas-da-análise-descritiva"><span class="header-section-number">2.2</span> Ferramentas da análise descritiva</h2>
+<section id="ferramentas-da-análise-descritiva" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="ferramentas-da-análise-descritiva"><span class="header-section-number">3.2</span> Ferramentas da análise descritiva</h2>
 <p>A escolha da medida resumo e do gráfico depende do tipo de variável, por isso a seção começa pela classificação das variáveis.</p>
-<section id="tipos-de-variáveis" class="level3" data-number="2.2.1">
-<h3 data-number="2.2.1" class="anchored" data-anchor-id="tipos-de-variáveis"><span class="header-section-number">2.2.1</span> Tipos de variáveis</h3>
+<section id="tipos-de-variáveis" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="tipos-de-variáveis"><span class="header-section-number">3.2.1</span> Tipos de variáveis</h3>
 <p>O tipo de uma variável define como resumi-la e que gráfico usar. As variáveis qualitativas, ou categóricas, descrevem atributos. Elas são nominais quando as categorias não têm ordem, como o aeroporto de origem, o destino e a companhia aérea, e ordinais quando têm, como as faixas de atraso “no horário”, “até 15 minutos” e “mais de 15 minutos”. As variáveis quantitativas representam medidas numéricas. São contínuas quando podem assumir qualquer valor em um intervalo, como o tempo de voo (<code>tempo_voo</code>), a distância (<code>distancia</code>) e o atraso, e discretas quando assumem valores contáveis, como a hora prevista de partida (<code>hora</code>), o número de assentos (<code>assentos</code>) e o número de voos por dia.</p>
 <p>Variáveis de tempo, como o mês e o dia da semana, ficam no meio do caminho e podem ser tratadas como números ou como categorias ordenadas, conforme o objetivo da análise.</p>
 </section>
-<section id="medidas-resumo" class="level3" data-number="2.2.2">
-<h3 data-number="2.2.2" class="anchored" data-anchor-id="medidas-resumo"><span class="header-section-number">2.2.2</span> Medidas resumo</h3>
-<p>As medidas de posição indicam onde estão os valores. As mais usadas são o mínimo, o máximo, a média, a mediana, que é o valor que divide os dados ao meio, e os percentis. O percentil 90, por exemplo, é o valor abaixo do qual estão 90% dos dados. As medidas de dispersão indicam o quanto os valores variam e incluem a amplitude (o máximo menos o mínimo), o intervalo interquartil (a distância entre os percentis 25 e 75), a variância e o desvio padrão. A tabela a seguir traz essas medidas para o atraso na partida.</p>
+<section id="medidas-resumo" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="medidas-resumo"><span class="header-section-number">3.2.2</span> Medidas resumo</h3>
+<p>As medidas de posição indicam onde estão os valores. As mais usadas são o mínimo, o máximo, a média, a mediana, que é o valor que divide os dados ao meio, e os percentis. O percentil 90, por exemplo, é o valor abaixo do qual estão 90% dos dados. As medidas de dispersão indicam o quanto os valores variam e incluem a amplitude (o máximo menos o mínimo), o intervalo interquartil (a distância entre os percentis 25 e 75), a variância e o desvio padrão. A <a href="#tbl-voos-medidas" class="quarto-xref">Tabela&nbsp;<span>3.2</span></a> traz essas medidas para o atraso na partida.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>atraso <span class="ot">&lt;-</span> voos<span class="sc">$</span>atraso_partida[<span class="sc">!</span><span class="fu">is.na</span>(voos<span class="sc">$</span>atraso_partida)]</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -569,8 +601,14 @@ Figura&nbsp;2.1: Rotas dos voos domésticos que partem de cada aeroporto de São
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">`</span><span class="at">Atraso na partida (minutos)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="st">`</span><span class="at">Atraso na partida (minutos)</span><span class="st">`</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-voos-medidas" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-voos-medidas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;3.2: Medidas resumo do atraso na partida dos voos domésticos
+</figcaption>
+<div aria-describedby="tbl-voos-medidas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Medida</th>
@@ -612,6 +650,9 @@ Figura&nbsp;2.1: Rotas dos voos domésticos que partem de cada aeroporto de São
 </tr>
 </tbody>
 </table>
+</div>
+</div>
+</figure>
 </div>
 </div>
 <p>A média do atraso é de 7,8 minutos, e a mediana, de 1 minuto. Quase metade dos voos (49%) parte no horário ou adiantada, e a média fica acima da mediana porque é puxada por poucos atrasos muito longos, alguns de mais de dez horas. Quando a distribuição é <a href="./glossario.html#gl-assimetria" class="termo" data-definicao="Assimetria. Característica de uma distribuição em que os valores se estendem mais para um dos lados. Nos atrasos de voos, poucos valores muito altos puxam a média para cima.">assimétrica</a> assim, a média sozinha não descreve o voo típico.</p>
@@ -836,9 +877,9 @@ Figura&nbsp;2.1: Rotas dos voos domésticos que partem de cada aeroporto de São
 </div>
 </div>
 </section>
-<section id="gráficos-para-uma-variável" class="level3" data-number="2.2.3">
-<h3 data-number="2.2.3" class="anchored" data-anchor-id="gráficos-para-uma-variável"><span class="header-section-number">2.2.3</span> Gráficos para uma variável</h3>
-<p>O histograma mostra a distribuição de uma variável quantitativa. Ele divide os valores em faixas e conta quantas observações caem em cada uma. O histograma do atraso na partida (<a href="#fig-voos-histograma" class="quarto-xref">Figura&nbsp;<span>2.2</span></a>) confirma a assimetria, com a grande maioria dos voos perto de zero e uma cauda longa à direita. A figura mostra só os voos com até uma hora de antecipação e até três horas de atraso.</p>
+<section id="gráficos-para-uma-variável" class="level3" data-number="3.2.3">
+<h3 data-number="3.2.3" class="anchored" data-anchor-id="gráficos-para-uma-variável"><span class="header-section-number">3.2.3</span> Gráficos para uma variável</h3>
+<p>O histograma mostra a distribuição de uma variável quantitativa. Ele divide os valores em faixas e conta quantas observações caem em cada uma. O histograma do atraso na partida (<a href="#fig-voos-histograma" class="quarto-xref">Figura&nbsp;<span>3.2</span></a>) confirma a assimetria, com a grande maioria dos voos perto de zero e uma cauda longa à direita. A figura mostra só os voos com até uma hora de antecipação e até três horas de atraso.</p>
 <div class="cell" data-grade="horizontal">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>voos <span class="sc">|&gt;</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">between</span>(atraso_partida, <span class="sc">-</span><span class="dv">60</span>, <span class="dv">180</span>)) <span class="sc">|&gt;</span></span>
@@ -854,13 +895,13 @@ Figura&nbsp;2.1: Rotas dos voos domésticos que partem de cada aeroporto de São
 <img src="01_analise_descritiva_files/figure-html/fig-voos-histograma-1.png" class="img-fluid figure-img" alt="Histograma do atraso na partida, em minutos, de menos 60 a 180, em faixas de cinco minutos. A maior parte dos voos sai entre dez minutos antes e dez minutos depois do horário previsto, com o pico na faixa de cinco minutos antes até o horário exato, com cerca de 65 mil voos. À direita, a cauda é longa e decrescente e fica quase invisível depois de uma hora e meia de atraso." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-histograma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.2: Histograma do atraso na partida dos voos domésticos, de uma hora antes a três horas depois do horário previsto.
+Figura&nbsp;3.2: Histograma do atraso na partida dos voos domésticos, de uma hora antes a três horas depois do horário previsto.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>O gráfico de densidade é uma versão suavizada do histograma e facilita a comparação entre distribuições. O tempo de voo (<a href="#fig-voos-densidade" class="quarto-xref">Figura&nbsp;<span>2.3</span></a>) mostra de novo que os aeroportos têm perfis diferentes, com os voos de Congonhas mais curtos e os de Guarulhos com mais voos longos.</p>
+<p>O gráfico de densidade é uma versão suavizada do histograma e facilita a comparação entre distribuições. O tempo de voo (<a href="#fig-voos-densidade" class="quarto-xref">Figura&nbsp;<span>3.3</span></a>) mostra de novo que os aeroportos têm perfis diferentes, com os voos de Congonhas mais curtos e os de Guarulhos com mais voos longos.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>voos <span class="sc">|&gt;</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(tempo_voo), tempo_voo <span class="sc">&lt;=</span> <span class="dv">300</span>) <span class="sc">|&gt;</span></span>
@@ -875,13 +916,13 @@ Figura&nbsp;2.2: Histograma do atraso na partida dos voos domésticos, de uma ho
 <img src="01_analise_descritiva_files/figure-html/fig-voos-densidade-1.png" class="img-fluid figure-img" alt="Curvas de densidade do tempo de voo, em minutos, para os três aeroportos de origem. A curva de Congonhas tem o pico mais alto, perto de uma hora de voo, e cai rápido. As de Guarulhos e Viracopos são mais espalhadas, e a de Guarulhos tem uma segunda elevação perto de três horas de voo." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-densidade-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.3: Densidade do tempo de voo dos voos domésticos, por aeroporto de origem.
+Figura&nbsp;3.3: Densidade do tempo de voo dos voos domésticos, por aeroporto de origem.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>O gráfico de barras mostra a frequência de cada categoria de uma variável qualitativa. Ordenar as barras pelo tamanho facilita a leitura, como na <a href="#fig-voos-companhias" class="quarto-xref">Figura&nbsp;<span>2.4</span></a>.</p>
+<p>O gráfico de barras mostra a frequência de cada categoria de uma variável qualitativa. Ordenar as barras pelo tamanho facilita a leitura, como na <a href="#fig-voos-companhias" class="quarto-xref">Figura&nbsp;<span>3.4</span></a>.</p>
 <div class="cell" data-grade="vertical">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>voos <span class="sc">|&gt;</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(nome_companhia) <span class="sc">|&gt;</span></span>
@@ -896,14 +937,14 @@ Figura&nbsp;2.3: Densidade do tempo de voo dos voos domésticos, por aeroporto d
 <img src="01_analise_descritiva_files/figure-html/fig-voos-companhias-1.png" class="img-fluid figure-img" alt="Barras horizontais com o número de voos domésticos por companhia aérea, em ordem decrescente. A LATAM Brasil tem cerca de 100 mil voos, a Azul cerca de 73 mil e a GOL cerca de 68 mil. As barras de Azul Conecta, Voepass, Sideral, Placar e Avion Express Brasil são quase invisíveis nessa escala." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-companhias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.4: Número de voos domésticos por companhia aérea.
+Figura&nbsp;3.4: Número de voos domésticos por companhia aérea.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>Três companhias, LATAM, Azul e GOL, fazem 98,8% dos voos domésticos. As demais aparecem no gráfico, mas suas barras são quase invisíveis na mesma escala.</p>
-<p>O gráfico de setores, ou de pizza, mostra a proporção de cada categoria no total. Ele é popular, mas deve ser usado com cuidado, porque o olho humano compara mal ângulos e áreas, e com mais de três ou quatro categorias as fatias ficam difíceis de distinguir. Na <a href="#fig-voos-setores" class="quarto-xref">Figura&nbsp;<span>2.5</span></a>, com apenas três aeroportos, ele funciona razoavelmente, mas o gráfico de barras costuma ser mais claro.</p>
+<p>O gráfico de setores, ou de pizza, mostra a proporção de cada categoria no total. Ele é popular, mas deve ser usado com cuidado, porque o olho humano compara mal ângulos e áreas, e com mais de três ou quatro categorias as fatias ficam difíceis de distinguir. Na <a href="#fig-voos-setores" class="quarto-xref">Figura&nbsp;<span>3.5</span></a>, com apenas três aeroportos, ele funciona razoavelmente, mas o gráfico de barras costuma ser mais claro.</p>
 <div class="cell" data-grade="mapa">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>voos <span class="sc">|&gt;</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(aeroporto) <span class="sc">|&gt;</span></span>
@@ -918,16 +959,16 @@ Figura&nbsp;2.4: Número de voos domésticos por companhia aérea.
 <img src="01_analise_descritiva_files/figure-html/fig-voos-setores-1.png" class="img-fluid figure-img" alt="Gráfico de pizza com a participação dos três aeroportos de origem nos voos domésticos. Guarulhos e Congonhas têm fatias parecidas, de cerca de 39% cada, e Viracopos fica com cerca de 22%." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-setores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.5: Participação de cada aeroporto de origem no total de voos domésticos.
+Figura&nbsp;3.5: Participação de cada aeroporto de origem no total de voos domésticos.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="gráficos-para-duas-variáveis" class="level3" data-number="2.2.4">
-<h3 data-number="2.2.4" class="anchored" data-anchor-id="gráficos-para-duas-variáveis"><span class="header-section-number">2.2.4</span> Gráficos para duas variáveis</h3>
-<p>O boxplot resume a distribuição de uma variável quantitativa e serve bem para comparar grupos. A caixa vai do percentil 25 ao 75, a linha no meio da caixa é a mediana, e as hastes se estendem até 1,5 intervalo interquartil a partir da caixa. Os pontos além das hastes são <a href="./glossario.html#gl-valor-atipico" class="termo" data-definicao="Valor atípico (outlier). Observação muito distante das demais. Pode ser um erro de registro ou um caso real e raro, e a origem deve ser investigada antes de removê-la.">valores atípicos</a>, ou <em>outliers</em>. A <a href="#fig-voos-boxplot" class="quarto-xref">Figura&nbsp;<span>2.6</span></a> compara o atraso na partida entre os aeroportos, com o eixo cortado em duas horas para que as caixas fiquem visíveis.</p>
+<section id="gráficos-para-duas-variáveis" class="level3" data-number="3.2.4">
+<h3 data-number="3.2.4" class="anchored" data-anchor-id="gráficos-para-duas-variáveis"><span class="header-section-number">3.2.4</span> Gráficos para duas variáveis</h3>
+<p>O boxplot resume a distribuição de uma variável quantitativa e serve bem para comparar grupos. A caixa vai do percentil 25 ao 75, a linha no meio da caixa é a mediana, e as hastes se estendem até 1,5 intervalo interquartil a partir da caixa. Os pontos além das hastes são <a href="./glossario.html#gl-valor-atipico" class="termo" data-definicao="Valor atípico (outlier). Observação muito distante das demais. Pode ser um erro de registro ou um caso real e raro, e a origem deve ser investigada antes de removê-la.">valores atípicos</a>, ou <em>outliers</em>. A <a href="#fig-voos-boxplot" class="quarto-xref">Figura&nbsp;<span>3.6</span></a> compara o atraso na partida entre os aeroportos, com o eixo cortado em duas horas para que as caixas fiquem visíveis.</p>
 <div class="cell" data-grade="horizontal">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>voos <span class="sc">|&gt;</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(atraso_partida)) <span class="sc">|&gt;</span></span>
@@ -942,14 +983,14 @@ Figura&nbsp;2.5: Participação de cada aeroporto de origem no total de voos dom
 <img src="01_analise_descritiva_files/figure-html/fig-voos-boxplot-1.png" class="img-fluid figure-img" alt="Boxplots do atraso na partida, em minutos, por aeroporto de origem, com o eixo de menos 30 a 120. A caixa de Guarulhos vai de 2 minutos antes a 15 minutos depois do horário, com mediana de 4 minutos. As de Congonhas e Viracopos vão de 5 minutos antes a 9 e 7 minutos depois, com medianas perto de zero. Nos três, os valores atípicos formam uma faixa contínua acima das hastes até o limite do eixo." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-boxplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.6: Atraso na partida dos voos domésticos, por aeroporto de origem. O eixo vertical foi cortado em duas horas.
+Figura&nbsp;3.6: Atraso na partida dos voos domésticos, por aeroporto de origem. O eixo vertical foi cortado em duas horas.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>As medianas dos três aeroportos ficam perto de zero, e as diferenças aparecem no lado dos atrasos, com a caixa de Guarulhos mais alta que as outras duas.</p>
-<p>As barras empilhadas em 100% mostram como uma variável qualitativa se divide dentro de cada categoria de outra. A <a href="#fig-voos-situacao" class="quarto-xref">Figura&nbsp;<span>2.7</span></a> mostra, em cada aeroporto, a situação dos voos na partida, uma variável ordinal criada a partir do atraso.</p>
+<p>As barras empilhadas em 100% mostram como uma variável qualitativa se divide dentro de cada categoria de outra. A <a href="#fig-voos-situacao" class="quarto-xref">Figura&nbsp;<span>3.7</span></a> mostra, em cada aeroporto, a situação dos voos na partida, uma variável ordinal criada a partir do atraso.</p>
 <div class="cell" data-grade="horizontal" data-paleta="petroleo, limao, laranja, cinza">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>voos <span class="sc">|&gt;</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">situacao =</span> <span class="fu">case_when</span>(</span>
@@ -971,13 +1012,13 @@ Figura&nbsp;2.6: Atraso na partida dos voos domésticos, por aeroporto de origem
 <img src="01_analise_descritiva_files/figure-html/fig-voos-situacao-1.png" class="img-fluid figure-img" alt="Barras empilhadas em 100% com a situação dos voos na partida, por aeroporto de origem. Em Guarulhos, cerca de 37% dos voos saem no horário ou adiantados, 37% com até 15 minutos de atraso e 24% com mais de 15 minutos. Em Congonhas e Viracopos, os voos no horário são 54% e 60%, e os atrasos de mais de 15 minutos ficam perto de 16% e 15%. Os cancelamentos são uma faixa fina, abaixo de 2%, nos três aeroportos." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-situacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.7: Situação dos voos domésticos na partida, por aeroporto de origem.
+Figura&nbsp;3.7: Situação dos voos domésticos na partida, por aeroporto de origem.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>O gráfico de dispersão mostra a relação entre duas variáveis quantitativas. A relação entre a distância e o tempo de voo (<a href="#fig-voos-dispersao" class="quarto-xref">Figura&nbsp;<span>2.8</span></a>) é quase uma reta, como esperado. Com quase 250 mil voos, os pontos se sobreporiam a ponto de virar uma mancha, e por isso a figura usa uma amostra de 5 mil voos.</p>
+<p>O gráfico de dispersão mostra a relação entre duas variáveis quantitativas. A relação entre a distância e o tempo de voo (<a href="#fig-voos-dispersao" class="quarto-xref">Figura&nbsp;<span>3.8</span></a>) é quase uma reta, como esperado. Com quase 250 mil voos, os pontos se sobreporiam a ponto de virar uma mancha, e por isso a figura usa uma amostra de 5 mil voos.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>voos <span class="sc">|&gt;</span></span>
@@ -994,13 +1035,13 @@ Figura&nbsp;2.7: Situação dos voos domésticos na partida, por aeroporto de or
 <img src="01_analise_descritiva_files/figure-html/fig-voos-dispersao-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão da distância, em quilômetros, pelo tempo de voo, em minutos, para uma amostra de 5 mil voos. Os pontos seguem quase uma reta crescente, de cerca de uma hora de voo para 300 quilômetros a cerca de quatro horas para 2.700 quilômetros, e formam colunas verticais, porque cada rota tem uma distância fixa." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-dispersao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.8: Distância e tempo de voo, em uma amostra de 5 mil voos domésticos.
+Figura&nbsp;3.8: Distância e tempo de voo, em uma amostra de 5 mil voos domésticos.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Uma relação menos óbvia aparece quando os voos são resumidos por destino. A <a href="#fig-voos-destinos" class="quarto-xref">Figura&nbsp;<span>2.9</span></a> mostra a distância média e o atraso médio na partida dos voos para cada destino com pelo menos 300 voos no ano.</p>
+<p>Uma relação menos óbvia aparece quando os voos são resumidos por destino. A <a href="#fig-voos-destinos" class="quarto-xref">Figura&nbsp;<span>3.9</span></a> mostra a distância média e o atraso médio na partida dos voos para cada destino com pelo menos 300 voos no ano.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>por_destino <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(atraso_partida)) <span class="sc">|&gt;</span></span>
@@ -1025,7 +1066,7 @@ Figura&nbsp;2.8: Distância e tempo de voo, em uma amostra de 5 mil voos domést
 <img src="01_analise_descritiva_files/figure-html/fig-voos-destinos-1.png" class="img-fluid figure-img" alt="Gráfico de bolhas da distância média pelo atraso médio na partida, com um ponto por destino e tamanho proporcional ao número de voos. A maioria dos destinos a menos de mil quilômetros tem atraso médio entre 6 e 10 minutos, e os destinos a mais de 2 mil quilômetros ficam entre 8 e 16 minutos, formando uma tendência crescente. Os seis destinos com os maiores atrasos médios aparecem identificados pela sigla, com Porto Velho (PVH) e São Luís (SLZ) no topo, perto de 15 minutos." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-destinos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.9: Distância média e atraso médio na partida, por destino. O tamanho do ponto indica o número de voos.
+Figura&nbsp;3.9: Distância média e atraso médio na partida, por destino. O tamanho do ponto indica o número de voos.
 </figcaption>
 </figure>
 </div>
@@ -1034,11 +1075,11 @@ Figura&nbsp;2.9: Distância média e atraso médio na partida, por destino. O ta
 <p>A <a href="./glossario.html#gl-correlacao" class="termo" data-definicao="Correlação. Medida, de -1 a 1, de quanto duas variáveis variam juntas em linha reta. Uma correlação alta não prova que uma causa a outra.">correlação</a> entre as duas variáveis é de 0,54, o que indica uma relação positiva moderada, e os voos para destinos mais distantes tendem a partir com mais atraso. Isso não quer dizer que a distância cause o atraso. Dos voos domésticos com mais de 1.500 quilômetros, 63% saem de Guarulhos, o aeroporto com mais atrasos, e a distância pode estar apenas acompanhando o aeroporto de origem. Quando a correlação é calculada separadamente em cada aeroporto, ela praticamente desaparece em Congonhas (-0,06) e em Viracopos (-0,08) e cai para 0,34 em Guarulhos. Uma terceira variável ligada às duas pode criar uma correlação que não existe dentro de cada grupo, e esse é um dos motivos para não ler uma correlação como causa.</p>
 </section>
 </section>
-<section id="o-diagnóstico-dos-atrasos" class="level2" data-number="2.3">
-<h2 data-number="2.3" class="anchored" data-anchor-id="o-diagnóstico-dos-atrasos"><span class="header-section-number">2.3</span> O diagnóstico dos atrasos</h2>
+<section id="o-diagnóstico-dos-atrasos" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="o-diagnóstico-dos-atrasos"><span class="header-section-number">3.3</span> O diagnóstico dos atrasos</h2>
 <p>A análise retoma as perguntas da Magnitude Consultoria na ordem em que foram apresentadas, começando pelas rotas e companhias com mais atrasos e passando pelos aeroportos e horários, pela época do ano, pelo clima e, por fim, pelos voos internacionais.</p>
-<section id="gargalos-rotas-e-companhias" class="level3" data-number="2.3.1">
-<h3 data-number="2.3.1" class="anchored" data-anchor-id="gargalos-rotas-e-companhias"><span class="header-section-number">2.3.1</span> Gargalos: rotas e companhias</h3>
+<section id="gargalos-rotas-e-companhias" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="gargalos-rotas-e-companhias"><span class="header-section-number">3.3.1</span> Gargalos: rotas e companhias</h3>
 <p>Para encontrar os gargalos, a equipe calcula, para cada rota (origem e destino), o atraso médio na partida e o percentual de voos com mais de 15 minutos de atraso. Entram só as rotas com pelo menos 300 voos no ano, para que a média não dependa de poucos voos.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>rotas <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
@@ -1055,8 +1096,14 @@ Figura&nbsp;2.9: Distância média e atraso médio na partida, por destino. O ta
 <span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>rotas_criticas <span class="ot">&lt;-</span> <span class="fu">slice_head</span>(rotas, <span class="at">n =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-voos-rotas" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-voos-rotas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;3.3: As dez rotas domésticas com maior atraso médio na partida, entre as que têm pelo menos 300 voos no ano
+</figcaption>
+<div aria-describedby="tbl-voos-rotas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Rota</th>
@@ -1141,8 +1188,11 @@ Figura&nbsp;2.9: Distância média e atraso médio na partida, por destino. O ta
 </table>
 </div>
 </div>
-<p>Das 125 rotas analisadas, as dez com maior atraso médio na partida têm atrasos médios de 13,0 a 23,5 minutos, e 8 delas partem de Guarulhos. Na coluna de companhias, 2 são operadas só pela LATAM (código TAM), GRU → PVH e GRU → LDB. Nessas duas rotas, o efeito da rota não pode ser separado do efeito da companhia. O atraso pode vir da operação da companhia, do aeroporto, da rota ou de tudo isso junto, e os dados descritivos não dizem qual. Também vale dimensionar o problema. Essas dez rotas somam 6,0% dos voos domésticos, e resolver os atrasos delas não muda o quadro geral.</p>
-<p>A comparação entre as companhias completa o quadro (<a href="#fig-voos-atraso-companhia" class="quarto-xref">Figura&nbsp;<span>2.10</span></a>). Entram as companhias com pelo menos 500 voos no ano.</p>
+</figure>
+</div>
+</div>
+<p>Das 125 rotas analisadas, as dez com maior atraso médio na partida (<a href="#tbl-voos-rotas" class="quarto-xref">Tabela&nbsp;<span>3.3</span></a>) têm atrasos médios de 13,0 a 23,5 minutos, e 8 delas partem de Guarulhos. Na coluna de companhias, 2 são operadas só pela LATAM (código TAM), GRU → PVH e GRU → LDB. Nessas duas rotas, o efeito da rota não pode ser separado do efeito da companhia. O atraso pode vir da operação da companhia, do aeroporto, da rota ou de tudo isso junto, e os dados descritivos não dizem qual. Também vale dimensionar o problema. Essas dez rotas somam 6,0% dos voos domésticos, e resolver os atrasos delas não muda o quadro geral.</p>
+<p>A comparação entre as companhias completa o quadro (<a href="#fig-voos-atraso-companhia" class="quarto-xref">Figura&nbsp;<span>3.10</span></a>). Entram as companhias com pelo menos 500 voos no ano.</p>
 <div class="cell" data-grade="vertical">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>por_companhia <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(atraso_partida)) <span class="sc">|&gt;</span></span>
@@ -1162,14 +1212,14 @@ Figura&nbsp;2.9: Distância média e atraso médio na partida, por destino. O ta
 <img src="01_analise_descritiva_files/figure-html/fig-voos-atraso-companhia-1.png" class="img-fluid figure-img" alt="Barras horizontais com o percentual de voos com mais de 15 minutos de atraso na partida, por companhia aérea, em ordem decrescente. A Voepass tem perto de 39%, a LATAM Brasil 24%, a Azul Conecta e a GOL perto de 18%, e a Azul 15%." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-atraso-companhia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.10: Percentual de voos domésticos com mais de 15 minutos de atraso na partida, por companhia aérea.
+Figura&nbsp;3.10: Percentual de voos domésticos com mais de 15 minutos de atraso na partida, por companhia aérea.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>Entre as três grandes, a LATAM tem o maior percentual de voos atrasados, 24%, contra 18% da GOL e 15% da Azul. A Voepass tem o pior resultado, com 39%, mas com poucos voos, e eles só aparecem na base até março.</p>
-<p>Esse resultado lembra o de Guarulhos, e não por acaso. Guarulhos é o centro de conexões da LATAM, e boa parte dos voos da companhia sai de lá, de modo que o desempenho de um se mistura com o do outro. Uma forma de separar parte desse efeito é comparar a mesma companhia em aeroportos diferentes (<a href="#fig-voos-cia-aeroporto" class="quarto-xref">Figura&nbsp;<span>2.11</span></a>).</p>
+<p>Esse resultado lembra o de Guarulhos, e não por acaso. Guarulhos é o centro de conexões da LATAM, e boa parte dos voos da companhia sai de lá, de modo que o desempenho de um se mistura com o do outro. Uma forma de separar parte desse efeito é comparar a mesma companhia em aeroportos diferentes (<a href="#fig-voos-cia-aeroporto" class="quarto-xref">Figura&nbsp;<span>3.11</span></a>).</p>
 <div class="cell" data-grade="horizontal">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>cia_aeroporto <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(companhia <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"TAM"</span>, <span class="st">"GLO"</span>, <span class="st">"AZU"</span>), <span class="sc">!</span><span class="fu">is.na</span>(atraso_partida)) <span class="sc">|&gt;</span></span>
@@ -1189,7 +1239,7 @@ Figura&nbsp;2.10: Percentual de voos domésticos com mais de 15 minutos de atras
 <img src="01_analise_descritiva_files/figure-html/fig-voos-cia-aeroporto-1.png" class="img-fluid figure-img" alt="Barras agrupadas com o percentual de voos com mais de 15 minutos de atraso na partida da LATAM, da GOL e da Azul em cada aeroporto de origem. A LATAM tem cerca de 28% em Guarulhos e 18% em Congonhas e não aparece em Viracopos. A GOL tem 21% em Guarulhos, 16% em Congonhas e 12% em Viracopos. A Azul tem 11% em Guarulhos e 15% em Congonhas e em Viracopos." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-cia-aeroporto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.11: Percentual de voos domésticos com mais de 15 minutos de atraso na partida, por companhia e aeroporto de origem. Entram as combinações com pelo menos mil voos no ano.
+Figura&nbsp;3.11: Percentual de voos domésticos com mais de 15 minutos de atraso na partida, por companhia e aeroporto de origem. Entram as combinações com pelo menos mil voos no ano.
 </figcaption>
 </figure>
 </div>
@@ -1197,8 +1247,9 @@ Figura&nbsp;2.11: Percentual de voos domésticos com mais de 15 minutos de atras
 </div>
 <p>A LATAM atrasa mais de 15 minutos em 28% dos voos que saem de Guarulhos e em 18% dos que saem de Congonhas. A GOL segue o mesmo padrão, com 21% em Guarulhos e 16% em Congonhas. Com a Azul acontece o contrário, e os voos dela em Guarulhos (11%) atrasam menos que em Congonhas (15%) e em Viracopos (15%). O aeroporto, portanto, não explica tudo. Uma hipótese é que, para cada companhia, o aeroporto onde ela concentra as conexões acumula os atrasos que chegam de toda a malha, e Guarulhos tem esse papel para a LATAM e Viracopos para a Azul. Os dados são compatíveis com essa leitura, mas não a comprovam.</p>
 </section>
-<section id="aeroportos-e-horários" class="level3" data-number="2.3.2">
-<h3 data-number="2.3.2" class="anchored" data-anchor-id="aeroportos-e-horários"><span class="header-section-number">2.3.2</span> Aeroportos e horários</h3>
+<section id="aeroportos-e-horários" class="level3" data-number="3.3.2">
+<h3 data-number="3.3.2" class="anchored" data-anchor-id="aeroportos-e-horários"><span class="header-section-number">3.3.2</span> Aeroportos e horários</h3>
+<p>Para comparar os três aeroportos, a equipe resume as partidas de cada um no número de voos, no atraso médio e mediano e nas proporções de voos com mais de 15 minutos de atraso e de cancelados.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>por_aeroporto <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="at">Origem =</span> aeroporto) <span class="sc">|&gt;</span></span>
@@ -1209,8 +1260,14 @@ Figura&nbsp;2.11: Percentual de voos domésticos com mais de 15 minutos de atras
 <span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">% cancelados</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">pct</span>(<span class="fu">mean</span>(cancelado), <span class="dv">1</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-voos-aeroportos" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-voos-aeroportos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;3.4: Atraso e cancelamento dos voos domésticos, por aeroporto de origem
+</figcaption>
+<div aria-describedby="tbl-voos-aeroportos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Origem</th>
@@ -1250,8 +1307,11 @@ Figura&nbsp;2.11: Percentual de voos domésticos com mais de 15 minutos de atras
 </table>
 </div>
 </div>
-<p>Guarulhos tem o pior desempenho na partida, com atraso médio de 10,7 minutos e 25% dos voos com mais de 15 minutos de atraso. Em Viracopos, o melhor dos três, são 5,8 minutos e 15%. As medianas são parecidas e próximas de zero, e a diferença entre os aeroportos está na frequência e no tamanho dos atrasos, e não no voo típico.</p>
-<p>O horário revela o padrão mais forte da base (<a href="#fig-voos-atraso-hora" class="quarto-xref">Figura&nbsp;<span>2.12</span></a>). Congonhas só opera entre 6h e 23h, e as madrugadas dos outros dois aeroportos têm poucos voos domésticos, por isso o gráfico mostra apenas as horas com pelo menos 300 voos no ano em cada aeroporto.</p>
+</figure>
+</div>
+</div>
+<p>Guarulhos tem o pior desempenho na partida (<a href="#tbl-voos-aeroportos" class="quarto-xref">Tabela&nbsp;<span>3.4</span></a>), com atraso médio de 10,7 minutos e 25% dos voos com mais de 15 minutos de atraso. Em Viracopos, o melhor dos três, são 5,8 minutos e 15%. As medianas são parecidas e próximas de zero, e a diferença entre os aeroportos está na frequência e no tamanho dos atrasos, e não no voo típico.</p>
+<p>O horário revela o padrão mais forte da base (<a href="#fig-voos-atraso-hora" class="quarto-xref">Figura&nbsp;<span>3.12</span></a>). Congonhas só opera entre 6h e 23h, e as madrugadas dos outros dois aeroportos têm poucos voos domésticos, por isso o gráfico mostra apenas as horas com pelo menos 300 voos no ano em cada aeroporto.</p>
 <div class="cell" data-grade="horizontal">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>por_hora_aeroporto <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(atraso_partida)) <span class="sc">|&gt;</span></span>
@@ -1275,7 +1335,7 @@ Figura&nbsp;2.11: Percentual de voos domésticos com mais de 15 minutos de atras
 <img src="01_analise_descritiva_files/figure-html/fig-voos-atraso-hora-1.png" class="img-fluid figure-img" alt="Linhas com o percentual de voos com mais de 15 minutos de atraso na partida por hora prevista, uma para cada aeroporto de origem. Em Congonhas e Viracopos, a taxa sobe de cerca de 5% às 6h para perto de 25% e 22% no fim da tarde e depois cai. Guarulhos tem taxas mais altas e irregulares, com quedas no fim da manhã e picos ao meio-dia, às 18h e às 22h, quando chega perto de 39%. Só Guarulhos tem pontos à meia-noite e às 5h." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-atraso-hora-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.12: Percentual de voos domésticos com mais de 15 minutos de atraso na partida, por hora prevista e aeroporto de origem.
+Figura&nbsp;3.12: Percentual de voos domésticos com mais de 15 minutos de atraso na partida, por hora prevista e aeroporto de origem.
 </figcaption>
 </figure>
 </div>
@@ -1285,8 +1345,8 @@ Figura&nbsp;2.12: Percentual de voos domésticos com mais de 15 minutos de atras
 <p>Guarulhos segue a mesma tendência, com 7% dos voos das 6h atrasados, mas com taxas mais altas e uma curva irregular, que alterna horários bons e ruins e chega a 39% às 22h. A irregularidade pode estar ligada às ondas de chegadas e partidas de um centro de conexões, em que vários voos programados para a mesma hora dependem de passageiros vindos de outros voos, mas os dados não permitem confirmar essa explicação.</p>
 <p>Para quem administra a operação, isso indica onde agir. Proteger os primeiros voos do dia, prever folgas entre voos nos horários de pico e ter aeronaves e tripulações de reserva no fim da tarde e à noite, quando os atrasos se acumulam, são medidas que atacam a propagação.</p>
 </section>
-<section id="sazonalidade" class="level3" data-number="2.3.3">
-<h3 data-number="2.3.3" class="anchored" data-anchor-id="sazonalidade"><span class="header-section-number">2.3.3</span> Sazonalidade</h3>
+<section id="sazonalidade" class="level3" data-number="3.3.3">
+<h3 data-number="3.3.3" class="anchored" data-anchor-id="sazonalidade"><span class="header-section-number">3.3.3</span> Sazonalidade</h3>
 <div class="cell" data-grade="horizontal">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>por_mes <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(atraso_partida)) <span class="sc">|&gt;</span></span>
@@ -1306,13 +1366,13 @@ Figura&nbsp;2.12: Percentual de voos domésticos com mais de 15 minutos de atras
 <img src="01_analise_descritiva_files/figure-html/fig-voos-atraso-mes-1.png" class="img-fluid figure-img" alt="Barras com o percentual de voos com mais de 15 minutos de atraso na partida em cada mês. De janeiro a novembro, os valores ficam entre 14% e 22%, com os menores em março e maio. Dezembro se destaca, com perto de 39%." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-atraso-mes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.13: Percentual de voos domésticos com mais de 15 minutos de atraso na partida, por mês.
+Figura&nbsp;3.13: Percentual de voos domésticos com mais de 15 minutos de atraso na partida, por mês.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Como mostra a <a href="#fig-voos-atraso-mes" class="quarto-xref">Figura&nbsp;<span>2.13</span></a>, dezembro destoa do resto do ano, com 39% dos voos atrasados, seguido de longe por novembro, com 22%. O melhor mês é maio, com 14%. Dezembro reúne o movimento das festas de fim de ano e a estação das chuvas, e a piora se espalha pelo mês inteiro, com a taxa de atraso acima da média do ano em 28 dos 31 dias.</p>
+<p>Como mostra a <a href="#fig-voos-atraso-mes" class="quarto-xref">Figura&nbsp;<span>3.13</span></a>, dezembro destoa do resto do ano, com 39% dos voos atrasados, seguido de longe por novembro, com 22%. O melhor mês é maio, com 14%. Dezembro reúne o movimento das festas de fim de ano e a estação das chuvas, e a piora se espalha pelo mês inteiro, com a taxa de atraso acima da média do ano em 28 dos 31 dias.</p>
 <p>O mês também teve os dois piores dias do ano. Em 10/12 e 11/12, 26% e 15% dos voos domésticos foram cancelados, e 73% e 77% dos que partiram atrasaram mais de 15 minutos. O METAR desses dias registra rajadas de vento de até 96 km/h nos aeroportos de São Paulo. Sem esses dois dias, dezembro teria 37% dos voos atrasados e continuaria sendo o pior mês. Neste caso, os dias extremos pesam pouco na média mensal, mas nem sempre é assim. Um mês ruim pode refletir uma piora persistente ou alguns poucos dias extremos, as duas situações pedem respostas diferentes, e por isso convém olhar a série diária antes de tirar conclusões sobre um mês.</p>
 <div class="cell" data-grade="horizontal">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>dias_pt <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"domingo"</span>, <span class="st">"segunda"</span>, <span class="st">"terça"</span>, <span class="st">"quarta"</span>, <span class="st">"quinta"</span>, <span class="st">"sexta"</span>, <span class="st">"sábado"</span>)</span>
@@ -1335,16 +1395,16 @@ Figura&nbsp;2.13: Percentual de voos domésticos com mais de 15 minutos de atras
 <img src="01_analise_descritiva_files/figure-html/fig-voos-atraso-dia-1.png" class="img-fluid figure-img" alt="Barras com o percentual de voos com mais de 15 minutos de atraso na partida em cada dia da semana, de domingo a sábado. Sexta tem o maior percentual, perto de 24%, seguida de quinta, com 22%. Segunda, terça e quarta ficam perto de 19%, e domingo e sábado têm os menores, perto de 16% e 15%." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-atraso-dia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.14: Percentual de voos domésticos com mais de 15 minutos de atraso na partida, por dia da semana.
+Figura&nbsp;3.14: Percentual de voos domésticos com mais de 15 minutos de atraso na partida, por dia da semana.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Na semana (<a href="#fig-voos-atraso-dia" class="quarto-xref">Figura&nbsp;<span>2.14</span></a>), o pior dia é sexta, com 24% dos voos atrasados, e o melhor é sábado, com 15%, o dia com menos voos programados. Os dias úteis, que concentram as viagens a trabalho, ficam todos acima do fim de semana. A sazonalidade ajuda a planejar a capacidade, reforçando equipes e reservas nos meses e dias críticos.</p>
+<p>Na semana (<a href="#fig-voos-atraso-dia" class="quarto-xref">Figura&nbsp;<span>3.14</span></a>), o pior dia é sexta, com 24% dos voos atrasados, e o melhor é sábado, com 15%, o dia com menos voos programados. Os dias úteis, que concentram as viagens a trabalho, ficam todos acima do fim de semana. A sazonalidade ajuda a planejar a capacidade, reforçando equipes e reservas nos meses e dias críticos.</p>
 </section>
-<section id="clima" class="level3" data-number="2.3.4">
-<h3 data-number="2.3.4" class="anchored" data-anchor-id="clima"><span class="header-section-number">2.3.4</span> Clima</h3>
+<section id="clima" class="level3" data-number="3.3.4">
+<h3 data-number="3.3.4" class="anchored" data-anchor-id="clima"><span class="header-section-number">3.3.4</span> Clima</h3>
 <p>Para avaliar o papel do clima, a equipe junta a cada voo as condições do tempo no aeroporto de origem, na hora prevista da partida. A junção usa o aeroporto e a hora cheia, que identificam cada registro da tabela de clima.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>voos_clima <span class="ot">&lt;-</span> voos <span class="sc">|&gt;</span></span>
@@ -1353,7 +1413,7 @@ Figura&nbsp;2.14: Percentual de voos domésticos com mais de 15 minutos de atras
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>                   chuva, trovoada, nevoeiro),</span>
 <span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"origem"</span> <span class="ot">=</span> <span class="st">"aeroporto_icao"</span>, <span class="st">"data_hora"</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>O METAR não informa a quantidade de chuva, mas registra os fenômenos observados na hora, com códigos padronizados internacionalmente. A partir deles, a tabela de clima indica se havia chuva ou chuvisco, trovoada ou nevoeiro e névoa. A comparação a seguir separa os voos que partiram com e sem cada uma dessas condições, além de visibilidade abaixo de 5 quilômetros e vento médio de 30 km/h ou mais.</p>
+<p>O METAR não informa a quantidade de chuva, mas registra os fenômenos observados na hora, com códigos padronizados internacionalmente. A partir deles, a tabela de clima indica se havia chuva ou chuvisco, trovoada ou nevoeiro e névoa. A <a href="#tbl-voos-clima" class="quarto-xref">Tabela&nbsp;<span>3.5</span></a> separa os voos que partiram com e sem cada uma dessas condições, além de visibilidade abaixo de 5 quilômetros e vento médio de 30 km/h ou mais.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>compara <span class="ot">&lt;-</span> <span class="cf">function</span>(condicao, nome) {</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  voos_clima <span class="sc">|&gt;</span></span>
@@ -1375,8 +1435,14 @@ Figura&nbsp;2.14: Percentual de voos domésticos com mais de 15 minutos de atras
 <span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-voos-clima" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-voos-clima-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;3.5: Atraso e cancelamento dos voos domésticos com e sem cada condição do tempo na partida
+</figcaption>
+<div aria-describedby="tbl-voos-clima-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Condição</th>
@@ -1472,14 +1538,17 @@ Figura&nbsp;2.14: Percentual de voos domésticos com mais de 15 minutos de atras
 </table>
 </div>
 </div>
+</figure>
+</div>
+</div>
 <p>A trovoada é a condição mais associada aos atrasos. Com ela, 43% dos voos atrasam mais de 15 minutos, contra 19% sem trovoada, e os cancelamentos passam de 1,5% para 4,5%. A chuva tem um efeito parecido, embora menor, e o nevoeiro, a visibilidade baixa e o vento forte vêm em seguida. As trovoadas se concentram no verão, e 71% das horas com trovoada registradas nos três aeroportos caem entre dezembro e março.</p>
 <p>Ainda assim, o tempo ruim na hora da partida explica uma parte pequena do total de atrasos, porque atinge poucos voos. Só 10% dos voos partiram com alguma dessas condições. A taxa de atraso é de 18,1% com tempo bom e de 31,2% com tempo ruim. Se todos os voos tivessem a taxa observada com tempo bom, o percentual geral de voos com mais de 15 minutos de atraso cairia apenas de 19,5% para 18,1%.</p>
 <p>Essa conta considera só o tempo na origem e na hora prevista da partida. Uma trovoada no início da tarde pode atrasar voos que saem horas depois, já com tempo bom, e o tempo nos aeroportos de destino e ao longo da rota não está na base. Por isso, a análise não permite concluir que os demais atrasos vêm todos da operação.</p>
 </section>
-<section id="o-cenário-internacional" class="level3" data-number="2.3.5">
-<h3 data-number="2.3.5" class="anchored" data-anchor-id="o-cenário-internacional"><span class="header-section-number">2.3.5</span> O cenário internacional</h3>
+<section id="o-cenário-internacional" class="level3" data-number="3.3.5">
+<h3 data-number="3.3.5" class="anchored" data-anchor-id="o-cenário-internacional"><span class="header-section-number">3.3.5</span> O cenário internacional</h3>
 <p>Os 42.624 voos internacionais têm uma lógica diferente dos domésticos e por isso são analisados à parte. Eles partem quase todos de Guarulhos (94%), para 77 destinos em 37 países, e os principais são a Argentina, os Estados Unidos e o Chile. Boa parte dos voos de longa distância sai à noite, e 49% das partidas internacionais estão previstas entre 18h e 2h, contra 27% das domésticas. No conjunto, 23% dos voos internacionais partiram com mais de 15 minutos de atraso.</p>
-<p>A <a href="#fig-voos-malha-internacional" class="quarto-xref">Figura&nbsp;<span>2.15</span></a> mostra a malha internacional de Guarulhos e de Viracopos, no mesmo formato do mapa dos voos domésticos. Para destacar os voos regulares, o mapa mostra só as rotas com pelo menos 50 voos no ano, cerca de um por semana.</p>
+<p>A <a href="#fig-voos-malha-internacional" class="quarto-xref">Figura&nbsp;<span>3.15</span></a> mostra a malha internacional de Guarulhos e de Viracopos, no mesmo formato do mapa dos voos domésticos. Para destacar os voos regulares, o mapa mostra só as rotas com pelo menos 50 voos no ano, cerca de um por semana.</p>
 <div class="cell" data-grade="mapa" data-paleta="petroleo, limao">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>malha_int <span class="ot">&lt;-</span> internacionais <span class="sc">|&gt;</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(aeroporto <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"GRU"</span>, <span class="st">"VCP"</span>)) <span class="sc">|&gt;</span></span>
@@ -1516,14 +1585,14 @@ Figura&nbsp;2.14: Percentual de voos domésticos com mais de 15 minutos de atras
 <img src="01_analise_descritiva_files/figure-html/fig-voos-malha-internacional-1.png" class="img-fluid figure-img" style="width:100.0%" alt="Dois mapas-múndi, um para Guarulhos e outro para Viracopos, cortados entre as Américas, a Europa, a África e o Oriente Médio, com curvas que ligam o aeroporto a cada destino internacional e espessura proporcional ao número de voos no ano. Guarulhos tem rotas para toda a América do Sul, a América do Norte, a Europa, a África e o Oriente Médio, com as mais grossas para Buenos Aires e Santiago. Viracopos tem sete rotas, para Lisboa, Porto, Madri, Paris, Orlando, Fort Lauderdale e Assunção.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-malha-internacional-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.15: Rotas internacionais com pelo menos 50 voos no ano que partem de Guarulhos e de Viracopos, em 2025.
+Figura&nbsp;3.15: Rotas internacionais com pelo menos 50 voos no ano que partem de Guarulhos e de Viracopos, em 2025.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>Guarulhos tem 40.256 voos internacionais no ano, para 71 destinos em 35 países, e liga São Paulo a todos os continentes que aparecem no mapa. Viracopos tem 2.368 voos, com uma malha regular concentrada em Portugal, na Flórida e em Paris, e alguns voos isolados que não passam do filtro do mapa.</p>
-<p>A maior parte desses voos é operada por companhias estrangeiras, e a diferença entre elas é grande (<a href="#fig-voos-internacionais" class="quarto-xref">Figura&nbsp;<span>2.16</span></a>).</p>
+<p>A maior parte desses voos é operada por companhias estrangeiras, e a diferença entre elas é grande (<a href="#fig-voos-internacionais" class="quarto-xref">Figura&nbsp;<span>3.16</span></a>).</p>
 <div class="cell" data-grade="vertical">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>int_companhia <span class="ot">&lt;-</span> internacionais <span class="sc">|&gt;</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(atraso_partida)) <span class="sc">|&gt;</span></span>
@@ -1543,7 +1612,7 @@ Figura&nbsp;2.15: Rotas internacionais com pelo menos 50 voos no ano que partem 
 <img src="01_analise_descritiva_files/figure-html/fig-voos-internacionais-1.png" class="img-fluid figure-img" alt="Barras horizontais com o percentual de voos internacionais com mais de 15 minutos de atraso na partida, por companhia aérea, em ordem decrescente. A Iberia tem o maior percentual, perto de 52%, seguida da Arajet, com 46%, e a Emirates tem o menor, perto de 7%. A maioria das companhias fica entre 15% e 30%." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-voos-internacionais-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2.16: Percentual de voos internacionais com mais de 15 minutos de atraso na partida, por companhia aérea. Entram as companhias com pelo menos 300 voos no ano.
+Figura&nbsp;3.16: Percentual de voos internacionais com mais de 15 minutos de atraso na partida, por companhia aérea. Entram as companhias com pelo menos 300 voos no ano.
 </figcaption>
 </figure>
 </div>
@@ -1552,13 +1621,19 @@ Figura&nbsp;2.16: Percentual de voos internacionais com mais de 15 minutos de at
 <p>O percentual de voos atrasados vai de 7%, na Emirates, a 52%, na Iberia. Parte dessa diferença pode não depender da operação em Guarulhos. Um voo internacional costuma usar a aeronave que acabou de chegar do exterior, e um atraso na origem estrangeira se transmite para a partida de volta. A base de chegadas permitiria verificar essa hipótese, comparando o atraso de cada partida com o da chegada da mesma companhia pouco antes, um exercício que fica como próximo passo.</p>
 </section>
 </section>
-<section id="uso-prático" class="level2" data-number="2.4">
-<h2 data-number="2.4" class="anchored" data-anchor-id="uso-prático"><span class="header-section-number">2.4</span> Uso prático</h2>
-<p>Em 2025, uma média de 128 voos domésticos por dia saiu dos três aeroportos com mais de 15 minutos de atraso. Para decidir por onde começar, a equipe da Magnitude Consultoria estimou quanto o percentual de voos atrasados no ano todo, hoje de 19,5%, cairia se um grupo de voos passasse a ter a taxa de atraso de um grupo comparável, chamado aqui de referência. O efeito no total depende de duas coisas, de quanto a taxa do grupo cai e de quantos voos o grupo tem.</p>
+<section id="uso-prático" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="uso-prático"><span class="header-section-number">3.4</span> Uso prático</h2>
+<p>Em 2025, uma média de 128 voos domésticos por dia saiu dos três aeroportos com mais de 15 minutos de atraso. Para decidir por onde começar, a equipe da Magnitude Consultoria estimou quanto o percentual de voos atrasados no ano todo, hoje de 19,5%, cairia se um grupo de voos passasse a ter a taxa de atraso de um grupo comparável, chamado aqui de referência. O efeito no total depende de duas coisas, de quanto a taxa do grupo cai e de quantos voos o grupo tem. A <a href="#tbl-voos-cenarios" class="quarto-xref">Tabela&nbsp;<span>3.6</span></a> traz essa conta para cinco grupos de voos.</p>
 <div class="cell">
+<div id="tbl-voos-cenarios" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-voos-cenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;3.6: Percentual de voos atrasados no ano se cada grupo tivesse a taxa de atraso da sua referência
+</figcaption>
+<div aria-describedby="tbl-voos-cenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <div style="border: 1px solid #ddd; padding: 5px; overflow-x: scroll; width:100%; ">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Grupo</th>
@@ -1621,6 +1696,9 @@ Figura&nbsp;2.16: Percentual de voos internacionais com mais de 15 minutos de at
 </div>
 </div>
 </div>
+</figure>
+</div>
+</div>
 <p>Dezembro mostra bem essa diferença. A taxa do mês cairia 21 pontos, mas, como dezembro tem menos de um décimo dos voos do ano, o total cai só 1,8 ponto. Guarulhos tem uma redução menor na própria taxa, mas concentra 40% dos voos. Os cenários se sobrepõem, porque boa parte dos voos da LATAM em Guarulhos também sai à tarde, e por isso as reduções não podem ser somadas. Eles servem para ordenar as frentes. As de maior potencial são Guarulhos, em especial a operação da companhia que tem lá seu centro de conexões, e o acúmulo de atrasos ao longo do dia. O clima, que costuma ser apontado primeiro como causa dos atrasos, é a frente de menor efeito, e 18% dos voos atrasam mais de 15 minutos mesmo saindo com tempo bom.</p>
 <p>Em Guarulhos, o primeiro passo é um grupo de trabalho entre a administração do aeroporto e a LATAM, que atrasa 28% dos voos lá e 18% em Congonhas. Comparar o tempo de solo nos dois aeroportos, do desembarque ao embarque, ajudaria a localizar a diferença nos processos de pátio, nas posições de embarque ou nas conexões. Para o acúmulo ao longo do dia, as medidas naturais são proteger as primeiras partidas, que quase não atrasam, negociar com as companhias folgas maiores entre voos nas faixas da tarde e reforçar as equipes de solo e de inspeção de segurança a partir das 15h. Dezembro pede um plano de alta temporada preparado com antecedência, porque o mês foi ruim em 28 dos seus 31 dias, e não apenas nos dias de tempestade. Para o clima, basta um protocolo de contingência acionado pela previsão do tempo, já que 71% das horas com trovoada caem entre dezembro e março. As rotas com maior atraso médio merecem acompanhamento, mas não prioridade, porque as dez piores somam só 6% dos voos.</p>
 <p>O diagnóstico também deixa hipóteses que a análise descritiva sugere mas não consegue testar sozinha, e cada uma delas cria a demanda por um modelo.</p>
@@ -1632,16 +1710,16 @@ Figura&nbsp;2.16: Percentual de voos internacionais com mais de 15 minutos de at
 <p>Para acompanhar as ações e as hipóteses, os resultados podem virar um painel de indicadores de pontualidade. Os indicadores principais seriam o percentual de partidas com mais de 15 minutos de atraso, o percentual de cancelamentos e o atraso médio dos voos atrasados, que mostra a gravidade dos atrasos e não só a frequência. Cada um seria aberto por aeroporto, companhia, faixa horária e rota. A operação usaria a visão diária, e a gestão, a mensal, comparada com o mesmo mês do ano anterior para não confundir a sazonalidade com uma melhora ou piora real. Um alerta para os dias em que a taxa de atrasos passa do dobro da média ajudaria a separar os eventos extremos das tendências.</p>
 <p>Nada disso dispensa cautela na leitura. A análise descritiva mostra associações, e não causas, e não garante que uma ação específica vai reduzir os atrasos. Como o campo de justificativa do VRA está vazio, um próximo passo concreto é pedir às companhias as causas que elas registram para os atrasos e os tempos de solo de cada voo, que permitiriam testar as hipóteses acima com mais segurança.</p>
 </section>
-<section id="conclusão" class="level2" data-number="2.5">
-<h2 data-number="2.5" class="anchored" data-anchor-id="conclusão"><span class="header-section-number">2.5</span> Conclusão</h2>
+<section id="conclusão" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="conclusão"><span class="header-section-number">3.5</span> Conclusão</h2>
 <p>Algumas lições deste capítulo valem para qualquer análise exploratória, descritiva ou de diagnóstico. A primeira é que a escolha da medida faz parte da análise. Na minha experiência no mercado, vi muitas decisões serem tomadas olhando apenas para a média, em situações em que a mediana descreveria melhor o caso típico. Isso aparece com frequência em indicadores usados para entender o que aconteceu, como tempo de atendimento, valor de compra, prazo de entrega ou atraso, que costumam ter distribuições assimétricas, com muitos valores pequenos e alguns muito grandes. Nesses casos, poucos valores extremos puxam a média para cima, e uma decisão baseada nela pode reagir a exceções em vez de ao comportamento mais comum. Nos voos deste capítulo, a mediana do atraso foi de 1 minuto e a média, de 7,8. Por isso, vale olhar a média ao lado da mediana e de um percentil alto, como o 90, ou acompanhar uma medida como o percentual de casos acima de um limite, que conversa com a forma como o negócio avalia o desempenho. E essa escolha deve ser feita cedo, junto com quem vai usar os resultados.</p>
 <p>Antes de resumir, convém olhar os extremos. O voo registrado quase 15 horas adiantado não mudava as medidas do capítulo, mas mostrou que a base tem erros de registro e que valores impossíveis precisam ser conferidos antes de entrar em qualquer conta. Olhar o mínimo, o máximo e os valores atípicos de cada variável é um passo rápido que evita conclusões construídas sobre erros.</p>
 <p>Os números agregados escondem padrões que só aparecem quando os dados são abertos. A taxa geral de atrasos não mostra que ela sobe ao longo do dia em Congonhas e Viracopos, nem que Guarulhos tem uma curva irregular. E a comparação entre aeroportos só ganha sentido quando se compara a mesma companhia em lugares diferentes. Na mesma linha, uma correlação calculada sobre todos os dados pode refletir uma terceira variável. A relação entre a distância e o atraso praticamente desapareceu quando foi calculada dentro de cada aeroporto. Sempre que um padrão aparecer no agregado, vale perguntar se ele se mantém nos grupos que compõem o total.</p>
 <p>Também é preciso separar o que é persistente do que é extremo. Dezembro foi o pior mês, e a série diária mostrou que isso não se devia só aos dois dias extremos de 10/12 e 11/12. Em outra base, um mês ruim pode ser resultado de poucos dias, e a resposta adequada muda conforme o caso. Algo parecido vale para a priorização. Um grupo com taxa muito alta pode pesar pouco no total se tiver poucos casos, como dezembro e os voos com tempo ruim, enquanto um grupo grande com taxa moderadamente alta, como Guarulhos, pode concentrar o maior potencial de melhora. Dimensionar cada frente antes de recomendar ações evita gastar esforço onde o efeito é pequeno.</p>
-<p>Por fim, saber o que os dados não contêm é tão útil quanto saber o que eles mostram. O campo de justificativa vazio, a falta de identificação das aeronaves e a ausência do clima nos destinos limitaram o que a Magnitude Consultoria pôde afirmar, mas também apontaram que dados pedir e que perguntas ficam em aberto. Uma boa análise descritiva termina com hipóteses claras, e algumas delas, como prever quais voos vão atrasar, só se respondem com um modelo. O <a href="./01a_problemas_de_negocio.html">próximo capítulo</a> trata de como transformar perguntas assim em problemas de ciência de dados.</p>
+<p>Por fim, saber o que os dados não contêm é tão útil quanto saber o que eles mostram. O campo de justificativa vazio, a falta de identificação das aeronaves e a ausência do clima nos destinos limitaram o que a Magnitude Consultoria pôde afirmar, mas também apontaram que dados pedir e que perguntas ficam em aberto. Uma boa análise descritiva termina com hipóteses claras, e algumas delas, como prever quais voos vão atrasar, só se respondem com um modelo. O <a href="01a_problemas_de_negocio.html" class="quarto-xref"><span>Capítulo 2</span></a> mostrou como transformar perguntas assim em problemas de ciência de dados, e os capítulos seguintes constroem esses modelos, começando por um problema de classificação.</p>
 </section>
-<section id="referências-e-materiais-complementares" class="level2" data-number="2.6">
-<h2 data-number="2.6" class="anchored" data-anchor-id="referências-e-materiais-complementares"><span class="header-section-number">2.6</span> Referências e materiais complementares</h2>
+<section id="referências-e-materiais-complementares" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="referências-e-materiais-complementares"><span class="header-section-number">3.6</span> Referências e materiais complementares</h2>
 <p>Os dados de voos são do <a href="https://siros.anac.gov.br/siros/registros/diversos/vra/">Voo Regular Ativo (VRA)</a>, da Agência Nacional de Aviação Civil. As observações meteorológicas foram obtidas no <a href="https://mesonet.agron.iastate.edu/">Iowa Environmental Mesonet</a>, da Iowa State University, e os dados dos aeroportos vêm do <a href="https://ourairports.com/data/">OurAirports</a>, base de domínio público.</p>
 <p>O site <a href="https://www.data-to-viz.com/">Data to Viz</a> ajuda a escolher a visualização adequada para cada tipo de dado e objetivo. Ele organiza os principais tipos de gráfico de forma sistemática, com exemplos e orientações sobre vantagens, limitações e boas práticas de cada um.</p>
 <p>Como leitura complementar, recomendamos o livro <em>Storytelling com Dados: um guia sobre visualização de dados para profissionais de negócios</em>, de Cole Nussbaumer Knaflic. Ele mostra como estruturar narrativas claras a partir de dados e como escolhas visuais, foco e contexto transformam uma análise técnica em uma mensagem que apoia decisões.</p>
@@ -2090,13 +2168,13 @@ window.addEventListener("load", function () {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./00_preciso_de_um_modelo.html" class="pagination-link" aria-label="Eu preciso de um modelo?">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Eu preciso de um modelo?</span></span>
+      <a href="./01a_problemas_de_negocio.html" class="pagination-link" aria-label="Dos problemas de negócio aos modelos">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Dos problemas de negócio aos modelos</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./01a_problemas_de_negocio.html" class="pagination-link" aria-label="Dos problemas de negócio aos modelos">
-        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Dos problemas de negócio aos modelos</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./02_classificacao_manutencao_preventiva.html" class="pagination-link" aria-label="Análise de Manutenção Preditiva">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Análise de Manutenção Preditiva</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
