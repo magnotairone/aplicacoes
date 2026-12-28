@@ -392,12 +392,6 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 *Ver* [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#avaliação-na-validação).
 :::
 
-::: {#gl-rede-neural .verbete}
-**Rede neural.** Modelo formado por camadas de operações simples, cujos pesos são ajustados aos poucos durante o treinamento. Capta relações complexas, mas é difícil de interpretar.
-
-*Ver* [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#modelos).
-:::
-
 ::: {#gl-regra-de-associacao .verbete}
 **Regra de associação.** Afirmação do tipo "quem compra X também compra Y", extraída da frequência com que itens aparecem juntos. Descreve o que acontece junto, sem indicar causa.
 
@@ -442,6 +436,12 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 
 ::: {.remissao}
 **Sensibilidade.** Ver [*Recall*](#gl-recall).
+:::
+
+::: {#gl-shap .verbete}
+**SHAP.** Método que divide a previsão de um modelo para um caso entre as variáveis, partindo da previsão média. Cada valor indica quanto a variável aumentou ou diminuiu a previsão daquele caso.
+
+*Ver* [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#sec-manut-shap).
 :::
 
 ::: {#gl-silhouette .verbete}

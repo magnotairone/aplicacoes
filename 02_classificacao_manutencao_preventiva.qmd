@@ -74,7 +74,7 @@ Hoje, cada injetora passa por uma manutenção preventiva a cada 90 dias, esteja
 
 Antes do modelo, é preciso entender com que frequência as injetoras quebram e o que muda nos sensores nas semanas anteriores. Depois, a questão passa a ser quanto um modelo acrescenta a uma regra simples e a partir de qual probabilidade compensa parar uma máquina para inspecioná-la, já que uma quebra custa muito mais do que uma inspeção.
 
-O capítulo percorre as etapas do [CRISP-DM]{.termo} apresentadas na introdução do livro. Começa pelos dados e pelos problemas encontrados nos registros, transforma as leituras diárias em uma tabela com uma linha por máquina e semana e faz a análise descritiva. Em seguida, separa os dados pelo tempo, compara quatro modelos com regras simples, escolhe o limiar pelo custo e estima o resultado no teste e em um backtest de seis meses. As últimas seções mostram o que ficou de fora dos dados e como a lista de máquinas entra na rotina da fábrica. O trabalho é feito em Python (`pandas`, `scikit-learn`, `seaborn`).
+O trabalho é feito em Python, com pacotes como `pandas`, `scikit-learn`, `seaborn` e `shap`.
 
 ## Dados
 
@@ -103,13 +103,29 @@ def pct(x, d=1):
     return fmt_dec(100 * x, d) + "%"
 ```
 
-A Polímeros Magnus é fictícia e a base é simulada, mas a história de cada máquina foi gerada dia a dia, de modo que uso, desgaste, manutenções e quebras são coerentes entre si. O código está em `scripts/gera_dados_manutencao.py`, e o fim do capítulo mostra o que ficou de fora das tabelas.
+A Polímeros Magnus é fictícia e os dados são simulados. Eles imitam a extração dos sistemas da fábrica em dezembro de 2024. Bases reais de quebras de máquinas raramente são públicas, e a simulação permite acompanhar cada injetora sem expor a operação de nenhuma empresa.
 
-Os dados vêm de três sistemas da empresa, cada um com seu arquivo:
+::: {.callout-note collapse="true" title="Como os dados foram simulados"}
+O script [`scripts/gera_dados_manutencao.py`](https://github.com/magnotairone/aplicacoes/blob/main/scripts/gera_dados_manutencao.py) percorre a história das 200 injetoras dia a dia. Cada máquina tem idade, porte, setor e uma fragilidade própria, que não aparece nas tabelas.
 
-- `injetoras_maquinas.csv` é o cadastro, com o porte, o setor e o ano de fabricação de cada máquina.
-- `injetoras_leituras.csv` tem uma linha por máquina e por dia de operação, com as horas de uso e a média diária dos sensores: temperatura do óleo (°C), pressão de injeção (bar), tempo de ciclo (segundos para produzir uma peça) e vibração da bomba (mm/s). O ciclo padrão é o tempo previsto para o molde que está na máquina.
-- `injetoras_ordens.csv` registra as ordens de serviço, que podem ser quebras, manutenções preventivas ou trocas de molde. Cada ordem tem a data em que o evento ocorreu, a data em que foi registrada e a data em que o serviço foi concluído.
+A bomba hidráulica, a resistência e a vedação se desgastam com as horas de uso, mais depressa em máquinas antigas e frágeis e quando há mais plástico reciclado na matéria-prima. A quebra gradual ocorre quando o desgaste chega ao limite. Os sensores só começam a mudar quando o desgaste passa de 70% desse limite, e a mudança se mistura à oscilação de cada dia. O comando elétrico, por sua vez, falha sem aviso, com risco um pouco maior nas máquinas antigas, e responde pelas quebras súbitas, cerca de 30% do total.
+
+A preventiva ocorre a cada 90 dias, aproximadamente, e recupera boa parte do desgaste, sem deixar a máquina nova. Os registros receberam defeitos comuns em sistemas reais, como sensores sem leitura, ordens duplicadas e quebras registradas com atraso. A partir de outubro de 2024, as bombas do setor de Potes passam a se desgastar 40% mais rápido, por causa do novo fornecedor.
+
+Os parâmetros foram definidos antes do treinamento de qualquer modelo e não foram ajustados para melhorar os resultados. Nas 20 repetições da simulação citadas na conclusão, a regressão logística teve economia média parecida com a da floresta. O relatório completo está em [`relatorios/dados_manutencao.md`](https://github.com/magnotairone/aplicacoes/blob/main/relatorios/dados_manutencao.md).
+:::
+
+A informação vem de três sistemas da empresa, cada um com sua tabela (@tbl-manut-tabelas).
+
+| Tabela | Cada linha é | Colunas principais |
+|---|---|---|
+| `injetoras_maquinas` | uma injetora | porte, setor e ano de fabricação |
+| `injetoras_leituras` | uma máquina em um dia de operação | horas de uso e média diária dos sensores: temperatura do óleo (°C), pressão de injeção (bar), tempo de ciclo (segundos por peça), ciclo padrão do molde e vibração da bomba (mm/s) |
+| `injetoras_ordens` | uma ordem de serviço | máquina, tipo (quebra, preventiva ou troca de molde), componente, datas de ocorrência, de registro e de conclusão e horas paradas |
+
+: As três tabelas da Polímeros Magnus. {#tbl-manut-tabelas tbl-colwidths="[22,26,52]"}
+
+O ciclo padrão é o tempo previsto para o molde que está na máquina. Cada ordem tem três datas, a do evento, a do registro no sistema e a da conclusão do serviço, e a diferença entre elas volta a importar na construção das variáveis.
 
 ```{python}
 import matplotlib.pyplot as plt
@@ -134,11 +150,19 @@ def datas_br(df):
         df[c] = df[c].dt.strftime('%d/%m/%Y')
     return df
 
+ver_maquinas = maquinas.head(4)
 ver_leituras = datas_br(leituras[leituras['id_maquina'] == 'INJ-001'].head(4))
 ver_ordens = datas_br(ordens[ordens['tipo'] == 'quebra'].drop(columns='horas_paradas').head(4))
 ```
 
-A @tbl-manut-leituras mostra as primeiras leituras de uma das injetoras, e a @tbl-manut-ordens, algumas ordens de quebra.
+A @tbl-manut-maquinas mostra o cadastro das primeiras injetoras, a @tbl-manut-leituras, as primeiras leituras de uma delas, e a @tbl-manut-ordens, algumas ordens de quebra.
+
+```{r}
+#| echo: false
+#| label: tbl-manut-maquinas
+#| tbl-cap: "Exemplo do cadastro de máquinas"
+tabela(py$ver_maquinas)
+```
 
 ```{r}
 #| echo: false
@@ -379,7 +403,7 @@ A tabela semanal tem `r py$num$n_semanas` linhas, já sem os casos em que a máq
 
 As quebras não se distribuem igualmente. Os 20% de máquinas com mais quebras concentram `r py$num$top20_maq` delas, enquanto `r py$num$maq_sem` máquinas não quebraram nenhuma vez em um ano e meio.
 
-### O que muda antes de uma quebra
+### O que muda antes de uma quebra {#sec-manut-antes}
 
 A @fig-manut-trajetoria mostra as leituras diárias de uma injetora nos três meses anteriores a uma quebra da bomba hidráulica.
 
@@ -582,7 +606,7 @@ A validação tem `r py$num$q_val` quebras e o teste, `r py$num$q_teste`. Com es
 
 ## Modelos
 
-Comparamos quatro algoritmos, que são a [regressão logística]{.termo}, a [floresta aleatória]{.termo} (*Random Forest* nas tabelas e nos gráficos), o [KNN]{.termo} e a [rede neural]{.termo}. Todos entram em um pipeline que preenche os valores faltantes com a [mediana]{.termo} e faz a [padronização]{.termo} das variáveis. Como o pipeline é ajustado apenas com o treino, nenhuma informação da validação passa para o modelo.
+Comparamos três algoritmos, a [regressão logística]{.termo}, a [floresta aleatória]{.termo} (*Random Forest* nas tabelas e nos gráficos) e o [KNN]{.termo}. Todos entram em um pipeline que preenche os valores faltantes com a [mediana]{.termo} e faz a [padronização]{.termo} das variáveis numéricas. Como o pipeline é ajustado apenas com o treino, nenhuma informação da validação passa para o modelo.
 
 ```{python}
 from sklearn.base import clone
@@ -591,7 +615,6 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.neighbors import KNeighborsClassifier
-from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
@@ -602,34 +625,12 @@ def montar_pipeline(modelo, colunas=numericas):
     ])
     return make_pipeline(prep, clone(modelo))
 
-algoritmos = {
-    "Regressão Logística": LogisticRegression(max_iter=2000),
-    "Random Forest": RandomForestClassifier(300, min_samples_leaf=5, random_state=42,
-                                            n_jobs=-1),
-    "KNN": KNeighborsClassifier(25),
-    "Rede Neural": MLPClassifier((16,), alpha=1.0, max_iter=500, random_state=42),
-}
-
 y_treino, y_val, y_teste = [d['quebra_7d'] for d in (treino, validacao, teste)]
 ```
 
-Cada pipeline é ajustado com o treino e, em seguida, calcula a probabilidade de quebra de cada máquina nas semanas da validação.
+A padronização é necessária porque a regressão logística e o KNN são sensíveis à escala das variáveis. Sem ela, as horas desde a última manutenção, na casa dos milhares, pesariam muito mais do que a tendência da vibração, medida em décimos. A floresta aleatória não depende da escala, e usá-la no mesmo pipeline não prejudica.
 
-```{python}
-#| label: calc-modelos
-#| eval: !expr '!carregar_cache("calc-modelos")'
-modelos = {nome: montar_pipeline(m).fit(treino, y_treino) for nome, m in algoritmos.items()}
-prob_val = {nome: m.predict_proba(validacao)[:, 1] for nome, m in modelos.items()}
-```
-
-```{r}
-#| include: false
-salvar_cache("calc-modelos", c("modelos", "prob_val"))
-```
-
-Os [hiperparâmetros]{.termo v="hiperparametro"} foram fixados de antemão em valores que evitam probabilidades extremas, como a média de 25 vizinhos no KNN e o mínimo de 5 observações em cada folha das árvores da floresta.
-
-A padronização é necessária porque a regressão logística, o KNN e as redes neurais são sensíveis à escala das variáveis. Sem ela, as horas desde a última manutenção, na casa dos milhares, pesariam muito mais do que a tendência da vibração, medida em décimos. A floresta aleatória não depende da escala, e usá-la no mesmo pipeline não prejudica.
+Os [hiperparâmetros]{.termo v="hiperparametro"} de cada algoritmo foram fixados de antemão, sem ajuste na validação, em valores que evitam probabilidades extremas. Cada pipeline é ajustado com o treino e, em seguida, calcula a probabilidade de quebra de cada máquina nas semanas da validação.
 
 ### Regras simples para comparar {#sec-regras}
 
@@ -637,7 +638,61 @@ O modelo precisa superar o que a equipe poderia fazer sem ele, e por isso o comp
 
 Os limites das duas regras são escolhidos no treino, pelo mesmo critério de custo que usaremos para os modelos na @sec-custos.
 
+### Regressão logística
+
+A regressão logística soma as variáveis da máquina, cada uma multiplicada por um peso, e transforma essa soma em uma probabilidade entre 0 e 1. Os pesos são estimados no treino, e o efeito de cada variável tem sempre a mesma direção, de modo que uma vibração mais alta, por exemplo, só pode aumentar o risco ou só pode diminuí-lo. Isso torna o modelo fácil de explicar, mas ele não capta sozinho combinações de variáveis, como uma vibração alta que só preocupa em máquinas antigas.
+
+```{python}
+logistica = LogisticRegression(max_iter=2000)
+
+mod_logistica = montar_pipeline(logistica).fit(treino, y_treino)
+p_logistica = mod_logistica.predict_proba(validacao)[:, 1]
+```
+
+O parâmetro `max_iter` apenas dá ao algoritmo de estimação iterações suficientes para chegar aos pesos.
+
+### Floresta aleatória
+
+A floresta aleatória combina centenas de [árvores de decisão]{.termo v="arvore-de-decisao"}. Cada árvore divide as máquinas por uma sequência de perguntas, como "a vibração subiu mais do que certo valor?", e é treinada com uma amostra diferente das semanas e das variáveis. A probabilidade final é a média das árvores. Ao contrário da regressão logística, a floresta capta combinações de variáveis e relações que não seguem uma única direção.
+
+```{python}
+#| label: calc-floresta
+#| eval: !expr '!carregar_cache("calc-floresta")'
+floresta = RandomForestClassifier(300, min_samples_leaf=5, random_state=42, n_jobs=-1)
+
+mod_floresta = montar_pipeline(floresta).fit(treino, y_treino)
+p_floresta = mod_floresta.predict_proba(validacao)[:, 1]
+```
+
+```{r}
+#| include: false
+salvar_cache("calc-floresta", c("floresta", "mod_floresta", "p_floresta"))
+```
+
+Usamos 300 árvores e exigimos pelo menos 5 semanas em cada folha. Com folhas menores, as árvores decorariam semanas específicas do treino e dariam probabilidades próximas de 0 ou de 1.
+
+### KNN
+
+O KNN não estima pesos nem regras. Para cada semana da validação, ele procura no treino as semanas mais parecidas, pela distância entre os valores padronizados das variáveis, e usa como probabilidade a proporção de quebras entre elas.
+
+```{python}
+knn = KNeighborsClassifier(25)
+
+mod_knn = montar_pipeline(knn).fit(treino, y_treino)
+p_knn = mod_knn.predict_proba(validacao)[:, 1]
+```
+
+O número de vizinhos foi fixado em 25. Com poucos vizinhos, a probabilidade dependeria de meia dúzia de semanas do treino e mudaria muito de uma máquina para outra.
+
 ### Avaliação na validação
+
+Para comparar os três algoritmos, reunimos os modelos e as probabilidades em dicionários, usados no restante do capítulo.
+
+```{python}
+algoritmos = {"Regressão Logística": logistica, "Random Forest": floresta, "KNN": knn}
+modelos = {"Regressão Logística": mod_logistica, "Random Forest": mod_floresta, "KNN": mod_knn}
+prob_val = {"Regressão Logística": p_logistica, "Random Forest": p_floresta, "KNN": p_knn}
+```
 
 Todos os modelos estimam a probabilidade de quebra, que só se transforma em previsão com um ponto de corte. Começamos com o valor usual de 0,50 e com duas métricas voltadas para eventos raros. A precisão responde quantas das máquinas apontadas pelo modelo quebraram, e o *recall* (ou sensibilidade), quantas das máquinas que quebraram o modelo apontou. Se o modelo aponta 20 máquinas e 4 delas quebram, a precisão é de 20%. Se outras 6 quebraram sem ter sido apontadas, o *recall* é de 40%, ou 4 em 10. O F1 resume as duas em um único número, a média harmônica entre elas.
 
@@ -685,7 +740,7 @@ num['ap_knn'] = fmt_dec(m_.loc['KNN', 'AUC-PR'], 2)
 
 Com o corte de 0,50, os modelos quase não apontam máquinas (@tbl-manut-metricas). O maior *recall* é de `r py$num$rec_max`, e a acurácia (até `r py$num$acc_max`) praticamente repete a de quem nunca prevê uma quebra (`r py$num$acc_base`). Quem olhasse só para a acurácia acharia o resultado excelente.
 
-A ordenação das máquinas, por outro lado, é bem melhor do que a de um sorteio. A AUC-PR da `r py$num$ap_nome`, a maior das quatro, é de `r py$num$ap_max`, enquanto um sorteio teria `r py$num$ap_base`. Os modelos sabem, portanto, distinguir as máquinas de maior risco, e o que não funciona é o corte de 0,50. Esse valor é apenas o padrão do software e não leva em conta quanto custa cada erro, assunto da @sec-custos.
+A ordenação das máquinas, por outro lado, é bem melhor do que a de um sorteio. A AUC-PR da `r py$num$ap_nome`, a maior das três, é de `r py$num$ap_max`, enquanto um sorteio teria `r py$num$ap_base`. Os modelos sabem, portanto, distinguir as máquinas de maior risco, e o que não funciona é o corte de 0,50. Esse valor é apenas o padrão do software e não leva em conta quanto custa cada erro, assunto da @sec-custos.
 
 ### Quanto vale preparar as variáveis
 
@@ -752,7 +807,7 @@ Como a equipe não consegue inspecionar todas as máquinas, precisa de uma ordem
 #| fig-cap: "Taxa de quebra real por decil de risco, na validação."
 #| fig-alt: >-
 #|   Gráfico de linhas com a taxa de quebra por decil de risco, uma linha para cada um dos
-#|   quatro modelos. No primeiro decil, a taxa fica entre 15% e 21%, muito acima da taxa
+#|   três modelos. No primeiro decil, a taxa fica entre 15% e 21%, muito acima da taxa
 #|   geral de 4%. Do segundo decil em diante, as linhas caem e ficam próximas ou abaixo da
 #|   taxa geral.
 def por_decil(nome, prob):
@@ -803,7 +858,7 @@ d1 = decis[decis['Decil'] == 1].set_index('Modelo')['mean']
 num['lift1'] = fmt_dec(d1[num['cap_nome']] / y_val.mean())
 ```
 
-Com 20 inspeções por semana, a lista de `r py$num$cap_nome` alcança `r py$num$cap_v` das quebras, e a de `r py$num$cap_pior`, a pior das quatro, `r py$num$cap_pior_v`. Um sorteio alcançaria cerca de 10%. No primeiro decil, a taxa de quebra de `r py$num$cap_nome` é `r py$num$lift1` vezes a taxa geral, medida conhecida como *[lift]{.termo}*.
+Com 20 inspeções por semana, a lista de `r py$num$cap_nome` alcança `r py$num$cap_v` das quebras, e a de `r py$num$cap_pior`, a pior das três, `r py$num$cap_pior_v`. Um sorteio alcançaria cerca de 10%. No primeiro decil, a taxa de quebra de `r py$num$cap_nome` é `r py$num$lift1` vezes a taxa geral, medida conhecida como *[lift]{.termo}*.
 
 ## Impacto financeiro e escolha do limiar {#sec-custos}
 
@@ -1090,6 +1145,95 @@ num['novap1'], num['novap2'] = [fmt_dec(v, 2) for v in comparacao['AUC-PR']]
 
 O desempenho cai pouco nas máquinas que o modelo nunca viu (@tbl-manut-novas). A AUC-PR passa de `r py$num$novap1` para `r py$num$novap2`, e o custo, de `r py$num$nova1` para `r py$num$nova2`, o que indica que os padrões aprendidos valem também para outras injetoras da fábrica. Uma máquina recém-instalada teria ainda a dificuldade de não possuir semanas anteriores para calcular as tendências.
 
+## Interpretação do modelo {#sec-manut-shap}
+
+A floresta aleatória não tem pesos que se possam ler diretamente, como os da regressão logística. Para ver o que o modelo aprendeu, usamos os [valores SHAP]{.termo v="shap"}, que dividem a probabilidade prevista para uma máquina em uma semana entre as variáveis. O ponto de partida é a probabilidade média do modelo, e cada variável soma ou subtrai uma parcela até chegar à probabilidade daquela semana. Calculamos os valores com o modelo final, em uma amostra de 2.000 semanas do teste.
+
+```{python}
+#| include: false
+nomes_legiveis = {
+    'idade': 'Idade', 'porte_Média': 'Porte médio', 'porte_Pequena': 'Porte pequeno',
+    'porte_Grande': 'Porte grande',
+    'temp_oleo_7d': 'Temperatura (7 dias)', 'pressao_7d': 'Pressão (7 dias)',
+    'atraso_ciclo_7d': 'Atraso do ciclo (7 dias)', 'vibracao_7d': 'Vibração (7 dias)',
+    'temp_oleo_tend': 'Tendência da temperatura', 'pressao_tend': 'Tendência da pressão',
+    'atraso_ciclo_tend': 'Tendência do atraso do ciclo', 'vibracao_tend': 'Tendência da vibração',
+    'pressao_dp': 'Instabilidade da pressão', 'atraso_ciclo_dp': 'Instabilidade do ciclo',
+    'vibracao_max': 'Pico de vibração', 'horas_7d': 'Horas na semana',
+    'horas_desde_manut': 'Horas desde a manutenção', 'dias_desde_manut': 'Dias desde a manutenção',
+    'quebras_180d': 'Quebras em 180 dias', 'dias_sem_leitura': 'Dias sem leitura',
+}
+
+def traduzir_shap(fig):
+    # o shap escreve em inglês a escala de cores e a linha das demais variáveis
+    for ax in fig.axes:
+        ax.set_yticks(ax.get_yticks(), [
+            r.get_text().replace('High', 'Alto').replace('Low', 'Baixo')
+             .replace('Sum of ', 'Outras ').replace(' other features', ' variáveis')
+            for r in ax.get_yticklabels()])
+```
+
+```{python}
+#| label: calc-shap
+#| eval: !expr '!carregar_cache("calc-shap")'
+import shap
+
+preparo, classificador = modelo_final[0], modelo_final[-1]
+amostra = teste.sample(2000, random_state=42)
+X_amostra = pd.DataFrame(preparo.transform(amostra),
+                         columns=preparo.get_feature_names_out(), index=amostra.index)
+
+explicador = shap.TreeExplainer(classificador)
+valores_shap = explicador(X_amostra)[:, :, 1]   # contribuições para a classe "quebra"
+```
+
+```{r}
+#| include: false
+salvar_cache("calc-shap", c("X_amostra", "valores_shap"))
+```
+
+```{python}
+#| include: false
+import shap  # o bloco anterior não roda quando o resultado vem do cache
+from matplotlib.colors import LinearSegmentedColormap
+# escala do valor da variável nas cores do livro: petróleo (baixo) a laranja (alto)
+cores_shap = LinearSegmentedColormap.from_list(
+    'shap_livro', [estilo_livro.CORES['petroleo'], estilo_livro.CORES['roxo'], estilo_livro.CORES['laranja']])
+```
+
+```{python}
+#| label: fig-manut-shap
+#| fig-cap: "Contribuição de cada variável para o risco de quebra, em 2.000 semanas do teste. Cada ponto é uma máquina em uma semana."
+#| fig-alt: >-
+#|   Gráfico de pontos com as dez variáveis de maior contribuição para o risco de quebra,
+#|   uma por linha, e a soma das demais. O atraso do ciclo vem primeiro, com a maior parte
+#|   dos pontos perto de zero e uma cauda de valores altos que somam até cerca de 0,25 à
+#|   probabilidade. Seguem as quebras em 180 dias, os dias e as horas desde a manutenção,
+#|   a tendência da pressão, em que valores baixos aumentam o risco, a tendência da
+#|   temperatura, a instabilidade da pressão, a idade e as horas na semana.
+valores_shap.feature_names = [nomes_legiveis.get(c.split('__')[-1], c.split('__')[-1])
+                              for c in X_amostra.columns]
+shap.plots.beeswarm(valores_shap, max_display=10, show=False, color=cores_shap,
+                    color_bar_label='Valor da variável')
+traduzir_shap(plt.gcf())
+plt.xlabel('Contribuição para a probabilidade de quebra')
+plt.tight_layout()
+plt.show()
+```
+
+```{python}
+#| include: false
+contrib = pd.DataFrame(valores_shap.values, columns=X_amostra.columns)
+ordem = contrib.abs().mean().sort_values(ascending=False)
+assert ordem.index[0] == 'num__atraso_ciclo_7d'
+num['shap_ciclo_max'] = fmt_int(100 * contrib['num__atraso_ciclo_7d'].max())
+num['shap_vib_pos'] = str(list(ordem.index).index('num__vibracao_7d') + 1)
+```
+
+Na @fig-manut-shap, as variáveis estão ordenadas pela contribuição média, e a cor indica se o valor da variável naquela semana era alto ou baixo. O atraso do ciclo é a que mais pesa. Na maioria das semanas ele contribui pouco, mas, quando fica alto, chega a somar `r py$num$shap_ciclo_max` pontos percentuais à probabilidade de quebra. O histórico vem em seguida, com mais risco para as máquinas que quebraram nos últimos seis meses e para as que estão há mais tempo sem manutenção. A queda da pressão, a alta da temperatura e a instabilidade da pressão também elevam o risco, como a análise descritiva sugeria nas semanas que antecedem uma quebra (@sec-manut-antes). A vibração média, que também sobe nessas semanas, fica apenas na `r py$num$shap_vib_pos`ª posição, provavelmente porque o atraso do ciclo e a temperatura já carregam boa parte da mesma informação.
+
+Os valores SHAP descrevem o que o modelo aprendeu, e não o efeito de alterar uma variável na máquina. Eles servem para conferir se o modelo faz sentido para quem conhece as injetoras e para explicar cada previsão. Na lista de segunda-feira, os valores de cada máquina mostram quais sinais a colocaram entre as de maior risco.
+
 ## Backtest: seis meses de segundas-feiras {#sec-backtest}
 
 O teste mede o desempenho em um trimestre, com um único treinamento. Antes de colocar o modelo em uso, a Polímeros Magnus quer saber como ele teria funcionado na rotina. O [backtest]{.termo} responde a isso ao repetir, sobre o passado, as decisões que a equipe teria tomado em cada semana.
@@ -1356,7 +1500,7 @@ lista.columns = ['Máquina', 'Risco (%)', 'Tendência da vibração', 'Tendênci
 tabela(py$lista)
 ```
 
-O risco é a probabilidade estimada de quebra na semana. Entram na lista todas as máquinas acima do limiar de `r py$num$limiar_final`, que foi o de menor custo na validação, mesmo quando o risco parece baixo. As demais colunas indicam por onde começar a inspeção, embora não mostrem como o modelo chegou a cada risco. Uma tendência positiva da vibração ou negativa da pressão sugere desgaste recente, o atraso do ciclo aponta lentidão em relação ao padrão do molde e o número de quebras em 180 dias mostra se a máquina já vinha dando problema. Quando a manutenção foi feita há poucos dias, as tendências aparecem zeradas porque ainda não há semanas anteriores para comparar, e o risco vem sobretudo do histórico e do atraso do ciclo.
+O risco é a probabilidade estimada de quebra na semana. Entram na lista todas as máquinas acima do limiar de `r py$num$limiar_final`, que foi o de menor custo na validação, mesmo quando o risco parece baixo. As demais colunas indicam por onde começar a inspeção, e os valores SHAP da @sec-manut-shap mostram, para cada máquina, quais variáveis mais pesaram no risco. Uma tendência positiva da vibração ou negativa da pressão sugere desgaste recente, o atraso do ciclo aponta lentidão em relação ao padrão do molde e o número de quebras em 180 dias mostra se a máquina já vinha dando problema. Quando a manutenção foi feita há poucos dias, as tendências aparecem zeradas porque ainda não há semanas anteriores para comparar, e o risco vem sobretudo do histórico e do atraso do ciclo.
 
 O modelo não substitui inspeções de segurança obrigatórias nem a manutenção preventiva. Todo o histórico foi observado com a preventiva em vigor, e não sabemos o que aconteceria sem ela. Além disso, mais da metade das quebras do teste ocorreu sem aviso do modelo.
 
@@ -1382,19 +1526,9 @@ O modelo deve ser acompanhado ao longo do tempo, porque um novo fornecedor de pe
 
 Em problemas de classificação com eventos raros, a acurácia diz pouco. Com o corte de 0,50, os modelos da Polímeros Magnus quase não apontavam máquinas e ainda assim tinham acurácia próxima à de quem nunca prevê uma quebra. O que serve à decisão é a ordenação dos casos por risco e o ponto da lista em que vale parar, e esse ponto vem do custo de cada tipo de erro e da capacidade de quem executa a ação, não de um valor padrão do algoritmo.
 
-Descrever bem o problema costuma render mais do que trocar de algoritmo. Três dos quatro modelos tiveram desempenho parecido, enquanto as tendências e o histórico de cada máquina aumentaram bastante a parte das quebras alcançada pela lista. Comparar cada caso com o próprio normal, usar apenas o que já estava registrado no dia da decisão e separar os dados pelo calendário são cuidados que se repetem em qualquer problema com dados ao longo do tempo.
+Descrever bem o problema costuma render mais do que trocar de algoritmo. A regressão logística e a floresta aleatória tiveram desempenho parecido, enquanto as tendências e o histórico de cada máquina aumentaram bastante a parte das quebras alcançada pela lista. Comparar cada caso com o próprio normal, usar apenas o que já estava registrado no dia da decisão e separar os dados pelo calendário são cuidados que se repetem em qualquer problema com dados ao longo do tempo.
 
 Antes de defender a implantação de um modelo, convém compará-lo com uma regra simples. Na Polímeros Magnus, uma regra com dois limites fixos nos sensores já reduzia parte do custo, e é em relação a ela que se mede o ganho adicional do modelo, que precisa compensar o trabalho de mantê-lo em uso.
 
 O número levado à gerência deve vir do teste, com o intervalo, e ser lido junto com as suposições que o sustentam. O teste tem `r py$num$q_teste` quebras em três meses, e nas 20 repetições da simulação a economia no teste foi de 15% em média, com valores entre 1% e 25%, e a economia de `r py$num$et_nunca` obtida aqui fica `r py$num$vs_media` dessa média. A conta supõe ainda que a inspeção encontra todo problema gradual e que a equipe atende todas as indicações, com custos hipotéticos. As quebras súbitas e o plástico reciclado mostraram que parte do que acontece na fábrica não aparece nas tabelas usadas pelo modelo, e conversar com outras áreas da empresa pode levar a perguntas que nenhum ajuste no modelo levantaria.
-
-::: {.callout-note collapse="true" title="Como os dados foram simulados"}
-O script `scripts/gera_dados_manutencao.py` percorre a história das 200 injetoras dia a dia. Cada máquina tem idade, porte, setor e uma fragilidade própria, que não aparece nas tabelas.
-
-A bomba hidráulica, a resistência e a vedação se desgastam com as horas de uso, mais depressa em máquinas antigas e frágeis e quando há mais plástico reciclado na matéria-prima. A quebra gradual ocorre quando o desgaste chega ao limite. Os sensores só começam a mudar quando o desgaste passa de 70% desse limite, e a mudança se mistura à oscilação de cada dia. O comando elétrico, por sua vez, falha sem aviso, com risco um pouco maior nas máquinas antigas, e responde pelas quebras súbitas, cerca de 30% do total.
-
-A preventiva ocorre a cada 90 dias, aproximadamente, e recupera boa parte do desgaste, sem deixar a máquina nova. Os registros receberam defeitos comuns em sistemas reais, como sensores sem leitura, ordens duplicadas e quebras registradas com atraso. A partir de outubro de 2024, as bombas do setor de Potes passam a se desgastar 40% mais rápido, por causa do novo fornecedor.
-
-Os parâmetros foram definidos antes do treinamento de qualquer modelo e não foram ajustados para melhorar os resultados. Nas 20 repetições da simulação citadas na conclusão, a regressão logística e a rede neural tiveram economia média parecida com a da floresta. O relatório completo está em `relatorios/dados_manutencao.md`.
-:::
 
