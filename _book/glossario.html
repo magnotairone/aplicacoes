@@ -384,7 +384,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div id="gl-arvore-de-decisao" class="verbete">
 <p><strong>Árvore de decisão.</strong> Modelo que chega à previsão por uma sequência de perguntas sobre as variáveis, como “a metragem é maior que 100 m²?”. É fácil de explicar, mas costuma ser menos preciso que uma floresta aleatória.</p>
-<p><em>Ver</em> <a href="./03_regressao.html#modelo-de-árvore-de-decisão">Aluguel de apartamentos</a>.</p>
+<p><em>Ver</em> <a href="./03_regressao.html#árvore-de-decisão">Aluguel de apartamentos</a>.</p>
 </div>
 <div id="gl-assimetria" class="verbete">
 <p><strong>Assimetria.</strong> Característica de uma distribuição em que os valores se estendem mais para um dos lados. Nos atrasos de voos, poucos valores muito altos puxam a média para cima.</p>
@@ -457,7 +457,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div id="gl-dependencia-parcial" class="verbete">
 <p><strong>Dependência parcial.</strong> Gráfico que mostra como a previsão média de um modelo muda quando uma variável muda e as demais mantêm os valores observados.</p>
-<p><em>Ver</em> <a href="./03_regressao.html#importância-das-variáveis">Aluguel de apartamentos</a>.</p>
+<p><em>Ver</em> <a href="./03_regressao.html#interpretação-do-modelo">Aluguel de apartamentos</a>.</p>
 </div>
 <div id="gl-drift" class="verbete">
 <p><strong><em>Drift</em>.</strong> Mudança, ao longo do tempo, nos dados que o modelo recebe ou na relação entre eles e o resultado. Faz o modelo perder qualidade depois de implantado.</p>
@@ -472,7 +472,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div id="gl-erro-de-generalizacao" class="verbete">
 <p><strong>Erro de generalização.</strong> Erro que se espera do modelo em dados que ele nunca viu. É estimado no conjunto de teste, separado desde o início.</p>
-<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#erro-de-generalização">Manutenção preditiva</a>; <a href="./03_regressao.html#cálculo-do-erro-de-generalização">Aluguel de apartamentos</a>.</p>
+<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#erro-de-generalização">Manutenção preditiva</a>; <a href="./03_regressao.html#erro-de-generalização">Aluguel de apartamentos</a>.</p>
 </div>
 </section>
 <section id="f" class="level2 unnumbered">
@@ -487,7 +487,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div id="gl-floresta-aleatoria" class="verbete">
 <p><strong>Floresta aleatória (<em>random forest</em>).</strong> Modelo que combina as previsões de muitas árvores de decisão, cada uma treinada com uma parte sorteada dos dados e das variáveis.</p>
-<p><em>Ver</em> <a href="./03_regressao.html#modelo-de-floresta-aleatória">Aluguel de apartamentos</a>.</p>
+<p><em>Ver</em> <a href="./03_regressao.html#floresta-aleatória">Aluguel de apartamentos</a>.</p>
 </div>
 </section>
 <section id="g" class="level2 unnumbered">
@@ -508,7 +508,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="unnumbered anchored" data-anchor-id="i">I</h2>
 <div id="gl-importancia-de-variaveis" class="verbete">
 <p><strong>Importância de variáveis.</strong> Medida de quanto um modelo depende de cada variável. Na importância por permutação, os valores da variável são embaralhados e observa-se quanto o erro aumenta. Não indica causa.</p>
-<p><em>Ver</em> <a href="./03_regressao.html#importância-das-variáveis">Aluguel de apartamentos</a>.</p>
+<p><em>Ver</em> <a href="./03_regressao.html#interpretação-do-modelo">Aluguel de apartamentos</a>.</p>
 </div>
 <div id="gl-injecao-indireta-de-comandos" class="verbete">
 <p><strong>Injeção indireta de comandos.</strong> Falha de segurança em que um documento consultado por um modelo de linguagem contém instruções, e o modelo as segue como se viessem de quem o usa.</p>
@@ -534,7 +534,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div id="gl-knn" class="verbete">
 <p><strong>KNN (<em>k</em> vizinhos mais próximos).</strong> Modelo que prevê um caso novo a partir dos <em>k</em> casos mais parecidos do histórico. Na classificação, a probabilidade prevista é a proporção desses vizinhos em que o evento ocorreu.</p>
-<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#modelos">Manutenção preditiva</a>.</p>
+<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#knn">Manutenção preditiva</a>.</p>
 </div>
 </section>
 <section id="l" class="level2 unnumbered">
@@ -560,7 +560,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div id="gl-mae" class="verbete">
 <p><strong>MAE (erro absoluto médio).</strong> Média dos erros de previsão, sem considerar o sinal. Está na mesma unidade da variável prevista, como reais.</p>
-<p><em>Ver</em> <a href="./03_regressao.html#comparativo-da-performance-dos-modelos-na-validação">Aluguel de apartamentos</a>.</p>
+<p><em>Ver</em> <a href="./03_regressao.html#comparação-na-validação">Aluguel de apartamentos</a>.</p>
 </div>
 <div id="gl-mediana" class="verbete">
 <p><strong>Mediana.</strong> Valor que divide os dados ordenados ao meio. É pouco afetada por valores muito altos ou muito baixos, ao contrário da média.</p>
@@ -632,29 +632,25 @@ ul.task-list li input[type="checkbox"] {
 <p><strong><em>Recall</em> (sensibilidade).</strong> Entre os casos em que o evento de fato ocorreu, a proporção que o modelo detectou.</p>
 <p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#avaliação-na-validação">Manutenção preditiva</a>.</p>
 </div>
-<div id="gl-rede-neural" class="verbete">
-<p><strong>Rede neural.</strong> Modelo formado por camadas de operações simples, cujos pesos são ajustados aos poucos durante o treinamento. Capta relações complexas, mas é difícil de interpretar.</p>
-<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#modelos">Manutenção preditiva</a>.</p>
-</div>
 <div id="gl-regra-de-associacao" class="verbete">
 <p><strong>Regra de associação.</strong> Afirmação do tipo “quem compra X também compra Y”, extraída da frequência com que itens aparecem juntos. Descreve o que acontece junto, sem indicar causa.</p>
 <p><em>Ver</em> <a href="./06_mercado.html#conceitos-básicos">Venda cruzada</a>.</p>
 </div>
 <div id="gl-regressao" class="verbete">
 <p><strong>Regressão.</strong> Tarefa supervisionada em que se prevê um número, como o valor de um aluguel.</p>
-<p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#tipos-de-problema">Dos problemas de negócio aos modelos</a>; <a href="./03_regressao.html#treinamento-de-modelos">Aluguel de apartamentos</a>.</p>
+<p><em>Ver</em> <a href="./01a_problemas_de_negocio.html#tipos-de-problema">Dos problemas de negócio aos modelos</a>; <a href="./03_regressao.html#modelos">Aluguel de apartamentos</a>.</p>
 </div>
 <div id="gl-regressao-linear" class="verbete">
 <p><strong>Regressão linear.</strong> Modelo que prevê um número pela soma das variáveis, cada uma multiplicada por um coeficiente. O coeficiente indica quanto a previsão muda quando a variável aumenta uma unidade e as demais ficam constantes.</p>
-<p><em>Ver</em> <a href="./03_regressao.html#modelo-de-regressão-linear">Aluguel de apartamentos</a>.</p>
+<p><em>Ver</em> <a href="./03_regressao.html#regressão-linear">Aluguel de apartamentos</a>.</p>
 </div>
 <div id="gl-regressao-logistica" class="verbete">
 <p><strong>Regressão logística.</strong> Modelo de classificação que combina as variáveis em uma soma ponderada, como a regressão linear, e a converte em uma probabilidade entre 0 e 1.</p>
-<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#modelos">Manutenção preditiva</a>.</p>
+<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#regressão-logística">Manutenção preditiva</a>.</p>
 </div>
 <div id="gl-reqm" class="verbete">
 <p><strong>REQM (RMSE).</strong> Raiz do erro quadrático médio, uma medida do erro de previsão na mesma unidade da variável prevista. Penaliza mais os erros grandes do que o MAE.</p>
-<p><em>Ver</em> <a href="./03_regressao.html#comparativo-da-performance-dos-modelos-na-validação">Aluguel de apartamentos</a>.</p>
+<p><em>Ver</em> <a href="./03_regressao.html#comparação-na-validação">Aluguel de apartamentos</a>.</p>
 </div>
 <div id="gl-rfm" class="verbete">
 <p><strong>RFM.</strong> Forma de descrever clientes por recência, frequência e valor das compras (<em>recency, frequency, monetary</em>).</p>
@@ -668,6 +664,10 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="unnumbered anchored" data-anchor-id="s">S</h2>
 <div class="remissao">
 <p><strong>Sensibilidade.</strong> Ver <a href="#gl-recall"><em>Recall</em></a>.</p>
+</div>
+<div id="gl-shap" class="verbete">
+<p><strong>SHAP.</strong> Método que divide a previsão de um modelo para um caso entre as variáveis, partindo da previsão média. Cada valor indica quanto a variável aumentou ou diminuiu a previsão daquele caso.</p>
+<p><em>Ver</em> <a href="./02_classificacao_manutencao_preventiva.html#sec-manut-shap">Manutenção preditiva</a>.</p>
 </div>
 <div id="gl-silhouette" class="verbete">
 <p><strong><em>Silhouette</em>.</strong> Medida, de -1 a 1, de quanto cada observação está mais próxima do seu grupo do que do grupo vizinho. A média resume a qualidade de um agrupamento.</p>
