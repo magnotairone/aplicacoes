@@ -7,6 +7,9 @@ TODO.txt
 
 # Saídas intermediárias do knitr/Quarto
 *_cache/
+# exceção: o ajuste do anexo de regressão leva cerca de meia hora ou mais. Se os
+# dados, a receita ou a validação cruzada mudarem, apague a pasta para refazê-lo
+!/03a_anexo_regressao_cache/
 *.knit.md
 /*_files/
 

@@ -1,4 +1,4 @@
-# Atrasos de voos nos aeroportos de São Paulo
+# Atrasos de voos nos aeroportos de São Paulo {#sec-voos}
 
 ```{r include=FALSE}
 knitr::opts_chunk$set(
@@ -73,8 +73,12 @@ partidas <- voos_sp |>
 voos <- filter(partidas, !internacional)
 ```
 
+A @tbl-voos-amostra mostra as primeiras partidas domésticas, com algumas das variáveis usadas no capítulo.
+
 ```{r}
 #| echo: false
+#| label: tbl-voos-amostra
+#| tbl-cap: "Primeiras partidas domésticas da base"
 voos |>
   select(mes, dia, hora, minuto, companhia, voo, aeroporto, destino_iata,
          atraso_partida, tempo_voo, distancia, aeronave, assentos) |>
@@ -172,7 +176,7 @@ Variáveis de tempo, como o mês e o dia da semana, ficam no meio do caminho e p
 
 ### Medidas resumo
 
-As medidas de posição indicam onde estão os valores. As mais usadas são o mínimo, o máximo, a média, a mediana, que é o valor que divide os dados ao meio, e os percentis. O percentil 90, por exemplo, é o valor abaixo do qual estão 90% dos dados. As medidas de dispersão indicam o quanto os valores variam e incluem a amplitude (o máximo menos o mínimo), o intervalo interquartil (a distância entre os percentis 25 e 75), a variância e o desvio padrão. A tabela a seguir traz essas medidas para o atraso na partida.
+As medidas de posição indicam onde estão os valores. As mais usadas são o mínimo, o máximo, a média, a mediana, que é o valor que divide os dados ao meio, e os percentis. O percentil 90, por exemplo, é o valor abaixo do qual estão 90% dos dados. As medidas de dispersão indicam o quanto os valores variam e incluem a amplitude (o máximo menos o mínimo), o intervalo interquartil (a distância entre os percentis 25 e 75), a variância e o desvio padrão. A @tbl-voos-medidas traz essas medidas para o atraso na partida.
 
 ```{r}
 atraso <- voos$atraso_partida[!is.na(voos$atraso_partida)]
@@ -189,6 +193,8 @@ medidas <- tibble(
 
 ```{r}
 #| echo: false
+#| label: tbl-voos-medidas
+#| tbl-cap: "Medidas resumo do atraso na partida dos voos domésticos"
 tabela(medidas)
 ```
 
@@ -443,6 +449,8 @@ rotas_criticas <- slice_head(rotas, n = 10)
 
 ```{r}
 #| echo: false
+#| label: tbl-voos-rotas
+#| tbl-cap: "As dez rotas domésticas com maior atraso médio na partida, entre as que têm pelo menos 300 voos no ano"
 rotas_criticas |>
   transmute(Rota = paste0(aeroporto, " → ", destino_iata, " (", destino_nome, ")"), Voos = voos,
             `Atraso médio (min)` = round(atraso_medio, 1),
@@ -461,7 +469,7 @@ pct_voos_criticos <- voos |>
   nrow() / n_voos
 ```
 
-Das `r n_rotas` rotas analisadas, as dez com maior atraso médio na partida têm atrasos médios de `r fmt_dec(min(rotas_criticas$atraso_medio))` a `r fmt_dec(max(rotas_criticas$atraso_medio))` minutos, e `r n_criticas_gru` delas partem de Guarulhos. Na coluna de companhias, `r nrow(rotas_uma)` são operadas só pela LATAM (código TAM), `r paste(paste(rotas_uma$aeroporto, "→", rotas_uma$destino_iata), collapse = " e ")`. Nessas duas rotas, o efeito da rota não pode ser separado do efeito da companhia. O atraso pode vir da operação da companhia, do aeroporto, da rota ou de tudo isso junto, e os dados descritivos não dizem qual. Também vale dimensionar o problema. Essas dez rotas somam `r pct(pct_voos_criticos)` dos voos domésticos, e resolver os atrasos delas não muda o quadro geral.
+Das `r n_rotas` rotas analisadas, as dez com maior atraso médio na partida (@tbl-voos-rotas) têm atrasos médios de `r fmt_dec(min(rotas_criticas$atraso_medio))` a `r fmt_dec(max(rotas_criticas$atraso_medio))` minutos, e `r n_criticas_gru` delas partem de Guarulhos. Na coluna de companhias, `r nrow(rotas_uma)` são operadas só pela LATAM (código TAM), `r paste(paste(rotas_uma$aeroporto, "→", rotas_uma$destino_iata), collapse = " e ")`. Nessas duas rotas, o efeito da rota não pode ser separado do efeito da companhia. O atraso pode vir da operação da companhia, do aeroporto, da rota ou de tudo isso junto, e os dados descritivos não dizem qual. Também vale dimensionar o problema. Essas dez rotas somam `r pct(pct_voos_criticos)` dos voos domésticos, e resolver os atrasos delas não muda o quadro geral.
 
 A comparação entre as companhias completa o quadro (@fig-voos-atraso-companhia). Entram as companhias com pelo menos 500 voos no ano.
 
@@ -528,6 +536,8 @@ A LATAM atrasa mais de 15 minutos em `r pct(ca[["LATAM Brasil GRU"]]$pct_15, 0)`
 
 ### Aeroportos e horários
 
+Para comparar os três aeroportos, a equipe resume as partidas de cada um no número de voos, no atraso médio e mediano e nas proporções de voos com mais de 15 minutos de atraso e de cancelados.
+
 ```{r}
 por_aeroporto <- voos |>
   group_by(Origem = aeroporto) |>
@@ -540,6 +550,8 @@ por_aeroporto <- voos |>
 
 ```{r}
 #| echo: false
+#| label: tbl-voos-aeroportos
+#| tbl-cap: "Atraso e cancelamento dos voos domésticos, por aeroporto de origem"
 tabela(por_aeroporto)
 ```
 
@@ -552,7 +564,7 @@ aer <- voos |>
   arrange(desc(pct_15))
 ```
 
-Guarulhos tem o pior desempenho na partida, com atraso médio de `r fmt_dec(aer$media[1])` minutos e `r pct(aer$pct_15[1], 0)` dos voos com mais de 15 minutos de atraso. Em `r nomes_aeroportos[as.character(aer$aeroporto[3])]`, o melhor dos três, são `r fmt_dec(aer$media[3])` minutos e `r pct(aer$pct_15[3], 0)`. As medianas são parecidas e próximas de zero, e a diferença entre os aeroportos está na frequência e no tamanho dos atrasos, e não no voo típico.
+Guarulhos tem o pior desempenho na partida (@tbl-voos-aeroportos), com atraso médio de `r fmt_dec(aer$media[1])` minutos e `r pct(aer$pct_15[1], 0)` dos voos com mais de 15 minutos de atraso. Em `r nomes_aeroportos[as.character(aer$aeroporto[3])]`, o melhor dos três, são `r fmt_dec(aer$media[3])` minutos e `r pct(aer$pct_15[3], 0)`. As medianas são parecidas e próximas de zero, e a diferença entre os aeroportos está na frequência e no tamanho dos atrasos, e não no voo típico.
 
 O horário revela o padrão mais forte da base (@fig-voos-atraso-hora). Congonhas só opera entre 6h e 23h, e as madrugadas dos outros dois aeroportos têm poucos voos domésticos, por isso o gráfico mostra apenas as horas com pelo menos 300 voos no ano em cada aeroporto.
 
@@ -699,7 +711,7 @@ n_sem_clima <- sum(is.na(voos_clima$visibilidade))
 pct_horas_trovoada <- mean(clima$trovoada)
 ```
 
-O METAR não informa a quantidade de chuva, mas registra os fenômenos observados na hora, com códigos padronizados internacionalmente. A partir deles, a tabela de clima indica se havia chuva ou chuvisco, trovoada ou nevoeiro e névoa. A comparação a seguir separa os voos que partiram com e sem cada uma dessas condições, além de visibilidade abaixo de 5 quilômetros e vento médio de 30 km/h ou mais.
+O METAR não informa a quantidade de chuva, mas registra os fenômenos observados na hora, com códigos padronizados internacionalmente. A partir deles, a tabela de clima indica se havia chuva ou chuvisco, trovoada ou nevoeiro e névoa. A @tbl-voos-clima separa os voos que partiram com e sem cada uma dessas condições, além de visibilidade abaixo de 5 quilômetros e vento médio de 30 km/h ou mais.
 
 ```{r}
 compara <- function(condicao, nome) {
@@ -724,6 +736,8 @@ condicoes_clima <- bind_rows(
 
 ```{r}
 #| echo: false
+#| label: tbl-voos-clima
+#| tbl-cap: "Atraso e cancelamento dos voos domésticos com e sem cada condição do tempo na partida"
 condicoes_clima |>
   mutate(across(c(`% com mais de 15 min`, `% cancelados`), \(x) pct(x, 1))) |>
   tabela()
@@ -894,10 +908,12 @@ atrasados_dia <- sum(base_cenarios$atrasado) / 365
 cen <- split(cenarios, cenarios$grupo)
 ```
 
-Em 2025, uma média de `r fmt_int(atrasados_dia)` voos domésticos por dia saiu dos três aeroportos com mais de 15 minutos de atraso. Para decidir por onde começar, a equipe da Magnitude Consultoria estimou quanto o percentual de voos atrasados no ano todo, hoje de `r pct(taxa_ano)`, cairia se um grupo de voos passasse a ter a taxa de atraso de um grupo comparável, chamado aqui de referência. O efeito no total depende de duas coisas, de quanto a taxa do grupo cai e de quantos voos o grupo tem.
+Em 2025, uma média de `r fmt_int(atrasados_dia)` voos domésticos por dia saiu dos três aeroportos com mais de 15 minutos de atraso. Para decidir por onde começar, a equipe da Magnitude Consultoria estimou quanto o percentual de voos atrasados no ano todo, hoje de `r pct(taxa_ano)`, cairia se um grupo de voos passasse a ter a taxa de atraso de um grupo comparável, chamado aqui de referência. O efeito no total depende de duas coisas, de quanto a taxa do grupo cai e de quantos voos o grupo tem. A @tbl-voos-cenarios traz essa conta para cinco grupos de voos.
 
 ```{r}
 #| echo: false
+#| label: tbl-voos-cenarios
+#| tbl-cap: "Percentual de voos atrasados no ano se cada grupo tivesse a taxa de atraso da sua referência"
 cenarios |>
   transmute(Grupo = grupo, `Parte dos voos` = pct(parte), `Taxa atual do grupo` = pct(taxa_grupo),
             Referência = referencia, `Taxa da referência` = pct(taxa_ref),
@@ -936,7 +952,7 @@ Os números agregados escondem padrões que só aparecem quando os dados são ab
 
 Também é preciso separar o que é persistente do que é extremo. Dezembro foi o pior mês, e a série diária mostrou que isso não se devia só aos dois dias extremos de `r data_br(piores_dias$data[1])` e `r data_br(piores_dias$data[2])`. Em outra base, um mês ruim pode ser resultado de poucos dias, e a resposta adequada muda conforme o caso. Algo parecido vale para a priorização. Um grupo com taxa muito alta pode pesar pouco no total se tiver poucos casos, como dezembro e os voos com tempo ruim, enquanto um grupo grande com taxa moderadamente alta, como Guarulhos, pode concentrar o maior potencial de melhora. Dimensionar cada frente antes de recomendar ações evita gastar esforço onde o efeito é pequeno.
 
-Por fim, saber o que os dados não contêm é tão útil quanto saber o que eles mostram. O campo de justificativa vazio, a falta de identificação das aeronaves e a ausência do clima nos destinos limitaram o que a Magnitude Consultoria pôde afirmar, mas também apontaram que dados pedir e que perguntas ficam em aberto. Uma boa análise descritiva termina com hipóteses claras, e algumas delas, como prever quais voos vão atrasar, só se respondem com um modelo. O [próximo capítulo](01a_problemas_de_negocio.qmd) trata de como transformar perguntas assim em problemas de ciência de dados.
+Por fim, saber o que os dados não contêm é tão útil quanto saber o que eles mostram. O campo de justificativa vazio, a falta de identificação das aeronaves e a ausência do clima nos destinos limitaram o que a Magnitude Consultoria pôde afirmar, mas também apontaram que dados pedir e que perguntas ficam em aberto. Uma boa análise descritiva termina com hipóteses claras, e algumas delas, como prever quais voos vão atrasar, só se respondem com um modelo. O @sec-problemas-negocio mostrou como transformar perguntas assim em problemas de ciência de dados, e os capítulos seguintes constroem esses modelos, começando por um problema de classificação.
 
 ## Referências e materiais complementares
 

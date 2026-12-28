@@ -1,6 +1,6 @@
 ---
 title: "Manual de Atendimento"
-subtitle: "Clube Vereda Café"
+subtitle: "Grão Magnum"
 lang: pt-BR
 format:
   typst:
@@ -18,9 +18,9 @@ Versão 4.2, vigente a partir de 1º de outubro de 2026.
 
 # 1 Sobre o clube e este manual
 
-## 1.1 O que é o Clube Vereda Café
+## 1.1 O que é o Grão Magnum
 
-O Clube Vereda Café é um serviço de assinatura que entrega cafés especiais, torrados sob encomenda, na casa dos assinantes. A torrefação e o centro de distribuição ficam em Poços de Caldas, Minas Gerais. Cada remessa é chamada de caixa, e cada caixa traz um ou mais pacotes de 250 gramas, conforme o plano contratado.
+O Grão Magnum é um serviço de assinatura que entrega cafés especiais, torrados sob encomenda, na casa dos assinantes. A torrefação e o centro de distribuição ficam em Poços de Caldas, Minas Gerais. Cada remessa é chamada de caixa, e cada caixa traz um ou mais pacotes de 250 gramas, conforme o plano contratado.
 
 O clube foi criado em 2019 e atende os estados das regiões Sudeste e Sul, o Distrito Federal, Goiás e a Bahia. Não há entrega nos demais estados nem fora do Brasil.
 

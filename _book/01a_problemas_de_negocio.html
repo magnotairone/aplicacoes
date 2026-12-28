@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>3&nbsp; Dos problemas de negócio aos modelos – Ciência de Dados Aplicada</title>
+<title>2&nbsp; Dos problemas de negócio aos modelos – Ciência de Dados Aplicada</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -50,8 +50,8 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./02_classificacao_manutencao_preventiva.html" rel="next">
-<link href="./01_analise_descritiva.html" rel="prev">
+<link href="./01_analise_descritiva.html" rel="next">
+<link href="./00_preciso_de_um_modelo.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -104,7 +104,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01a_problemas_de_negocio.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Dos problemas de negócio aos modelos</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./00_preciso_de_um_modelo.html">Fundamentos</a></li><li class="breadcrumb-item"><a href="./01a_problemas_de_negocio.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Dos problemas de negócio aos modelos</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
@@ -141,33 +141,55 @@ div.csl-indent {
  <span class="menu-text">Introdução</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./00_preciso_de_um_modelo.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Eu preciso de um modelo?</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./01_analise_descritiva.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de São Paulo</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./01a_problemas_de_negocio.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Dos problemas de negócio aos modelos</span></span></a>
-  </div>
-</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Classificação</span></a>
+ <span class="menu-text">Fundamentos</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00_preciso_de_um_modelo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Eu preciso de um modelo?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01a_problemas_de_negocio.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Dos problemas de negócio aos modelos</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Análise descritiva</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01_analise_descritiva.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de São Paulo</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Classificação</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02_classificacao_manutencao_preventiva.html" class="sidebar-item-text sidebar-link">
@@ -178,13 +200,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
  <span class="menu-text">Regressão</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03_regressao.html" class="sidebar-item-text sidebar-link">
@@ -201,13 +223,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
  <span class="menu-text">Agrupamento</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04_cluster_538.html" class="sidebar-item-text sidebar-link">
@@ -224,13 +246,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
  <span class="menu-text">Regras de associação</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06_mercado.html" class="sidebar-item-text sidebar-link">
@@ -241,13 +263,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
  <span class="menu-text">Modelos de linguagem</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07_rag.html" class="sidebar-item-text sidebar-link">
@@ -258,13 +280,13 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
  <span class="menu-text">Modelos em uso</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10_monitoramento.html" class="sidebar-item-text sidebar-link">
@@ -295,35 +317,33 @@ div.csl-indent {
     <h2 id="toc-title">Índice</h2>
    
   <ul>
-  <li><a href="#tipos-de-problema" id="toc-tipos-de-problema" class="nav-link active" data-scroll-target="#tipos-de-problema"><span class="header-section-number">3.1</span> Tipos de problema</a></li>
-  <li><a href="#traduzindo-o-problema-de-negócio" id="toc-traduzindo-o-problema-de-negócio" class="nav-link" data-scroll-target="#traduzindo-o-problema-de-negócio"><span class="header-section-number">3.2</span> Traduzindo o problema de negócio</a>
+  <li><a href="#tipos-de-problema" id="toc-tipos-de-problema" class="nav-link active" data-scroll-target="#tipos-de-problema"><span class="header-section-number">2.1</span> Tipos de problema</a></li>
+  <li><a href="#traduzindo-o-problema-de-negócio" id="toc-traduzindo-o-problema-de-negócio" class="nav-link" data-scroll-target="#traduzindo-o-problema-de-negócio"><span class="header-section-number">2.2</span> Traduzindo o problema de negócio</a>
   <ul class="collapse">
-  <li><a href="#a-decisão-vem-primeiro" id="toc-a-decisão-vem-primeiro" class="nav-link" data-scroll-target="#a-decisão-vem-primeiro"><span class="header-section-number">3.2.1</span> A decisão vem primeiro</a></li>
-  <li><a href="#a-unidade-de-análise" id="toc-a-unidade-de-análise" class="nav-link" data-scroll-target="#a-unidade-de-análise"><span class="header-section-number">3.2.2</span> A unidade de análise</a></li>
-  <li><a href="#o-alvo" id="toc-o-alvo" class="nav-link" data-scroll-target="#o-alvo"><span class="header-section-number">3.2.3</span> O alvo</a></li>
-  <li><a href="#o-momento-da-previsão" id="toc-o-momento-da-previsão" class="nav-link" data-scroll-target="#o-momento-da-previsão"><span class="header-section-number">3.2.4</span> O momento da previsão</a></li>
-  <li><a href="#o-histórico-para-aprender" id="toc-o-histórico-para-aprender" class="nav-link" data-scroll-target="#o-histórico-para-aprender"><span class="header-section-number">3.2.5</span> O histórico para aprender</a></li>
+  <li><a href="#a-decisão-e-a-unidade-de-análise" id="toc-a-decisão-e-a-unidade-de-análise" class="nav-link" data-scroll-target="#a-decisão-e-a-unidade-de-análise"><span class="header-section-number">2.2.1</span> A decisão e a unidade de análise</a></li>
+  <li><a href="#o-alvo" id="toc-o-alvo" class="nav-link" data-scroll-target="#o-alvo"><span class="header-section-number">2.2.2</span> O alvo</a></li>
+  <li><a href="#o-momento-da-previsão" id="toc-o-momento-da-previsão" class="nav-link" data-scroll-target="#o-momento-da-previsão"><span class="header-section-number">2.2.3</span> O momento da previsão</a></li>
+  <li><a href="#o-histórico-para-aprender" id="toc-o-histórico-para-aprender" class="nav-link" data-scroll-target="#o-histórico-para-aprender"><span class="header-section-number">2.2.4</span> O histórico para aprender</a></li>
   </ul></li>
-  <li><a href="#da-previsão-ao-valor" id="toc-da-previsão-ao-valor" class="nav-link" data-scroll-target="#da-previsão-ao-valor"><span class="header-section-number">3.3</span> Da previsão ao valor</a>
+  <li><a href="#da-previsão-ao-valor" id="toc-da-previsão-ao-valor" class="nav-link" data-scroll-target="#da-previsão-ao-valor"><span class="header-section-number">2.3</span> Da previsão ao valor</a>
   <ul class="collapse">
-  <li><a href="#métricas-do-modelo-e-métricas-do-negócio" id="toc-métricas-do-modelo-e-métricas-do-negócio" class="nav-link" data-scroll-target="#métricas-do-modelo-e-métricas-do-negócio"><span class="header-section-number">3.3.1</span> Métricas do modelo e métricas do negócio</a></li>
-  <li><a href="#comparar-com-uma-referência" id="toc-comparar-com-uma-referência" class="nav-link" data-scroll-target="#comparar-com-uma-referência"><span class="header-section-number">3.3.2</span> Comparar com uma referência</a></li>
-  <li><a href="#provar-o-valor-em-campo" id="toc-provar-o-valor-em-campo" class="nav-link" data-scroll-target="#provar-o-valor-em-campo"><span class="header-section-number">3.3.3</span> Provar o valor em campo</a></li>
+  <li><a href="#métricas-e-referência-de-comparação" id="toc-métricas-e-referência-de-comparação" class="nav-link" data-scroll-target="#métricas-e-referência-de-comparação"><span class="header-section-number">2.3.1</span> Métricas e referência de comparação</a></li>
+  <li><a href="#teste-em-campo" id="toc-teste-em-campo" class="nav-link" data-scroll-target="#teste-em-campo"><span class="header-section-number">2.3.2</span> Teste em campo</a></li>
   </ul></li>
-  <li><a href="#prever-não-é-saber-o-efeito-de-uma-ação" id="toc-prever-não-é-saber-o-efeito-de-uma-ação" class="nav-link" data-scroll-target="#prever-não-é-saber-o-efeito-de-uma-ação"><span class="header-section-number">3.4</span> Prever não é saber o efeito de uma ação</a></li>
-  <li><a href="#riscos-e-cuidados" id="toc-riscos-e-cuidados" class="nav-link" data-scroll-target="#riscos-e-cuidados"><span class="header-section-number">3.5</span> Riscos e cuidados</a></li>
-  <li><a href="#um-roteiro-em-uma-página" id="toc-um-roteiro-em-uma-página" class="nav-link" data-scroll-target="#um-roteiro-em-uma-página"><span class="header-section-number">3.6</span> Um roteiro em uma página</a></li>
-  <li><a href="#conclusão" id="toc-conclusão" class="nav-link" data-scroll-target="#conclusão"><span class="header-section-number">3.7</span> Conclusão</a></li>
-  <li><a href="#referências-e-materiais-complementares" id="toc-referências-e-materiais-complementares" class="nav-link" data-scroll-target="#referências-e-materiais-complementares"><span class="header-section-number">3.8</span> Referências e materiais complementares</a></li>
+  <li><a href="#prever-não-é-saber-o-efeito-de-uma-ação" id="toc-prever-não-é-saber-o-efeito-de-uma-ação" class="nav-link" data-scroll-target="#prever-não-é-saber-o-efeito-de-uma-ação"><span class="header-section-number">2.4</span> Prever não é saber o efeito de uma ação</a></li>
+  <li><a href="#riscos-e-cuidados" id="toc-riscos-e-cuidados" class="nav-link" data-scroll-target="#riscos-e-cuidados"><span class="header-section-number">2.5</span> Riscos e cuidados</a></li>
+  <li><a href="#o-machine-learning-canvas" id="toc-o-machine-learning-canvas" class="nav-link" data-scroll-target="#o-machine-learning-canvas"><span class="header-section-number">2.6</span> O <em>Machine Learning Canvas</em></a></li>
+  <li><a href="#conclusão" id="toc-conclusão" class="nav-link" data-scroll-target="#conclusão"><span class="header-section-number">2.7</span> Conclusão</a></li>
+  <li><a href="#referências-e-materiais-complementares" id="toc-referências-e-materiais-complementares" class="nav-link" data-scroll-target="#referências-e-materiais-complementares"><span class="header-section-number">2.8</span> Referências e materiais complementares</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./00_preciso_de_um_modelo.html">Fundamentos</a></li><li class="breadcrumb-item"><a href="./01a_problemas_de_negocio.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Dos problemas de negócio aos modelos</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-problemas-negocio" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Dos problemas de negócio aos modelos</span></span></h1>
+<h1 class="title"><span id="sec-problemas-negocio" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Dos problemas de negócio aos modelos</span></span></h1>
 </div>
 
 
@@ -340,21 +360,19 @@ div.csl-indent {
 </header>
 
 
-<p>O <a href="./01_analise_descritiva.html">capítulo anterior</a> mostrou quanto os dados ensinam sem modelo algum: tabelas, gráficos e medidas resumo bastaram para mostrar onde e quando se concentram os atrasos dos voos que partem de São Paulo. Mas algumas perguntas não se respondem olhando para o passado. A gestão de operações pode querer saber se <strong>o voo de amanhã</strong> vai atrasar, uma indústria se <strong>esta máquina</strong> vai falhar na próxima semana, uma loja <strong>quais clientes</strong> vão aderir a um programa. Nesses casos, é preciso um modelo que aprenda com o histórico e faça previsões sobre casos novos.</p>
-<p>Este capítulo, assim como o capítulo <a href="./00_preciso_de_um_modelo.html">Eu preciso de um modelo?</a>, não tem código. Ele trata da ponte entre o negócio e o modelo, nos dois sentidos: como <strong>traduzir um problema de negócio em um problema de ciência de dados</strong> e como <strong>traduzir as previsões de um modelo em valor para o negócio</strong>. As técnicas em si ficam para os capítulos seguintes. Ao longo do texto, usamos o caso da loja de material de construção apresentado no capítulo <a href="./00_preciso_de_um_modelo.html">Eu preciso de um modelo?</a>: prever quais clientes vão aderir ao programa para profissionais, entre os que não se cadastraram pela página voltada a esse público.</p>
-<section id="tipos-de-problema" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="tipos-de-problema"><span class="header-section-number">3.1</span> Tipos de problema</h2>
-<p>As técnicas de <strong>aprendizado de máquina</strong> costumam ser divididas em dois grandes grupos, conforme o tipo de pergunta que se quer responder.</p>
-<ul>
-<li>No <strong>aprendizado supervisionado</strong>, existe uma variável que queremos prever (a falha de uma máquina, o valor de um aluguel, a adesão ao programa) e um histórico em que essa variável já é conhecida. O modelo aprende com esses exemplos e depois é usado para prever casos novos. Quando a variável é uma categoria (falha ou não falha, adere ou não adere), o problema é de <strong>classificação</strong>. Quando é um número (o valor do aluguel), é de <strong>regressão</strong>. Como a resposta certa é conhecida no histórico, é possível medir com precisão quanto o modelo erra.</li>
-<li>No <strong>aprendizado não supervisionado</strong>, não há uma resposta a prever. O objetivo é descobrir estrutura nos próprios dados, como grupos de clientes parecidos entre si (<strong>agrupamento</strong>) ou produtos que costumam ser comprados juntos (<strong>regras de associação</strong>). Sem um gabarito, a qualidade do resultado é julgada sobretudo pela sua coerência e pela sua utilidade para o negócio.</li>
-</ul>
-<p>Os <strong><a href="./glossario.html#gl-modelo-de-linguagem" class="termo" data-definicao="Modelo de linguagem. Modelo treinado com grandes volumes de texto para prever a continuação de uma sequência de tokens. Essa capacidade permite responder perguntas, resumir e classificar textos.">modelos de linguagem</a></strong>, tema do último capítulo, não se encaixam bem nessa divisão: são treinados em enormes volumes de texto sem rótulos, mas são usados para tarefas como responder perguntas, resumir ou classificar textos.</p>
-<p>O ponto de partida, porém, não é a técnica, e sim a pergunta de negócio. A <a href="#tbl-tipos-problema" class="quarto-xref">Tabela&nbsp;<span>3.1</span></a> relaciona perguntas comuns ao tipo de tarefa que elas costumam gerar e indica onde cada uma aparece no livro. Algumas tarefas importantes, como a previsão de séries temporais, a detecção de anomalias e os sistemas de recomendação, não são tratadas aqui, mas seguem o mesmo raciocínio.</p>
+<p>O <a href="00_preciso_de_um_modelo.html" class="quarto-xref"><span>Capítulo 1</span></a> terminou com uma pergunta para fazer antes de cada projeto, a de saber se um modelo é mesmo necessário para tomar a decisão. Às vezes ele é. Uma loja pode querer saber quais clientes vão aderir a um programa, a gestão de um aeroporto se o voo de amanhã vai atrasar, uma indústria se uma máquina vai falhar na próxima semana, e essas perguntas pedem um modelo que aprenda com o histórico e faça previsões sobre casos novos.</p>
+<p>Este capítulo mostra como transformar um objetivo de negócio em um problema que um modelo consiga resolver e como transformar as previsões em resultado para a empresa. Ele volta à MagnObra, desde o objetivo de atrair mais profissionais para o programa até a avaliação do dinheiro que o modelo traz. O interesse está nos clientes que não se cadastraram pela página voltada a profissionais, para os quais não havia uma regra simples.</p>
+<section id="tipos-de-problema" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="tipos-de-problema"><span class="header-section-number">2.1</span> Tipos de problema</h2>
+<p>As técnicas de aprendizado de máquina costumam ser divididas em dois grupos, conforme a pergunta que se quer responder.</p>
+<p>No <em>aprendizado supervisionado</em>, existe uma variável que queremos prever, como a falha de uma máquina, o valor de um aluguel ou a adesão ao programa, e um histórico em que ela já é conhecida. O modelo aprende com esses exemplos e depois é usado em casos novos. Quando a variável é uma categoria (adere ou não adere), o problema é de <em>classificação</em>, e quando é um número (o valor do aluguel), é de <em>regressão</em>. Como a resposta é conhecida no histórico, dá para comparar as previsões com o que de fato aconteceu e estimar o tamanho do erro.</p>
+<p>No <em>aprendizado não supervisionado</em>, não há uma resposta a prever, e o objetivo é descobrir estrutura nos próprios dados. O agrupamento procura clientes parecidos entre si, por exemplo, e as regras de associação procuram produtos que costumam ser comprados juntos. Sem um gabarito, a qualidade do resultado é julgada sobretudo pela coerência e pela utilidade para o negócio.</p>
+<p>Os <a href="./glossario.html#gl-modelo-de-linguagem" class="termo" data-definicao="Modelo de linguagem. Modelo treinado com grandes volumes de texto para prever a continuação de uma sequência de tokens. Essa capacidade permite responder perguntas, resumir e classificar textos.">modelos de linguagem</a>, usados no capítulo do <a href="./07_rag.html">assistente de atendimento</a>, não se encaixam bem nessa divisão, pois são treinados em enormes volumes de texto sem rótulos, mas servem para tarefas como responder perguntas, resumir ou classificar textos.</p>
+<p>A escolha da técnica depende da pergunta de negócio. A <a href="#tbl-tipos-problema" class="quarto-xref">Tabela&nbsp;<span>2.1</span></a> relaciona perguntas comuns ao tipo de tarefa que elas costumam gerar e indica onde cada uma aparece no livro. As tarefas marcadas com um traço não têm um capítulo próprio, mas seguem o mesmo raciocínio.</p>
 <div id="tbl-tipos-problema" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[32,20,20,28]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tipos-problema-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;3.1: Perguntas de negócio e os tipos de tarefa que elas costumam gerar.
+Tabela&nbsp;2.1: Perguntas de negócio e os tipos de tarefa que elas costumam gerar.
 </figcaption>
 <div aria-describedby="tbl-tipos-problema-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -426,78 +444,121 @@ Tabela&nbsp;3.1: Perguntas de negócio e os tipos de tarefa que elas costumam ge
 </div>
 </figure>
 </div>
-<p>A mesma situação de negócio pode gerar perguntas de tipos diferentes. A loja de material de construção pode querer <strong>prever</strong> quem vai aderir ao programa (classificação), <strong>estimar</strong> quanto um profissional vai comprar no ano (regressão) ou <strong>descobrir</strong> que tipos de profissionais tem (agrupamento). A escolha depende da decisão que se quer apoiar.</p>
+<p>A mesma situação pode gerar perguntas de tipos diferentes. A MagnObra pode querer prever quem vai aderir ao programa (classificação), estimar quanto um profissional vai comprar no ano (regressão) ou descobrir que tipos de profissionais atende (agrupamento). A escolha depende da decisão que se quer apoiar.</p>
 </section>
-<section id="traduzindo-o-problema-de-negócio" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="traduzindo-o-problema-de-negócio"><span class="header-section-number">3.2</span> Traduzindo o problema de negócio</h2>
-<p>“Queremos mais profissionais no programa” é um objetivo de negócio, não um problema de ciência de dados. Para chegar a um problema que um modelo possa resolver, é preciso responder a algumas perguntas, quase sempre nesta ordem.</p>
-<section id="a-decisão-vem-primeiro" class="level3" data-number="3.2.1">
-<h3 data-number="3.2.1" class="anchored" data-anchor-id="a-decisão-vem-primeiro"><span class="header-section-number">3.2.1</span> A decisão vem primeiro</h3>
-<p>Que decisão o modelo vai apoiar, quem vai tomá-la e com que frequência? Na loja, a decisão é <strong>a quem enviar a campanha do programa</strong>, tomada pelo marketing uma vez por mês, com orçamento para cerca de 10 mil contatos. Essa resposta define todo o resto: o modelo precisa ordenar os clientes do mais para o menos provável, e o que importa é a qualidade dos primeiros 10 mil, não da lista inteira.</p>
+<section id="traduzindo-o-problema-de-negócio" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="traduzindo-o-problema-de-negócio"><span class="header-section-number">2.2</span> Traduzindo o problema de negócio</h2>
+<p>A MagnObra quer mais profissionais no programa. Esse é um objetivo de negócio, e ainda falta muito para que ele vire um problema que um modelo possa resolver. É preciso definir a decisão, a unidade de análise, o alvo e o momento da previsão, e só então montar o histórico em que o modelo vai aprender.</p>
+<section id="a-decisão-e-a-unidade-de-análise" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="a-decisão-e-a-unidade-de-análise"><span class="header-section-number">2.2.1</span> A decisão e a unidade de análise</h3>
+<p>O primeiro passo é identificar a decisão que o modelo vai apoiar, quem a toma e com que frequência. Na MagnObra, o marketing decide uma vez por mês a quem enviar a campanha do programa, com orçamento para cerca de 10 mil contatos. O modelo precisa, portanto, ordenar os clientes do mais para o menos provável, e a qualidade dos primeiros 10 mil da lista importa mais do que a do restante.</p>
+<p>A decisão também indica a unidade de análise, isto é, a que se refere cada previsão. Ela pode ser o cliente, a compra, a loja ou o cliente em um determinado mês. Como a campanha é enviada a pessoas, a unidade aqui é o cliente, e entram apenas os que não vieram pela página de profissionais, já que para os demais vale a regra. Em manutenção preditiva, a unidade poderia ser a máquina ou a máquina em uma determinada semana. Com a unidade errada, o modelo responde a uma pergunta diferente da que o negócio fez.</p>
 </section>
-<section id="a-unidade-de-análise" class="level3" data-number="3.2.2">
-<h3 data-number="3.2.2" class="anchored" data-anchor-id="a-unidade-de-análise"><span class="header-section-number">3.2.2</span> A unidade de análise</h3>
-<p>Sobre o que é cada previsão? Pode ser o cliente, a compra, a loja ou o cliente em um determinado mês. Na loja, a unidade é <strong>o cliente</strong>, e só os que não vieram pela página de profissionais, já que para estes vale a regra. Em manutenção preditiva, poderia ser a máquina ou a máquina em uma determinada semana. Escolher a unidade errada leva a um modelo que responde a uma pergunta diferente da que o negócio fez.</p>
+<section id="o-alvo" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="o-alvo"><span class="header-section-number">2.2.2</span> O alvo</h3>
+<p>O alvo é a variável que o modelo aprende a prever, e precisa de uma definição exata. “Aderir ao programa” ainda é vago, porque mistura quem aderiu na semana seguinte ao contato com quem aderiu dois anos depois. Como a rede quer antecipar a adesão, o alvo passa a ser a adesão ao programa nos 60 dias seguintes à data da previsão, que é também a data de envio da campanha. Um prazo de 30 dias ou de um ano levaria a outro modelo, com outra lista de clientes, e por isso a definição cabe à área de negócio junto com a equipe de dados.</p>
 </section>
-<section id="o-alvo" class="level3" data-number="3.2.3">
-<h3 data-number="3.2.3" class="anchored" data-anchor-id="o-alvo"><span class="header-section-number">3.2.3</span> O alvo</h3>
-<p>O que exatamente queremos prever? “Aderir ao programa” precisa virar uma definição precisa: <strong>aderir ao programa nos 60 dias seguintes à data da previsão</strong>. O prazo importa. Sem ele, a variável mistura quem aderiu na semana seguinte com quem aderiu dois anos depois, e o objetivo da loja é antecipar a adesão. Definições diferentes do alvo levam a modelos diferentes, e essa escolha é de negócio, não do algoritmo.</p>
+<section id="o-momento-da-previsão" class="level3" data-number="2.2.3">
+<h3 data-number="2.2.3" class="anchored" data-anchor-id="o-momento-da-previsão"><span class="header-section-number">2.2.3</span> O momento da previsão</h3>
+<p>O modelo só pode usar as informações que existem no dia em que a previsão é feita. Quando recebe um dado que só surge depois do fato a prever, ocorre o vazamento de informação (<em>data leakage</em>), um dos erros mais comuns em ciência de dados. Na MagnObra, o número de compras com preço de profissional pareceria um ótimo indício de adesão, mas esse preço só é oferecido a quem já aderiu. Um modelo que use essa variável vai parecer excelente na avaliação e será inútil na prática, porque nenhum dos clientes a prever terá compras desse tipo.</p>
+<p>O vazamento também pode ser mais discreto. Suponha que a MagnObra quisesse construir um modelo para prever quais compras serão devolvidas. As devoluções só entram no sistema alguns dias depois de acontecerem, e uma base montada hoje mostraria, para cada cliente, devoluções que ainda não estavam registradas no dia da compra, às vezes incluindo a da própria compra que se quer prever. O histórico de devoluções de cada cliente precisa ser calculado com o que o sistema registrava naquela data, e não com a base atualizada.</p>
 </section>
-<section id="o-momento-da-previsão" class="level3" data-number="3.2.4">
-<h3 data-number="3.2.4" class="anchored" data-anchor-id="o-momento-da-previsão"><span class="header-section-number">3.2.4</span> O momento da previsão</h3>
-<p>Quando a previsão é feita, e que informações existem <strong>nesse momento</strong>? Esta é a fonte de um dos erros mais comuns em ciência de dados, o <strong>vazamento de informação</strong> (<em>data leakage</em>): usar no modelo uma informação que só existe depois do fato que se quer prever. Na loja, o número de compras com preço de profissional seria um ótimo “previsor” da adesão, mas só existe para quem <strong>já aderiu</strong>. Um modelo que o use parecerá excelente na avaliação e será inútil na prática. O capítulo de <a href="./02_classificacao_manutencao_preventiva.html">manutenção preditiva</a> traz um exemplo concreto: parte das quebras só é registrada no sistema dias depois de acontecer, e o histórico de cada máquina precisa ser calculado com o que já constava no sistema no dia da previsão.</p>
-</section>
-<section id="o-histórico-para-aprender" class="level3" data-number="3.2.5">
-<h3 data-number="3.2.5" class="anchored" data-anchor-id="o-histórico-para-aprender"><span class="header-section-number">3.2.5</span> O histórico para aprender</h3>
-<p>As três respostas anteriores dizem como montar a base em que o modelo vai aprender. Na loja, escolhe-se uma data no passado, por exemplo 1º de março, e “fotografa-se” cada cliente elegível naquele dia: suas compras, entregas e uso do aplicativo <strong>até</strong> 1º de março. Em seguida, olha-se para os 60 dias seguintes para saber se ele aderiu ou não ao programa. Repetindo a fotografia em várias datas, obtém-se um histórico de clientes na mesma situação em que estarão os clientes de hoje no momento da previsão. Montar a base dessa forma é o que garante que o modelo aprende apenas com informações que de fato existirão quando ele for usado.</p>
-</section>
-</section>
-<section id="da-previsão-ao-valor" class="level2" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="da-previsão-ao-valor"><span class="header-section-number">3.3</span> Da previsão ao valor</h2>
-<p>Um modelo pronto entrega previsões, não resultados. O caminho de volta, da previsão ao valor para o negócio, também precisa ser desenhado.</p>
-<section id="métricas-do-modelo-e-métricas-do-negócio" class="level3" data-number="3.3.1">
-<h3 data-number="3.3.1" class="anchored" data-anchor-id="métricas-do-modelo-e-métricas-do-negócio"><span class="header-section-number">3.3.1</span> Métricas do modelo e métricas do negócio</h3>
-<p>As métricas usuais de avaliação (<a href="./glossario.html#gl-acuracia" class="termo" data-definicao="Acurácia. Proporção de previsões corretas de um modelo de classificação. Engana quando uma das classes é rara, porque um modelo que nunca prevê essa classe já acerta quase sempre.">acurácia</a>, erro médio, área sob a <a href="./glossario.html#gl-auc" class="termo" data-definicao="AUC-ROC e AUC-PR. Medidas de quanto um modelo de classificação ordena bem os casos por risco, sem depender de um limiar. A AUC-PR é mais informativa quando o evento é raro.">curva ROC</a>) medem quanto o modelo acerta. O negócio, porém, se interessa por lucro, custo, receita, clientes. As duas coisas nem sempre andam juntas, porque <strong>erros diferentes têm custos diferentes</strong>. No capítulo de <a href="./02_classificacao_manutencao_preventiva.html">manutenção preditiva</a>, uma quebra não detectada custa 20 vezes mais do que uma inspeção desnecessária, e um modelo que nunca prevê quebras tem acurácia próxima de 96% sem evitar nenhuma. Por isso o capítulo escolhe o <a href="./glossario.html#gl-limiar" class="termo" data-definicao="Limiar (ponto de corte). Probabilidade a partir da qual a previsão vira ação, como inspecionar uma máquina. Deve levar em conta o custo de cada tipo de erro.">limiar</a> de decisão que minimiza o custo total, e não o que maximiza a acurácia.</p>
-<p>Na loja, o raciocínio é o mesmo. Suponha que cada contato custe R$ 30, somando o desconto oferecido e o tempo da equipe de atendimento, e que cada novo profissional no programa traga R$ 2.000 de margem no primeiro ano. Contatar 10 mil clientes custa R$ 300 mil, qualquer que seja o critério de escolha. Escolhidos ao acaso, eles geram cerca de 200 adesões, ou R$ 400 mil de margem. Escolhidos pelo modelo, cerca de 800 adesões, ou R$ 1,6 milhão. É essa diferença, e não a acurácia, que diz se o modelo vale a pena.</p>
-</section>
-<section id="comparar-com-uma-referência" class="level3" data-number="3.3.2">
-<h3 data-number="3.3.2" class="anchored" data-anchor-id="comparar-com-uma-referência"><span class="header-section-number">3.3.2</span> Comparar com uma referência</h3>
-<p>Como vimos no capítulo <a href="./00_preciso_de_um_modelo.html">Eu preciso de um modelo?</a>, um modelo deve ser comparado com o que a empresa faria sem ele: uma regra, tratar todos da mesma forma ou escolher ao acaso. Uma medida útil para isso é o <strong><em>lift</em></strong>: quantas vezes a taxa de adesão entre os clientes escolhidos pelo modelo é maior do que a taxa média. Se entre os 10 mil primeiros da lista a taxa é de 8% e a média do grupo é de 2%, o <em>lift</em> é 4. O capítulo de manutenção preditiva usa a mesma ideia ao dividir as máquinas em decis de risco.</p>
-</section>
-<section id="provar-o-valor-em-campo" class="level3" data-number="3.3.3">
-<h3 data-number="3.3.3" class="anchored" data-anchor-id="provar-o-valor-em-campo"><span class="header-section-number">3.3.3</span> Provar o valor em campo</h3>
-<p>A avaliação com dados históricos é uma estimativa. A prova de que o modelo gera valor vem do uso real, de preferência com um <strong>grupo de controle</strong>. Na loja, dos 10 mil clientes escolhidos pelo modelo, mil são sorteados para <strong>não</strong> receber a campanha. Comparar a adesão dos que receberam com a dos que não receberam mostra o efeito da campanha. Comparar com clientes escolhidos ao acaso mostra o efeito do modelo. Esse desenho, chamado de <strong>teste A/B</strong> quando há duas versões, ou de <strong>piloto</strong> quando começa em pequena escala, é a forma mais confiável de responder se o projeto valeu a pena.</p>
+<section id="o-histórico-para-aprender" class="level3" data-number="2.2.4">
+<h3 data-number="2.2.4" class="anchored" data-anchor-id="o-histórico-para-aprender"><span class="header-section-number">2.2.4</span> O histórico para aprender</h3>
+<p>Definidos a unidade, o alvo e o momento da previsão, é possível montar a base em que o modelo vai aprender. Suponha que, nos meses anteriores, a MagnObra tenha enviado a campanha a clientes sorteados entre os que não vieram pela página. Para a campanha de 1º de março, por exemplo, registra-se a situação de cada cliente contatado naquele dia, com as compras, as entregas e o uso do aplicativo até então. Em seguida, verifica-se se ele aderiu ao programa nos 60 dias seguintes.</p>
+<p>Repetindo o procedimento para as outras campanhas, obtém-se um histórico de clientes na mesma situação em que estarão os clientes de hoje no momento da previsão. Assim, o modelo aprende apenas com informações que estarão disponíveis quando ele for usado.</p>
 </section>
 </section>
-<section id="prever-não-é-saber-o-efeito-de-uma-ação" class="level2" data-number="3.4">
-<h2 data-number="3.4" class="anchored" data-anchor-id="prever-não-é-saber-o-efeito-de-uma-ação"><span class="header-section-number">3.4</span> Prever não é saber o efeito de uma ação</h2>
-<p>O cálculo anterior tem uma suposição escondida: a de que as 800 adesões aconteceram por causa da campanha. O capítulo <a href="./00_preciso_de_um_modelo.html">Eu preciso de um modelo?</a> terminou com essa mesma dúvida: quem vai aderir ao programa é a mesma pessoa em quem a campanha faz diferença? Não necessariamente. Diante de uma campanha, os clientes podem ser divididos em quatro grupos:</p>
+<section id="da-previsão-ao-valor" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="da-previsão-ao-valor"><span class="header-section-number">2.3</span> Da previsão ao valor</h2>
+<p>A lista de clientes ordenada pelo modelo só tem efeito quando a equipe de marketing a usa para enviar a campanha. Para saber se isso compensa, é preciso converter as previsões em dinheiro, comparar o resultado com o de uma alternativa e conferir a conta em campo.</p>
+<section id="métricas-e-referência-de-comparação" class="level3" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="métricas-e-referência-de-comparação"><span class="header-section-number">2.3.1</span> Métricas e referência de comparação</h3>
+<p>As métricas usuais de avaliação, como a <a href="./glossario.html#gl-acuracia" class="termo" data-definicao="Acurácia. Proporção de previsões corretas de um modelo de classificação. Engana quando uma das classes é rara, porque um modelo que nunca prevê essa classe já acerta quase sempre.">acurácia</a>, o erro médio e a área sob a <a href="./glossario.html#gl-auc" class="termo" data-definicao="AUC-ROC e AUC-PR. Medidas de quanto um modelo de classificação ordena bem os casos por risco, sem depender de um limiar. A AUC-PR é mais informativa quando o evento é raro.">curva ROC</a>, medem quanto o modelo acerta, enquanto a empresa acompanha lucro, custo e receita. As duas coisas nem sempre andam juntas, porque erros diferentes têm custos diferentes. Quando um evento é raro, um modelo que sempre prevê que ele não vai acontecer tem acurácia alta e não serve para nada. Se só 2% dos clientes aderem ao programa, um modelo que diz “não adere” para todos acerta 98% das vezes sem encontrar nenhum profissional.</p>
+<p>O resultado do modelo também precisa ser comparado com o que a empresa faria sem ele, que pode ser aplicar uma regra, tratar todos da mesma forma ou escolher ao acaso. Na MagnObra, a referência são as campanhas enviadas a clientes sorteados, em que 2% dos contatados aderiram ao programa em 60 dias. Suponha que, entre os 10 mil primeiros da lista do modelo, essa taxa seja de 8%. A razão entre as duas taxas é o <em>lift</em>, que nesse caso vale 4.</p>
+<p>Para chegar ao dinheiro, suponha também que cada contato custe R$ 30, somando o envio e o tempo da equipe de atendimento, e que cada novo profissional traga R$ 2.000 de margem no primeiro ano, já descontada a condição especial oferecida na campanha. A <a href="#tbl-valor-campanha" class="quarto-xref">Tabela&nbsp;<span>2.2</span></a> compara as duas formas de escolher os 10 mil clientes.</p>
+<div id="tbl-valor-campanha" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-valor-campanha-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;2.2: Resultado de uma campanha para 10 mil clientes, conforme a forma de escolhê-los. Valores hipotéticos.
+</figcaption>
+<div aria-describedby="tbl-valor-campanha-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Escolha ao acaso</th>
+<th style="text-align: right;">Escolha pelo modelo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Taxa de adesão em 60 dias</td>
+<td style="text-align: right;">2%</td>
+<td style="text-align: right;">8%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Adesões</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">800</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Margem das adesões</td>
+<td style="text-align: right;">R$ 400 mil</td>
+<td style="text-align: right;">R$ 1,6 milhão</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Custo dos contatos</td>
+<td style="text-align: right;">R$ 300 mil</td>
+<td style="text-align: right;">R$ 300 mil</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Resultado</td>
+<td style="text-align: right;">R$ 100 mil</td>
+<td style="text-align: right;">R$ 1,3 milhão</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>O modelo acrescenta R$ 1,2 milhão ao resultado da campanha, valor que deve ser confrontado com o custo de construí-lo, implantá-lo e mantê-lo.</p>
+</section>
+<section id="teste-em-campo" class="level3" data-number="2.3.2">
+<h3 data-number="2.3.2" class="anchored" data-anchor-id="teste-em-campo"><span class="header-section-number">2.3.2</span> Teste em campo</h3>
+<p>A conta anterior usa dados históricos e é, portanto, uma estimativa. Para verificar o resultado no uso real, a MagnObra pode separar por sorteio dois grupos de clientes. O primeiro é um <a href="./glossario.html#gl-grupo-de-controle" class="termo" data-definicao="Grupo de controle. Parte do público, de preferência sorteada, que não recebe a ação testada. A comparação com quem recebeu mostra o efeito da ação.">grupo de controle</a>, formado por mil dos 10 mil clientes escolhidos pelo modelo, que não recebem a campanha. O segundo reúne mil clientes sorteados entre todos os elegíveis, que a recebem sem passar pela escolha do modelo.</p>
+<p>Entre os clientes escolhidos pelo modelo, a diferença de adesão entre quem recebeu e quem não recebeu mede o efeito da campanha. Já a diferença entre os contatados que o modelo escolheu e os contatados por sorteio mostra se o modelo encontra, de fato, clientes com maior taxa de adesão.</p>
+<p>A comparação entre grupos formados por sorteio, em que cada um recebe um tratamento, é chamada de teste A/B. Ela pode começar por um piloto, com menos clientes ou em poucas regiões, desde que a divisão continue a ser feita por sorteio. O <a href="./10_monitoramento.html#sec-controle">capítulo de monitoramento</a> mostra um grupo de controle em uso e o papel do acaso nesse tipo de comparação.</p>
+</section>
+</section>
+<section id="prever-não-é-saber-o-efeito-de-uma-ação" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="prever-não-é-saber-o-efeito-de-uma-ação"><span class="header-section-number">2.4</span> Prever não é saber o efeito de uma ação</h2>
+<p>A <a href="#tbl-valor-campanha" class="quarto-xref">Tabela&nbsp;<span>2.2</span></a> atribui à campanha todas as adesões dos clientes contatados, mas parte deles poderia aderir sem receber contato algum. Diante de uma campanha, os clientes podem ser divididos em quatro grupos:</p>
 <ul>
-<li>os que aderem <strong>só se receberem</strong> a campanha;</li>
-<li>os que aderem <strong>de qualquer forma</strong>, com ou sem campanha;</li>
-<li>os que <strong>não aderem</strong> de forma alguma;</li>
-<li>e, às vezes, os que <strong>reagem mal</strong> ao contato e deixam de comprar.</li>
+<li>os que aderem só se receberem a campanha;</li>
+<li>os que aderem de qualquer forma, com ou sem campanha;</li>
+<li>os que não aderem de forma alguma;</li>
+<li>os que reagem mal ao contato e deixam de comprar.</li>
 </ul>
-<p>Um modelo que prevê a adesão tende a escolher o segundo grupo, de quem tem maior chance de aderir, mas é com o primeiro que a campanha gera valor. Enviar o desconto a quem aderiria de qualquer forma é um custo sem retorno. Se metade das 800 adesões fosse de clientes que adeririam sem a campanha, o ganho real seria bem menor do que o calculado. O <a href="./glossario.html#gl-grupo-de-controle" class="termo" data-definicao="Grupo de controle. Parte do público, de preferência sorteada, que não recebe a ação testada. A comparação com quem recebeu mostra o efeito da ação.">grupo de controle</a> da seção anterior é justamente o que permite medir isso. Separar esses grupos exige outro tipo de modelagem, conhecida como <strong>modelagem de <em>uplift</em></strong>, que usa dados de clientes que receberam e que não receberam a campanha para estimar o efeito dela em cada um. Ela foge do escopo deste livro, mas a distinção vale para qualquer projeto em que o modelo serve para escolher a quem dirigir uma ação: prever um resultado não é o mesmo que saber o efeito de agir.</p>
+<p>A campanha gera valor com o primeiro grupo, enquanto o contato com o segundo é um custo sem retorno. O modelo da MagnObra não distingue os dois, porque ambos aparecem no histórico como clientes que receberam a campanha e aderiram.</p>
+<p>O grupo de controle permite medir o tamanho do problema. Suponha que 4% dos clientes do controle tenham aderido ao programa em 60 dias, mesmo sem a campanha, contra 8% entre os contatados. Aplicada à <a href="#tbl-valor-campanha" class="quarto-xref">Tabela&nbsp;<span>2.2</span></a>, essa diferença indica que cerca de metade das 800 adesões teria acontecido de qualquer forma. A campanha seria responsável pelas outras 400, que somam R$ 800 mil de margem, e o resultado cairia de R$ 1,3 milhão para R$ 500 mil. A mesma correção vale para a escolha ao acaso, em que parte das 200 adesões também seria espontânea.</p>
+<p>O controle mede o efeito médio da campanha, mas não diz em quais clientes ela faz diferença. Para isso existe a modelagem de <em>uplift</em>, que compara clientes que receberam e que não receberam a campanha para estimar o efeito dela conforme o perfil de cada um. A distinção vale para outros projetos em que o modelo escolhe a quem dirigir uma ação, como uma oferta para reter clientes ou uma ligação de cobrança.</p>
 </section>
-<section id="riscos-e-cuidados" class="level2" data-number="3.5">
-<h2 data-number="3.5" class="anchored" data-anchor-id="riscos-e-cuidados"><span class="header-section-number">3.5</span> Riscos e cuidados</h2>
-<p>Mesmo um modelo que gera valor pode falhar de formas que as métricas não mostram. Na loja, quatro cuidados se destacam:</p>
-<ul>
-<li><strong>O histórico carrega as escolhas do passado.</strong> Se o programa nunca foi divulgado nas lojas de certas regiões, o modelo pode aprender que clientes dessas regiões não aderem, quando na verdade nunca foram convidados. A campanha passaria a reforçar a distorção.</li>
-<li><strong>Dados pessoais têm regras de uso.</strong> Histórico de compras e endereços de entrega são dados pessoais, e seu uso para direcionar campanhas está sujeito à Lei Geral de Proteção de Dados (LGPD). Isso deve ser discutido com a área jurídica antes do projeto, e não depois.</li>
-<li><strong>Quem executa precisa entender a indicação.</strong> Quem liga para o cliente trabalha melhor se souber por que ele foi indicado (“comprou 40 sacos de cimento em três meses, com entregas em quatro endereços”) do que se receber apenas uma probabilidade.</li>
-<li><strong>O modelo envelhece.</strong> Uma mudança nas condições do programa, uma nova loja ou uma alta no preço do cimento mudam o comportamento dos clientes, e o histórico deixa de representar o presente. Esse fenômeno, chamado de <strong><em>drift</em></strong>, é o motivo pelo qual a fase de implantação do <a href="./glossario.html#gl-crisp-dm" class="termo" data-definicao="CRISP-DM. Processo que organiza um projeto de dados em seis fases, do entendimento do negócio à implantação, com idas e vindas entre elas.">CRISP-DM</a> inclui monitoramento e manutenção.</li>
-</ul>
+<section id="riscos-e-cuidados" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="riscos-e-cuidados"><span class="header-section-number">2.5</span> Riscos e cuidados</h2>
+<p>Um modelo pode ter bons resultados nas métricas e ainda assim causar problemas. Um deles vem do próprio histórico, que carrega as escolhas do passado. Se a MagnObra nunca divulgou o programa nas lojas de certas regiões, o modelo pode aprender que os clientes dessas regiões não aderem, quando eles nem chegaram a ser convidados, e a campanha passaria a reforçar essa distorção.</p>
+<p>O uso dos dados também tem limites legais. O histórico de compras e os endereços de entrega são dados pessoais, e seu uso para direcionar campanhas está sujeito à Lei Geral de Proteção de Dados (LGPD). A área jurídica deve participar da discussão antes do início do projeto.</p>
+<p>Quem executa a ação precisa ainda entender a indicação do modelo. A equipe de atendimento conversa melhor com o cliente se souber que ele comprou 40 sacos de cimento em três meses, com entregas em quatro endereços, do que se receber apenas uma probabilidade.</p>
+<p>Por fim, o modelo envelhece. Uma mudança nas condições do programa, a abertura de uma loja ou uma alta no preço do cimento alteram o comportamento dos clientes, e o histórico deixa de representar o presente. Esse fenômeno é chamado de <em>drift</em> e é um dos motivos pelos quais a fase de implantação do <a href="./glossario.html#gl-crisp-dm" class="termo" data-definicao="CRISP-DM. Processo que organiza um projeto de dados em seis fases, do entendimento do negócio à implantação, com idas e vindas entre elas.">CRISP-DM</a> inclui monitoramento e manutenção, assunto do capítulo sobre o <a href="./10_monitoramento.html">modelo em produção</a>.</p>
 </section>
-<section id="um-roteiro-em-uma-página" class="level2" data-number="3.6">
-<h2 data-number="3.6" class="anchored" data-anchor-id="um-roteiro-em-uma-página"><span class="header-section-number">3.6</span> Um roteiro em uma página</h2>
-<p>Todas essas perguntas podem ser organizadas em um único quadro. O <strong>Machine Learning Canvas</strong>, criado por Louis Dorard em 2015 <span class="citation" data-cites="dorard2015mlcanvas">(<a href="references.html#ref-dorard2015mlcanvas" role="doc-biblioref">Dorard 2015</a>)</span>, é um modelo de uma página para planejar um projeto de aprendizado de máquina, inspirado no <em>Business Model Canvas</em> usado para planejar negócios. Ele obriga a responder, antes de escrever a primeira linha de código, o que se quer prever, que decisão a previsão alimenta, que dados serão usados e como o resultado será medido.</p>
-<p>A <a href="#tbl-canvas" class="quarto-xref">Tabela&nbsp;<span>3.2</span></a> apresenta os blocos do canvas, adaptados e traduzidos, preenchidos para o caso da loja de material de construção. O canvas original, em vários formatos, pode ser baixado no <a href="https://www.ownml.co/machine-learning-canvas">site do autor</a>.</p>
+<section id="o-machine-learning-canvas" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="o-machine-learning-canvas"><span class="header-section-number">2.6</span> O <em>Machine Learning Canvas</em></h2>
+<p>As definições deste capítulo cabem em um único quadro. O Machine Learning Canvas <span class="citation" data-cites="dorard2015mlcanvas">(<a href="references.html#ref-dorard2015mlcanvas" role="doc-biblioref">Dorard 2015</a>)</span> é um modelo de uma página para planejar projetos de aprendizado de máquina, inspirado no <em>Business Model Canvas</em>, usado para planejar negócios. Ele registra o que se quer prever, que decisão a previsão alimenta, que dados serão usados e como o resultado será medido.</p>
+<p>A <a href="#tbl-canvas" class="quarto-xref">Tabela&nbsp;<span>2.3</span></a> apresenta os blocos do canvas, adaptados e traduzidos, preenchidos para o caso da MagnObra. O original pode ser baixado gratuitamente no <a href="https://www.ownml.co/machine-learning-canvas">site do autor</a>, em versões para preencher no computador ou imprimir.</p>
 <div id="tbl-canvas" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-canvas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;3.2: Blocos do Machine Learning Canvas preenchidos para o caso da loja de material de construção. Adaptado de <span class="citation" data-cites="dorard2015mlcanvas">Dorard (<a href="references.html#ref-dorard2015mlcanvas" role="doc-biblioref">2015</a>)</span>.
+Tabela&nbsp;2.3: Blocos do Machine Learning Canvas preenchidos para o caso da MagnObra. Adaptado de <span class="citation" data-cites="dorard2015mlcanvas">Dorard (<a href="references.html#ref-dorard2015mlcanvas" role="doc-biblioref">2015</a>)</span>.
 </figcaption>
 <div aria-describedby="tbl-canvas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -510,7 +571,7 @@ Tabela&nbsp;3.2: Blocos do Machine Learning Canvas preenchidos para o caso da lo
 <tr class="header">
 <th style="text-align: left;">Bloco</th>
 <th style="text-align: left;">Pergunta</th>
-<th style="text-align: left;">Loja de material de construção</th>
+<th style="text-align: left;">MagnObra</th>
 </tr>
 </thead>
 <tbody>
@@ -522,7 +583,7 @@ Tabela&nbsp;3.2: Blocos do Machine Learning Canvas preenchidos para o caso da lo
 <tr class="even">
 <td style="text-align: left;">Decisões</td>
 <td style="text-align: left;">Como as previsões viram ação?</td>
-<td style="text-align: left;">Todo mês, os 10 mil clientes com maior probabilidade de adesão recebem a campanha do programa.</td>
+<td style="text-align: left;">Todo mês, os 10 mil clientes com maior probabilidade de adesão recebem a campanha, exceto os sorteados para o grupo de controle.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Tarefa de previsão</td>
@@ -537,7 +598,7 @@ Tabela&nbsp;3.2: Blocos do Machine Learning Canvas preenchidos para o caso da lo
 <tr class="odd">
 <td style="text-align: left;">Coleta de dados</td>
 <td style="text-align: left;">Como obter novos exemplos com a resposta conhecida?</td>
-<td style="text-align: left;">Registro mensal das adesões, incluindo um grupo de controle que não recebe a campanha.</td>
+<td style="text-align: left;">Registro das adesões nos 60 dias seguintes a cada campanha, incluindo o grupo de controle, que não a recebe, e os clientes sorteados que a recebem.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Variáveis</td>
@@ -547,7 +608,7 @@ Tabela&nbsp;3.2: Blocos do Machine Learning Canvas preenchidos para o caso da lo
 <tr class="odd">
 <td style="text-align: left;">Construção dos modelos</td>
 <td style="text-align: left;">Quando e com que dados o modelo é treinado e atualizado?</td>
-<td style="text-align: left;">Treinado com o histórico dos últimos dois anos e atualizado a cada trimestre.</td>
+<td style="text-align: left;">Treinado com as campanhas dos últimos dois anos e atualizado a cada trimestre.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Realização das previsões</td>
@@ -562,24 +623,26 @@ Tabela&nbsp;3.2: Blocos do Machine Learning Canvas preenchidos para o caso da lo
 <tr class="even">
 <td style="text-align: left;">Monitoramento</td>
 <td style="text-align: left;">Como acompanhar o modelo em uso?</td>
-<td style="text-align: left;">Taxa de adesão dos contatados em relação ao grupo de controle, receita gerada e estabilidade das variáveis ao longo do tempo.</td>
+<td style="text-align: left;">Taxa de adesão dos contatados em relação ao grupo de controle, margem gerada e estabilidade das variáveis ao longo do tempo.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>O canvas não substitui o trabalho de cada fase do CRISP-DM, mas funciona como um contrato entre a área de negócio e a equipe de dados: se algum bloco não puder ser preenchido, provavelmente ainda não é hora de modelar.</p>
+<p>O canvas não substitui o trabalho de cada fase do CRISP-DM, mas ajuda a área de negócio e a equipe de dados a combinar o que será feito. Um bloco que ninguém consegue preencher indica uma definição pendente, que convém resolver antes de começar a modelagem.</p>
 </section>
-<section id="conclusão" class="level2" data-number="3.7">
-<h2 data-number="3.7" class="anchored" data-anchor-id="conclusão"><span class="header-section-number">3.7</span> Conclusão</h2>
-<p>Entre o problema de negócio e o modelo há duas traduções. Na ida, “mais profissionais no programa” virou uma tarefa precisa: escolher 10 mil clientes por mês, prevendo para cada um a adesão nos próximos 60 dias, com informações disponíveis no dia da previsão. Na volta, as previsões viraram valor quando foram convertidas em margem e custo, comparadas com a escolha ao acaso e, por fim, testadas com um grupo de controle, que também revela quanto da adesão a campanha de fato causou.</p>
-<p>Os capítulos seguintes aplicam essas ideias a casos concretos, começando por um problema de classificação.</p>
+<section id="conclusão" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="conclusão"><span class="header-section-number">2.7</span> Conclusão</h2>
+<p>Um projeto com modelo começa pela decisão que ele vai apoiar. Antes de discutir variáveis ou algoritmos, vale saber quem vai usar a previsão, com que frequência e com que limite de recursos, porque isso define o que se espera do modelo. Na MagnObra, o orçamento de 10 mil contatos fez com que a qualidade do topo da lista importasse mais do que o acerto médio sobre todos os clientes.</p>
+<p>A definição do alvo e do momento que a previsão será feita também é uma decisão de negócio. Um prazo diferente para a adesão produziria outro modelo e outra lista de clientes, e uma variável que só existe depois do fato faz o modelo parecer melhor na avaliação do que será no uso. Para cada variável candidata, convém perguntar se ela já estaria registrada no sistema no dia da previsão.</p>
+<p>As métricas de acerto não dizem, sozinhas, se o projeto compensa. Já vi modelos tecnicamente corretos serem engavetados porque ninguém tinha definido, no início, que indicador do negócio eles deveriam melhorar nem quanto. Sem essa referência, a área de negócio não consegue dizer se o resultado é bom, e o projeto perde prioridade. Converter as previsões em dinheiro, mesmo com valores aproximados, e comparar o resultado com o de uma alternativa realista, como a regra em uso ou a escolha ao acaso, mostra quanto o modelo acrescenta e permite confrontar esse ganho com o custo de construí-lo e mantê-lo.</p>
+<p>Essas escolhas precisam ser discutidas com quem conhece o negócio e registradas antes da modelagem. Na minha experiência, projetos de ciência de dados que começaram sem essas definições costumaram se perder no caminho. A cada etapa surgia uma nova versão do que o modelo deveria prever ou de como seria usado, e ele foi perdendo sentido até ser abandonado. O Machine Learning Canvas é uma forma de evitar isso, e um bloco que não pode ser preenchido indica que ainda falta alguma definição. Antes de qualquer modelo, porém, é preciso conhecer os dados, saber como foram registrados, como se distribuem e onde estão as falhas. O próximo capítulo trata dessa etapa com uma análise descritiva, que também ajuda a formular as perguntas de que os modelos depois vão tratar.</p>
+<p>Essas escolhas precisam ser discutidas com quem conhece o negócio e registradas antes da modelagem. O <em>Machine Learning Canvas</em> é uma forma de fazer isso, e um bloco que não pode ser preenchido indica que ainda falta alguma definição. Antes de qualquer modelo, porém, é preciso conhecer os dados, saber como foram registrados, como se distribuem e onde estão as falhas. O próximo capítulo trata dessa etapa com uma análise descritiva, que também ajuda a formular as perguntas de que os modelos depois vão tratar.</p>
 </section>
-<section id="referências-e-materiais-complementares" class="level2" data-number="3.8">
-<h2 data-number="3.8" class="anchored" data-anchor-id="referências-e-materiais-complementares"><span class="header-section-number">3.8</span> Referências e materiais complementares</h2>
-<p>O livro <em>Data Science for Business</em>, de Foster Provost e Tom Fawcett <span class="citation" data-cites="provost2013data">(<a href="references.html#ref-provost2013data" role="doc-biblioref">Provost e Fawcett 2013</a>)</span>, é uma referência para quem quer aprofundar a ponte entre problemas de negócio e ciência de dados. Ele discute em detalhe como formular problemas, como usar o valor esperado para avaliar modelos e como pensar a ciência de dados do ponto de vista de quem toma decisões.</p>
-<p>O <a href="https://www.ownml.co/machine-learning-canvas">Machine Learning Canvas</a> <span class="citation" data-cites="dorard2015mlcanvas">(<a href="references.html#ref-dorard2015mlcanvas" role="doc-biblioref">Dorard 2015</a>)</span> está disponível gratuitamente para download, em versões para preencher no computador ou imprimir.</p>
+<section id="referências-e-materiais-complementares" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="referências-e-materiais-complementares"><span class="header-section-number">2.8</span> Referências e materiais complementares</h2>
+<p>O livro <em>Data Science for Business</em>, de Foster Provost e Tom Fawcett <span class="citation" data-cites="provost2013data">(<a href="references.html#ref-provost2013data" role="doc-biblioref">Provost e Fawcett 2013</a>)</span>, discute em detalhe como formular problemas de ciência de dados, como usar o valor esperado para avaliar modelos e como pensar esses projetos do ponto de vista de quem toma decisões.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
@@ -1027,13 +1090,13 @@ window.addEventListener("load", function () {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./01_analise_descritiva.html" class="pagination-link" aria-label="Atrasos de voos nos aeroportos de São Paulo">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de São Paulo</span></span>
+      <a href="./00_preciso_de_um_modelo.html" class="pagination-link" aria-label="Eu preciso de um modelo?">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Eu preciso de um modelo?</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./02_classificacao_manutencao_preventiva.html" class="pagination-link" aria-label="Análise de Manutenção Preditiva">
-        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Análise de Manutenção Preditiva</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./01_analise_descritiva.html" class="pagination-link" aria-label="Atrasos de voos nos aeroportos de São Paulo">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Atrasos de voos nos aeroportos de São Paulo</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
