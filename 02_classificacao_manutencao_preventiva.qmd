@@ -106,13 +106,13 @@ def pct(x, d=1):
 A Polímeros Magnus é fictícia e os dados são simulados. Eles imitam a extração dos sistemas da fábrica em dezembro de 2024. Bases reais de quebras de máquinas raramente são públicas, e a simulação permite acompanhar cada injetora sem expor a operação de nenhuma empresa.
 
 ::: {.callout-note collapse="true" title="Como os dados foram simulados"}
-O script [`scripts/gera_dados_manutencao.py`](https://github.com/magnotairone/aplicacoes/blob/main/scripts/gera_dados_manutencao.py) percorre a história das 200 injetoras dia a dia. Cada máquina tem idade, porte, setor e uma fragilidade própria, que não aparece nas tabelas.
+O script [`scripts/gera_dados_manutencao.py`](https://github.com/magnotairone/aplicacoes/blob/main/scripts/gera_dados_manutencao.py) percorre a história das 200 injetoras dia a dia. Cada máquina tem idade, porte e setor, e os componentes se desgastam com as horas de uso, mais depressa nas máquinas antigas.
 
-A bomba hidráulica, a resistência e a vedação se desgastam com as horas de uso, mais depressa em máquinas antigas e frágeis e quando há mais plástico reciclado na matéria-prima. A quebra gradual ocorre quando o desgaste chega ao limite. Os sensores só começam a mudar quando o desgaste passa de 70% desse limite, e a mudança se mistura à oscilação de cada dia. O comando elétrico, por sua vez, falha sem aviso, com risco um pouco maior nas máquinas antigas, e responde pelas quebras súbitas, cerca de 30% do total.
+Uma quebra gradual ocorre quando o desgaste de um componente chega ao limite, e os sensores mudam à medida que ele se aproxima, com a mudança misturada à oscilação de cada dia. Há também quebras que acontecem sem aviso. Algumas informações que influenciam as quebras não estão nas tabelas, e o fim do capítulo mostra quais são.
 
-A preventiva ocorre a cada 90 dias, aproximadamente, e recupera boa parte do desgaste, sem deixar a máquina nova. Os registros receberam defeitos comuns em sistemas reais, como sensores sem leitura, ordens duplicadas e quebras registradas com atraso. A partir de outubro de 2024, as bombas do setor de Potes passam a se desgastar 40% mais rápido, por causa do novo fornecedor.
+A preventiva ocorre a cada 90 dias, aproximadamente, e recupera boa parte do desgaste, sem deixar a máquina nova. Os registros receberam defeitos comuns em sistemas reais, como sensores sem leitura, ordens duplicadas e quebras registradas com atraso.
 
-Os parâmetros foram definidos antes do treinamento de qualquer modelo e não foram ajustados para melhorar os resultados. Nas 20 repetições da simulação citadas na conclusão, a regressão logística teve economia média parecida com a da floresta. O relatório completo está em [`relatorios/dados_manutencao.md`](https://github.com/magnotairone/aplicacoes/blob/main/relatorios/dados_manutencao.md).
+Os parâmetros foram definidos antes do treinamento de qualquer modelo e não foram ajustados para melhorar os resultados. O relatório completo está em [`relatorios/dados_manutencao.md`](https://github.com/magnotairone/aplicacoes/blob/main/relatorios/dados_manutencao.md).
 :::
 
 A informação vem de três sistemas da empresa, cada um com sua tabela (@tbl-manut-tabelas).
@@ -1163,14 +1163,6 @@ nomes_legiveis = {
     'horas_desde_manut': 'Horas desde a manutenção', 'dias_desde_manut': 'Dias desde a manutenção',
     'quebras_180d': 'Quebras em 180 dias', 'dias_sem_leitura': 'Dias sem leitura',
 }
-
-def traduzir_shap(fig):
-    # o shap escreve em inglês a escala de cores e a linha das demais variáveis
-    for ax in fig.axes:
-        ax.set_yticks(ax.get_yticks(), [
-            r.get_text().replace('High', 'Alto').replace('Low', 'Baixo')
-             .replace('Sum of ', 'Outras ').replace(' other features', ' variáveis')
-            for r in ax.get_yticklabels()])
 ```
 
 ```{python}
@@ -1194,7 +1186,6 @@ salvar_cache("calc-shap", c("X_amostra", "valores_shap"))
 
 ```{python}
 #| include: false
-import shap  # o bloco anterior não roda quando o resultado vem do cache
 from matplotlib.colors import LinearSegmentedColormap
 # escala do valor da variável nas cores do livro: petróleo (baixo) a laranja (alto)
 cores_shap = LinearSegmentedColormap.from_list(
@@ -1203,30 +1194,46 @@ cores_shap = LinearSegmentedColormap.from_list(
 
 ```{python}
 #| label: fig-manut-shap
-#| fig-cap: "Contribuição de cada variável para o risco de quebra, em 2.000 semanas do teste. Cada ponto é uma máquina em uma semana."
+#| fig-cap: "Contribuição de cada variável para o risco de quebra, em 2.000 semanas do teste. Cada ponto é uma máquina em uma semana, e a cor indica o valor da variável naquela semana."
 #| fig-alt: >-
 #|   Gráfico de pontos com as dez variáveis de maior contribuição para o risco de quebra,
-#|   uma por linha, e a soma das demais. O atraso do ciclo vem primeiro, com a maior parte
-#|   dos pontos perto de zero e uma cauda de valores altos que somam até cerca de 0,25 à
+#|   uma por linha. O atraso do ciclo vem primeiro, com a maior parte dos pontos perto de
+#|   zero e uma cauda de valores altos que somam até cerca de 25 pontos percentuais à
 #|   probabilidade. Seguem as quebras em 180 dias, os dias e as horas desde a manutenção,
 #|   a tendência da pressão, em que valores baixos aumentam o risco, a tendência da
-#|   temperatura, a instabilidade da pressão, a idade e as horas na semana.
-valores_shap.feature_names = [nomes_legiveis.get(c.split('__')[-1], c.split('__')[-1])
-                              for c in X_amostra.columns]
-shap.plots.beeswarm(valores_shap, max_display=10, show=False, color=cores_shap,
-                    color_bar_label='Valor da variável')
-traduzir_shap(plt.gcf())
-plt.xlabel('Contribuição para a probabilidade de quebra')
+#|   temperatura, a instabilidade da pressão, a idade, as horas na semana e a
+#|   temperatura média.
+contrib = pd.DataFrame(100 * valores_shap.values, columns=X_amostra.columns)
+principais = contrib.abs().mean().sort_values().index[-10:]   # de baixo para cima
+
+fig, ax = plt.subplots(figsize=(9, 5.5))
+rng = np.random.default_rng(42)
+for pos, col in enumerate(principais):
+    x = contrib[col].to_numpy()
+    # os pontos se espalham na vertical onde há mais semanas com contribuição parecida
+    faixa = pd.cut(x, 60, labels=False)
+    densidade = np.bincount(faixa)[faixa] / np.bincount(faixa).max()
+    y = pos + 0.4 * densidade * rng.uniform(-1, 1, len(x))
+    ax.scatter(x, y, c=X_amostra[col].rank(pct=True), cmap=cores_shap,
+               s=6, alpha=0.8, linewidths=0)
+ax.axvline(0, color=estilo_livro.TINTA2, linewidth=0.8)
+ax.set_yticks(range(10), [nomes_legiveis[c.split('__')[-1]] for c in principais])
+ax.grid(axis='y', visible=False)
+ax.set_xlabel('Contribuição para a probabilidade de quebra (pontos percentuais)')
+barra = fig.colorbar(plt.cm.ScalarMappable(cmap=cores_shap), ax=ax, ticks=[0, 1],
+                     shrink=0.5, aspect=25, pad=0.02)
+barra.ax.set_yticklabels(['Baixo', 'Alto'])
+barra.set_label('Valor da variável')
+barra.outline.set_visible(False)
 plt.tight_layout()
 plt.show()
 ```
 
 ```{python}
 #| include: false
-contrib = pd.DataFrame(valores_shap.values, columns=X_amostra.columns)
 ordem = contrib.abs().mean().sort_values(ascending=False)
 assert ordem.index[0] == 'num__atraso_ciclo_7d'
-num['shap_ciclo_max'] = fmt_int(100 * contrib['num__atraso_ciclo_7d'].max())
+num['shap_ciclo_max'] = fmt_int(contrib['num__atraso_ciclo_7d'].max())
 num['shap_vib_pos'] = str(list(ordem.index).index('num__vibracao_7d') + 1)
 ```
 

@@ -421,7 +421,7 @@ dados_aluguel <- base |> filter(situacao == "alugado")
 write_csv(dados_aluguel, "data/aluguel_base_modelo.csv")
 ```
 
-A tabela foi gravada porque o [próximo capítulo](03a_anexo_regressao.qmd) parte dela.
+A tabela foi gravada porque o @sec-aluguel-otimizado parte dela.
 
 ## Análise descritiva
 
@@ -759,6 +759,7 @@ df_pred |>
 A regressão linear é fácil de interpretar, porque cada coeficiente da @tbl-aluguel-coeficientes indica a variação esperada no aluguel associada a um aumento de uma unidade na variável, mantidas as demais constantes.
 
 ```{r}
+#| echo: false
 library(broom)
 
 coef_lm <- tidy(mod_linear, conf.int = TRUE) |> 
@@ -781,7 +782,7 @@ O elevador aparece com sinal negativo, como se desvalorizasse o imóvel. Na simu
 
 Os coeficientes são associações, e não efeitos causais. Variáveis como `area`, `condominio`, `suites` e `vagas` são correlacionadas entre si, já que imóveis maiores tendem a ter mais suítes, mais vagas e condomínio mais caro, e por isso é arriscado interpretar cada coeficiente isoladamente.
 
-O modelo também foi ajustado diretamente sobre o preço em reais. Como o aluguel é muito [assimétrico]{.termo v="assimetria"}, uma alternativa comum é modelar o logaritmo do preço, o que torna os coeficientes interpretáveis como variações percentuais e costuma melhorar o ajuste. O [anexo](03a_anexo_regressao.qmd) segue esse caminho com outros modelos.
+O modelo também foi ajustado diretamente sobre o preço em reais. Como o aluguel é muito [assimétrico]{.termo v="assimetria"}, uma alternativa comum é modelar o logaritmo do preço, o que torna os coeficientes interpretáveis como variações percentuais e costuma melhorar o ajuste. O @sec-aluguel-otimizado segue esse caminho com outros modelos.
 
 ### Árvore de decisão
 
@@ -892,12 +893,6 @@ df_pred |>
 ### Comparação na validação
 
 A @tbl-aluguel-previsoes traz as previsões de cada modelo para alguns imóveis da validação, a partir das quais calculamos os erros.
-
-```{r eval=FALSE}
-df_pred |> 
-  pivot_wider(names_from = modelo, values_from = y_pred) |> 
-  slice_sample(n = 20)
-```
 
 ```{r}
 #| echo: false
@@ -1193,9 +1188,7 @@ A floresta também não extrapola, e a curva fica plana fora da faixa de valores
 
 ## Uso prático e implantação
 
-Com um erro médio de `r fmt_brl(rf_teste$MAE)` no teste, cerca de `r round(100 * rf_teste$MAE / mediana_aluguel)`% do aluguel mediano, o modelo serve como apoio à decisão. A Chave Magna pode usá-lo para sugerir um valor de partida a quem está cadastrando um imóvel, para sinalizar anúncios com preço muito acima do que o mercado costuma aceitar e para dar uma referência rápida em uma negociação.
-
-Ele não é adequado para fixar o preço final de um imóvel, já que o erro típico ainda é relevante e há imóveis, sobretudo os de alto padrão, em que o erro é bem maior.
+Com um erro médio de `r fmt_brl(rf_teste$MAE)` no teste, cerca de `r round(100 * rf_teste$MAE / mediana_aluguel)`% do aluguel mediano, o modelo serve como apoio à decisão. A Chave Magna pode usá-lo para sugerir um valor de partida a quem está cadastrando um imóvel, para sinalizar anúncios com preço muito acima do que o mercado costuma aceitar e para dar uma referência rápida em uma negociação. Ele não é adequado para fixar o preço final de um imóvel, já que o erro típico ainda é relevante e há imóveis, sobretudo os de alto padrão, em que o erro é bem maior.
 
 O modelo estima por quanto o imóvel deve ser alugado. Se o proprietário quiser deixar margem para negociar, o preço do anúncio pode ficar um pouco acima da previsão. Quanto acima é uma decisão do proprietário, que troca valor por tempo no ar.
 
@@ -1224,7 +1217,7 @@ previsao_novo <- predict(mod_floresta_final, novo_imovel)
 fmt_brl(previsao_novo)
 ```
 
-Os aluguéis sobem mês a mês, e a floresta não acompanha essa alta sozinha. Em produção, seria preciso retreinar o modelo periodicamente com os contratos mais recentes e monitorar o erro, comparando as previsões com os valores fechados. Mudanças no preenchimento dos dados também merecem atenção, pois, se uma imobiliária deixar de informar o condomínio, a qualidade das previsões cai sem que nada mude no modelo.
+Como a sugestão aparece no momento do cadastro, o modelo precisa responder em poucos segundos para cada imóvel, o que pede um serviço consultado pelo sistema da plataforma, e não uma lista calculada de tempos em tempos. As formas de servir um modelo são tratadas em um capítulo no fim do livro. <!-- TODO: referenciar o capítulo de implantação --> Os aluguéis sobem mês a mês, e a floresta não acompanha essa alta sozinha, porque não prevê além dos meses que viu no treino. Em produção, seria preciso retreinar o modelo periodicamente com os contratos mais recentes e comparar as previsões com os valores fechados, como o @sec-monitoramento faz com o modelo de manutenção. Mudanças no preenchimento também merecem atenção, pois, se uma imobiliária deixar de informar o condomínio, a qualidade das previsões cai sem que nada mude no modelo.
 
 ## Conclusão
 
@@ -1232,6 +1225,6 @@ A parte mais trabalhosa de um modelo de regressão costuma ficar antes dele. Jun
 
 A escolha do alvo e do momento da previsão define o que o modelo consegue fazer. Com o tempo no ar e as reduções de preço, o erro cairia bastante, mas essas informações só existem depois do cadastro, quando a sugestão já não tem uso. Já os modelos treinados com o valor fechado e com o preço anunciado tiveram erro médio parecido e erraram em direções diferentes, o que mostra que uma métrica igual não garante que dois modelos sirvam para a mesma decisão.
 
-O erro também precisa ser traduzido para quem decide. Um erro médio de cerca de `r round(100 * rf_teste$MAE / mediana_aluguel)`% do aluguel mediano basta para sugerir um valor de partida, mas não para fixar o preço, sobretudo nos imóveis de alto padrão, em que os erros são maiores. A importância das variáveis e os gráficos de dependência parcial ajudam a conferir se o modelo faz sentido para quem conhece o mercado, desde que não sejam lidos como efeitos causais.
+O erro também precisa ser traduzido para quem decide, em reais e em proporção do aluguel, e lido junto com os casos em que ele é maior, como os imóveis de alto padrão. A interpretação do modelo, com a importância das variáveis e os gráficos de dependência parcial, ajuda a conferir se ele faz sentido para quem conhece o mercado, desde que não seja lida como efeito causal.
 
-Os números deste capítulo vêm de dados simulados e de um teste que cobre só os quatro últimos meses da base, sem os imóveis desse período que ainda não tinham sido alugados, o que favorece os que saem rápido. Os modelos usaram parâmetros padrão e a escala original do aluguel, e o [próximo capítulo](03a_anexo_regressao.qmd) retoma o problema com o logaritmo do aluguel, o ajuste de hiperparâmetros e o distrito como variável.
+Os números deste capítulo vêm de dados simulados e de um teste que cobre só os quatro últimos meses da base, sem os imóveis desse período que ainda não tinham sido alugados, o que favorece os que saem rápido. Os modelos usaram parâmetros padrão e a escala original do aluguel, e o @sec-aluguel-otimizado retoma o problema com o logaritmo do aluguel, o ajuste de hiperparâmetros e o distrito como variável.

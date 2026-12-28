@@ -12,7 +12,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-# Um modelo otimizado para sugerir o aluguel
+# Um modelo otimizado para sugerir o aluguel {#sec-aluguel-otimizado}
 
 O capítulo anterior mostrou que é possível estimar o valor fechado do aluguel a partir do que se sabe no cadastro, mas com um erro típico ainda relevante para fixar um preço. Neste anexo, melhoramos aquele modelo para que a Chave Magna possa sugerir, na hora do cadastro, um preço e também uma faixa em que o aluguel provavelmente vai ficar.
 
