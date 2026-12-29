@@ -147,8 +147,6 @@ As métricas de acerto não dizem, sozinhas, se o projeto compensa. Já vi model
 
 Essas escolhas precisam ser discutidas com quem conhece o negócio e registradas antes da modelagem. Na minha experiência, projetos de ciência de dados que começaram sem essas definições costumaram se perder no caminho. A cada etapa surgia uma nova versão do que o modelo deveria prever ou de como seria usado, e ele foi perdendo sentido até ser abandonado. O Machine Learning Canvas é uma forma de evitar isso, e um bloco que não pode ser preenchido indica que ainda falta alguma definição. Antes de qualquer modelo, porém, é preciso conhecer os dados, saber como foram registrados, como se distribuem e onde estão as falhas. O próximo capítulo trata dessa etapa com uma análise descritiva, que também ajuda a formular as perguntas de que os modelos depois vão tratar.
 
-Essas escolhas precisam ser discutidas com quem conhece o negócio e registradas antes da modelagem. O *Machine Learning Canvas* é uma forma de fazer isso, e um bloco que não pode ser preenchido indica que ainda falta alguma definição. Antes de qualquer modelo, porém, é preciso conhecer os dados, saber como foram registrados, como se distribuem e onde estão as falhas. O próximo capítulo trata dessa etapa com uma análise descritiva, que também ajuda a formular as perguntas de que os modelos depois vão tratar.
-
 ## Referências e materiais complementares
 
 O livro *Data Science for Business*, de Foster Provost e Tom Fawcett [@provost2013data], discute em detalhe como formular problemas de ciência de dados, como usar o valor esperado para avaliar modelos e como pensar esses projetos do ponto de vista de quem toma decisões.
