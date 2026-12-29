@@ -1451,6 +1451,8 @@ num['rec_a'], num['rec_b'] = fmt_dec(taxa_rec.iloc[0]) + "%", fmt_dec(taxa_rec.i
 
 A taxa de quebras graduais passa de `r py$num$rec_a` nos períodos com pouco reciclado para `r py$num$rec_b` nos períodos com mais de 30%.
 
+A matéria-prima também ajuda a entender as diferenças entre os períodos usados no capítulo. No segundo trimestre de 2024, que formou o teste, os setores de Baldes e de Tampas receberam lotes sem reciclado, e as quebras foram menos frequentes do que na validação. No backtest, a proporção de reciclado nas Tampas subiu de um trimestre para o outro, e as quebras graduais desse setor quase dobraram no fim de 2024 sem nenhuma troca de fornecedor. Parte da alta descrita na @sec-backtest se deve, assim, à matéria-prima, e não apenas às bombas do setor de Potes.
+
 Para saber se essa informação melhoraria as previsões, treinamos o mesmo modelo com e sem a proporção média de reciclado dos últimos 60 dias e comparamos, na validação, a AUC-PR e o custo com o melhor limiar de cada versão.
 
 ```{python}
