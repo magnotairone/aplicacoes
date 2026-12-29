@@ -237,7 +237,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-intervalo-de-confianca .verbete}
 **Intervalo de confiança.** Faixa de valores plausíveis para uma medida calculada em uma amostra. Quanto menor a amostra, mais larga a faixa.
 
-*Ver* [Conversando com seus documentos](07_rag.qmd#a-busca-traz-o-que-é-preciso).
+*Ver* [Conversando com seus documentos](07_rag.qmd#avaliação-da-busca).
 :::
 
 ## J {.unnumbered}
@@ -519,7 +519,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-valor-p .verbete}
 **Valor-p.** Probabilidade de observar uma diferença ao menos tão grande quanto a encontrada se não houvesse diferença real. Um valor alto não prova que as opções são equivalentes.
 
-*Ver* [Conversando com seus documentos](07_rag.qmd#a-busca-traz-o-que-é-preciso).
+*Ver* [Conversando com seus documentos](07_rag.qmd#avaliação-da-busca).
 :::
 
 ::: {#gl-vazamento-de-informacao .verbete}
