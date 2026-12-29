@@ -404,9 +404,11 @@ window.Quarto = {
   <li><a href="#as-cinco-regras-de-maior-lift" id="toc-as-cinco-regras-de-maior-lift" class="nav-link" data-scroll-target="#as-cinco-regras-de-maior-lift">As cinco regras de maior lift</a></li>
   <li><a href="#do-lift-ao-potencial" id="toc-do-lift-ao-potencial" class="nav-link" data-scroll-target="#do-lift-ao-potencial">Do lift ao potencial</a></li>
   </ul></li>
-  <li><a href="#uma-associação-inesperada" id="toc-uma-associação-inesperada" class="nav-link" data-scroll-target="#uma-associação-inesperada"><span class="header-section-number">9.6</span> Uma associação inesperada</a>
+  <li><a href="#associações-inesperadas" id="toc-associações-inesperadas" class="nav-link" data-scroll-target="#associações-inesperadas"><span class="header-section-number">9.6</span> Associações inesperadas</a>
   <ul class="collapse">
-  <li><a href="#padrão-da-cesta-ou-do-cliente" id="toc-padrão-da-cesta-ou-do-cliente" class="nav-link" data-scroll-target="#padrão-da-cesta-ou-do-cliente">Padrão da cesta ou do cliente</a></li>
+  <li><a href="#fralda-e-energético" id="toc-fralda-e-energético" class="nav-link" data-scroll-target="#fralda-e-energético">Fralda e energético</a></li>
+  <li><a href="#doce-de-leite-e-fita-adesiva" id="toc-doce-de-leite-e-fita-adesiva" class="nav-link" data-scroll-target="#doce-de-leite-e-fita-adesiva">Doce de leite e fita adesiva</a></li>
+  <li><a href="#canjiquinha-e-alpiste" id="toc-canjiquinha-e-alpiste" class="nav-link" data-scroll-target="#canjiquinha-e-alpiste">Canjiquinha e alpiste</a></li>
   </ul></li>
   <li><a href="#quando-a-associação-depende-do-contexto" id="toc-quando-a-associação-depende-do-contexto" class="nav-link" data-scroll-target="#quando-a-associação-depende-do-contexto"><span class="header-section-number">9.7</span> Quando a associação depende do contexto</a>
   <ul class="collapse">
@@ -469,8 +471,8 @@ window.Quarto = {
 </section>
 <section id="os-dados-do-mercado" class="level2" data-number="9.2">
 <h2 data-number="9.2" class="anchored" data-anchor-id="os-dados-do-mercado"><span class="header-section-number">9.2</span> Os dados do mercado</h2>
-<p>Os dados são de uma loja de bairro do Super Magno e cobrem três meses de vendas (setembro a novembro de 2025). Eles estão em três tabelas. A <code>mercado_notas.csv</code> traz os itens das notas fiscais, e cada linha é um item de uma compra, com a data e a hora, o cliente (quando ele informa o CPF), o código do produto, a quantidade, o valor unitário e o valor total. A <code>mercado_produtos.csv</code> é o catálogo de produtos, com a descrição, a marca, a categoria, a seção da loja, a unidade de venda (unidade ou quilo) e o preço de tabela. A <code>clima_diario.csv</code> traz a chuva diária (em mm) registrada na cidade, uma fonte externa que usaremos mais adiante.</p>
-<p>A base é simulada, com loja, clientes e marcas fictícios. As compras foram geradas a partir de hábitos plausíveis (compra do mês, café da manhã, churrasco, feijoada etc.), com preços e quantidades coerentes, pelo script <code>scripts/gera_notas_mercado.py</code>. O fim do capítulo mostra o que foi colocado de propósito na simulação.</p>
+<p>Os dados são de uma loja de bairro do Super Magno, em Belo Horizonte, e cobrem três meses de vendas (setembro a novembro de 2025). Eles estão em três tabelas. A <code>mercado_notas.csv</code> traz os itens das notas fiscais, e cada linha é um item de uma compra, com a data e a hora, o cliente (quando ele informa o CPF), o código do produto, a quantidade, o valor unitário e o valor total. A <code>mercado_produtos.csv</code> é o catálogo de produtos, com a descrição, a marca, a categoria, a seção da loja, a unidade de venda (unidade ou quilo) e o preço de tabela. A <code>clima_diario.csv</code> traz a chuva diária (em mm) na cidade, uma fonte externa que usaremos mais adiante.</p>
+<p>A base é simulada, inclusive a chuva, com loja, clientes e marcas fictícios. As compras foram geradas a partir de hábitos plausíveis em uma cidade mineira (compra do mês, café da manhã, churrasco, feijão tropeiro, frango com quiabo etc.), com preços e quantidades coerentes, pelo script <code>scripts/gera_notas_mercado.py</code>. O fim do capítulo mostra o que foi colocado de propósito na simulação.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(arules)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
@@ -483,7 +485,7 @@ window.Quarto = {
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>produtos <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/mercado_produtos.csv"</span>)</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>clima    <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/clima_diario.csv"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>São 119.122 linhas, que correspondem a 18.034 notas fiscais. O catálogo tem 110 produtos, organizados em 77 categorias, além da sacola plástica. A <a href="#tbl-mercado-nota" class="quarto-xref">Tabela&nbsp;<span>9.1</span></a> mostra uma das notas fiscais.</p>
+<p>São 119.902 linhas, que correspondem a 18.043 notas fiscais. O catálogo tem 121 produtos, organizados em 80 categorias, além da sacola plástica. A <a href="#tbl-mercado-nota" class="quarto-xref">Tabela&nbsp;<span>9.1</span></a> mostra uma das notas fiscais.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>cod_sacola <span class="ot">&lt;-</span> produtos<span class="sc">$</span>cod_produto[produtos<span class="sc">$</span>categoria <span class="sc">==</span> <span class="st">"sacola"</span>]</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -520,76 +522,60 @@ Tabela&nbsp;9.1: Itens de uma nota fiscal da loja
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">P0039</td>
-<td style="text-align: left;">Achocolatado em Pó 370g</td>
-<td style="text-align: left;">achocolatado</td>
-<td style="text-align: left;">1,000</td>
-<td style="text-align: left;">8,79</td>
-<td style="text-align: left;">8,79</td>
+<td style="text-align: left;">P0095</td>
+<td style="text-align: left;">Cachaça Prata 1L</td>
+<td style="text-align: left;">cachaca</td>
+<td style="text-align: left;">4,000</td>
+<td style="text-align: left;">19,90</td>
+<td style="text-align: left;">79,60</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">P0008</td>
-<td style="text-align: left;">Leite Desnatado 1L</td>
-<td style="text-align: left;">leite</td>
+<td style="text-align: left;">P0095</td>
+<td style="text-align: left;">Cachaça Prata 1L</td>
+<td style="text-align: left;">cachaca</td>
 <td style="text-align: left;">1,000</td>
-<td style="text-align: left;">5,69</td>
-<td style="text-align: left;">5,69</td>
+<td style="text-align: left;">19,90</td>
+<td style="text-align: left;">19,90</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">P0008</td>
-<td style="text-align: left;">Leite Desnatado 1L</td>
-<td style="text-align: left;">leite</td>
-<td style="text-align: left;">1,000</td>
-<td style="text-align: left;">5,69</td>
-<td style="text-align: left;">5,69</td>
+<td style="text-align: left;">P0044</td>
+<td style="text-align: left;">Café Extraforte 250g</td>
+<td style="text-align: left;">cafe</td>
+<td style="text-align: left;">2,000</td>
+<td style="text-align: left;">13,90</td>
+<td style="text-align: left;">27,80</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">P0045</td>
-<td style="text-align: left;">Molho de Tomate Tradicional 300g</td>
-<td style="text-align: left;">molho_tomate</td>
-<td style="text-align: left;">1,000</td>
-<td style="text-align: left;">3,49</td>
-<td style="text-align: left;">3,49</td>
+<td style="text-align: left;">P0023</td>
+<td style="text-align: left;">Doce de Leite Pastoso 400g</td>
+<td style="text-align: left;">doce_de_leite</td>
+<td style="text-align: left;">2,000</td>
+<td style="text-align: left;">14,90</td>
+<td style="text-align: left;">29,80</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">P0001</td>
-<td style="text-align: left;">Pão Francês</td>
-<td style="text-align: left;">pao_frances</td>
-<td style="text-align: left;">0,456</td>
+<td style="text-align: left;">P0119</td>
+<td style="text-align: left;">Fita Adesiva para Embalagem 45mm</td>
+<td style="text-align: left;">fita_adesiva</td>
+<td style="text-align: left;">1,000</td>
+<td style="text-align: left;">8,49</td>
+<td style="text-align: left;">8,49</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P0047</td>
+<td style="text-align: left;">Goiabada Cascão 600g</td>
+<td style="text-align: left;">goiabada</td>
+<td style="text-align: left;">1,000</td>
 <td style="text-align: left;">16,90</td>
-<td style="text-align: left;">7,71</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">P0015</td>
-<td style="text-align: left;">Presunto Cozido Fatiado</td>
-<td style="text-align: left;">presunto</td>
-<td style="text-align: left;">0,161</td>
-<td style="text-align: left;">39,90</td>
-<td style="text-align: left;">6,42</td>
+<td style="text-align: left;">16,90</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">P0014</td>
-<td style="text-align: left;">Queijo Mussarela Fatiado</td>
-<td style="text-align: left;">queijo_mussarela</td>
-<td style="text-align: left;">0,414</td>
-<td style="text-align: left;">54,90</td>
-<td style="text-align: left;">22,73</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">P0013</td>
-<td style="text-align: left;">Requeijão Cremoso 200g</td>
-<td style="text-align: left;">requeijao</td>
-<td style="text-align: left;">1,000</td>
-<td style="text-align: left;">7,29</td>
-<td style="text-align: left;">7,29</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">P0110</td>
+<td style="text-align: left;">P0121</td>
 <td style="text-align: left;">Sacola Plástica</td>
 <td style="text-align: left;">sacola</td>
-<td style="text-align: left;">3,000</td>
+<td style="text-align: left;">5,000</td>
 <td style="text-align: left;">0,10</td>
-<td style="text-align: left;">0,30</td>
+<td style="text-align: left;">0,50</td>
 </tr>
 </tbody>
 </table>
@@ -598,7 +584,7 @@ Tabela&nbsp;9.1: Itens de uma nota fiscal da loja
 </figure>
 </div>
 </div>
-<p>A nota 100004 mostra três características que vão exigir tratamento antes da modelagem. O mesmo produto aparece em mais de uma linha, porque é comum passar o item duas vezes no caixa em vez de digitar a quantidade. Há uma sacola plástica, registrada como um item da nota. E os produtos são identificados por marca e embalagem, de modo que “Leite Integral 1L” de duas marcas são produtos diferentes.</p>
+<p>A nota 100009 mostra três características que vão exigir tratamento antes da modelagem. O mesmo produto aparece em mais de uma linha, porque é comum passar o item duas vezes no caixa em vez de digitar a quantidade. Há uma sacola plástica, registrada como um item da nota. E os produtos são identificados por marca e embalagem, de modo que “Leite Integral 1L” de duas marcas são produtos diferentes.</p>
 <section id="diagnóstico-da-operação" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="diagnóstico-da-operação">Diagnóstico da operação</h3>
 <p>Antes de procurar associações, agregamos as linhas por nota para entender o movimento da loja.</p>
@@ -617,7 +603,7 @@ Tabela&nbsp;9.1: Itens de uma nota fiscal da loja
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>                        <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"seg"</span>, <span class="st">"ter"</span>, <span class="st">"qua"</span>, <span class="st">"qui"</span>, <span class="st">"sex"</span>, <span class="st">"sáb"</span>, <span class="st">"dom"</span>))</span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>O ticket médio é de R$ 71,12, bem acima da <a href="./glossario.html#gl-mediana" class="termo" data-definicao="Mediana. Valor que divide os dados ordenados ao meio. É pouco afetada por valores muito altos ou muito baixos, ao contrário da média.">mediana</a> (R$ 51,39), porque a maioria das compras é pequena e algumas compras grandes (a “compra do mês”) puxam a média para cima. O faturamento do período foi de R$ 1.282.582. Em 62% das notas o cliente informou o CPF, o que identifica 2.899 clientes distintos. As demais compras são anônimas. O movimento cresce na sexta-feira e chega ao máximo no sábado (<a href="#fig-mercado-dias" class="quarto-xref">Figura&nbsp;<span>9.1</span></a>).</p>
+<p>O ticket médio é de R$ 76,44, bem acima da <a href="./glossario.html#gl-mediana" class="termo" data-definicao="Mediana. Valor que divide os dados ordenados ao meio. É pouco afetada por valores muito altos ou muito baixos, ao contrário da média.">mediana</a> (R$ 58,21), porque a maioria das compras é pequena e algumas compras grandes (a “compra do mês”) puxam a média para cima. O faturamento do período foi de R$ 1.379.294. Em 62% das notas o cliente informou o CPF, o que identifica 2.913 clientes distintos. As demais compras são anônimas. O movimento cresce na sexta-feira e chega ao máximo no sábado (<a href="#fig-mercado-dias" class="quarto-xref">Figura&nbsp;<span>9.1</span></a>).</p>
 <div class="cell" data-grade="horizontal">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>resumo_notas <span class="sc">|&gt;</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(dia_semana) <span class="sc">|&gt;</span></span>
@@ -626,10 +612,10 @@ Tabela&nbsp;9.1: Itens de uma nota fiscal da loja
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Notas por dia"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-mercado-dias" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras com o número médio de notas fiscais por dia da semana. Sábado tem o maior movimento, com cerca de 260 notas por dia, seguido por sexta e domingo, pouco acima de 200. De segunda a quinta são cerca de 175.">
+<div id="fig-mercado-dias" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras com o número médio de notas fiscais por dia da semana. Sábado tem o maior movimento, com cerca de 260 notas por dia, seguido por sexta e domingo, pouco acima de 200. De segunda a quinta são entre 170 e 180.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mercado-dias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="06_mercado_files/figure-html/fig-mercado-dias-1.png" class="img-fluid figure-img" alt="Barras com o número médio de notas fiscais por dia da semana. Sábado tem o maior movimento, com cerca de 260 notas por dia, seguido por sexta e domingo, pouco acima de 200. De segunda a quinta são cerca de 175." width="672">
+<img src="06_mercado_files/figure-html/fig-mercado-dias-1.png" class="img-fluid figure-img" alt="Barras com o número médio de notas fiscais por dia da semana. Sábado tem o maior movimento, com cerca de 260 notas por dia, seguido por sexta e domingo, pouco acima de 200. De segunda a quinta são entre 170 e 180." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mercado-dias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;9.1: Número médio de notas fiscais por dia da semana.
@@ -668,23 +654,23 @@ Tabela&nbsp;9.2: As cinco categorias com mais linhas nas notas fiscais
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">sacola</td>
-<td style="text-align: left;">15.367</td>
+<td style="text-align: left;">15.383</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">pao_frances</td>
-<td style="text-align: left;">7.220</td>
+<td style="text-align: left;">6.624</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">leite</td>
-<td style="text-align: left;">5.102</td>
+<td style="text-align: left;">5.019</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">banana</td>
-<td style="text-align: left;">3.424</td>
+<td style="text-align: left;">cafe</td>
+<td style="text-align: left;">3.887</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">refrigerante</td>
-<td style="text-align: left;">3.318</td>
+<td style="text-align: left;">banana</td>
+<td style="text-align: left;">3.164</td>
 </tr>
 </tbody>
 </table>
@@ -708,7 +694,7 @@ Tabela&nbsp;9.2: As cinco categorias com mais linhas nas notas fiscais
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>itens_cesta <span class="ot">&lt;-</span> itens <span class="sc">|&gt;</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(id_compra, categoria)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>As 103.755 linhas (sem as sacolas) viraram 101.536 pares nota–categoria.</p>
+<p>As 104.519 linhas (sem as sacolas) viraram 102.338 pares nota–categoria.</p>
 </section>
 <section id="cestas-com-um-único-item" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="cestas-com-um-único-item">Cestas com um único item</h3>
@@ -726,7 +712,7 @@ Tabela&nbsp;9.2: As cinco categorias com mais linhas nas notas fiscais
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>n_cestas <span class="ot">&lt;-</span> <span class="fu">length</span>(trans)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Temos 18.034 cestas e 77 itens distintos. A densidade de 0,073 indica que uma cesta típica contém uma pequena fração das categorias disponíveis. O tamanho mediano da cesta é de 5 itens. Os itens mais frequentes são pao_frances (em 40% das cestas), leite (25%) e banana (19%).</p>
+<p>Temos 18.043 cestas e 80 itens distintos. A densidade de 0,071 indica que uma cesta típica contém uma pequena fração das categorias disponíveis. O tamanho mediano da cesta é de 5 itens. Os itens mais frequentes são pao_frances (em 37% das cestas), leite (25%) e cafe (21%).</p>
 <p>Ao passar da nota fiscal para a cesta, perdemos a quantidade, o valor, a marca, o cliente e a data. O <em>apriori</em> não precisa dessas informações, mas a análise precisa delas para segmentar as cestas no tempo, verificar promoções e estimar o valor das regras. Por isso, guardamos uma tabela auxiliar com as informações de cada nota, indexada pelo mesmo identificador das cestas.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>info_cestas <span class="ot">&lt;-</span> resumo_notas <span class="sc">|&gt;</span></span>
@@ -745,13 +731,13 @@ Tabela&nbsp;9.2: As cinco categorias com mais linhas nas notas fiscais
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>rules_todas <span class="ot">&lt;-</span> <span class="fu">apriori</span>(trans, <span class="at">parameter =</span> <span class="fu">list</span>(<span class="at">sup =</span> <span class="fl">0.01</span>, <span class="at">conf =</span> <span class="fl">0.6</span>, <span class="at">minlen =</span> <span class="dv">2</span>),</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>                       <span class="at">control =</span> <span class="fu">list</span>(<span class="at">verbose =</span> <span class="cn">FALSE</span>))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Um suporte mínimo de 1% equivale a pelo menos 181 cestas das 18.034 da base. O algoritmo encontrou 2.958 regras.</p>
+<p>Um suporte mínimo de 1% equivale a pelo menos 181 cestas das 18.043 da base. O algoritmo encontrou 2.327 regras.</p>
 <p>Muitas dessas regras são redundantes, isto é, existe outra, mais simples (com menos itens no antecedente), com confiança igual ou maior. Mantemos apenas as não redundantes.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>rules <span class="ot">&lt;-</span> rules_todas[<span class="sc">!</span><span class="fu">is.redundant</span>(rules_todas)]</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Restaram 2.011 regras. A <a href="#tbl-mercado-suporte" class="quarto-xref">Tabela&nbsp;<span>9.3</span></a> mostra as cinco de maior suporte, ou seja, as que alcançam mais cestas. Na primeira regra, <code>{leite} =&gt; {pao_frances}</code>, o leite aparece em 25% das cestas, que é a cobertura da regra, e em 61% delas havia também pão francês. Parece uma regra forte, mas o pão está em 40% de todas as cestas, e o lift é de apenas 1,5. A associação existe, mas boa parte da confiança vem da popularidade do próprio pão. As regras 2 a 4 também terminam em pão francês, com antecedentes típicos do café da manhã (mussarela, presunto e manteiga). A confiança vai de 71% a 77%, e o lift fica abaixo de 2.</p>
-<p>A quinta regra, <code>{feijao} =&gt; {arroz}</code>, é diferente. O arroz está em apenas 12% das cestas, mas em 69% das cestas com feijão. O lift de 5,6 indica uma associação bem mais forte que as anteriores, a da compra do mês. Cada uma das cinco regras se apoia em mais de 1.300 cestas.</p>
+<p>Restaram 1.855 regras. A <a href="#tbl-mercado-suporte" class="quarto-xref">Tabela&nbsp;<span>9.3</span></a> mostra as cinco de maior suporte, ou seja, as que alcançam mais cestas. As duas primeiras são a mesma dupla lida nos dois sentidos, feijão e arroz. O arroz está em 13% das cestas (e o feijão também), mas aparece em 63% das cestas com feijão. O lift de 4,9 indica uma associação forte, a da compra do mês. O suporte e o lift são iguais nos dois sentidos, porque não dependem da ordem dos itens, e só a confiança muda.</p>
+<p>As outras três terminam em pão francês, com antecedentes típicos do café da manhã (manteiga, café com leite e requeijão). Na terceira regra, <code>{manteiga} =&gt; {pao_frances}</code>, a manteiga aparece em 10% das cestas, que é a cobertura da regra, e em 71% delas havia também pão francês. A confiança é maior que a da dupla feijão e arroz, mas o pão está em 37% de todas as cestas, e o lift é de apenas 1,9. A associação existe, mas boa parte da confiança vem da popularidade do próprio pão. Cada uma das cinco regras se apoia em mais de 1.000 cestas.</p>
 <div class="cell">
 <div id="tbl-mercado-suporte" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -773,44 +759,44 @@ Tabela&nbsp;9.3: As cinco regras de maior suporte
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">{leite} =&gt; {pao_frances}</td>
-<td style="text-align: left;">15,5%</td>
-<td style="text-align: left;">61%</td>
-<td style="text-align: left;">25,3%</td>
-<td style="text-align: left;">1,5</td>
-<td style="text-align: right;">2797</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">{queijo_mussarela} =&gt; {pao_frances}</td>
-<td style="text-align: left;">9,5%</td>
-<td style="text-align: left;">77%</td>
-<td style="text-align: left;">12,3%</td>
-<td style="text-align: left;">1,9</td>
-<td style="text-align: right;">1714</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">{presunto} =&gt; {pao_frances}</td>
-<td style="text-align: left;">8,7%</td>
-<td style="text-align: left;">76%</td>
-<td style="text-align: left;">11,5%</td>
-<td style="text-align: left;">1,9</td>
-<td style="text-align: right;">1576</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">{manteiga} =&gt; {pao_frances}</td>
-<td style="text-align: left;">7,6%</td>
-<td style="text-align: left;">71%</td>
-<td style="text-align: left;">10,8%</td>
-<td style="text-align: left;">1,8</td>
-<td style="text-align: right;">1377</td>
-</tr>
-<tr class="odd">
 <td style="text-align: left;">{feijao} =&gt; {arroz}</td>
-<td style="text-align: left;">7,4%</td>
-<td style="text-align: left;">69%</td>
-<td style="text-align: left;">10,7%</td>
-<td style="text-align: left;">5,6</td>
-<td style="text-align: right;">1329</td>
+<td style="text-align: left;">8,0%</td>
+<td style="text-align: left;">63%</td>
+<td style="text-align: left;">12,9%</td>
+<td style="text-align: left;">4,9</td>
+<td style="text-align: right;">1452</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">{arroz} =&gt; {feijao}</td>
+<td style="text-align: left;">8,0%</td>
+<td style="text-align: left;">62%</td>
+<td style="text-align: left;">12,9%</td>
+<td style="text-align: left;">4,9</td>
+<td style="text-align: right;">1452</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">{manteiga} =&gt; {pao_frances}</td>
+<td style="text-align: left;">6,9%</td>
+<td style="text-align: left;">71%</td>
+<td style="text-align: left;">9,7%</td>
+<td style="text-align: left;">1,9</td>
+<td style="text-align: right;">1243</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">{cafe,leite} =&gt; {pao_frances}</td>
+<td style="text-align: left;">6,3%</td>
+<td style="text-align: left;">64%</td>
+<td style="text-align: left;">9,8%</td>
+<td style="text-align: left;">1,7</td>
+<td style="text-align: right;">1136</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">{requeijao} =&gt; {pao_frances}</td>
+<td style="text-align: left;">5,7%</td>
+<td style="text-align: left;">68%</td>
+<td style="text-align: left;">8,3%</td>
+<td style="text-align: left;">1,9</td>
+<td style="text-align: right;">1021</td>
 </tr>
 </tbody>
 </table>
@@ -821,7 +807,7 @@ Tabela&nbsp;9.3: As cinco regras de maior suporte
 </div>
 <section id="a-evidência-por-trás-de-cada-regra" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="a-evidência-por-trás-de-cada-regra">A evidência por trás de cada regra</h3>
-<p>Com poucas cestas, a confiança e o lift oscilam muito, e uma cesta a mais ou a menos pode mudar bastante o resultado. A mediana é de 255 cestas por regra. Com o suporte mínimo de 1%, nenhuma regra se apoia em menos de 181 cestas. Ainda assim, ao examinar milhares de combinações possíveis, algumas regras aparecem apenas por acaso. Por isso, as regras devem ser vistas como hipóteses a testar.</p>
+<p>Com poucas cestas, a confiança e o lift oscilam muito, e uma cesta a mais ou a menos pode mudar bastante o resultado. A mediana é de 243 cestas por regra. Com o suporte mínimo de 1%, nenhuma regra se apoia em menos de 181 cestas. Ainda assim, ao examinar milhares de combinações possíveis, algumas regras aparecem apenas por acaso. Por isso, as regras devem ser vistas como hipóteses a testar.</p>
 </section>
 </section>
 <section id="confiança-versus-lift" class="level2" data-number="9.5">
@@ -839,10 +825,10 @@ Tabela&nbsp;9.3: As cinco regras de maior suporte
 <span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Confiança"</span>,</span>
 <span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">fill =</span> <span class="st">"Lift"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-mercado-regras" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de dispersão do suporte pela confiança das regras de associação, com a cor mais escura indicando lift maior. A maioria das regras tem suporte abaixo de 4%, com confiança entre 60% e 92%. As poucas regras de suporte maior, até cerca de 15%, têm lift baixo.">
+<div id="fig-mercado-regras" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de dispersão do suporte pela confiança das regras de associação, com a cor mais escura indicando lift maior. A maioria das regras tem suporte abaixo de 4%, com confiança entre 60% e 92%. As poucas regras de suporte maior, até cerca de 8%, têm lift baixo ou intermediário.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mercado-regras-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="06_mercado_files/figure-html/fig-mercado-regras-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão do suporte pela confiança das regras de associação, com a cor mais escura indicando lift maior. A maioria das regras tem suporte abaixo de 4%, com confiança entre 60% e 92%. As poucas regras de suporte maior, até cerca de 15%, têm lift baixo." width="672">
+<img src="06_mercado_files/figure-html/fig-mercado-regras-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão do suporte pela confiança das regras de associação, com a cor mais escura indicando lift maior. A maioria das regras tem suporte abaixo de 4%, com confiança entre 60% e 92%. As poucas regras de suporte maior, até cerca de 8%, têm lift baixo ou intermediário." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mercado-regras-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;9.2: Suporte, confiança e lift das regras de associação.
@@ -851,11 +837,10 @@ Figura&nbsp;9.2: Suporte, confiança e lift das regras de associação.
 </div>
 </div>
 </div>
-<p>As regras de maior alcance, à direita, são as do pão francês e do leite e têm lift baixo (cor clara). As de lift acima de 10 (cor escura) estão todas à esquerda, com suporte de no máximo 2,9%. Nenhuma regra une alto alcance e alto lift.</p>
+<p>As regras de maior alcance, à direita, são as da compra do mês e do café da manhã e têm lift baixo ou intermediário (cores claras). As de lift acima de 10 (cor escura) estão todas à esquerda, com suporte de no máximo 2,3%. Nenhuma regra une alto alcance e alto lift.</p>
 <section id="as-cinco-regras-de-maior-confiança" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="as-cinco-regras-de-maior-confiança">As cinco regras de maior confiança</h3>
-<p>As cinco regras de maior confiança (<a href="#tbl-mercado-confianca" class="quarto-xref">Tabela&nbsp;<span>9.4</span></a>) têm confiança acima de 91%, mas o lift é bem diferente entre elas. A primeira é a do brigadeiro, em que quem leva chocolate em pó e creme de leite leva leite condensado em 92% das vezes, com lift de 18,5. O leite condensado é pouco frequente na base, e a associação é muito específica.</p>
-<p>As regras 2 a 4, do café da manhã, têm praticamente a mesma confiança, mas o lift não passa de 2,3. O pão francês já é comprado em 40% das cestas, e a regra pouco acrescenta a isso. A quinta é da compra do mês, com um antecedente de quatro itens (açúcar, detergente, feijão e frango) que termina em arroz e lift de 7,4. Ordenar as regras pela confiança, portanto, mistura associações específicas com associações que apenas refletem a popularidade do consequente.</p>
+<p>As cinco regras de maior confiança (<a href="#tbl-mercado-confianca" class="quarto-xref">Tabela&nbsp;<span>9.4</span></a>) têm confiança de 92% e são variações de uma mesma compra. Todas terminam em arroz, com antecedentes de três ou quatro itens da compra do mês, como feijão, óleo, sabão em pó e detergente. O lift fica em torno de 7, e cada regra vale para cerca de 1% das cestas. Para a gerência de categoria, elas dizem uma coisa só, que quem faz a compra do mês leva arroz.</p>
 <div class="cell">
 <div id="tbl-mercado-confianca" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -877,44 +862,44 @@ Tabela&nbsp;9.4: As cinco regras de maior confiança
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">{chocolate_po,creme_de_leite} =&gt; {leite_condensado}</td>
+<td style="text-align: left;">{carne_moida,detergente,feijao,leite} =&gt; {arroz}</td>
 <td style="text-align: left;">1,0%</td>
 <td style="text-align: left;">92%</td>
 <td style="text-align: left;">1,1%</td>
-<td style="text-align: left;">18,5</td>
-<td style="text-align: right;">185</td>
+<td style="text-align: left;">7,1</td>
+<td style="text-align: right;">183</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">{leite,margarina,presunto} =&gt; {pao_frances}</td>
+<td style="text-align: left;">{feijao,leite,molho_tomate,oleo} =&gt; {arroz}</td>
 <td style="text-align: left;">1,2%</td>
 <td style="text-align: left;">92%</td>
 <td style="text-align: left;">1,3%</td>
-<td style="text-align: left;">2,3</td>
-<td style="text-align: right;">218</td>
+<td style="text-align: left;">7,1</td>
+<td style="text-align: right;">213</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">{leite,queijo_mussarela,requeijao} =&gt; {pao_frances}</td>
-<td style="text-align: left;">1,5%</td>
-<td style="text-align: left;">91%</td>
-<td style="text-align: left;">1,6%</td>
-<td style="text-align: left;">2,3</td>
-<td style="text-align: right;">268</td>
+<td style="text-align: left;">{carne_moida,detergente,oleo} =&gt; {arroz}</td>
+<td style="text-align: left;">1,1%</td>
+<td style="text-align: left;">92%</td>
+<td style="text-align: left;">1,2%</td>
+<td style="text-align: left;">7,1</td>
+<td style="text-align: right;">201</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">{margarina,presunto} =&gt; {pao_frances}</td>
-<td style="text-align: left;">2,2%</td>
-<td style="text-align: left;">91%</td>
-<td style="text-align: left;">2,4%</td>
-<td style="text-align: left;">2,3</td>
-<td style="text-align: right;">391</td>
+<td style="text-align: left;">{feijao,leite,oleo,sabao_po} =&gt; {arroz}</td>
+<td style="text-align: left;">1,4%</td>
+<td style="text-align: left;">92%</td>
+<td style="text-align: left;">1,5%</td>
+<td style="text-align: left;">7,1</td>
+<td style="text-align: right;">244</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">{acucar,detergente,feijao,frango} =&gt; {arroz}</td>
+<td style="text-align: left;">{cafe,leite,oleo,sabao_po} =&gt; {arroz}</td>
+<td style="text-align: left;">1,0%</td>
+<td style="text-align: left;">92%</td>
 <td style="text-align: left;">1,1%</td>
-<td style="text-align: left;">91%</td>
-<td style="text-align: left;">1,2%</td>
-<td style="text-align: left;">7,4</td>
-<td style="text-align: right;">196</td>
+<td style="text-align: left;">7,1</td>
+<td style="text-align: right;">183</td>
 </tr>
 </tbody>
 </table>
@@ -923,16 +908,16 @@ Tabela&nbsp;9.4: As cinco regras de maior confiança
 </figure>
 </div>
 </div>
-<p>O pão francês é o consequente de 56 regras. Todas têm confiança de pelo menos 60%, mas o lift mediano delas é de apenas 2,0. Eu não gastaria verba de marketing recomendando pão francês para quem leva leite, porque quem vai ao mercado comprar o café da manhã já leva o pão. Uma regra com 70% de confiança impressiona em uma apresentação, e por isso convém mostrar sempre o lift ao lado dela.</p>
-<p>Já o arroz é o consequente de 27% das regras por outro motivo. As compras do mês são grandes e geram muitas combinações de itens que terminam em arroz. Muitas regras com o mesmo consequente não significam muitas oportunidades diferentes.</p>
+<p>As regras do pão francês mostram outro limite da confiança. Ele é o consequente de 45 regras, e a mais forte, com manteiga e requeijão no antecedente, chega a 86% de confiança com lift de 2,3. O lift mediano delas é de apenas 2,1. Eu não gastaria verba de marketing recomendando pão francês para quem leva manteiga, porque quem vai ao mercado comprar o café da manhã já leva o pão. Uma regra com 86% de confiança impressiona em uma apresentação, e por isso convém mostrar sempre o lift ao lado dela.</p>
+<p>O arroz é o consequente de 28% das regras por outro motivo. As compras do mês são grandes e geram muitas combinações de itens que terminam em arroz. Muitas regras com o mesmo consequente não significam muitas oportunidades diferentes.</p>
 </section>
 <section id="as-cinco-regras-de-maior-lift" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="as-cinco-regras-de-maior-lift">As cinco regras de maior lift</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>top_lift <span class="ot">&lt;-</span> <span class="fu">head</span>(rules, <span class="at">n =</span> <span class="dv">5</span>, <span class="at">by =</span> <span class="st">"lift"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>As cinco regras de maior lift são receitas (<a href="#tbl-mercado-lift" class="quarto-xref">Tabela&nbsp;<span>9.5</span></a>). Duas são da feijoada (paio e carne seca levam ao feijão preto) e três são do brigadeiro (chocolate em pó, granulado e creme de leite levam ao leite condensado). O lift varia de 15,1 a 23,0, valores possíveis porque o feijão preto e o leite condensado são pouco frequentes na base.</p>
-<p>Essas associações são específicas e têm boa evidência (de 185 a 389 cestas). Mas são óbvias para o negócio, e a gerência de categoria não precisa de um algoritmo para saber que quem leva paio está fazendo feijoada.</p>
+<p>As cinco regras de maior lift são receitas mineiras (<a href="#tbl-mercado-lift" class="quarto-xref">Tabela&nbsp;<span>9.5</span></a>). Quatro são do feijão tropeiro, com linguiça, torresmo, couve e feijão ligados à farinha de mandioca, e uma é da canjiquinha com costelinha. O lift varia de 18,9 a 23,4, valores possíveis porque o torresmo, a farinha de mandioca e a canjiquinha são pouco frequentes na base.</p>
+<p>Essas associações são específicas e têm boa evidência (de 192 a 289 cestas). Mas são óbvias para o negócio, e a gerência de categoria não precisa de um algoritmo para saber que quem leva costelinha e canjiquinha vai cozinhar as duas juntas.</p>
 <div class="cell">
 <div id="tbl-mercado-lift" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -954,44 +939,44 @@ Tabela&nbsp;9.5: As cinco regras de maior lift
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">{paio} =&gt; {feijao_preto}</td>
-<td style="text-align: left;">1,3%</td>
-<td style="text-align: left;">77%</td>
-<td style="text-align: left;">1,7%</td>
-<td style="text-align: left;">23,0</td>
-<td style="text-align: right;">234</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">{carne_seca} =&gt; {feijao_preto}</td>
-<td style="text-align: left;">1,4%</td>
-<td style="text-align: left;">69%</td>
-<td style="text-align: left;">2,1%</td>
-<td style="text-align: left;">20,6</td>
-<td style="text-align: right;">257</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">{chocolate_po,creme_de_leite} =&gt; {leite_condensado}</td>
-<td style="text-align: left;">1,0%</td>
-<td style="text-align: left;">92%</td>
+<td style="text-align: left;">{farinha_mandioca,linguica} =&gt; {torresmo}</td>
 <td style="text-align: left;">1,1%</td>
-<td style="text-align: left;">18,5</td>
-<td style="text-align: right;">185</td>
+<td style="text-align: left;">62%</td>
+<td style="text-align: left;">1,7%</td>
+<td style="text-align: left;">23,4</td>
+<td style="text-align: right;">192</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">{granulado} =&gt; {leite_condensado}</td>
-<td style="text-align: left;">1,4%</td>
-<td style="text-align: left;">76%</td>
-<td style="text-align: left;">1,8%</td>
-<td style="text-align: left;">15,3</td>
-<td style="text-align: right;">252</td>
+<td style="text-align: left;">{linguica,torresmo} =&gt; {farinha_mandioca}</td>
+<td style="text-align: left;">1,1%</td>
+<td style="text-align: left;">72%</td>
+<td style="text-align: left;">1,5%</td>
+<td style="text-align: left;">20,7</td>
+<td style="text-align: right;">192</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">{chocolate_po} =&gt; {leite_condensado}</td>
+<td style="text-align: left;">{feijao,torresmo} =&gt; {farinha_mandioca}</td>
+<td style="text-align: left;">1,4%</td>
+<td style="text-align: left;">68%</td>
+<td style="text-align: left;">2,0%</td>
+<td style="text-align: left;">19,6</td>
+<td style="text-align: right;">248</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">{couve,feijao} =&gt; {farinha_mandioca}</td>
+<td style="text-align: left;">1,3%</td>
+<td style="text-align: left;">66%</td>
+<td style="text-align: left;">1,9%</td>
+<td style="text-align: left;">19,0</td>
+<td style="text-align: right;">226</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">{costelinha} =&gt; {canjiquinha}</td>
+<td style="text-align: left;">1,6%</td>
+<td style="text-align: left;">73%</td>
 <td style="text-align: left;">2,2%</td>
-<td style="text-align: left;">75%</td>
-<td style="text-align: left;">2,9%</td>
-<td style="text-align: left;">15,1</td>
-<td style="text-align: right;">389</td>
+<td style="text-align: left;">18,9</td>
+<td style="text-align: right;">289</td>
 </tr>
 </tbody>
 </table>
@@ -1033,39 +1018,39 @@ Tabela&nbsp;9.6: Alcance das cinco regras de maior lift em três meses
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">{paio} =&gt; {feijao_preto}</td>
-<td style="text-align: left;">305</td>
-<td style="text-align: left;">234</td>
-<td style="text-align: left;">71</td>
-<td style="text-align: left;">1,69</td>
+<td style="text-align: left;">{farinha_mandioca,linguica} =&gt; {torresmo}</td>
+<td style="text-align: left;">308</td>
+<td style="text-align: left;">192</td>
+<td style="text-align: left;">116</td>
+<td style="text-align: left;">1,71</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">{carne_seca} =&gt; {feijao_preto}</td>
-<td style="text-align: left;">374</td>
-<td style="text-align: left;">257</td>
-<td style="text-align: left;">117</td>
-<td style="text-align: left;">2,07</td>
+<td style="text-align: left;">{linguica,torresmo} =&gt; {farinha_mandioca}</td>
+<td style="text-align: left;">266</td>
+<td style="text-align: left;">192</td>
+<td style="text-align: left;">74</td>
+<td style="text-align: left;">1,47</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">{chocolate_po,creme_de_leite} =&gt; {leite_condensado}</td>
-<td style="text-align: left;">201</td>
-<td style="text-align: left;">185</td>
-<td style="text-align: left;">16</td>
-<td style="text-align: left;">1,11</td>
+<td style="text-align: left;">{feijao,torresmo} =&gt; {farinha_mandioca}</td>
+<td style="text-align: left;">363</td>
+<td style="text-align: left;">248</td>
+<td style="text-align: left;">115</td>
+<td style="text-align: left;">2,01</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">{granulado} =&gt; {leite_condensado}</td>
-<td style="text-align: left;">330</td>
-<td style="text-align: left;">252</td>
-<td style="text-align: left;">78</td>
-<td style="text-align: left;">1,83</td>
+<td style="text-align: left;">{couve,feijao} =&gt; {farinha_mandioca}</td>
+<td style="text-align: left;">341</td>
+<td style="text-align: left;">226</td>
+<td style="text-align: left;">115</td>
+<td style="text-align: left;">1,89</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">{chocolate_po} =&gt; {leite_condensado}</td>
-<td style="text-align: left;">518</td>
-<td style="text-align: left;">389</td>
-<td style="text-align: left;">129</td>
-<td style="text-align: left;">2,87</td>
+<td style="text-align: left;">{costelinha} =&gt; {canjiquinha}</td>
+<td style="text-align: left;">398</td>
+<td style="text-align: left;">289</td>
+<td style="text-align: left;">109</td>
+<td style="text-align: left;">2,21</td>
 </tr>
 </tbody>
 </table>
@@ -1074,13 +1059,13 @@ Tabela&nbsp;9.6: Alcance das cinco regras de maior lift em três meses
 </figure>
 </div>
 </div>
-<p>O antecedente aparece, no máximo, em 2,87% das cestas, e as cestas com <span class="math inline">\(X\)</span> sem <span class="math inline">\(Y\)</span> vão de 16 a 129 em três meses. O potencial de venda adicional é pequeno em termos absolutos. Ainda assim, essas regras são úteis para a exposição dos produtos. Montar um kit feijoada ou deixar o leite condensado perto do chocolate em pó facilita a compra de quem já está montando a receita.</p>
+<p>O antecedente aparece, no máximo, em 2,21% das cestas, e as cestas com <span class="math inline">\(X\)</span> sem <span class="math inline">\(Y\)</span> vão de 74 a 116 em três meses. O potencial de venda adicional é pequeno em termos absolutos. Ainda assim, essas regras são úteis para a exposição dos produtos. Montar um kit de feijão tropeiro ou deixar a canjiquinha perto da costelinha facilita a compra de quem já está montando a receita.</p>
 </section>
 </section>
-<section id="uma-associação-inesperada" class="level2" data-number="9.6">
-<h2 data-number="9.6" class="anchored" data-anchor-id="uma-associação-inesperada"><span class="header-section-number">9.6</span> Uma associação inesperada</h2>
-<p>As regras de lift mais alto que vimos até aqui são associações que qualquer funcionário do mercado conhece. Falta saber se existe alguma associação forte sem uma explicação imediata.</p>
-<p>Para procurá-la, olhamos apenas os pares de itens (um item no antecedente e um no consequente), com um suporte mínimo menor, e listamos, para cada item, o parceiro com o qual ele tem o maior lift (<a href="#tbl-mercado-parceiros" class="quarto-xref">Tabela&nbsp;<span>9.7</span></a>).</p>
+<section id="associações-inesperadas" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="associações-inesperadas"><span class="header-section-number">9.6</span> Associações inesperadas</h2>
+<p>As regras de lift mais alto que vimos até aqui são associações que qualquer funcionário do mercado conhece. Falta saber se existem associações fortes sem uma explicação imediata.</p>
+<p>Para procurá-las, olhamos apenas os pares de itens (um item no antecedente e um no consequente), com um suporte mínimo menor, e listamos, para cada item, o parceiro com o qual ele tem o maior lift (<a href="#tbl-mercado-parceiros" class="quarto-xref">Tabela&nbsp;<span>9.7</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>pares <span class="ot">&lt;-</span> <span class="fu">apriori</span>(trans,</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>                 <span class="at">parameter =</span> <span class="fu">list</span>(<span class="at">sup =</span> <span class="fl">0.005</span>, <span class="at">conf =</span> <span class="fl">0.1</span>, <span class="at">minlen =</span> <span class="dv">2</span>, <span class="at">maxlen =</span> <span class="dv">2</span>),</span>
@@ -1117,124 +1102,130 @@ Tabela&nbsp;9.7: Parceiro de maior lift de cada item, entre os pares com lift ac
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">paio</td>
-<td style="text-align: left;">carne_seca</td>
-<td style="text-align: left;">26,6</td>
-<td style="text-align: right;">168</td>
+<td style="text-align: left;">doce_de_leite</td>
+<td style="text-align: left;">fita_adesiva</td>
+<td style="text-align: left;">19,7</td>
+<td style="text-align: right;">155</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">carne_seca</td>
-<td style="text-align: left;">paio</td>
-<td style="text-align: left;">26,6</td>
-<td style="text-align: right;">168</td>
+<td style="text-align: left;">fita_adesiva</td>
+<td style="text-align: left;">doce_de_leite</td>
+<td style="text-align: left;">19,7</td>
+<td style="text-align: right;">155</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">feijao_preto</td>
-<td style="text-align: left;">paio</td>
-<td style="text-align: left;">23,0</td>
-<td style="text-align: right;">234</td>
+<td style="text-align: left;">canjiquinha</td>
+<td style="text-align: left;">costelinha</td>
+<td style="text-align: left;">18,9</td>
+<td style="text-align: right;">289</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">couve</td>
-<td style="text-align: left;">paio</td>
-<td style="text-align: left;">22,0</td>
-<td style="text-align: right;">143</td>
+<td style="text-align: left;">costelinha</td>
+<td style="text-align: left;">canjiquinha</td>
+<td style="text-align: left;">18,9</td>
+<td style="text-align: right;">289</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">bacon</td>
-<td style="text-align: left;">paio</td>
-<td style="text-align: left;">20,5</td>
-<td style="text-align: right;">144</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">farinha_mandioca</td>
-<td style="text-align: left;">paio</td>
-<td style="text-align: left;">20,4</td>
-<td style="text-align: right;">134</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">chocolate_po</td>
-<td style="text-align: left;">granulado</td>
-<td style="text-align: left;">19,0</td>
-<td style="text-align: right;">180</td>
+<td style="text-align: left;">torresmo</td>
+<td style="text-align: left;">17,6</td>
+<td style="text-align: right;">295</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">granulado</td>
-<td style="text-align: left;">chocolate_po</td>
-<td style="text-align: left;">19,0</td>
-<td style="text-align: right;">180</td>
+<td style="text-align: left;">torresmo</td>
+<td style="text-align: left;">farinha_mandioca</td>
+<td style="text-align: left;">17,6</td>
+<td style="text-align: right;">295</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">leite_condensado</td>
-<td style="text-align: left;">granulado</td>
-<td style="text-align: left;">15,3</td>
-<td style="text-align: right;">252</td>
+<td style="text-align: left;">ora_pro_nobis</td>
+<td style="text-align: left;">quiabo</td>
+<td style="text-align: left;">14,8</td>
+<td style="text-align: right;">122</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">fralda</td>
-<td style="text-align: left;">lenco_umedecido</td>
-<td style="text-align: left;">14,3</td>
-<td style="text-align: right;">185</td>
+<td style="text-align: left;">quiabo</td>
+<td style="text-align: left;">ora_pro_nobis</td>
+<td style="text-align: left;">14,8</td>
+<td style="text-align: right;">122</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">lenco_umedecido</td>
 <td style="text-align: left;">fralda</td>
 <td style="text-align: left;">14,3</td>
-<td style="text-align: right;">185</td>
+<td style="text-align: right;">175</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">creme_de_leite</td>
-<td style="text-align: left;">granulado</td>
-<td style="text-align: left;">11,9</td>
-<td style="text-align: right;">144</td>
+<td style="text-align: left;">fralda</td>
+<td style="text-align: left;">lenco_umedecido</td>
+<td style="text-align: left;">14,3</td>
+<td style="text-align: right;">175</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">farofa_pronta</td>
-<td style="text-align: left;">pao_de_alho</td>
-<td style="text-align: left;">11,3</td>
-<td style="text-align: right;">273</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">pao_de_alho</td>
-<td style="text-align: left;">farofa_pronta</td>
-<td style="text-align: left;">11,3</td>
-<td style="text-align: right;">273</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">picanha</td>
-<td style="text-align: left;">pao_de_alho</td>
-<td style="text-align: left;">11,2</td>
-<td style="text-align: right;">330</td>
+<td style="text-align: left;">sal_grosso</td>
+<td style="text-align: left;">13,2</td>
+<td style="text-align: right;">257</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">sal_grosso</td>
-<td style="text-align: left;">picanha</td>
-<td style="text-align: left;">10,7</td>
-<td style="text-align: right;">366</td>
+<td style="text-align: left;">farofa_pronta</td>
+<td style="text-align: left;">13,2</td>
+<td style="text-align: right;">257</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">bacon</td>
+<td style="text-align: left;">torresmo</td>
+<td style="text-align: left;">13,0</td>
+<td style="text-align: right;">125</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">goiabada</td>
+<td style="text-align: left;">doce_de_leite</td>
+<td style="text-align: left;">12,8</td>
+<td style="text-align: right;">235</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">couve</td>
+<td style="text-align: left;">torresmo</td>
+<td style="text-align: left;">12,4</td>
+<td style="text-align: right;">227</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pao_de_alho</td>
+<td style="text-align: left;">farofa_pronta</td>
+<td style="text-align: left;">12,4</td>
+<td style="text-align: right;">204</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">carvao</td>
 <td style="text-align: left;">sal_grosso</td>
-<td style="text-align: left;">10,4</td>
-<td style="text-align: right;">482</td>
+<td style="text-align: left;">12,1</td>
+<td style="text-align: right;">398</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">picanha</td>
+<td style="text-align: left;">sal_grosso</td>
+<td style="text-align: left;">11,7</td>
+<td style="text-align: right;">278</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">gelo</td>
+<td style="text-align: left;">picanha</td>
+<td style="text-align: left;">9,5</td>
+<td style="text-align: right;">260</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">energetico</td>
 <td style="text-align: left;">fralda</td>
-<td style="text-align: left;">10,3</td>
-<td style="text-align: right;">166</td>
+<td style="text-align: left;">9,2</td>
+<td style="text-align: right;">160</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">gelo</td>
-<td style="text-align: left;">sal_grosso</td>
-<td style="text-align: left;">8,8</td>
-<td style="text-align: right;">274</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">linguica</td>
-<td style="text-align: left;">pao_de_alho</td>
-<td style="text-align: left;">8,1</td>
-<td style="text-align: right;">382</td>
+<td style="text-align: left;">alpiste</td>
+<td style="text-align: left;">canjiquinha</td>
+<td style="text-align: left;">8,6</td>
+<td style="text-align: right;">142</td>
 </tr>
 </tbody>
 </table>
@@ -1243,8 +1234,11 @@ Tabela&nbsp;9.7: Parceiro de maior lift de cada item, entre os pares com lift ac
 </figure>
 </div>
 </div>
-<p>Quase todos os pares são receitas ou missões de compra conhecidas, como a feijoada (paio, carne seca, couve, bacon e farinha), o brigadeiro (chocolate em pó, granulado e leite condensado) e o churrasco (picanha, carvão, sal grosso, pão de alho e farofa). O par fralda e lenço umedecido também é esperado, por serem itens da higiene do bebê.</p>
-<p>Uma linha, porém, não se encaixa em nenhuma receita. O melhor parceiro do energético é a fralda, com lift de 10,3. A fralda aparece nas cestas com energético cerca de 10 vezes mais do que seria esperado se os dois itens fossem independentes. A <a href="#tbl-mercado-fralda" class="quarto-xref">Tabela&nbsp;<span>9.8</span></a> mostra as regras que partem da fralda.</p>
+<p>Quase todos os pares são receitas ou missões de compra conhecidas, como o feijão tropeiro (farinha de mandioca, torresmo, bacon e couve), a canjiquinha com costelinha, o ora-pro-nóbis com quiabo e o churrasco (picanha, carvão, sal grosso, pão de alho e farofa). O par fralda e lenço umedecido também é esperado, por serem itens da higiene do bebê. A goiabada aparece com o doce de leite, e não com o queijo minas, seu par mais conhecido. A associação com o queijo existe, com lift de 3,6, mas o queijo já está em 17% das cestas, o que limita o lift.</p>
+<p>Três linhas não se encaixam em nenhuma receita. O melhor parceiro do energético é a fralda, o da fita adesiva é o doce de leite, e o do alpiste é a canjiquinha.</p>
+<section id="fralda-e-energético" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="fralda-e-energético">Fralda e energético</h3>
+<p>O lift do par é de 9,2, ou seja, a fralda aparece nas cestas com energético cerca de 9 vezes mais do que seria esperado se os dois itens fossem independentes. A <a href="#tbl-mercado-fralda" class="quarto-xref">Tabela&nbsp;<span>9.8</span></a> mostra as regras que partem da fralda.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>regras_fralda <span class="ot">&lt;-</span> <span class="fu">subset</span>(pares, lhs <span class="sc">%in%</span> <span class="st">"fralda"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -1271,34 +1265,34 @@ Tabela&nbsp;9.8: As quatro regras de maior lift que partem da fralda
 <tr class="odd">
 <td style="text-align: left;">{fralda} =&gt; {lenco_umedecido}</td>
 <td style="text-align: left;">1,0%</td>
-<td style="text-align: left;">32%</td>
-<td style="text-align: left;">3,2%</td>
+<td style="text-align: left;">28%</td>
+<td style="text-align: left;">3,5%</td>
 <td style="text-align: left;">14,3</td>
-<td style="text-align: right;">185</td>
+<td style="text-align: right;">175</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">{fralda} =&gt; {energetico}</td>
 <td style="text-align: left;">0,9%</td>
-<td style="text-align: left;">28%</td>
-<td style="text-align: left;">3,2%</td>
-<td style="text-align: left;">10,3</td>
-<td style="text-align: right;">166</td>
+<td style="text-align: left;">25%</td>
+<td style="text-align: left;">3,5%</td>
+<td style="text-align: left;">9,2</td>
+<td style="text-align: right;">160</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">{fralda} =&gt; {cafe}</td>
-<td style="text-align: left;">1,7%</td>
+<td style="text-align: left;">1,8%</td>
 <td style="text-align: left;">52%</td>
-<td style="text-align: left;">3,2%</td>
-<td style="text-align: left;">3,0</td>
-<td style="text-align: right;">303</td>
+<td style="text-align: left;">3,5%</td>
+<td style="text-align: left;">2,5</td>
+<td style="text-align: right;">330</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">{fralda} =&gt; {banana}</td>
-<td style="text-align: left;">0,7%</td>
-<td style="text-align: left;">22%</td>
-<td style="text-align: left;">3,2%</td>
+<td style="text-align: left;">{fralda} =&gt; {feijao}</td>
+<td style="text-align: left;">0,5%</td>
+<td style="text-align: left;">15%</td>
+<td style="text-align: left;">3,5%</td>
 <td style="text-align: left;">1,1</td>
-<td style="text-align: right;">127</td>
+<td style="text-align: right;">93</td>
 </tr>
 </tbody>
 </table>
@@ -1307,10 +1301,8 @@ Tabela&nbsp;9.8: As quatro regras de maior lift que partem da fralda
 </figure>
 </div>
 </div>
-<p>Além do lenço umedecido, a fralda se associa ao energético (confiança de 28% e lift de 10,3) e ao café (confiança de 52% e lift de 3,0). Nenhuma das duas regras estava entre as 2.011 regras da seção anterior. A do energético tem suporte de 0,92%, abaixo do mínimo de 1%, e a do café tem confiança abaixo de 60%. Para encontrá-las, foi preciso relaxar os parâmetros e procurar de forma deliberada.</p>
+<p>Além do lenço umedecido, a fralda se associa ao energético (confiança de 25% e lift de 9,2) e ao café (confiança de 52% e lift de 2,5). Nenhuma das duas regras estava entre as 1.855 regras da seção anterior. A do energético tem suporte de 0,89%, abaixo do mínimo de 1%, e as duas têm confiança abaixo de 60%. Para encontrá-las, foi preciso relaxar os parâmetros e procurar de forma deliberada.</p>
 <p>Uma explicação plausível é que famílias com um bebê recém-nascido dormem pouco e compensam com café e energético. A cesta, porém, só mostra que os itens foram comprados juntos, sem dizer por quê, e essa explicação é uma hipótese a verificar.</p>
-<section id="padrão-da-cesta-ou-do-cliente" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="padrão-da-cesta-ou-do-cliente">Padrão da cesta ou do cliente</h3>
 <p>Como parte das notas tem o CPF do cliente, podemos ir além da cesta. Se a associação reflete o dia a dia de famílias com bebê, esses clientes devem comprar mais café e energético também nas compras em que não levam fralda. Marcamos como “comprador de fralda” o cliente identificado que levou fralda ao menos uma vez no período e comparamos as suas outras compras com as dos demais clientes (<a href="#tbl-mercado-clientes-fralda" class="quarto-xref">Tabela&nbsp;<span>9.9</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>cesta_tem <span class="ot">&lt;-</span> <span class="cf">function</span>(item) <span class="fu">as.vector</span>(trans <span class="sc">%in%</span> item)</span>
@@ -1355,16 +1347,16 @@ Tabela&nbsp;9.9: Compras sem fralda dos clientes identificados, conforme o clien
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">compradores de fralda</td>
-<td style="text-align: left;">113</td>
-<td style="text-align: left;">399</td>
-<td style="text-align: left;">32,1</td>
-<td style="text-align: left;">17,5</td>
+<td style="text-align: left;">102</td>
+<td style="text-align: left;">404</td>
+<td style="text-align: left;">36,9</td>
+<td style="text-align: left;">16,3</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">demais clientes</td>
-<td style="text-align: left;">2.747</td>
-<td style="text-align: left;">10.352</td>
-<td style="text-align: left;">14,8</td>
+<td style="text-align: left;">2.764</td>
+<td style="text-align: left;">10.383</td>
+<td style="text-align: left;">19,2</td>
 <td style="text-align: left;">1,3</td>
 </tr>
 </tbody>
@@ -1374,25 +1366,164 @@ Tabela&nbsp;9.9: Compras sem fralda dos clientes identificados, conforme o clien
 </figure>
 </div>
 </div>
-<p>Os 113 clientes identificados que compraram fralda no período levaram café em 32% das compras sem fralda, contra 15% dos demais clientes. No energético, a diferença é ainda maior, de 17,5% contra 1,3%. O padrão acompanha o cliente, e não apenas a cesta em que a fralda aparece, o que reforça a hipótese de um hábito da família.</p>
+<p>Os 102 clientes identificados que compraram fralda no período levaram café em 37% das compras sem fralda, contra 19% dos demais clientes. No energético, a diferença é ainda maior, de 16,3% contra 1,3%. O padrão acompanha o cliente, e não apenas a cesta em que a fralda aparece, o que reforça a hipótese de um hábito da família.</p>
 <p>Isso muda o tipo de ação possível. Além de colocar o energético perto das fraldas, o Super Magno pode oferecer cupons de café e energético aos clientes identificados que compram fralda, por exemplo em um programa de fidelidade. O efeito dessa ação precisa ser medido com um grupo de controle.</p>
+</section>
+<section id="doce-de-leite-e-fita-adesiva" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="doce-de-leite-e-fita-adesiva">Doce de leite e fita adesiva</h3>
+<p>Doce de leite e fita adesiva têm um dos maiores lifts da <a href="#tbl-mercado-parceiros" class="quarto-xref">Tabela&nbsp;<span>9.7</span></a>, 19,7, em 155 cestas, e não há receita que explique o par. Para saber se ele acompanha o cliente, como no caso da fralda, comparamos as compras sem fita dos clientes identificados que levaram fita ao menos uma vez com as dos demais clientes.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>compras_fita <span class="ot">&lt;-</span> info_cestas <span class="sc">|&gt;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">fita =</span> <span class="fu">cesta_tem</span>(<span class="st">"fita_adesiva"</span>), <span class="at">doce =</span> <span class="fu">cesta_tem</span>(<span class="st">"doce_de_leite"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(id_cliente)) <span class="sc">|&gt;</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(id_cliente) <span class="sc">|&gt;</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">comprador_fita =</span> <span class="fu">any</span>(fita)) <span class="sc">|&gt;</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span>fita) <span class="sc">|&gt;</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(comprador_fita) <span class="sc">|&gt;</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">clientes =</span> <span class="fu">n_distinct</span>(id_cliente), <span class="at">prop_doce =</span> <span class="fu">mean</span>(doce))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Os 126 clientes que compraram fita levam doce de leite em 2,5% das outras compras, praticamente o mesmo que os demais (2,3%). Ao contrário da fralda, o padrão parece ser da ocasião, e não de um hábito do cliente.</p>
+<p>Uma pista está em uma informação que descartamos ao montar as cestas, a quantidade. A <a href="#tbl-mercado-unidades" class="quarto-xref">Tabela&nbsp;<span>9.10</span></a> compara o número médio de unidades de alguns produtos nas cestas com e sem fita adesiva.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>cestas_fita <span class="ot">&lt;-</span> info_cestas<span class="sc">$</span>id_compra[<span class="fu">cesta_tem</span>(<span class="st">"fita_adesiva"</span>)]</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>unidades <span class="ot">&lt;-</span> itens <span class="sc">|&gt;</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(categoria <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"doce_de_leite"</span>, <span class="st">"goiabada"</span>, <span class="st">"cachaca"</span>, <span class="st">"cafe"</span>,</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"leite"</span>, <span class="st">"detergente"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(id_compra, categoria) <span class="sc">|&gt;</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">unidades =</span> <span class="fu">sum</span>(quantidade), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">cesta =</span> <span class="fu">if_else</span>(id_compra <span class="sc">%in%</span> cestas_fita, <span class="st">"com fita"</span>, <span class="st">"sem fita"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(categoria, cesta) <span class="sc">|&gt;</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">media =</span> <span class="fu">mean</span>(unidades), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> cesta, <span class="at">values_from =</span> media)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div id="tbl-mercado-unidades" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mercado-unidades-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;9.10: Número médio de unidades de cada categoria nas cestas com e sem fita adesiva
+</figcaption>
+<div aria-describedby="tbl-mercado-unidades-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Categoria</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Cestas com fita</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Cestas sem fita</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">cachaca</td>
+<td style="text-align: left;">3,1</td>
+<td style="text-align: left;">1,2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">cafe</td>
+<td style="text-align: left;">3,1</td>
+<td style="text-align: left;">1,2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">detergente</td>
+<td style="text-align: left;">1,5</td>
+<td style="text-align: left;">1,5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">doce_de_leite</td>
+<td style="text-align: left;">3,1</td>
+<td style="text-align: left;">1,4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">goiabada</td>
+<td style="text-align: left;">3,0</td>
+<td style="text-align: left;">1,1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">leite</td>
+<td style="text-align: left;">2,2</td>
+<td style="text-align: left;">2,5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Nas cestas com fita, o cliente leva cerca de três unidades de doce de leite, goiabada, cachaça e café, contra pouco mais de uma nas demais. No leite e no detergente, a quantidade não aumenta. Quem leva três potes de doce de leite e um rolo de fita provavelmente está preparando uma encomenda, talvez para um parente que mora longe de Minas. A nota 100009, que usamos como exemplo no início do capítulo, é uma dessas compras. A nota fiscal não informa o destino dos produtos, e a hipótese poderia ser verificada com uma pergunta no caixa. Se ela se confirmar, a ação natural é vender uma caixa de presente com produtos mineiros, já pronta para o envio, item que a loja nem tem no catálogo.</p>
+</section>
+<section id="canjiquinha-e-alpiste" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="canjiquinha-e-alpiste">Canjiquinha e alpiste</h3>
+<p>A canjiquinha é milho triturado, e o melhor parceiro dela é a costelinha, a receita que já vimos. Do lado do alpiste, porém, o melhor parceiro é a canjiquinha, com lift de 8,6. A <a href="#tbl-mercado-canjiquinha" class="quarto-xref">Tabela&nbsp;<span>9.11</span></a> separa as cestas com canjiquinha entre as que têm e as que não têm alpiste.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>canjiquinha_alpiste <span class="ot">&lt;-</span> info_cestas <span class="sc">|&gt;</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">alpiste     =</span> <span class="fu">if_else</span>(<span class="fu">cesta_tem</span>(<span class="st">"alpiste"</span>), <span class="st">"com alpiste"</span>, <span class="st">"sem alpiste"</span>),</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">canjiquinha =</span> <span class="fu">cesta_tem</span>(<span class="st">"canjiquinha"</span>),</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">costelinha  =</span> <span class="fu">cesta_tem</span>(<span class="st">"costelinha"</span>),</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>         <span class="at">couve       =</span> <span class="fu">cesta_tem</span>(<span class="st">"couve"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(canjiquinha) <span class="sc">|&gt;</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(alpiste) <span class="sc">|&gt;</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">cestas =</span> <span class="fu">n</span>(),</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">% com costelinha</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(costelinha),</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">% com couve</span><span class="st">`</span>      <span class="ot">=</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(couve))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div id="tbl-mercado-canjiquinha" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mercado-canjiquinha-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;9.11: Cestas com canjiquinha, com e sem alpiste, e a presença dos outros ingredientes da receita
+</figcaption>
+<div aria-describedby="tbl-mercado-canjiquinha-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Alpiste</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Cestas</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">% com costelinha</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">% com couve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">com alpiste</td>
+<td style="text-align: right;">142</td>
+<td style="text-align: left;">5,6</td>
+<td style="text-align: left;">2,8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sem alpiste</td>
+<td style="text-align: right;">553</td>
+<td style="text-align: left;">50,8</td>
+<td style="text-align: left;">30,9</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Nas cestas com alpiste, a costelinha e a couve quase não aparecem, e a explicação mais provável é que, nelas, a canjiquinha seja ração para passarinhos ou galinhas. O mesmo produto atende, portanto, a dois públicos. Uma recomendação de costelinha para todo cliente que leva canjiquinha erraria com quem cria animais, e a presença do alpiste na cesta permite separar os dois casos.</p>
 </section>
 </section>
 <section id="quando-a-associação-depende-do-contexto" class="level2" data-number="9.7">
 <h2 data-number="9.7" class="anchored" data-anchor-id="quando-a-associação-depende-do-contexto"><span class="header-section-number">9.7</span> Quando a associação depende do contexto</h2>
-<p>As regras que geramos até aqui usam todas as cestas dos três meses. Mas alguns comportamentos só aparecem em certos dias. A coluna de data, que guardamos na tabela auxiliar, permite verificar isso. A proporção de cestas com carvão, por exemplo, varia muito ao longo da semana (<a href="#tbl-mercado-carvao" class="quarto-xref">Tabela&nbsp;<span>9.10</span></a>).</p>
+<p>As regras que geramos até aqui usam todas as cestas dos três meses. Mas alguns comportamentos só aparecem em certos dias. A coluna de data, que guardamos na tabela auxiliar, permite verificar isso. A proporção de cestas com carvão, por exemplo, varia muito ao longo da semana (<a href="#tbl-mercado-carvao" class="quarto-xref">Tabela&nbsp;<span>9.12</span></a>).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>carvao_semana <span class="ot">&lt;-</span> info_cestas <span class="sc">|&gt;</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">carvao =</span> <span class="fu">cesta_tem</span>(<span class="st">"carvao"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(dia_semana) <span class="sc">|&gt;</span></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="st">`</span><span class="at">% de cestas com carvão</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(carvao), <span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> dia_semana, <span class="at">values_from =</span> <span class="st">`</span><span class="at">% de cestas com carvão</span><span class="st">`</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>carvao_semana <span class="ot">&lt;-</span> info_cestas <span class="sc">|&gt;</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">carvao =</span> <span class="fu">cesta_tem</span>(<span class="st">"carvao"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(dia_semana) <span class="sc">|&gt;</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="st">`</span><span class="at">% de cestas com carvão</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(carvao), <span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> dia_semana, <span class="at">values_from =</span> <span class="st">`</span><span class="at">% de cestas com carvão</span><span class="st">`</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div id="tbl-mercado-carvao" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mercado-carvao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;9.10: Porcentagem de cestas com carvão em cada dia da semana
+Tabela&nbsp;9.12: Porcentagem de cestas com carvão em cada dia da semana
 </figcaption>
 <div aria-describedby="tbl-mercado-carvao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1410,13 +1541,13 @@ Tabela&nbsp;9.10: Porcentagem de cestas com carvão em cada dia da semana
 </thead>
 <tbody>
 <tr class="odd">
+<td style="text-align: left;">1,6</td>
+<td style="text-align: left;">2,4</td>
 <td style="text-align: left;">2,9</td>
-<td style="text-align: left;">2,1</td>
-<td style="text-align: left;">2,8</td>
-<td style="text-align: left;">3,2</td>
-<td style="text-align: left;">6,6</td>
-<td style="text-align: left;">11,4</td>
-<td style="text-align: left;">10,8</td>
+<td style="text-align: left;">3,0</td>
+<td style="text-align: left;">6,2</td>
+<td style="text-align: left;">8,6</td>
+<td style="text-align: left;">9,9</td>
 </tr>
 </tbody>
 </table>
@@ -1425,27 +1556,27 @@ Tabela&nbsp;9.10: Porcentagem de cestas com carvão em cada dia da semana
 </figure>
 </div>
 </div>
-<p>De segunda a quinta, o carvão aparece em cerca de 2% a 3% das cestas. Na sexta, a proporção mais que dobra, e no sábado e no domingo chega a cerca de 11%. As regras do churrasco que encontramos (como <code>{carvao} =&gt; {cerveja}</code>) misturam os dois períodos, embora o alcance delas seja muito maior no fim de semana. É de sexta a domingo, portanto, que o kit churrasco faz mais sentido.</p>
+<p>De segunda a quinta, o carvão aparece em cerca de 2% a 3% das cestas. Na sexta, a proporção mais que dobra, e no fim de semana fica entre 8% e 10%. As regras do churrasco que encontramos (como <code>{carvao} =&gt; {cerveja}</code>) misturam os dois períodos, embora o alcance delas seja muito maior no fim de semana. É de sexta a domingo, portanto, que o kit churrasco faz mais sentido.</p>
 <section id="vela-pilha-e-temporal" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="vela-pilha-e-temporal">Vela, pilha e temporal</h3>
 <p>Um padrão menos óbvio aparece quando olhamos, dia a dia, a proporção de cestas com vela (<a href="#fig-mercado-vela" class="quarto-xref">Figura&nbsp;<span>9.3</span></a>).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>diario <span class="ot">&lt;-</span> info_cestas <span class="sc">|&gt;</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">vela =</span> <span class="fu">cesta_tem</span>(<span class="st">"vela"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(data) <span class="sc">|&gt;</span></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">prop_vela =</span> <span class="fu">mean</span>(vela), <span class="at">cestas =</span> <span class="fu">n</span>())</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>diario <span class="ot">&lt;-</span> info_cestas <span class="sc">|&gt;</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">vela =</span> <span class="fu">cesta_tem</span>(<span class="st">"vela"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(data) <span class="sc">|&gt;</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">prop_vela =</span> <span class="fu">mean</span>(vela), <span class="at">cestas =</span> <span class="fu">n</span>())</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-grade="horizontal">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(diario, <span class="fu">aes</span>(<span class="at">x =</span> data, <span class="at">y =</span> prop_vela)) <span class="sc">+</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(<span class="at">accuracy =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Cestas com vela"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(diario, <span class="fu">aes</span>(<span class="at">x =</span> data, <span class="at">y =</span> prop_vela)) <span class="sc">+</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(<span class="at">accuracy =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Cestas com vela"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-mercado-vela" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Linha com a proporção diária de cestas com vela, de setembro a novembro. Na maioria dos dias ela é zero ou quase zero, com seis picos isolados entre 8% e 13% e um menor, perto de 2,5%.">
+<div id="fig-mercado-vela" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Linha com a proporção diária de cestas com vela, de setembro a novembro. Na maioria dos dias ela é zero ou quase zero, com seis picos isolados entre 8% e 14% e um menor, perto de 5,5%.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mercado-vela-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="06_mercado_files/figure-html/fig-mercado-vela-1.png" class="img-fluid figure-img" alt="Linha com a proporção diária de cestas com vela, de setembro a novembro. Na maioria dos dias ela é zero ou quase zero, com seis picos isolados entre 8% e 13% e um menor, perto de 2,5%." width="672">
+<img src="06_mercado_files/figure-html/fig-mercado-vela-1.png" class="img-fluid figure-img" alt="Linha com a proporção diária de cestas com vela, de setembro a novembro. Na maioria dos dias ela é zero ou quase zero, com seis picos isolados entre 8% e 14% e um menor, perto de 5,5%." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mercado-vela-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;9.3: Proporção diária de cestas com vela.
@@ -1454,17 +1585,17 @@ Figura&nbsp;9.3: Proporção diária de cestas com vela.
 </div>
 </div>
 </div>
-<p>Na maior parte dos dias, a vela quase não aparece nas cestas. Em 83 dos 91 dias, menos de 1% das cestas a incluem. Mas há 6 dias em que mais de 5% das cestas levam vela.</p>
-<p>Para entender o que acontece nesses dias, cruzamos as vendas com a tabela de chuva diária. A nota fiscal não registra o clima, mas a data permite juntar as duas informações. A <a href="#tbl-mercado-vela-chuva" class="quarto-xref">Tabela&nbsp;<span>9.11</span></a> mostra os oito dias com maior proporção de cestas com vela.</p>
+<p>Na maior parte dos dias, a vela quase não aparece nas cestas. Em 83 dos 91 dias, menos de 1% das cestas a incluem. Mas há 7 dias em que mais de 5% das cestas levam vela.</p>
+<p>Para entender o que acontece nesses dias, cruzamos as vendas com a tabela de chuva diária. A nota fiscal não registra o clima, mas a data permite juntar as duas informações. A <a href="#tbl-mercado-vela-chuva" class="quarto-xref">Tabela&nbsp;<span>9.13</span></a> mostra os oito dias com maior proporção de cestas com vela.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>diario_clima <span class="ot">&lt;-</span> diario <span class="sc">|&gt;</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(clima, <span class="at">by =</span> <span class="st">"data"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>diario_clima <span class="ot">&lt;-</span> diario <span class="sc">|&gt;</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(clima, <span class="at">by =</span> <span class="st">"data"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div id="tbl-mercado-vela-chuva" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mercado-vela-chuva-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;9.11: Os oito dias com maior proporção de cestas com vela e a chuva registrada
+Tabela&nbsp;9.13: Os oito dias com maior proporção de cestas com vela e a chuva registrada
 </figcaption>
 <div aria-describedby="tbl-mercado-vela-chuva-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1479,51 +1610,51 @@ Tabela&nbsp;9.11: Os oito dias com maior proporção de cestas com vela e a chuv
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">18/09/2025</td>
-<td style="text-align: left;">12,6</td>
-<td style="text-align: right;">143</td>
-<td style="text-align: left;">63,1</td>
+<td style="text-align: left;">20/11/2025</td>
+<td style="text-align: left;">13,8</td>
+<td style="text-align: right;">145</td>
+<td style="text-align: left;">53,3</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">11/10/2025</td>
+<td style="text-align: left;">13,5</td>
+<td style="text-align: right;">185</td>
+<td style="text-align: left;">67,6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">24/09/2025</td>
+<td style="text-align: left;">11,8</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: left;">49,8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">18/10/2025</td>
+<td style="text-align: left;">10,5</td>
+<td style="text-align: right;">210</td>
+<td style="text-align: left;">57,9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">01/11/2025</td>
+<td style="text-align: left;">8,9</td>
+<td style="text-align: right;">213</td>
+<td style="text-align: left;">58,0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">09/11/2025</td>
+<td style="text-align: left;">8,0</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: left;">87,4</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">27/11/2025</td>
-<td style="text-align: left;">12,4</td>
-<td style="text-align: right;">137</td>
-<td style="text-align: left;">61,3</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">16/11/2025</td>
-<td style="text-align: left;">12,3</td>
-<td style="text-align: right;">179</td>
-<td style="text-align: left;">62,6</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">28/10/2025</td>
-<td style="text-align: left;">10,9</td>
+<td style="text-align: left;">5,5</td>
 <td style="text-align: right;">128</td>
-<td style="text-align: left;">77,1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">05/10/2025</td>
-<td style="text-align: left;">8,4</td>
-<td style="text-align: right;">143</td>
-<td style="text-align: left;">65,3</td>
+<td style="text-align: left;">84,8</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">28/09/2025</td>
-<td style="text-align: left;">7,9</td>
-<td style="text-align: right;">165</td>
-<td style="text-align: left;">82,1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">15/10/2025</td>
-<td style="text-align: left;">2,5</td>
-<td style="text-align: right;">118</td>
-<td style="text-align: left;">63,8</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">23/09/2025</td>
+<td style="text-align: left;">05/11/2025</td>
 <td style="text-align: left;">1,1</td>
-<td style="text-align: right;">176</td>
+<td style="text-align: right;">180</td>
 <td style="text-align: left;">0,0</td>
 </tr>
 </tbody>
@@ -1533,17 +1664,17 @@ Tabela&nbsp;9.11: Os oito dias com maior proporção de cestas com vela e a chuv
 </figure>
 </div>
 </div>
-<p>Os seis dias com maior proporção de cestas com vela tiveram mais de 60 mm de chuva. O sétimo dia da lista também teve um temporal, com uma proporção menor de cestas com vela, mas ainda muito acima do normal. A partir do oitavo, a proporção cai para perto de 1% e a chuva desaparece. A <a href="#fig-mercado-chuva" class="quarto-xref">Figura&nbsp;<span>9.4</span></a> mostra a relação para todos os dias do período.</p>
+<p>Os sete dias com maior proporção de cestas com vela tiveram cerca de 50 mm de chuva ou mais. No oitavo dia da lista, a proporção cai para perto de 1%, e não choveu. A <a href="#fig-mercado-chuva" class="quarto-xref">Figura&nbsp;<span>9.4</span></a> mostra a relação para todos os dias do período.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(diario_clima, <span class="fu">aes</span>(<span class="at">x =</span> chuva_mm, <span class="at">y =</span> prop_vela)) <span class="sc">+</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.8</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(<span class="at">accuracy =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Chuva no dia (mm)"</span>, <span class="at">y =</span> <span class="st">"Cestas com vela"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(diario_clima, <span class="fu">aes</span>(<span class="at">x =</span> chuva_mm, <span class="at">y =</span> prop_vela)) <span class="sc">+</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.8</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(<span class="at">accuracy =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Chuva no dia (mm)"</span>, <span class="at">y =</span> <span class="st">"Cestas com vela"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-mercado-chuva" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de dispersão da chuva no dia, em milímetros, pela proporção de cestas com vela. Nos dias com menos de 30 milímetros, a proporção fica perto de zero. Nos sete dias com mais de 60 milímetros, vai de cerca de 2,5% a 13%.">
+<div id="fig-mercado-chuva" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de dispersão da chuva no dia, em milímetros, pela proporção de cestas com vela. Nos dias com menos de 30 milímetros, a proporção fica perto de zero. Nos sete dias com cerca de 50 milímetros ou mais, vai de cerca de 5,5% a 14%.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mercado-chuva-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="06_mercado_files/figure-html/fig-mercado-chuva-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão da chuva no dia, em milímetros, pela proporção de cestas com vela. Nos dias com menos de 30 milímetros, a proporção fica perto de zero. Nos sete dias com mais de 60 milímetros, vai de cerca de 2,5% a 13%." width="672">
+<img src="06_mercado_files/figure-html/fig-mercado-chuva-1.png" class="img-fluid figure-img" alt="Gráfico de dispersão da chuva no dia, em milímetros, pela proporção de cestas com vela. Nos dias com menos de 30 milímetros, a proporção fica perto de zero. Nos sete dias com cerca de 50 milímetros ou mais, vai de cerca de 5,5% a 14%." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mercado-chuva-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;9.4: Chuva no dia e proporção de cestas com vela.
@@ -1554,29 +1685,29 @@ Figura&nbsp;9.4: Chuva no dia e proporção de cestas com vela.
 </div>
 <p>Chamaremos de dias de temporal aqueles com 40 mm de chuva ou mais. Geramos as regras só com as cestas desses dias, para comparar com as da base inteira.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>dias_temporal <span class="ot">&lt;-</span> clima <span class="sc">|&gt;</span> <span class="fu">filter</span>(chuva_mm <span class="sc">&gt;=</span> <span class="dv">40</span>) <span class="sc">|&gt;</span> <span class="fu">pull</span>(data)</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>trans_temporal <span class="ot">&lt;-</span> trans[info_cestas<span class="sc">$</span>data <span class="sc">%in%</span> dias_temporal]</span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>rules_temporal <span class="ot">&lt;-</span> <span class="fu">apriori</span>(trans_temporal,</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>                          <span class="at">parameter =</span> <span class="fu">list</span>(<span class="at">sup =</span> <span class="fl">0.01</span>, <span class="at">conf =</span> <span class="fl">0.6</span>, <span class="at">minlen =</span> <span class="dv">2</span>),</span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>                          <span class="at">control =</span> <span class="fu">list</span>(<span class="at">verbose =</span> <span class="cn">FALSE</span>))</span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>rules_temporal <span class="ot">&lt;-</span> rules_temporal[<span class="sc">!</span><span class="fu">is.redundant</span>(rules_temporal)]</span>
-<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>itens_temporal <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"vela"</span>, <span class="st">"pilha"</span>, <span class="st">"fosforo"</span>)</span>
-<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a><span class="co"># regras com esses itens na base inteira e nos dias de temporal</span></span>
-<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>regras_vela_total <span class="ot">&lt;-</span> <span class="fu">subset</span>(rules, lhs <span class="sc">%in%</span> itens_temporal <span class="sc">|</span> rhs <span class="sc">%in%</span> itens_temporal)</span>
-<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>regras_vela <span class="ot">&lt;-</span> <span class="fu">subset</span>(rules_temporal, lhs <span class="sc">%in%</span> itens_temporal <span class="sc">|</span> rhs <span class="sc">%in%</span> itens_temporal)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>dias_temporal <span class="ot">&lt;-</span> clima <span class="sc">|&gt;</span> <span class="fu">filter</span>(chuva_mm <span class="sc">&gt;=</span> <span class="dv">40</span>) <span class="sc">|&gt;</span> <span class="fu">pull</span>(data)</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>trans_temporal <span class="ot">&lt;-</span> trans[info_cestas<span class="sc">$</span>data <span class="sc">%in%</span> dias_temporal]</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>rules_temporal <span class="ot">&lt;-</span> <span class="fu">apriori</span>(trans_temporal,</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>                          <span class="at">parameter =</span> <span class="fu">list</span>(<span class="at">sup =</span> <span class="fl">0.01</span>, <span class="at">conf =</span> <span class="fl">0.6</span>, <span class="at">minlen =</span> <span class="dv">2</span>),</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>                          <span class="at">control =</span> <span class="fu">list</span>(<span class="at">verbose =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>rules_temporal <span class="ot">&lt;-</span> rules_temporal[<span class="sc">!</span><span class="fu">is.redundant</span>(rules_temporal)]</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>itens_temporal <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"vela"</span>, <span class="st">"pilha"</span>, <span class="st">"fosforo"</span>)</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a><span class="co"># regras com esses itens na base inteira e nos dias de temporal</span></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>regras_vela_total <span class="ot">&lt;-</span> <span class="fu">subset</span>(rules, lhs <span class="sc">%in%</span> itens_temporal <span class="sc">|</span> rhs <span class="sc">%in%</span> itens_temporal)</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>regras_vela <span class="ot">&lt;-</span> <span class="fu">subset</span>(rules_temporal, lhs <span class="sc">%in%</span> itens_temporal <span class="sc">|</span> rhs <span class="sc">%in%</span> itens_temporal)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Na base inteira, nenhuma das 2.011 regras envolve vela, pilha ou fósforo. A vela está em apenas 0,61% das cestas, e vela e pilha aparecem juntas em 0,25% delas, abaixo do suporte mínimo de 1%.</p>
-<p>Nos 7 dias de temporal (1.013 cestas), a vela está em 9,8% das cestas, e vela e pilha aparecem juntas em 4,4%. As regras ligam pilha, fósforo e água mineral à vela, com confiança perto de 80% e lift em torno de 8 (<a href="#tbl-mercado-temporal" class="quarto-xref">Tabela&nbsp;<span>9.12</span></a>). É a “compra de emergência” de quem tem medo de ficar sem luz.</p>
+<p>Na base inteira, nenhuma das 1.855 regras envolve vela, pilha ou fósforo. A vela está em apenas 0,76% das cestas, e vela e pilha aparecem juntas em 0,37% delas, abaixo do suporte mínimo de 1%.</p>
+<p>Nos 7 dias de temporal (1.184 cestas), a vela está em 10,4% das cestas, e vela e pilha aparecem juntas em 5,7%. As regras ligam pilha e fósforo à vela (<a href="#tbl-mercado-temporal" class="quarto-xref">Tabela&nbsp;<span>9.14</span></a>). As duas que se apoiam em mais cestas, <code>{pilha} =&gt; {vela}</code> e <code>{fosforo} =&gt; {vela}</code>, têm confiança acima de 80% e lift em torno de 8. As seguintes acrescentam o pão francês, que está em muitas cestas, e se apoiam em menos de 30 compras. É a “compra de emergência” de quem tem medo de ficar sem luz.</p>
 <p>Na base inteira, essa associação ficava diluída entre os dias sem chuva. Segmentar as cestas por dia da semana, clima ou datas comemorativas pode revelar regras que o conjunto esconde. A ação também depende do contexto, e aqui seria montar uma ponta de gôndola com vela, pilha e fósforo quando a previsão do tempo indicar temporal.</p>
 <div class="cell">
 <div id="tbl-mercado-temporal" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mercado-temporal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;9.12: As cinco regras de maior lift com vela, pilha ou fósforo nos dias de temporal
+Tabela&nbsp;9.14: As cinco regras com vela, pilha ou fósforo que se apoiam em mais cestas nos dias de temporal
 </figcaption>
 <div aria-describedby="tbl-mercado-temporal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1593,44 +1724,44 @@ Tabela&nbsp;9.12: As cinco regras de maior lift com vela, pilha ou fósforo nos 
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">{agua_mineral,fosforo} =&gt; {vela}</td>
-<td style="text-align: left;">3,0%</td>
-<td style="text-align: left;">86%</td>
-<td style="text-align: left;">3,5%</td>
-<td style="text-align: left;">8,8</td>
-<td style="text-align: right;">30</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">{fosforo,pilha} =&gt; {vela}</td>
-<td style="text-align: left;">2,3%</td>
-<td style="text-align: left;">85%</td>
-<td style="text-align: left;">2,7%</td>
-<td style="text-align: left;">8,7</td>
-<td style="text-align: right;">23</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">{agua_mineral,pilha} =&gt; {vela}</td>
-<td style="text-align: left;">2,5%</td>
-<td style="text-align: left;">81%</td>
-<td style="text-align: left;">3,1%</td>
-<td style="text-align: left;">8,3</td>
-<td style="text-align: right;">25</td>
+<td style="text-align: left;">{pilha} =&gt; {vela}</td>
+<td style="text-align: left;">5,7%</td>
+<td style="text-align: left;">82%</td>
+<td style="text-align: left;">6,9%</td>
+<td style="text-align: left;">7,9</td>
+<td style="text-align: right;">67</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">{fosforo} =&gt; {vela}</td>
-<td style="text-align: left;">5,4%</td>
-<td style="text-align: left;">80%</td>
-<td style="text-align: left;">6,8%</td>
-<td style="text-align: left;">8,2</td>
-<td style="text-align: right;">55</td>
+<td style="text-align: left;">4,8%</td>
+<td style="text-align: left;">84%</td>
+<td style="text-align: left;">5,7%</td>
+<td style="text-align: left;">8,1</td>
+<td style="text-align: right;">57</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">{pilha} =&gt; {vela}</td>
-<td style="text-align: left;">4,4%</td>
-<td style="text-align: left;">79%</td>
-<td style="text-align: left;">5,6%</td>
-<td style="text-align: left;">8,1</td>
-<td style="text-align: right;">45</td>
+<td style="text-align: left;">{pao_frances,pilha} =&gt; {vela}</td>
+<td style="text-align: left;">2,4%</td>
+<td style="text-align: left;">88%</td>
+<td style="text-align: left;">2,8%</td>
+<td style="text-align: left;">8,5</td>
+<td style="text-align: right;">29</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">{pao_frances,vela} =&gt; {pilha}</td>
+<td style="text-align: left;">2,4%</td>
+<td style="text-align: left;">64%</td>
+<td style="text-align: left;">3,8%</td>
+<td style="text-align: left;">9,3</td>
+<td style="text-align: right;">29</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">{pao_frances,vela} =&gt; {agua_mineral}</td>
+<td style="text-align: left;">2,4%</td>
+<td style="text-align: left;">62%</td>
+<td style="text-align: left;">3,8%</td>
+<td style="text-align: left;">5,4</td>
+<td style="text-align: right;">28</td>
 </tr>
 </tbody>
 </table>
@@ -1645,44 +1776,44 @@ Tabela&nbsp;9.12: As cinco regras de maior lift com vela, pilha ou fósforo nos 
 <h2 data-number="9.8" class="anchored" data-anchor-id="quando-a-associação-foi-criada-pelo-mercado"><span class="header-section-number">9.8</span> Quando a associação foi criada pelo mercado</h2>
 <p>Entre os pares que geramos na seção anterior, há um que chama a atenção de quem cuida da mercearia, o que liga o achocolatado ao biscoito recheado.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>regra_lanche <span class="ot">&lt;-</span> <span class="fu">subset</span>(pares, lhs <span class="sc">%in%</span> <span class="st">"achocolatado"</span> <span class="sc">&amp;</span> rhs <span class="sc">%in%</span> <span class="st">"biscoito_recheado"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>regra_lanche <span class="ot">&lt;-</span> <span class="fu">subset</span>(pares, lhs <span class="sc">%in%</span> <span class="st">"achocolatado"</span> <span class="sc">&amp;</span> rhs <span class="sc">%in%</span> <span class="st">"biscoito_recheado"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>A regra <code>{achocolatado} =&gt; {biscoito_recheado}</code> tem lift de 2,5 e se apoia em 377 cestas. A explicação parece boa, já que achocolatado e biscoito recheado formam o lanche das crianças, e um kit permanente com os dois produtos poderia aumentar as vendas.</p>
+<p>A regra <code>{achocolatado} =&gt; {biscoito_recheado}</code> tem lift de 2,7 e se apoia em 363 cestas. A explicação parece boa, já que achocolatado e biscoito recheado formam o lanche das crianças, e um kit permanente com os dois produtos poderia aumentar as vendas.</p>
 <p>Antes de transformar a regra em ação, verificamos se ela é estável no tempo, calculando o lift do par semana a semana.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>lift_par <span class="ot">&lt;-</span> <span class="cf">function</span>(t, a, b) {</span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  pa <span class="ot">&lt;-</span> <span class="fu">mean</span>(t <span class="sc">%in%</span> a)</span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  pb <span class="ot">&lt;-</span> <span class="fu">mean</span>(t <span class="sc">%in%</span> b)</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  pab <span class="ot">&lt;-</span> <span class="fu">mean</span>(t <span class="sc">%ain%</span> <span class="fu">c</span>(a, b))</span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  pab <span class="sc">/</span> (pa <span class="sc">*</span> pb)</span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>info_cestas <span class="ot">&lt;-</span> info_cestas <span class="sc">|&gt;</span></span>
-<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">semana =</span> lubridate<span class="sc">::</span><span class="fu">floor_date</span>(data, <span class="st">"week"</span>, <span class="at">week_start =</span> <span class="dv">1</span>))</span>
-<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>lift_semanal <span class="ot">&lt;-</span> info_cestas <span class="sc">|&gt;</span></span>
-<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(semana) <span class="sc">|&gt;</span></span>
-<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(semana) <span class="sc">|&gt;</span></span>
-<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rowwise</span>() <span class="sc">|&gt;</span></span>
-<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">t =</span> <span class="fu">list</span>(trans[info_cestas<span class="sc">$</span>semana <span class="sc">==</span> semana]),</span>
-<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">lift =</span> <span class="fu">lift_par</span>(t, <span class="st">"achocolatado"</span>, <span class="st">"biscoito_recheado"</span>),</span>
-<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">prop_par =</span> <span class="fu">mean</span>(t <span class="sc">%ain%</span> <span class="fu">c</span>(<span class="st">"achocolatado"</span>, <span class="st">"biscoito_recheado"</span>))</span>
-<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
-<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>t)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>lift_par <span class="ot">&lt;-</span> <span class="cf">function</span>(t, a, b) {</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  pa <span class="ot">&lt;-</span> <span class="fu">mean</span>(t <span class="sc">%in%</span> a)</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  pb <span class="ot">&lt;-</span> <span class="fu">mean</span>(t <span class="sc">%in%</span> b)</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  pab <span class="ot">&lt;-</span> <span class="fu">mean</span>(t <span class="sc">%ain%</span> <span class="fu">c</span>(a, b))</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>  pab <span class="sc">/</span> (pa <span class="sc">*</span> pb)</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>info_cestas <span class="ot">&lt;-</span> info_cestas <span class="sc">|&gt;</span></span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">semana =</span> lubridate<span class="sc">::</span><span class="fu">floor_date</span>(data, <span class="st">"week"</span>, <span class="at">week_start =</span> <span class="dv">1</span>))</span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>lift_semanal <span class="ot">&lt;-</span> info_cestas <span class="sc">|&gt;</span></span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(semana) <span class="sc">|&gt;</span></span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(semana) <span class="sc">|&gt;</span></span>
+<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rowwise</span>() <span class="sc">|&gt;</span></span>
+<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">t =</span> <span class="fu">list</span>(trans[info_cestas<span class="sc">$</span>semana <span class="sc">==</span> semana]),</span>
+<span id="cb29-17"><a href="#cb29-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">lift =</span> <span class="fu">lift_par</span>(t, <span class="st">"achocolatado"</span>, <span class="st">"biscoito_recheado"</span>),</span>
+<span id="cb29-18"><a href="#cb29-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">prop_par =</span> <span class="fu">mean</span>(t <span class="sc">%ain%</span> <span class="fu">c</span>(<span class="st">"achocolatado"</span>, <span class="st">"biscoito_recheado"</span>))</span>
+<span id="cb29-19"><a href="#cb29-19" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb29-20"><a href="#cb29-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb29-21"><a href="#cb29-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>t)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-grade="horizontal">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(lift_semanal, <span class="fu">aes</span>(<span class="at">x =</span> semana, <span class="at">y =</span> lift)) <span class="sc">+</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Semana (início)"</span>, <span class="at">y =</span> <span class="st">"Lift"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(lift_semanal, <span class="fu">aes</span>(<span class="at">x =</span> semana, <span class="at">y =</span> lift)) <span class="sc">+</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Semana (início)"</span>, <span class="at">y =</span> <span class="st">"Lift"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-mercado-lift" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Linha com o lift semanal da regra que leva de achocolatado a biscoito recheado, com uma linha tracejada no valor 1. O lift passa de 3 em uma única semana, em outubro. Nas demais fica quase sempre abaixo de 1, com no máximo cerca de 1,25.">
+<div id="fig-mercado-lift" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Linha com o lift semanal da regra que leva de achocolatado a biscoito recheado, com uma linha tracejada no valor 1. O lift chega a quase 3 em uma única semana, em outubro. Nas demais fica quase sempre abaixo de 1, com no máximo cerca de 1,4.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mercado-lift-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="06_mercado_files/figure-html/fig-mercado-lift-1.png" class="img-fluid figure-img" alt="Linha com o lift semanal da regra que leva de achocolatado a biscoito recheado, com uma linha tracejada no valor 1. O lift passa de 3 em uma única semana, em outubro. Nas demais fica quase sempre abaixo de 1, com no máximo cerca de 1,25." width="672">
+<img src="06_mercado_files/figure-html/fig-mercado-lift-1.png" class="img-fluid figure-img" alt="Linha com o lift semanal da regra que leva de achocolatado a biscoito recheado, com uma linha tracejada no valor 1. O lift chega a quase 3 em uma única semana, em outubro. Nas demais fica quase sempre abaixo de 1, com no máximo cerca de 1,4." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mercado-lift-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figura&nbsp;9.5: Lift semanal do par achocolatado e biscoito recheado. A linha tracejada indica o valor 1.
@@ -1691,26 +1822,26 @@ Figura&nbsp;9.5: Lift semanal do par achocolatado e biscoito recheado. A linha t
 </div>
 </div>
 </div>
-<p>A <a href="#fig-mercado-lift" class="quarto-xref">Figura&nbsp;<span>9.5</span></a> mostra que não. Em quase todas as semanas, o lift fica perto de 1 ou abaixo dele (entre 0,3 e 1,2), ou seja, comprar achocolatado não aumenta a chance de comprar biscoito recheado. Na semana que começa em 20/10, o lift salta para 3,0, e 22% das cestas levam os dois produtos. Sozinha, essa semana responde por 83% de todas as cestas com o par no período.</p>
-<p>Para descobrir o que aconteceu nessa semana, voltamos às notas fiscais, que guardam a marca e o preço de cada item. Comparamos o preço médio pago por cada biscoito recheado na semana do pico e no restante do período (<a href="#tbl-mercado-precos" class="quarto-xref">Tabela&nbsp;<span>9.13</span></a>).</p>
+<p>A <a href="#fig-mercado-lift" class="quarto-xref">Figura&nbsp;<span>9.5</span></a> mostra que não. Em quase todas as semanas, o lift fica perto de 1 ou abaixo dele (entre 0,2 e 1,4), ou seja, comprar achocolatado não aumenta a chance de comprar biscoito recheado. Na semana que começa em 20/10, o lift salta para 2,9, e 22% das cestas levam os dois produtos. Sozinha, essa semana responde por 83% de todas as cestas com o par no período.</p>
+<p>Para descobrir o que aconteceu nessa semana, voltamos às notas fiscais, que guardam a marca e o preço de cada item. Comparamos o preço médio pago por cada biscoito recheado na semana do pico e no restante do período (<a href="#tbl-mercado-precos" class="quarto-xref">Tabela&nbsp;<span>9.15</span></a>).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>semana_pico <span class="ot">&lt;-</span> lift_semanal <span class="sc">|&gt;</span> <span class="fu">slice_max</span>(lift, <span class="at">n =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">pull</span>(semana)</span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>precos <span class="ot">&lt;-</span> itens <span class="sc">|&gt;</span></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(categoria <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"achocolatado"</span>, <span class="st">"biscoito_recheado"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(produtos <span class="sc">|&gt;</span> <span class="fu">select</span>(cod_produto, descricao), <span class="at">by =</span> <span class="st">"cod_produto"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">periodo =</span> <span class="fu">if_else</span>(</span>
-<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>    lubridate<span class="sc">::</span><span class="fu">floor_date</span>(<span class="fu">as.Date</span>(data_hora), <span class="st">"week"</span>, <span class="at">week_start =</span> <span class="dv">1</span>) <span class="sc">==</span> semana_pico,</span>
-<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"semana do pico"</span>, <span class="st">"demais semanas"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(categoria, marca, descricao, periodo) <span class="sc">|&gt;</span></span>
-<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">preco_medio =</span> <span class="fu">round</span>(<span class="fu">mean</span>(valor_unitario), <span class="dv">2</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> periodo, <span class="at">values_from =</span> preco_medio)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>semana_pico <span class="ot">&lt;-</span> lift_semanal <span class="sc">|&gt;</span> <span class="fu">slice_max</span>(lift, <span class="at">n =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">pull</span>(semana)</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>precos <span class="ot">&lt;-</span> itens <span class="sc">|&gt;</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(categoria <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"achocolatado"</span>, <span class="st">"biscoito_recheado"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(produtos <span class="sc">|&gt;</span> <span class="fu">select</span>(cod_produto, descricao), <span class="at">by =</span> <span class="st">"cod_produto"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">periodo =</span> <span class="fu">if_else</span>(</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>    lubridate<span class="sc">::</span><span class="fu">floor_date</span>(<span class="fu">as.Date</span>(data_hora), <span class="st">"week"</span>, <span class="at">week_start =</span> <span class="dv">1</span>) <span class="sc">==</span> semana_pico,</span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"semana do pico"</span>, <span class="st">"demais semanas"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(categoria, marca, descricao, periodo) <span class="sc">|&gt;</span></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">preco_medio =</span> <span class="fu">round</span>(<span class="fu">mean</span>(valor_unitario), <span class="dv">2</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> periodo, <span class="at">values_from =</span> preco_medio)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div id="tbl-mercado-precos" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mercado-precos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;9.13: Preço médio pago (R$) por achocolatados e biscoitos recheados na semana do pico e nas demais
+Tabela&nbsp;9.15: Preço médio pago (R$) por achocolatados e biscoitos recheados na semana do pico e nas demais
 </figcaption>
 <div aria-describedby="tbl-mercado-precos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1744,7 +1875,7 @@ Tabela&nbsp;9.13: Preço médio pago (R$) por achocolatados e biscoitos recheado
 <td style="text-align: left;">Crocantinho</td>
 <td style="text-align: left;">Biscoito Recheado Chocolate 130g</td>
 <td style="text-align: left;">3,29</td>
-<td style="text-align: left;">1,91</td>
+<td style="text-align: left;">1,92</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">biscoito_recheado</td>
@@ -1767,7 +1898,7 @@ Tabela&nbsp;9.13: Preço médio pago (R$) por achocolatados e biscoitos recheado
 </figure>
 </div>
 </div>
-<p>Apenas o biscoito recheado de chocolate da marca Crocantinho mudou de preço. O preço médio caiu de R$ 3,29 para R$ 1,91 na semana do pico. Os demais biscoitos e os dois achocolatados mantiveram o preço. Uma queda de preço em um único produto, concentrada em uma semana, indica uma promoção. Na prática, o passo seguinte seria confirmar com a área comercial o calendário de encartes, que mostraria um “leve o achocolatado e ganhe desconto no biscoito”.</p>
+<p>Apenas o biscoito recheado de chocolate da marca Crocantinho mudou de preço. O preço médio caiu de R$ 3,29 para R$ 1,92 na semana do pico. Os demais biscoitos e os dois achocolatados mantiveram o preço. Uma queda de preço em um único produto, concentrada em uma semana, indica uma promoção. Na prática, o passo seguinte seria confirmar com a área comercial o calendário de encartes, que mostraria um “leve o achocolatado e ganhe desconto no biscoito”.</p>
 <p>A regra, portanto, registra o efeito de uma ação do próprio mercado, e um kit permanente baseado nela partiria de uma premissa falsa. No nível da categoria, isso não aparecia, e foi preciso voltar às notas fiscais, com marca e preço, para entender a regra.</p>
 <p>O mesmo vale para encartes, rupturas de estoque e mudanças de layout. Antes de usar uma regra para planejar uma ação, é preciso cruzá-la com o calendário comercial e verificar se ela se mantém nos períodos sem ação. Na minha opinião, investigar a origem de cada regra é a parte do trabalho que mais evita decisões ruins, e o algoritmo não faz isso por nós.</p>
 </section>
@@ -1780,30 +1911,30 @@ Tabela&nbsp;9.13: Preço médio pago (R$) por achocolatados e biscoitos recheado
 \]</span></p>
 <p>O gasto médio com <span class="math inline">\(Y\)</span> é o valor gasto na categoria <span class="math inline">\(Y\)</span>, em média, nas cestas que a contêm.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>gasto_categoria <span class="ot">&lt;-</span> itens <span class="sc">|&gt;</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(id_compra, categoria) <span class="sc">|&gt;</span></span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">gasto =</span> <span class="fu">sum</span>(valor_total), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(categoria) <span class="sc">|&gt;</span></span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">gasto_medio =</span> <span class="fu">mean</span>(gasto))</span>
-<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>valor_regras <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">regra     =</span> <span class="fu">labels</span>(rules),</span>
-<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">categoria =</span> <span class="fu">unlist</span>(<span class="fu">as</span>(<span class="fu">rhs</span>(rules), <span class="st">"list"</span>)),</span>
-<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">com_x     =</span> <span class="fu">round</span>(<span class="fu">quality</span>(rules)<span class="sc">$</span>coverage <span class="sc">*</span> n_cestas),</span>
-<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">com_x_y   =</span> <span class="fu">quality</span>(rules)<span class="sc">$</span>count,</span>
-<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">confianca =</span> <span class="fu">quality</span>(rules)<span class="sc">$</span>confidence,</span>
-<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">lift      =</span> <span class="fu">quality</span>(rules)<span class="sc">$</span>lift</span>
-<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(gasto_categoria, <span class="at">by =</span> <span class="st">"categoria"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">com_x_sem_y =</span> com_x <span class="sc">-</span> com_x_y,</span>
-<span id="cb29-17"><a href="#cb29-17" aria-hidden="true" tabindex="-1"></a>         <span class="at">ganho_esperado =</span> com_x_sem_y <span class="sc">*</span> confianca <span class="sc">*</span> gasto_medio)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>gasto_categoria <span class="ot">&lt;-</span> itens <span class="sc">|&gt;</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(id_compra, categoria) <span class="sc">|&gt;</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">gasto =</span> <span class="fu">sum</span>(valor_total), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(categoria) <span class="sc">|&gt;</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">gasto_medio =</span> <span class="fu">mean</span>(gasto))</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>valor_regras <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">regra     =</span> <span class="fu">labels</span>(rules),</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">categoria =</span> <span class="fu">unlist</span>(<span class="fu">as</span>(<span class="fu">rhs</span>(rules), <span class="st">"list"</span>)),</span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">com_x     =</span> <span class="fu">round</span>(<span class="fu">quality</span>(rules)<span class="sc">$</span>coverage <span class="sc">*</span> n_cestas),</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">com_x_y   =</span> <span class="fu">quality</span>(rules)<span class="sc">$</span>count,</span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">confianca =</span> <span class="fu">quality</span>(rules)<span class="sc">$</span>confidence,</span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">lift      =</span> <span class="fu">quality</span>(rules)<span class="sc">$</span>lift</span>
+<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(gasto_categoria, <span class="at">by =</span> <span class="st">"categoria"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">com_x_sem_y =</span> com_x <span class="sc">-</span> com_x_y,</span>
+<span id="cb32-17"><a href="#cb32-17" aria-hidden="true" tabindex="-1"></a>         <span class="at">ganho_esperado =</span> com_x_sem_y <span class="sc">*</span> confianca <span class="sc">*</span> gasto_medio)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>A <a href="#tbl-mercado-ganho" class="quarto-xref">Tabela&nbsp;<span>9.14</span></a> compara as cinco regras de maior lift com as cinco de maior ganho esperado.</p>
+<p>A <a href="#tbl-mercado-ganho" class="quarto-xref">Tabela&nbsp;<span>9.16</span></a> compara as cinco regras de maior lift com as cinco de maior ganho esperado.</p>
 <div class="cell">
 <div id="tbl-mercado-ganho" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mercado-ganho-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;9.14: As cinco regras de maior lift e as cinco de maior ganho esperado em três meses
+Tabela&nbsp;9.16: As cinco regras de maior lift e as cinco de maior ganho esperado em três meses
 </figcaption>
 <div aria-describedby="tbl-mercado-ganho-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1822,93 +1953,93 @@ Tabela&nbsp;9.14: As cinco regras de maior lift e as cinco de maior ganho espera
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">maior lift</td>
-<td style="text-align: left;">{paio} =&gt; {feijao_preto}</td>
-<td style="text-align: left;">23,0</td>
-<td style="text-align: left;">77%</td>
-<td style="text-align: right;">71</td>
-<td style="text-align: left;">11,24</td>
-<td style="text-align: left;">613</td>
+<td style="text-align: left;">{farinha_mandioca,linguica} =&gt; {torresmo}</td>
+<td style="text-align: left;">23,4</td>
+<td style="text-align: left;">62%</td>
+<td style="text-align: right;">116</td>
+<td style="text-align: left;">23,81</td>
+<td style="text-align: left;">1.722</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">maior lift</td>
-<td style="text-align: left;">{carne_seca} =&gt; {feijao_preto}</td>
-<td style="text-align: left;">20,6</td>
-<td style="text-align: left;">69%</td>
-<td style="text-align: right;">117</td>
-<td style="text-align: left;">11,24</td>
-<td style="text-align: left;">904</td>
+<td style="text-align: left;">{linguica,torresmo} =&gt; {farinha_mandioca}</td>
+<td style="text-align: left;">20,7</td>
+<td style="text-align: left;">72%</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: left;">6,49</td>
+<td style="text-align: left;">347</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">maior lift</td>
-<td style="text-align: left;">{chocolate_po,creme_de_leite} =&gt; {leite_condensado}</td>
-<td style="text-align: left;">18,5</td>
-<td style="text-align: left;">92%</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: left;">8,72</td>
-<td style="text-align: left;">128</td>
+<td style="text-align: left;">{feijao,torresmo} =&gt; {farinha_mandioca}</td>
+<td style="text-align: left;">19,6</td>
+<td style="text-align: left;">68%</td>
+<td style="text-align: right;">115</td>
+<td style="text-align: left;">6,49</td>
+<td style="text-align: left;">510</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">maior lift</td>
-<td style="text-align: left;">{granulado} =&gt; {leite_condensado}</td>
-<td style="text-align: left;">15,3</td>
-<td style="text-align: left;">76%</td>
-<td style="text-align: right;">78</td>
-<td style="text-align: left;">8,72</td>
-<td style="text-align: left;">520</td>
+<td style="text-align: left;">{couve,feijao} =&gt; {farinha_mandioca}</td>
+<td style="text-align: left;">19,0</td>
+<td style="text-align: left;">66%</td>
+<td style="text-align: right;">115</td>
+<td style="text-align: left;">6,49</td>
+<td style="text-align: left;">495</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">maior lift</td>
-<td style="text-align: left;">{chocolate_po} =&gt; {leite_condensado}</td>
-<td style="text-align: left;">15,1</td>
-<td style="text-align: left;">75%</td>
-<td style="text-align: right;">129</td>
-<td style="text-align: left;">8,72</td>
-<td style="text-align: left;">845</td>
+<td style="text-align: left;">{costelinha} =&gt; {canjiquinha}</td>
+<td style="text-align: left;">18,9</td>
+<td style="text-align: left;">73%</td>
+<td style="text-align: right;">109</td>
+<td style="text-align: left;">5,54</td>
+<td style="text-align: left;">439</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">maior ganho esperado</td>
-<td style="text-align: left;">{leite} =&gt; {pao_frances}</td>
-<td style="text-align: left;">1,5</td>
-<td style="text-align: left;">61%</td>
-<td style="text-align: right;">1772</td>
-<td style="text-align: left;">7,60</td>
-<td style="text-align: left;">8.242</td>
-</tr>
-<tr class="odd">
 <td style="text-align: left;">maior ganho esperado</td>
 <td style="text-align: left;">{feijao} =&gt; {arroz}</td>
-<td style="text-align: left;">5,6</td>
-<td style="text-align: left;">69%</td>
-<td style="text-align: right;">608</td>
-<td style="text-align: left;">19,65</td>
-<td style="text-align: left;">8.196</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">maior ganho esperado</td>
-<td style="text-align: left;">{arroz,feijao} =&gt; {cafe}</td>
-<td style="text-align: left;">3,6</td>
-<td style="text-align: left;">62%</td>
-<td style="text-align: right;">503</td>
-<td style="text-align: left;">23,81</td>
-<td style="text-align: left;">7.443</td>
+<td style="text-align: left;">4,9</td>
+<td style="text-align: left;">63%</td>
+<td style="text-align: right;">869</td>
+<td style="text-align: left;">19,23</td>
+<td style="text-align: left;">10.452</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">maior ganho esperado</td>
-<td style="text-align: left;">{carvao} =&gt; {cerveja}</td>
-<td style="text-align: left;">5,6</td>
-<td style="text-align: left;">68%</td>
-<td style="text-align: right;">357</td>
-<td style="text-align: left;">29,35</td>
-<td style="text-align: left;">7.129</td>
+<td style="text-align: left;">{oleo} =&gt; {arroz}</td>
+<td style="text-align: left;">4,8</td>
+<td style="text-align: left;">62%</td>
+<td style="text-align: right;">586</td>
+<td style="text-align: left;">19,23</td>
+<td style="text-align: left;">7.015</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">maior ganho esperado</td>
-<td style="text-align: left;">{feijao,leite} =&gt; {cafe}</td>
-<td style="text-align: left;">3,6</td>
-<td style="text-align: left;">61%</td>
-<td style="text-align: right;">443</td>
-<td style="text-align: left;">23,81</td>
-<td style="text-align: left;">6.452</td>
+<td style="text-align: left;">{carvao} =&gt; {cerveja}</td>
+<td style="text-align: left;">6,1</td>
+<td style="text-align: left;">66%</td>
+<td style="text-align: right;">321</td>
+<td style="text-align: left;">29,46</td>
+<td style="text-align: left;">6.287</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">maior ganho esperado</td>
+<td style="text-align: left;">{arroz,oleo} =&gt; {cafe}</td>
+<td style="text-align: left;">2,9</td>
+<td style="text-align: left;">60%</td>
+<td style="text-align: right;">384</td>
+<td style="text-align: left;">24,72</td>
+<td style="text-align: left;">5.722</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">maior ganho esperado</td>
+<td style="text-align: left;">{acucar} =&gt; {arroz}</td>
+<td style="text-align: left;">5,3</td>
+<td style="text-align: left;">68%</td>
+<td style="text-align: right;">435</td>
+<td style="text-align: left;">19,23</td>
+<td style="text-align: left;">5.671</td>
 </tr>
 </tbody>
 </table>
@@ -1917,32 +2048,32 @@ Tabela&nbsp;9.14: As cinco regras de maior lift e as cinco de maior ganho espera
 </figure>
 </div>
 </div>
-<p>Os dois rankings não têm nenhuma regra em comum. As receitas de lift alto rendem pouco, de R$ 128 a R$ 904 no período, porque quase todas as cestas com o antecedente já têm o consequente. As regras de maior ganho esperado têm lift modesto, mas se aplicam a centenas de cestas que ainda não têm o consequente, ou envolvem um consequente de gasto alto, como a cerveja na regra <code>{carvao} =&gt; {cerveja}</code> (gasto médio de R$ 29,35 por cesta).</p>
-<p>O ganho esperado usa uma hipótese otimista e não considera a margem de cada produto. Com dados de margem, a mesma conta poderia ser feita com o lucro. Além disso, a regra de maior ganho, <code>{leite} =&gt; {pao_frances}</code>, provavelmente está superestimada, porque quem leva leite sem pão pode já ter comprado o pão na padaria da esquina. A medida serve para escolher o que testar primeiro, e não para prever receita.</p>
+<p>Os dois rankings não têm nenhuma regra em comum. As receitas de lift alto rendem pouco, de R$ 347 a R$ 1.722 no período, porque poucas cestas têm o antecedente, e a maioria delas já tem o consequente. As regras de maior ganho esperado têm lift modesto, mas se aplicam a centenas de cestas que ainda não têm o consequente, ou envolvem um consequente de gasto alto, como a cerveja na regra <code>{carvao} =&gt; {cerveja}</code> (gasto médio de R$ 29,46 por cesta).</p>
+<p>O ganho esperado usa uma hipótese otimista e não considera a margem de cada produto. Com dados de margem, a mesma conta poderia ser feita com o lucro. Além disso, a regra de maior ganho, <code>{feijao} =&gt; {arroz}</code>, provavelmente está superestimada, porque quem leva feijão sem arroz pode ainda ter arroz em casa. A medida serve para escolher o que testar primeiro, e não para prever receita.</p>
 </section>
 <section id="uso-prático-das-regras" class="level2" data-number="9.10">
 <h2 data-number="9.10" class="anchored" data-anchor-id="uso-prático-das-regras"><span class="header-section-number">9.10</span> Uso prático das regras</h2>
-<p>Na loja, regras de antecedente curto (1 ou 2 itens) ajudam a posicionar produtos próximos ou a montar kits, como o da feijoada e o do churrasco. Outras ações dependem do contexto, como montar uma ponta de gôndola com vela, pilha e fósforo quando a previsão indicar temporal, ou reforçar o estoque de carvão às sextas-feiras.</p>
+<p>Na loja, regras de antecedente curto (1 ou 2 itens) ajudam a posicionar produtos próximos ou a montar kits, como o do feijão tropeiro e o do churrasco. Outras ações dependem do contexto, como montar uma ponta de gôndola com vela, pilha e fósforo quando a previsão indicar temporal, ou reforçar o estoque de carvão às sextas-feiras. A caixa de presente com produtos mineiros e as ofertas para famílias com bebê atendem a públicos que só apareceram quando cruzamos as cestas com a quantidade e o histórico do cliente.</p>
 <p>No e-commerce, a mesma lógica pode ser usada na página do produto (“quem comprou este item também comprou”), no carrinho, antes do pagamento, ou em e-mails após a compra. O site conhece a cesta em tempo real e pode medir o efeito de cada sugestão com testes A/B. É preciso evitar sugestões óbvias, itens sem estoque e itens de baixa margem.</p>
 <p>Nos dois casos, cada ação deve ser testada com um grupo de controle antes de ser ampliada, para medir o aumento real das vendas e da margem. As regras também devem ser recalculadas com dados mais recentes e comparadas entre períodos, para separar padrões estáveis de efeitos de sazonalidade e de promoções.</p>
-<p>Para usar as regras em uma recomendação, basta uma função simples. Dada a cesta atual do cliente, ela seleciona as regras cujo antecedente está inteiro na cesta, descarta as que têm como consequente um item que o cliente já escolheu e devolve as de maior lift. O critério de ordenação poderia ser outro, como a confiança ou o ganho esperado calculado na seção anterior. Para uma cesta com carvão e cerveja, a função sugere linguiça, completando o churrasco (<a href="#tbl-mercado-recomendacao" class="quarto-xref">Tabela&nbsp;<span>9.15</span></a>). Se nenhuma regra se aplicar à cesta, ela devolve um resultado vazio, e o sistema precisa de uma alternativa, como os produtos mais vendidos.</p>
+<p>Para usar as regras em uma recomendação, basta uma função simples. Dada a cesta atual do cliente, ela seleciona as regras cujo antecedente está inteiro na cesta, descarta as que têm como consequente um item que o cliente já escolheu e devolve as de maior lift. O critério de ordenação poderia ser outro, como a confiança ou o ganho esperado calculado na seção anterior. Para uma cesta com carvão e cerveja, a função sugere linguiça, completando o churrasco (<a href="#tbl-mercado-recomendacao" class="quarto-xref">Tabela&nbsp;<span>9.17</span></a>). Se nenhuma regra se aplicar à cesta, ela devolve um resultado vazio, e o sistema precisa de uma alternativa, como os produtos mais vendidos.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>recomendar <span class="ot">&lt;-</span> <span class="cf">function</span>(itens, regras, <span class="at">n =</span> <span class="dv">3</span>) {</span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># regras cujo antecedente está contido na cesta</span></span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  lhs_ok <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">as</span>(<span class="fu">lhs</span>(regras), <span class="st">"list"</span>), <span class="cf">function</span>(x) <span class="fu">all</span>(x <span class="sc">%in%</span> itens))</span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  candidatas <span class="ot">&lt;-</span> regras[lhs_ok]</span>
-<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># descarta regras cujo consequente já está na cesta</span></span>
-<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>  rhs_novo <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">sapply</span>(<span class="fu">as</span>(<span class="fu">rhs</span>(candidatas), <span class="st">"list"</span>), <span class="cf">function</span>(x) <span class="fu">any</span>(x <span class="sc">%in%</span> itens))</span>
-<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="fu">sort</span>(candidatas[rhs_novo], <span class="at">by =</span> <span class="st">"lift"</span>), n)</span>
-<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>sugestoes <span class="ot">&lt;-</span> <span class="fu">recomendar</span>(<span class="fu">c</span>(<span class="st">"carvao"</span>, <span class="st">"cerveja"</span>), rules)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>recomendar <span class="ot">&lt;-</span> <span class="cf">function</span>(itens, regras, <span class="at">n =</span> <span class="dv">3</span>) {</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># regras cujo antecedente está contido na cesta</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  lhs_ok <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">as</span>(<span class="fu">lhs</span>(regras), <span class="st">"list"</span>), <span class="cf">function</span>(x) <span class="fu">all</span>(x <span class="sc">%in%</span> itens))</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  candidatas <span class="ot">&lt;-</span> regras[lhs_ok]</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># descarta regras cujo consequente já está na cesta</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>  rhs_novo <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">sapply</span>(<span class="fu">as</span>(<span class="fu">rhs</span>(candidatas), <span class="st">"list"</span>), <span class="cf">function</span>(x) <span class="fu">any</span>(x <span class="sc">%in%</span> itens))</span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="fu">sort</span>(candidatas[rhs_novo], <span class="at">by =</span> <span class="st">"lift"</span>), n)</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>sugestoes <span class="ot">&lt;-</span> <span class="fu">recomendar</span>(<span class="fu">c</span>(<span class="st">"carvao"</span>, <span class="st">"cerveja"</span>), rules)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div id="tbl-mercado-recomendacao" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mercado-recomendacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;9.15: Regras sugeridas para uma cesta com carvão e cerveja
+Tabela&nbsp;9.17: Regras sugeridas para uma cesta com carvão e cerveja
 </figcaption>
 <div aria-describedby="tbl-mercado-recomendacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -1960,11 +2091,11 @@ Tabela&nbsp;9.15: Regras sugeridas para uma cesta com carvão e cerveja
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">{carvao,cerveja} =&gt; {linguica}</td>
-<td style="text-align: left;">2,7%</td>
+<td style="text-align: left;">2,2%</td>
 <td style="text-align: left;">63%</td>
-<td style="text-align: left;">4,2%</td>
+<td style="text-align: left;">3,5%</td>
 <td style="text-align: left;">8,6</td>
-<td style="text-align: right;">480</td>
+<td style="text-align: right;">399</td>
 </tr>
 </tbody>
 </table>
@@ -1974,20 +2105,20 @@ Tabela&nbsp;9.15: Regras sugeridas para uma cesta com carvão e cerveja
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>cestas_lista <span class="ot">&lt;-</span> <span class="fu">as</span>(trans, <span class="st">"list"</span>)</span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>tem_recomendacao <span class="ot">&lt;-</span> <span class="fu">sapply</span>(cestas_lista, <span class="cf">function</span>(cesta) {</span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">length</span>(<span class="fu">recomendar</span>(cesta, rules, <span class="at">n =</span> <span class="dv">1</span>)) <span class="sc">&gt;</span> <span class="dv">0</span></span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>cestas_lista <span class="ot">&lt;-</span> <span class="fu">as</span>(trans, <span class="st">"list"</span>)</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>tem_recomendacao <span class="ot">&lt;-</span> <span class="fu">sapply</span>(cestas_lista, <span class="cf">function</span>(cesta) {</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">length</span>(<span class="fu">recomendar</span>(cesta, rules, <span class="at">n =</span> <span class="dv">1</span>)) <span class="sc">&gt;</span> <span class="dv">0</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Com as regras que geramos (suporte mínimo de 1% e confiança mínima de 60%), em 52,4% das cestas há alguma regra aplicável com consequente ainda ausente. As cestas sem sugestão são menores (4,1 itens, em média, contra 7,1 das demais), porque, com poucos itens, é mais difícil que a cesta contenha o antecedente inteiro de alguma regra. Em um sistema real de recomendação, é comum usar parâmetros menos restritivos e limitar o tamanho do antecedente, trocando precisão por cobertura. Também se pode combinar as regras com o contexto, usando as regras dos dias de temporal quando chove, e as do churrasco no fim de semana.</p>
-<p>Os resultados têm limites. Os dados são simulados e cobrem três meses de uma única loja. Ao agregar os produtos em categorias, perdemos as associações entre marcas, que podem interessar a fornecedores. As regras também dependem do suporte e da confiança mínimos escolhidos, e, com tantas combinações possíveis, algumas aparecem por acaso.</p>
+<p>Com as regras que geramos (suporte mínimo de 1% e confiança mínima de 60%), em 51,3% das cestas há alguma regra aplicável com consequente ainda ausente. As cestas sem sugestão são menores (4,1 itens, em média, contra 7,1 das demais), porque, com poucos itens, é mais difícil que a cesta contenha o antecedente inteiro de alguma regra. Em um sistema real de recomendação, é comum usar parâmetros menos restritivos e limitar o tamanho do antecedente, trocando precisão por cobertura. Também se pode combinar as regras com o contexto, usando as regras dos dias de temporal quando chove, e as do churrasco no fim de semana.</p>
+<p>Os resultados têm limites. Os dados são simulados e cobrem três meses de uma única loja. Como os padrões foram colocados de propósito na simulação, cada investigação terminou com uma resposta clara. Em dados reais, várias delas terminariam em diferenças pequenas ou ambíguas, e parte das associações inesperadas ficaria sem explicação. As notas não registram o que o cliente procurou e não encontrou, o que comprou em outro lugar nem por que levou cada produto, e as explicações para o bebê, a encomenda e os passarinhos continuam sendo hipóteses, mesmo quando os dados as reforçam. Ao agregar os produtos em categorias, perdemos as associações entre marcas, que podem interessar a fornecedores. As regras também dependem do suporte e da confiança mínimos escolhidos, e, com tantas combinações possíveis, algumas aparecem por acaso.</p>
 </section>
 <section id="conclusão" class="level2" data-number="9.11">
 <h2 data-number="9.11" class="anchored" data-anchor-id="conclusão"><span class="header-section-number">9.11</span> Conclusão</h2>
 <p>A preparação dos dados define o que o algoritmo consegue encontrar. O nível em que os itens são agrupados, a retirada de registros sem relação com o comportamento de compra e a manutenção das transações com um único item mudam o suporte e a confiança de todas as regras, e essas decisões merecem tanto cuidado quanto a escolha dos parâmetros.</p>
 <p>Algoritmos de regras de associação produzem muito mais combinações do que é possível usar, e nenhuma medida isolada as ordena bem. A confiança favorece os itens populares, e o lift, associações fortes que alcançam poucos casos. Para priorizar, ajuda estimar em quantos casos a regra ainda pode agir e quanto vale cada um. Algumas das associações mais úteis também não aparecem na base inteira, porque só existem em certos dias ou contextos e ficam diluídas no conjunto, e separar os dados por período ou contexto pode revelá-las.</p>
-<p>Antes de transformar uma regra em ação, é preciso saber de onde ela vem. Promoções, rupturas de estoque e mudanças de layout criam associações que desaparecem quando a ação termina, e cruzar as regras com o calendário comercial evita planejar a partir de um efeito da própria empresa. Mesmo uma regra estável mede apenas a compra conjunta, e o efeito de uma oferta só se conhece com um teste com grupo de controle.</p>
+<p>Antes de transformar uma regra em ação, é preciso saber de onde ela vem. Quando a regra não tem explicação imediata, as informações descartadas ao montar as cestas, como o cliente, a quantidade, a data e o preço, ajudam nessa investigação. Associações com medidas parecidas podem nascer de um hábito do cliente, de uma ocasião específica, do contexto do dia ou de uma ação da própria empresa, e cada origem pede uma resposta diferente. Promoções, rupturas de estoque e mudanças de layout, em particular, criam associações que desaparecem quando a ação termina, e cruzar as regras com o calendário comercial evita planejar a partir de um efeito da própria empresa. Mesmo uma regra estável mede apenas a compra conjunta, e o efeito de uma oferta só se conhece com um teste com grupo de controle.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Como os dados foram simulados">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -2000,11 +2131,13 @@ Tabela&nbsp;9.15: Regras sugeridas para uma cesta com carvão e cerveja
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Cada nota fiscal foi gerada a partir de uma missão de compra sorteada de acordo com o dia da semana: compra do mês, café da manhã, compra rápida, churrasco (mais frequente de sexta a domingo), feijoada (mais frequente às quartas e aos sábados), jantar de massa, limpeza, doce (brigadeiro), hortifrúti e lanche. Cada missão define a chance de cada categoria entrar na cesta, e alguns itens avulsos são sorteados de acordo com a popularidade de cada produto. Sobre esse comportamento de base, a simulação acrescentou três padrões:</p>
+<p>Cada nota fiscal foi gerada a partir de uma missão de compra sorteada de acordo com o dia da semana. As missões são a compra do mês, o café da manhã, a compra rápida, o churrasco (mais frequente de sexta a domingo), o feijão tropeiro, o frango com quiabo e a canjiquinha (mais frequentes no fim de semana), o jantar de massa, a limpeza, a sobremesa (queijo com goiabada ou doce de leite), a quitanda (pão de queijo feito em casa), o hortifrúti e o lanche. Cada missão define a chance de cada categoria entrar na cesta, e alguns itens avulsos são sorteados de acordo com a popularidade de cada produto. Sobre esse comportamento de base, a simulação acrescentou cinco padrões.</p>
 <ol type="1">
 <li>Famílias com bebê. Cerca de 6% dos clientes têm um bebê em casa. Em qualquer compra, esses clientes levam fralda com chance de 55%, lenço umedecido com chance de 30%, café com chance de 45% e energético com chance de 30%. Por isso, o padrão aparece também nas compras sem fralda.</li>
 <li>Dias de temporal. Em 7 dias do período, a chuva passou de 40 mm. Nesses dias, o movimento da loja cai 25%, o churrasco fica bem menos frequente e 12% das compras são de “emergência”, com vela (80%), pilha (55%), fósforo (50%) e água mineral (55%).</li>
 <li>O encarte. Na semana de 20 a 26 de outubro, um encarte ofereceu 50% de desconto no biscoito recheado Crocantinho de chocolate para quem levasse o achocolatado Cacauzinho de 400 g. Cerca de 22% das cestas da semana levaram o combo. Fora dessa semana, achocolatado e biscoito recheado pertencem a missões diferentes (café da manhã e lanche) e não têm associação positiva.</li>
+<li>A encomenda. Cerca de 1,6% das compras são de quem vai enviar produtos mineiros para fora. Elas levam doce de leite (75%), fita adesiva (75%), goiabada (45%), cachaça (40%), café (40%) e queijo minas (30%), com duas unidades a mais, em média, dos quatro produtos embalados.</li>
+<li>Criação de animais. Cerca de 5% dos clientes criam passarinho ou galinha e, em qualquer compra, levam alpiste com chance de 45% e canjiquinha com chance de 35%.</li>
 </ol>
 <p>Além disso, cerca de 15% dos itens com mais de uma unidade foram registrados em duas linhas da nota, 85% das notas incluem sacola e 40% dos clientes não informam o CPF.</p>
 </div>
