@@ -11,7 +11,7 @@ format:
       theme: neutral
 ---
 
-# Conversando com seus documentos: RAG
+# Conversando com seus documentos: RAG {#sec-rag}
 
 ```{r}
 #| include: false

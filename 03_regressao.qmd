@@ -12,7 +12,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-# Aluguel de apartamentos na cidade de São Paulo
+# Aluguel de apartamentos na cidade de São Paulo {#sec-aluguel}
 
 A Chave Magna é uma plataforma de anúncios que quer sugerir um valor de aluguel no momento em que o proprietário cadastra um apartamento. Se a sugestão for alta demais, o imóvel fica semanas vazio e o preço acaba caindo. Se for baixa demais, o proprietário perde dinheiro todo mês.
 

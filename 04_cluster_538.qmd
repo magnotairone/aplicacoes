@@ -4,7 +4,7 @@ editor_options:
   chunk_output_type: console
 ---
 
-# Segmentação de mercados de bebidas no mundo
+# Segmentação de mercados de bebidas no mundo {#sec-bebidas}
 
 ```{r include=FALSE}
 knitr::opts_chunk$set(

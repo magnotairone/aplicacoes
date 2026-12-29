@@ -443,45 +443,7 @@ window.Quarto = {
 <p>O Grão Magnum é um clube de assinatura de cafés. A equipe de atendimento recebe perguntas sobre planos, entregas, pausas, trocas e reembolsos, e as regras estão em um manual de 6 páginas e 45 seções. O problema é conhecido de quem já trabalhou com atendimento. Quem está há pouco tempo na equipe demora a achar a regra, duas pessoas respondem de formas diferentes, e as exceções são esquecidas. Queremos um assistente que encontre a regra e diga em que seção ela está, para a pessoa conferir antes de responder ao cliente.</p>
 <p><a href="./glossario.html#gl-modelo-de-linguagem" class="termo" data-definicao="Modelo de linguagem. Modelo treinado com grandes volumes de texto para prever a continuação de uma sequência de tokens. Essa capacidade permite responder perguntas, resumir e classificar textos.">Modelos de linguagem</a>, sozinhos, não conhecem os documentos internos de uma empresa e podem inventar respostas plausíveis, mas erradas. A técnica de RAG (<em>Retrieval-Augmented Generation</em>, ou geração aumentada por recuperação) reduz esse risco em duas etapas. Primeiro, recupera os trechos do documento relacionados à pergunta e, depois, pede ao modelo que gere a resposta usando apenas esses trechos.</p>
 <p>O clube e o manual são fictícios. Se usássemos um documento público, o modelo de linguagem poderia já conhecê-lo, e não saberíamos se ele acertou por causa do documento ou do que viu no treinamento. Com regras inventadas, essa dúvida desaparece, e a situação fica parecida com a de um documento interno de empresa.</p>
-<p>O trabalho é feito em Python, com a biblioteca LangChain. Antes de usar as ferramentas prontas, explicamos com exemplos pequenos a <a href="./glossario.html#gl-token" class="termo" data-definicao="Token. Unidade em que um modelo de linguagem divide o texto, que pode ser uma palavra, parte dela ou um caractere. O custo de uso costuma ser cobrado por token.">tokenização</a> e os <a href="./glossario.html#gl-embedding" class="termo" data-definicao="Embedding. Vetor de números que representa o significado de um texto. Textos de sentido parecido têm vetores próximos, mesmo quando usam palavras diferentes.">embeddings</a>, que permitem ao computador lidar com texto. Quem tem interesse apenas na aplicação pode ler “Como o RAG funciona” e seguir direto para “O assistente” e “Avaliação”. A tabela a seguir indica onde aparece cada etapa do <a href="./glossario.html#gl-crisp-dm" class="termo" data-definicao="CRISP-DM. Processo que organiza um projeto de dados em seis fases, do entendimento do negócio à implantação, com idas e vindas entre elas.">CRISP-DM</a>.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Etapa do CRISP-DM</th>
-<th>Onde aparece no capítulo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Entendimento do negócio</td>
-<td>Esta introdução: quem consulta o manual e que respostas precisa</td>
-</tr>
-<tr class="even">
-<td>Entendimento dos dados</td>
-<td>Tokenização, embeddings e leitura do documento</td>
-</tr>
-<tr class="odd">
-<td>Preparação dos dados</td>
-<td>Divisão em pedaços, cálculo de custo e criação do banco vetorial</td>
-</tr>
-<tr class="even">
-<td>Modelagem</td>
-<td>Recuperação e geração: o assistente</td>
-</tr>
-<tr class="odd">
-<td>Avaliação</td>
-<td>Perguntas com gabarito, taxa de recuperação e respostas com e sem o documento</td>
-</tr>
-<tr class="even">
-<td>Implantação</td>
-<td>Uso prático, custos, segurança e manutenção</td>
-</tr>
-</tbody>
-</table>
+<p>Depois de explicar como o RAG funciona, o capítulo apresenta com exemplos pequenos a <a href="./glossario.html#gl-token" class="termo" data-definicao="Token. Unidade em que um modelo de linguagem divide o texto, que pode ser uma palavra, parte dela ou um caractere. O custo de uso costuma ser cobrado por token.">tokenização</a> e os <a href="./glossario.html#gl-embedding" class="termo" data-definicao="Embedding. Vetor de números que representa o significado de um texto. Textos de sentido parecido têm vetores próximos, mesmo quando usam palavras diferentes.">embeddings</a>, que permitem ao computador lidar com texto. Em seguida, lê e divide o manual, monta o banco vetorial e constrói o assistente, primeiro em duas etapas e depois com um agente. A avaliação compara as respostas com e sem o documento, e a última seção trata de custos, segurança e manutenção. Quem tem interesse apenas na aplicação pode ler “Como o RAG funciona” e seguir direto para “O assistente” e “Avaliação”. O trabalho é feito em Python, com a biblioteca LangChain.</p>
 <section id="como-o-rag-funciona" class="level2" data-number="10.1">
 <h2 data-number="10.1" class="anchored" data-anchor-id="como-o-rag-funciona"><span class="header-section-number">10.1</span> Como o RAG funciona</h2>
 <p>O processo tem duas fases, mostradas na <a href="#fig-rag-fases" class="quarto-xref">Figura&nbsp;<span>10.1</span></a>. A indexação é feita uma vez (ou quando o documento muda). Nela, o documento é dividido em <a href="./glossario.html#gl-pedaco" class="termo" data-definicao="Pedaço (chunk). Trecho em que um documento é dividido antes da indexação em um sistema de RAG. O tamanho e o ponto de corte influenciam a qualidade da busca.">pedaços</a>, cada pedaço é transformado em um vetor numérico (embedding) e os vetores são guardados em um <a href="./glossario.html#gl-banco-vetorial" class="termo" data-definicao="Banco vetorial. Banco de dados que guarda embeddings e devolve os mais próximos de uma consulta.">banco vetorial</a>. A consulta acontece a cada pergunta, que também vira um vetor. Em seguida, o banco devolve os pedaços mais parecidos, e o modelo de linguagem responde com base neles.</p>
