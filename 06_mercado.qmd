@@ -529,29 +529,27 @@ Isso muda o tipo de ação possível. Além de colocar o energético perto das f
 
 ### Doce de leite e fita adesiva {.unnumbered}
 
-Para os outros dois pares, repetimos a comparação entre os clientes identificados que levaram o item ao menos uma vez e os demais, olhando as compras sem esse item.
+Doce de leite e fita adesiva têm um dos maiores lifts da @tbl-mercado-parceiros, `r fmt(mp_fita$lift, 1)`, em `r mp_fita$cestas` cestas, e não há receita que explique o par. Para saber se ele acompanha o cliente, como no caso da fralda, comparamos as compras sem fita dos clientes identificados que levaram fita ao menos uma vez com as dos demais clientes.
 
 ```{r}
-outras_compras <- function(item, par) {
-  info_cestas |>
-    mutate(tem_item = cesta_tem(item), tem_par = cesta_tem(par)) |>
-    filter(!is.na(id_cliente)) |>
-    group_by(id_cliente) |>
-    mutate(comprador = any(tem_item)) |>
-    ungroup() |>
-    filter(!tem_item) |>
-    group_by(comprador) |>
-    summarise(clientes = n_distinct(id_cliente), prop = mean(tem_par))
-}
+compras_fita <- info_cestas |>
+  mutate(fita = cesta_tem("fita_adesiva"), doce = cesta_tem("doce_de_leite")) |>
+  filter(!is.na(id_cliente)) |>
+  group_by(id_cliente) |>
+  mutate(comprador_fita = any(fita)) |>
+  ungroup() |>
+  filter(!fita) |>
+  group_by(comprador_fita) |>
+  summarise(clientes = n_distinct(id_cliente), prop_doce = mean(doce))
 ```
 
 ```{r}
 #| include: false
-fita_cli <- outras_compras("fita_adesiva", "doce_de_leite")
-alp_cli  <- outras_compras("alpiste", "canjiquinha")
+fita_sim <- compras_fita |> filter(comprador_fita)
+fita_nao <- compras_fita |> filter(!comprador_fita)
 ```
 
-Doce de leite e fita adesiva têm um dos maiores lifts da @tbl-mercado-parceiros, `r fmt(mp_fita$lift, 1)`, em `r mp_fita$cestas` cestas. Não há receita que explique o par, e o cliente não leva os dois por hábito, como no caso da fralda. Os clientes identificados que compraram fita ao menos uma vez levam doce de leite em `r pct(fita_cli$prop[fita_cli$comprador], 1)` das outras compras, praticamente o mesmo que os demais (`r pct(fita_cli$prop[!fita_cli$comprador], 1)`). O padrão parece ser da ocasião.
+Os `r fita_sim$clientes` clientes que compraram fita levam doce de leite em `r pct(fita_sim$prop_doce, 1)` das outras compras, praticamente o mesmo que os demais (`r pct(fita_nao$prop_doce, 1)`). Ao contrário da fralda, o padrão parece ser da ocasião, e não de um hábito do cliente.
 
 Uma pista está em uma informação que descartamos ao montar as cestas, a quantidade. A @tbl-mercado-unidades compara o número médio de unidades de alguns produtos nas cestas com e sem fita adesiva.
 
@@ -609,9 +607,7 @@ canjiquinha_alpiste |>
   generate_table()
 ```
 
-As cestas com alpiste quase não têm os outros ingredientes da receita. A explicação mais provável é que, nelas, a canjiquinha é ração para passarinhos ou galinhas. Como na fralda, o padrão acompanha o cliente. Os `r alp_cli$clientes[alp_cli$comprador]` clientes identificados que compraram alpiste levaram canjiquinha em `r pct(alp_cli$prop[alp_cli$comprador], 0)` das compras sem alpiste, contra `r pct(alp_cli$prop[!alp_cli$comprador], 0)` dos demais.
-
-O mesmo produto atende, portanto, a dois públicos. Uma recomendação de costelinha para todo cliente que leva canjiquinha erraria com quem cria animais, e a presença do alpiste, na cesta ou no histórico do cliente, permite separar os dois casos. Para esse segundo público, faz sentido expor a canjiquinha também perto do alpiste.
+Nas cestas com alpiste, a costelinha e a couve quase não aparecem, e a explicação mais provável é que, nelas, a canjiquinha seja ração para passarinhos ou galinhas. O mesmo produto atende, portanto, a dois públicos. Uma recomendação de costelinha para todo cliente que leva canjiquinha erraria com quem cria animais, e a presença do alpiste na cesta permite separar os dois casos.
 
 ## Quando a associação depende do contexto
 
@@ -736,15 +732,15 @@ sup_vp_temp    <- mean(trans_temporal %ain% c("vela", "pilha"))
 
 Na base inteira, `r if (length(regras_vela_total) == 0) "nenhuma" else fmt(length(regras_vela_total), 0)` das `r fmt(length(rules), 0)` regras envolve vela, pilha ou fósforo. A vela está em apenas `r pct(sup_vela_total, 2)` das cestas, e vela e pilha aparecem juntas em `r pct(sup_vp_total, 2)` delas, abaixo do suporte mínimo de 1%.
 
-Nos `r length(dias_temporal)` dias de temporal (`r fmt(n_temp_cestas, 0)` cestas), a vela está em `r pct(sup_vela_temp, 1)` das cestas, e vela e pilha aparecem juntas em `r pct(sup_vp_temp, 1)`. As regras ligam pilha e fósforo à vela (@tbl-mercado-temporal). As de maior lift incluem também o pão francês, que está em muitas cestas, e se apoiam em menos de 30 compras. Sem ele, `{pilha} => {vela}` e `{fosforo} => {vela}` têm confiança acima de 80%, lift em torno de 8 e cerca de 60 cestas cada uma. É a "compra de emergência" de quem tem medo de ficar sem luz.
+Nos `r length(dias_temporal)` dias de temporal (`r fmt(n_temp_cestas, 0)` cestas), a vela está em `r pct(sup_vela_temp, 1)` das cestas, e vela e pilha aparecem juntas em `r pct(sup_vp_temp, 1)`. As regras ligam pilha e fósforo à vela (@tbl-mercado-temporal). As duas que se apoiam em mais cestas, `{pilha} => {vela}` e `{fosforo} => {vela}`, têm confiança acima de 80% e lift em torno de 8. As seguintes acrescentam o pão francês, que está em muitas cestas, e se apoiam em menos de 30 compras. É a "compra de emergência" de quem tem medo de ficar sem luz.
 
 Na base inteira, essa associação ficava diluída entre os dias sem chuva. Segmentar as cestas por dia da semana, clima ou datas comemorativas pode revelar regras que o conjunto esconde. A ação também depende do contexto, e aqui seria montar uma ponta de gôndola com vela, pilha e fósforo quando a previsão do tempo indicar temporal.
 
 ```{r}
 #| echo: false
 #| label: tbl-mercado-temporal
-#| tbl-cap: "As cinco regras de maior lift com vela, pilha ou fósforo nos dias de temporal"
-generate_table(tab_regras(head(sort(regras_vela, by = "lift"), 5)))
+#| tbl-cap: "As cinco regras com vela, pilha ou fósforo que se apoiam em mais cestas nos dias de temporal"
+generate_table(tab_regras(head(sort(regras_vela, by = "count"), 5)))
 ```
 
 ## Quando a associação foi criada pelo mercado
@@ -914,7 +910,7 @@ O ganho esperado usa uma hipótese otimista e não considera a margem de cada pr
 
 ## Uso prático das regras
 
-Na loja, regras de antecedente curto (1 ou 2 itens) ajudam a posicionar produtos próximos ou a montar kits, como o do feijão tropeiro e o do churrasco. Outras ações dependem do contexto, como montar uma ponta de gôndola com vela, pilha e fósforo quando a previsão indicar temporal, ou reforçar o estoque de carvão às sextas-feiras. A caixa de presente com produtos mineiros e a canjiquinha exposta perto do alpiste atendem a públicos que só apareceram quando cruzamos as cestas com a quantidade e o histórico do cliente.
+Na loja, regras de antecedente curto (1 ou 2 itens) ajudam a posicionar produtos próximos ou a montar kits, como o do feijão tropeiro e o do churrasco. Outras ações dependem do contexto, como montar uma ponta de gôndola com vela, pilha e fósforo quando a previsão indicar temporal, ou reforçar o estoque de carvão às sextas-feiras. A caixa de presente com produtos mineiros e as ofertas para famílias com bebê atendem a públicos que só apareceram quando cruzamos as cestas com a quantidade e o histórico do cliente.
 
 No e-commerce, a mesma lógica pode ser usada na página do produto ("quem comprou este item também comprou"), no carrinho, antes do pagamento, ou em e-mails após a compra. O site conhece a cesta em tempo real e pode medir o efeito de cada sugestão com testes A/B. É preciso evitar sugestões óbvias, itens sem estoque e itens de baixa margem.
 
@@ -958,7 +954,7 @@ tam_com <- mean(size(trans)[tem_recomendacao])
 
 Com as regras que geramos (suporte mínimo de 1% e confiança mínima de 60%), em `r pct(mean(tem_recomendacao), 1)` das cestas há alguma regra aplicável com consequente ainda ausente. As cestas sem sugestão são menores (`r fmt(tam_sem, 1)` itens, em média, contra `r fmt(tam_com, 1)` das demais), porque, com poucos itens, é mais difícil que a cesta contenha o antecedente inteiro de alguma regra. Em um sistema real de recomendação, é comum usar parâmetros menos restritivos e limitar o tamanho do antecedente, trocando precisão por cobertura. Também se pode combinar as regras com o contexto, usando as regras dos dias de temporal quando chove, e as do churrasco no fim de semana.
 
-Os resultados têm limites. Os dados são simulados e cobrem três meses de uma única loja. As notas não registram o que o cliente procurou e não encontrou, o que comprou em outro lugar nem por que levou cada produto, e as explicações para o bebê, a encomenda e os passarinhos continuam sendo hipóteses, mesmo quando os dados as reforçam. Ao agregar os produtos em categorias, perdemos as associações entre marcas, que podem interessar a fornecedores. As regras também dependem do suporte e da confiança mínimos escolhidos, e, com tantas combinações possíveis, algumas aparecem por acaso.
+Os resultados têm limites. Os dados são simulados e cobrem três meses de uma única loja. Como os padrões foram colocados de propósito na simulação, cada investigação terminou com uma resposta clara. Em dados reais, várias delas terminariam em diferenças pequenas ou ambíguas, e parte das associações inesperadas ficaria sem explicação. As notas não registram o que o cliente procurou e não encontrou, o que comprou em outro lugar nem por que levou cada produto, e as explicações para o bebê, a encomenda e os passarinhos continuam sendo hipóteses, mesmo quando os dados as reforçam. Ao agregar os produtos em categorias, perdemos as associações entre marcas, que podem interessar a fornecedores. As regras também dependem do suporte e da confiança mínimos escolhidos, e, com tantas combinações possíveis, algumas aparecem por acaso.
 
 ## Conclusão
 
