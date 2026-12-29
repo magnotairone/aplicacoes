@@ -1,6 +1,6 @@
 # Dos problemas de negócio aos modelos {#sec-problemas-negocio}
 
-O @sec-preciso-modelo terminou com uma pergunta para fazer antes de cada projeto, a de saber se um modelo é mesmo necessário para tomar a decisão. Às vezes ele é. Uma loja pode querer saber quais clientes vão aderir a um programa, a gestão de um aeroporto se o voo de amanhã vai atrasar, uma indústria se uma máquina vai falhar na próxima semana, e essas perguntas pedem um modelo que aprenda com o histórico e faça previsões sobre casos novos.
+O @sec-preciso-modelo trouxe pergunta para fazer antes de cada projeto, a de saber se um modelo é mesmo necessário para tomar a decisão. Às vezes ele é. Uma loja pode querer saber quais clientes vão aderir a um programa, a gestão de um aeroporto se o voo de amanhã vai atrasar, uma indústria se uma máquina vai falhar na próxima semana, e essas perguntas pedem um modelo que aprenda com o histórico e faça previsões sobre casos novos.
 
 Este capítulo mostra como transformar um objetivo de negócio em um problema que um modelo consiga resolver e como transformar as previsões em resultado para a empresa. Ele volta à MagnObra, desde o objetivo de atrair mais profissionais para o programa até a avaliação do dinheiro que o modelo traz. O interesse está nos clientes que não se cadastraram pela página voltada a profissionais, para os quais não havia uma regra simples.
 
@@ -12,20 +12,20 @@ No *aprendizado supervisionado*, existe uma variável que queremos prever, como 
 
 No *aprendizado não supervisionado*, não há uma resposta a prever, e o objetivo é descobrir estrutura nos próprios dados. O agrupamento procura clientes parecidos entre si, por exemplo, e as regras de associação procuram produtos que costumam ser comprados juntos. Sem um gabarito, a qualidade do resultado é julgada sobretudo pela coerência e pela utilidade para o negócio.
 
-Os [modelos de linguagem]{.termo v="modelo-de-linguagem"}, usados no capítulo do [assistente de atendimento](07_rag.qmd), não se encaixam bem nessa divisão, pois são treinados em enormes volumes de texto sem rótulos, mas servem para tarefas como responder perguntas, resumir ou classificar textos.
+Os [modelos de linguagem]{.termo v="modelo-de-linguagem"}, usados no @sec-rag, não se encaixam bem nessa divisão. Eles são treinados em enormes volumes de texto sem rótulos, mas servem para tarefas como responder perguntas, resumir ou classificar textos.
 
 A escolha da técnica depende da pergunta de negócio. A @tbl-tipos-problema relaciona perguntas comuns ao tipo de tarefa que elas costumam gerar e indica onde cada uma aparece no livro. As tarefas marcadas com um traço não têm um capítulo próprio, mas seguem o mesmo raciocínio.
 
 | Pergunta de negócio | Tarefa | Tipo de aprendizado | Neste livro |
 |:------|:----|:----|:------|
-| Esta máquina vai falhar? Este cliente vai aderir? | Classificação | Supervisionado | [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd) |
-| Quanto vale o aluguel deste imóvel? | Regressão | Supervisionado | [Aluguel de apartamentos](03_regressao.qmd) |
+| Esta máquina vai falhar? Este cliente vai aderir? | Classificação | Supervisionado | @sec-manutencao |
+| Quanto vale o aluguel deste imóvel? | Regressão | Supervisionado | @sec-aluguel |
 | Quanto vamos vender no próximo mês? | Previsão de séries temporais | Supervisionado | — |
-| Que perfis de clientes ou de mercados temos? | Agrupamento | Não supervisionado | [Mercados de bebidas](04_cluster_538.qmd), [clientes de um mercado](05_cluster_pda.qmd) |
-| Que produtos são comprados juntos? | Regras de associação | Não supervisionado | [Venda cruzada](06_mercado.qmd) |
+| Que perfis de clientes ou de mercados temos? | Agrupamento | Não supervisionado | @sec-bebidas e @sec-clientes |
+| Que produtos são comprados juntos? | Regras de associação | Não supervisionado | @sec-venda-cruzada |
 | Esta transação é diferente do normal? | Detecção de anomalias | Em geral, não supervisionado | — |
 | Que produto oferecer a este cliente? | Recomendação | Combina os dois | — |
-| Como responder a uma dúvida com base no manual? | Geração aumentada por recuperação | Modelos de linguagem | [Assistente de atendimento](07_rag.qmd) |
+| Como responder a uma dúvida com base no manual? | Geração aumentada por recuperação | Modelos de linguagem | @sec-rag |
 
 : Perguntas de negócio e os tipos de tarefa que elas costumam gerar. {#tbl-tipos-problema tbl-colwidths="[32,20,20,28]"}
 

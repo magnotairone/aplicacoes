@@ -7,7 +7,7 @@ format:
     df-print: kable # opções: kable, paged ou tibble
 ---
 
-# Análise de agrupamento de clientes do mercado
+# Análise de agrupamento de clientes do mercado {#sec-clientes}
 
 ```{r echo=FALSE}
 library(reticulate)

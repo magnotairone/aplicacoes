@@ -4,7 +4,7 @@ editor_options:
   chunk_output_type: console
 ---
 
-# Estratégias de Cross-Selling em Mercado
+# Estratégias de Cross-Selling em Mercado {#sec-venda-cruzada}
 
 ```{r include=FALSE}
 library(kableExtra)

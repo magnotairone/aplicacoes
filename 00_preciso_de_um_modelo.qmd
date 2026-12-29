@@ -66,15 +66,8 @@ O raciocínio usado na MagnObra serve para outros projetos. Antes de começar a 
 
 1. Que decisão muda com o modelo? Aqui, a escolha de quem recebe a campanha. Se a campanha fosse para todos os clientes de qualquer forma, nenhuma decisão mudaria, e o modelo não teria o que melhorar.
 2. Que tipo de pergunta é essa? Perguntas descritivas e diagnósticas, como "quantos clientes aderiram ao programa, e por qual canal?", se respondem com análise descritiva e investigação, como no @sec-voos. Já "quem vai aderir nos próximos 60 dias?" é uma pergunta preditiva e pede um modelo.
-3. Uma regra já resolve, ao menos em parte? O canal de cadastro resolveu o problema para 5 mil clientes. Informações que o próprio cliente declara, limites de valor e filtros simples costumam ser bons candidatos a regra.
+3. Uma regra já resolve, ao menos em parte? O canal de cadastro resolveu o problema para 5 mil clientes. Informações que o próprio cliente declara, limites de valor e filtros simples costumam ser bons candidatos a regra. Quando uma variável torna a previsão fácil demais, vale desconfiar de que ela só repete o que a empresa já sabe e verificar se uma regra não faria o mesmo trabalho.
 4. Contra o que o modelo será comparado? Pode ser a escolha ao acaso, como os 10 mil clientes sorteados entre os 195 mil, ou o que a empresa já faz hoje, como uma lista montada pela gerência de cada loja com base na experiência.
 5. O ganho paga o custo? As 600 adesões a mais precisam compensar o trabalho de construir o modelo, integrá-lo aos sistemas e mantê-lo atualizado. Com 30 adesões a mais, provavelmente não compensaria.
 
-Quando as respostas indicam que um modelo é necessário, surgem outras perguntas, como o que exatamente prever e que informações usar.
-Há ainda uma sutileza no caso da MagnObra. O modelo responde *quem tende a aderir ao programa*, mas a campanha só tem valor para quem adere *por causa dela*. Alguns profissionais adeririam de qualquer forma, cedo ou tarde, e outros não aderirão nem com o melhor convite. Saber quem vai aderir não é o mesmo que saber em quem a campanha muda o resultado. Essa diferença, junto com a definição do que prever e de que informações usar, é o tema do capítulo [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd).
-
-## Conclusão
-
-Na MagnObra, a informação que mais ajudava a prever a adesão ao programa, o canal de cadastro, não precisava de modelo, porque uma regra resolvia. O modelo passou a fazer sentido só para os clientes que a regra não alcançava, e seu valor foi medido pelo que acrescentava nesse grupo, em comparação com a escolha ao acaso.
-
-Daí vem uma desconfiança útil para qualquer projeto. Quando uma variável torna a previsão fácil demais, é provável que ela esteja apenas repetindo o que a empresa já sabe. E vale voltar à pergunta do título antes de cada projeto, mesmo quando todos já esperam um modelo como resposta: eu preciso de um modelo para tomar essa decisão?
+Quando as respostas indicam que um modelo é necessário, ainda falta definir o que exatamente prever e que informações usar. No caso da MagnObra, há também uma sutileza. O modelo responde *quem tende a aderir ao programa*, mas a campanha só tem valor para quem adere *por causa dela*. Alguns profissionais adeririam de qualquer forma, cedo ou tarde, e outros não aderirão nem com o melhor convite, de modo que saber quem vai aderir não é o mesmo que saber em quem a campanha muda o resultado. Essas questões são o tema do @sec-problemas-negocio.

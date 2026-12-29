@@ -404,45 +404,7 @@ window.Quarto = {
 <p>O Super Magno, uma rede de supermercados, envia as mesmas ofertas para todos os seus clientes. Quem compra toda semana recebe o mesmo cupom de quem não aparece há meses, e a verba de marketing se divide sem critério entre os dois. A equipe quer organizar a base em poucos grupos de clientes parecidos, para saber quem são os mais valiosos e como mantê-los, quais estão pouco ativos e poderiam receber uma oferta de reativação e onde o orçamento tem maior potencial de retorno.</p>
 <p>Esse é um problema de <a href="./glossario.html#gl-agrupamento" class="termo" data-definicao="Agrupamento (clustering). Técnica não supervisionada que divide observações em grupos, de modo que as do mesmo grupo sejam parecidas entre si e diferentes das demais.">agrupamento</a>, um tipo de <a href="./glossario.html#gl-aprendizado-nao-supervisionado" class="termo" data-definicao="Aprendizado não supervisionado. Conjunto de técnicas que procuram estrutura nos dados sem uma resposta conhecida a prever, como grupos de clientes ou produtos comprados juntos.">aprendizado não supervisionado</a>, porque nenhum cliente vem com um rótulo que diga a que grupo pertence. Usamos o <a href="./glossario.html#gl-k-medias" class="termo" data-definicao="K-médias (k-means). Algoritmo de agrupamento que divide as observações em k grupos, atribuindo cada uma ao centroide mais próximo e recalculando os centroides até os grupos pararem de mudar.">k-médias</a> (<em>k-means</em>), cujo funcionamento foi apresentado no capítulo anterior (<a href="04_cluster_538.html#sec-kmeans" class="quarto-xref"><span>Seção 7.3</span></a>), junto com a <a href="./glossario.html#gl-padronizacao" class="termo" data-definicao="Padronização. Transformação que subtrai a média de cada variável e divide pelo desvio padrão, para que variáveis em escalas diferentes tenham peso comparável.">padronização</a> das variáveis e os critérios para escolher o número de grupos.</p>
 <p>O capítulo de bebidas tinha poucos casos e poucas variáveis, e o objetivo era entender o método. Aqui são 60 mil clientes e 11 variáveis, e o foco está em usar a segmentação. Para isso, visualizamos os grupos com o <a href="./glossario.html#gl-pca" class="termo" data-definicao="PCA (análise de componentes principais). Técnica que resume muitas variáveis em poucas combinações delas, preservando o máximo possível da variação dos dados. É usada, por exemplo, para desenhar em duas dimensões.">PCA</a>, medimos o valor de cada um para o negócio e classificamos novos clientes. Com uma base desse tamanho, o agrupamento hierárquico (<a href="04_cluster_538.html#sec-hierarquico" class="quarto-xref"><span>Seção 7.6</span></a>) deixa de ser prático, e usamos só o k-médias.</p>
-<p>O trabalho é feito em Python. A tabela a seguir indica onde aparece cada etapa do <a href="./glossario.html#gl-crisp-dm" class="termo" data-definicao="CRISP-DM. Processo que organiza um projeto de dados em seis fases, do entendimento do negócio à implantação, com idas e vindas entre elas.">CRISP-DM</a>.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Etapa do CRISP-DM</th>
-<th>Onde aparece no capítulo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Entendimento do negócio</td>
-<td>Esta introdução: as perguntas da equipe de marketing</td>
-</tr>
-<tr class="even">
-<td>Entendimento dos dados</td>
-<td>Dados disponíveis e análise exploratória</td>
-</tr>
-<tr class="odd">
-<td>Preparação dos dados</td>
-<td>Padronização (Z-score) das variáveis</td>
-</tr>
-<tr class="even">
-<td>Modelagem</td>
-<td>Algoritmo k-médias e escolha de <span class="math inline">\(k\)</span></td>
-</tr>
-<tr class="odd">
-<td>Avaliação</td>
-<td>Perfil dos grupos, valor de cada grupo, cotovelo, silhouette e PCA</td>
-</tr>
-<tr class="even">
-<td>Implantação</td>
-<td>Uso prático da segmentação</td>
-</tr>
-</tbody>
-</table>
+<p>O capítulo apresenta os dados e a análise exploratória, padroniza as variáveis e aplica o k-médias com quatro grupos. Depois descreve o perfil e o valor de cada grupo, confere a escolha de <span class="math inline">\(k\)</span> com o cotovelo e a silhouette e visualiza os grupos com o PCA. As seções finais tratam do uso da segmentação nas campanhas e da diferença entre o número de grupos indicado pela estatística e o que o negócio consegue operar. O trabalho é feito em Python.</p>
 <section id="dados-disponíveis" class="level2" data-number="8.1">
 <h2 data-number="8.1" class="anchored" data-anchor-id="dados-disponíveis"><span class="header-section-number">8.1</span> Dados disponíveis</h2>
 <p>O Super Magno e seus clientes são fictícios, e a base é simulada. O comportamento de compra foi gerado semana a semana (visitas e gasto por visita), de forma que as variáveis sejam coerentes entre si, pelo script <code>scripts/gera_clientes_mercado.py</code>.</p>

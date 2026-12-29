@@ -443,45 +443,7 @@ window.Quarto = {
 
 <p>A gerência de categoria do Super Magno, a rede de supermercados do capítulo anterior, precisa decidir quais produtos colocar em promoção conjunta, expor lado a lado ou recomendar no “compre junto”. As compras já registradas ajudam nessa decisão, porque mostram o que os clientes costumam levar na mesma cesta. Com dezenas de categorias, porém, há milhares de combinações possíveis, e é preciso separar as que têm evidência suficiente e relevância comercial.</p>
 <p>Neste capítulo, usamos o algoritmo <a href="./glossario.html#gl-apriori" class="termo" data-definicao="Apriori. Algoritmo que encontra regras de associação. Primeiro identifica os conjuntos de itens que aparecem juntos com frequência suficiente e depois gera as regras a partir deles.">Apriori</a> para encontrar associações entre produtos. Partimos das notas fiscais, como elas saem do caixa, e fazemos o tratamento necessário para chegar às cestas de compra que o algoritmo espera. Depois de gerar as regras, verificamos se elas valem o tempo todo ou só em certos dias, se vêm do comportamento do cliente ou de uma ação do próprio mercado e quanto cada uma pode render.</p>
-<p>O trabalho é feito em R, com o pacote <code>arules</code> <span class="citation" data-cites="hahsler2005arules">(<a href="references.html#ref-hahsler2005arules" role="doc-biblioref">Hahsler, Grün, e Hornik 2005</a>)</span>. A tabela a seguir indica onde aparece cada etapa do <a href="./glossario.html#gl-crisp-dm" class="termo" data-definicao="CRISP-DM. Processo que organiza um projeto de dados em seis fases, do entendimento do negócio à implantação, com idas e vindas entre elas.">CRISP-DM</a>.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Etapa do CRISP-DM</th>
-<th>Onde aparece no capítulo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Entendimento do negócio</td>
-<td>Esta introdução: as decisões da gerência de categoria</td>
-</tr>
-<tr class="even">
-<td>Entendimento dos dados</td>
-<td>Os dados do mercado; diagnóstico da operação</td>
-</tr>
-<tr class="odd">
-<td>Preparação dos dados</td>
-<td>Da nota fiscal à cesta: categorias, sacolas, linhas repetidas e conversão para <code>transactions</code></td>
-</tr>
-<tr class="even">
-<td>Modelagem</td>
-<td>O algoritmo <em>apriori</em></td>
-</tr>
-<tr class="odd">
-<td>Avaliação</td>
-<td>Evidência por trás das regras, confiança versus lift, uma associação inesperada, o papel do tempo e das promoções</td>
-</tr>
-<tr class="even">
-<td>Implantação</td>
-<td>Do lift ao valor e uso prático das regras</td>
-</tr>
-</tbody>
-</table>
+<p>Antes do algoritmo, o capítulo apresenta os conceitos básicos e os dados da loja e transforma as notas fiscais em cestas. Depois das regras e das verificações, as últimas seções estimam quanto cada regra pode render e mostram como usá-las na loja e no comércio eletrônico. A sequência segue as etapas do <a href="./glossario.html#gl-crisp-dm" class="termo" data-definicao="CRISP-DM. Processo que organiza um projeto de dados em seis fases, do entendimento do negócio à implantação, com idas e vindas entre elas.">CRISP-DM</a>, e o trabalho é feito em R, com o pacote <code>arules</code> <span class="citation" data-cites="hahsler2005arules">(<a href="references.html#ref-hahsler2005arules" role="doc-biblioref">Hahsler, Grün, e Hornik 2005</a>)</span>.</p>
 <section id="conceitos-básicos" class="level2" data-number="9.1">
 <h2 data-number="9.1" class="anchored" data-anchor-id="conceitos-básicos"><span class="header-section-number">9.1</span> Conceitos básicos</h2>
 <p>Uma regra de associação tem a forma “se <span class="math inline">\(X\)</span>, então <span class="math inline">\(Y\)</span>”. O antecedente <span class="math inline">\(X\)</span> é o conjunto de produtos que já estão na cesta, e o consequente <span class="math inline">\(Y\)</span>, o produto que queremos associar a eles.</p>
@@ -747,7 +709,7 @@ set item appearances ...[0 item(s)] done [0.00s].
 set transactions ...[77 item(s), 18034 transaction(s)] done [0.01s].
 sorting and recoding items ... [73 item(s)] done [0.00s].
 creating transaction tree ... done [0.01s].
-checking subsets of size 1 2 3 4 5 6 done [0.03s].
+checking subsets of size 1 2 3 4 5 6 done [0.02s].
 writing ... [2958 rule(s)] done [0.00s].
 creating S4 object  ... done [0.00s].</code></pre>
 </div>

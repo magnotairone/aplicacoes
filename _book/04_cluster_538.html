@@ -418,45 +418,7 @@ window.Quarto = {
 <p>A Magnolia Drinks é uma multinacional de bebidas que atua em dezenas de países, com três linhas de produto: cerveja, vinho e destilados. Definir uma estratégia diferente para cada país é caro e difícil de coordenar, e tratar todos da mesma forma ignora diferenças enormes de hábito. A empresa decidiu, então, organizar os países em poucos grupos de mercado, cada um com um portfólio prioritário e uma postura própria, que pode ser defender, crescer, entrar ou não priorizar.</p>
 <p>Para isso, ela precisa saber em quais países o hábito de consumo é mais forte, qual linha de produto deve liderar em cada grupo e quanto vale cada grupo de mercados.</p>
 <p>As duas primeiras questões são tratadas com o k-médias (<em>k-means</em>), um dos algoritmos de <a href="./glossario.html#gl-agrupamento" class="termo" data-definicao="Agrupamento (clustering). Técnica não supervisionada que divide observações em grupos, de modo que as do mesmo grupo sejam parecidas entre si e diferentes das demais.">agrupamento</a> mais usados. Este capítulo apresenta a técnica em detalhes, com uma base pequena em que é possível ver o que o algoritmo faz, e a compara com uma alternativa, o <a href="./glossario.html#gl-agrupamento-hierarquico" class="termo" data-definicao="Agrupamento hierárquico. Técnica de agrupamento que começa com cada observação em um grupo e junta, passo a passo, os dois grupos mais próximos, até restar um só. O resultado é representado por um dendrograma.">agrupamento hierárquico</a>. O capítulo seguinte aplica o k-médias a uma base de clientes, com mais variáveis e foco na implantação. Para medir o valor dos grupos, enriquecemos a base com dados externos de população e renda.</p>
-<p>O trabalho é feito em R. A tabela a seguir indica onde aparece cada etapa do <a href="./glossario.html#gl-crisp-dm" class="termo" data-definicao="CRISP-DM. Processo que organiza um projeto de dados em seis fases, do entendimento do negócio à implantação, com idas e vindas entre elas.">CRISP-DM</a>.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Etapa do CRISP-DM</th>
-<th>Onde aparece no capítulo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Entendimento do negócio</td>
-<td>Esta introdução: as decisões da Magnolia Drinks</td>
-</tr>
-<tr class="even">
-<td>Entendimento dos dados</td>
-<td>Dados e análise exploratória</td>
-</tr>
-<tr class="odd">
-<td>Preparação dos dados</td>
-<td>Padronização (volume), cálculo das participações (mix) e enriquecimento com dados do Banco Mundial</td>
-</tr>
-<tr class="even">
-<td>Modelagem</td>
-<td>Como o k-médias funciona; segmentações por volume e por mix; agrupamento hierárquico</td>
-</tr>
-<tr class="odd">
-<td>Avaliação</td>
-<td>Cotovelo, silhouette, perfil dos grupos, comparação das duas segmentações e dos dois algoritmos</td>
-</tr>
-<tr class="even">
-<td>Implantação</td>
-<td>Quanto vale cada grupo, mapa e uso prático</td>
-</tr>
-</tbody>
-</table>
+<p>Depois de apresentar os dados e a análise exploratória, o capítulo explica como o k-médias funciona e faz duas segmentações, uma pelo volume consumido e outra pelo mix de bebidas. Em seguida, compara o resultado com o do agrupamento hierárquico, junta dados de população e renda do Banco Mundial para calcular quanto vale cada grupo e termina com o mapa dos grupos e o uso prático da segmentação. O trabalho é feito em R.</p>
 <section id="dados" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="dados"><span class="header-section-number">7.1</span> Dados</h2>
 <p>A Magnolia Drinks é fictícia, mas os dados de consumo são reais. A base vem de uma reportagem do site <a href="https://fivethirtyeight.com/features/dear-mona-followup-where-do-people-drink-the-most-beer-wine-and-spirits/">FiveThirtyEight</a>, com dados da Organização Mundial da Saúde (OMS) de 2010, e pode ser baixada <a href="https://github.com/fivethirtyeight/data/tree/master/alcohol-consumption">neste repositório</a>. Para cada país, ela traz:</p>
