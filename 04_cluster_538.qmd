@@ -108,7 +108,7 @@ dados |>
   labs(x = "Porções por pessoa por ano", y = "Número de países")
 ```
 
-A @tbl-bebidas-top5 lista os cinco maiores consumidores de cada bebida. As três bebidas são positivamente [correlacionadas]{.termo v="correlação"} (@tbl-bebidas-cor), ou seja, países que bebem mais de uma tendem a beber mais das outras, mas a correlação está longe de 1, e cada uma traz informação própria. Já `litros_alcool` é, em boa parte, uma combinação das três, e por isso não entra no agrupamento, já que incluí-la contaria o mesmo consumo duas vezes. Ela volta mais adiante, para medir o tamanho de cada mercado.
+A @tbl-bebidas-top5 lista os cinco maiores consumidores de cada bebida. As três bebidas são positivamente [correlacionadas]{.termo v="correlacao"} (@tbl-bebidas-cor), ou seja, países que bebem mais de uma tendem a beber mais das outras, mas a correlação está longe de 1, e cada uma traz informação própria. Já `litros_alcool` é, em boa parte, uma combinação das três, e por isso não entra no agrupamento, já que incluí-la contaria o mesmo consumo duas vezes. Ela volta mais adiante, para medir o tamanho de cada mercado.
 
 ```{r}
 top5 <- function(bebida) {
