@@ -288,7 +288,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07_rag.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Conversando com seus documentos: RAG</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Conversando com seus documentos</span></span></a>
   </div>
 </li>
       </ul>
@@ -336,8 +336,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#divisão-dos-dados-e-validação-cruzada" id="toc-divisão-dos-dados-e-validação-cruzada" class="nav-link" data-scroll-target="#divisão-dos-dados-e-validação-cruzada"><span class="header-section-number">6.2</span> Divisão dos dados e validação cruzada</a></li>
   <li><a href="#pré-processamento" id="toc-pré-processamento" class="nav-link" data-scroll-target="#pré-processamento"><span class="header-section-number">6.3</span> Pré-processamento</a></li>
   <li><a href="#modelos-e-ajuste-de-hiperparâmetros" id="toc-modelos-e-ajuste-de-hiperparâmetros" class="nav-link" data-scroll-target="#modelos-e-ajuste-de-hiperparâmetros"><span class="header-section-number">6.4</span> Modelos e ajuste de hiperparâmetros</a></li>
-  <li><a href="#avaliação-no-conjunto-de-teste" id="toc-avaliação-no-conjunto-de-teste" class="nav-link" data-scroll-target="#avaliação-no-conjunto-de-teste"><span class="header-section-number">6.5</span> Avaliação no conjunto de teste</a></li>
-  <li><a href="#sugerindo-o-aluguel-de-um-novo-imóvel" id="toc-sugerindo-o-aluguel-de-um-novo-imóvel" class="nav-link" data-scroll-target="#sugerindo-o-aluguel-de-um-novo-imóvel"><span class="header-section-number">6.6</span> Sugerindo o aluguel de um novo imóvel</a></li>
+  <li><a href="#sec-aluguel-otimizado-teste" id="toc-sec-aluguel-otimizado-teste" class="nav-link" data-scroll-target="#sec-aluguel-otimizado-teste"><span class="header-section-number">6.5</span> Avaliação no conjunto de teste</a></li>
+  <li><a href="#sec-aluguel-otimizado-sugestao" id="toc-sec-aluguel-otimizado-sugestao" class="nav-link" data-scroll-target="#sec-aluguel-otimizado-sugestao"><span class="header-section-number">6.6</span> Sugerindo o aluguel de um novo imóvel</a></li>
   <li><a href="#conclusão" id="toc-conclusão" class="nav-link" data-scroll-target="#conclusão"><span class="header-section-number">6.7</span> Conclusão</a></li>
   </ul>
 </nav>
@@ -364,14 +364,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>O capítulo anterior mostrou que é possível estimar o valor fechado do aluguel a partir do que se sabe no cadastro, mas com um erro típico ainda relevante para fixar um preço. Neste anexo, melhoramos aquele modelo para que a Chave Magna possa sugerir, na hora do cadastro, um preço e também uma faixa em que o aluguel provavelmente vai ficar.</p>
-<p>O anexo é mais técnico que os capítulos e pode ser pulado por quem tem interesse apenas na aplicação. O resultado principal está na seção de avaliação no <a href="./glossario.html#gl-treinamento-validacao-e-teste" class="termo" data-definicao="Treinamento, validação e teste. As três partes em que os dados são divididos. O modelo aprende na primeira, as escolhas são feitas na segunda e o desempenho final é medido uma única vez na terceira.">conjunto de teste</a> e na função que sugere o aluguel de um novo imóvel.</p>
-<p>No capítulo anterior, a <a href="./glossario.html#gl-floresta-aleatoria" class="termo" data-definicao="Floresta aleatória (random forest). Modelo que combina as previsões de muitas árvores de decisão, cada uma treinada com uma parte sorteada dos dados e das variáveis.">floresta aleatória</a> não usou o nome do distrito, manteve os parâmetros padrão e modelou o valor na escala original. Aqui, o distrito entra como variável, com os menores agrupados e cada um codificado pelo seu nível de preço. O modelo passa a prever o logaritmo do valor fechado, o que reduz o peso dos imóveis muito caros. Os <a href="./glossario.html#gl-hiperparametro" class="termo" data-definicao="Hiperparâmetro. Configuração do modelo definida antes do treinamento, como a profundidade máxima de uma árvore. Costuma ser escolhida por validação cruzada.">hiperparâmetros</a> são ajustados com <a href="./glossario.html#gl-validacao-cruzada" class="termo" data-definicao="Validação cruzada. Procedimento que divide os dados em partes e treina o modelo várias vezes, avaliando-o a cada vez em uma parte que ficou de fora. Dá uma estimativa de erro mais estável do que uma única divisão.">validação cruzada</a>, em uma comparação entre a floresta aleatória e o <a href="./glossario.html#gl-xgboost" class="termo" data-definicao="XGBoost. Modelo que constrói árvores de decisão em sequência, cada uma corrigindo parte dos erros das anteriores. Costuma ser muito preciso em dados organizados em tabelas.">XGBoost</a>, que também combina muitas árvores, mas ajusta cada uma para corrigir os erros das anteriores.</p>
+<p>O <a href="03_regressao.html" class="quarto-xref"><span>Capítulo 5</span></a> mostrou que é possível estimar o valor fechado do aluguel a partir do que se sabe no cadastro, mas com um erro típico ainda relevante para fixar um preço. Neste anexo, melhoramos aquele modelo para que a Chave Magna possa sugerir, na hora do cadastro, um preço e também uma faixa em que o aluguel provavelmente vai ficar.</p>
+<p>O anexo é mais técnico que os capítulos e pode ser pulado por quem tem interesse apenas na aplicação. O resultado principal está na avaliação no <a href="./glossario.html#gl-treinamento-validacao-e-teste" class="termo" data-definicao="Treinamento, validação e teste. As três partes em que os dados são divididos. O modelo aprende na primeira, as escolhas são feitas na segunda e o desempenho final é medido uma única vez na terceira.">conjunto de teste</a> (<a href="#sec-aluguel-otimizado-teste" class="quarto-xref"><span>Seção 6.5</span></a>) e na função que sugere o aluguel de um novo imóvel (<a href="#sec-aluguel-otimizado-sugestao" class="quarto-xref"><span>Seção 6.6</span></a>).</p>
+<p>No <a href="03_regressao.html" class="quarto-xref"><span>Capítulo 5</span></a>, a <a href="./glossario.html#gl-floresta-aleatoria" class="termo" data-definicao="Floresta aleatória (random forest). Modelo que combina as previsões de muitas árvores de decisão, cada uma treinada com uma parte sorteada dos dados e das variáveis.">floresta aleatória</a> não usou o nome do distrito, manteve os parâmetros padrão e modelou o valor na escala original. Aqui, o distrito entra como variável, com os menores agrupados e cada um codificado pelo seu nível de preço. O modelo passa a prever o logaritmo do valor fechado, o que reduz o peso dos imóveis muito caros. Os <a href="./glossario.html#gl-hiperparametro" class="termo" data-definicao="Hiperparâmetro. Configuração do modelo definida antes do treinamento, como a profundidade máxima de uma árvore. Costuma ser escolhida por validação cruzada.">hiperparâmetros</a> são ajustados com <a href="./glossario.html#gl-validacao-cruzada" class="termo" data-definicao="Validação cruzada. Procedimento que divide os dados em partes e treina o modelo várias vezes, avaliando-o a cada vez em uma parte que ficou de fora. Dá uma estimativa de erro mais estável do que uma única divisão.">validação cruzada</a>, em uma comparação entre a floresta aleatória e o <a href="./glossario.html#gl-xgboost" class="termo" data-definicao="XGBoost. Modelo que constrói árvores de decisão em sequência, cada uma corrigindo parte dos erros das anteriores. Costuma ser muito preciso em dados organizados em tabelas.">XGBoost</a>, que também combina muitas árvores, mas ajusta cada uma para corrigir os erros das anteriores.</p>
 <p>O código usa o pacote <code>tidymodels</code>, mais adequado a esse tipo de fluxo, e o ajuste dos modelos pode levar alguns minutos.</p>
 <section id="dados-e-variáveis" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="dados-e-variáveis"><span class="header-section-number">6.1</span> Dados e variáveis</h2>
-<p>Partimos da base montada no capítulo anterior, <code>aluguel_base_modelo.csv</code>, com uma linha por contrato, já limpa e com os valores faltantes de condomínio e IPTU ainda em branco. Os dados são simulados, como descrito naquele capítulo.</p>
-<p>Condomínio e IPTU entram também por m², um indicador do padrão do prédio que não se confunde com o tamanho do imóvel.</p>
+<p>Partimos da base montada no <a href="03_regressao.html" class="quarto-xref"><span>Capítulo 5</span></a>, <code>aluguel_base_modelo.csv</code>, com uma linha por contrato, já limpa e com os valores faltantes de condomínio e IPTU ainda em branco. Os dados são simulados, como descrito naquele capítulo. Condomínio e IPTU entram também por m², um indicador do padrão do prédio que não se confunde com o tamanho do imóvel.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidymodels)</span>
@@ -394,7 +393,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="divisão-dos-dados-e-validação-cruzada" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="divisão-dos-dados-e-validação-cruzada"><span class="header-section-number">6.2</span> Divisão dos dados e validação cruzada</h2>
-<p>Mantemos a divisão do capítulo, de modo que os erros sejam comparáveis: o teste reúne os imóveis publicados a partir de setembro de 2025, e o treinamento, os contratos assinados até a véspera. O treinamento é dividido em 5 partes (<em>folds</em>) para a validação cruzada, que substitui o conjunto de validação do capítulo.</p>
+<p>Mantemos a divisão do <a href="03_regressao.html" class="quarto-xref"><span>Capítulo 5</span></a>, para que os erros sejam comparáveis. O teste reúne os imóveis publicados a partir de setembro de 2025, e o treinamento, os contratos assinados até a véspera. O treinamento é dividido em 5 partes (<em>folds</em>) para a validação cruzada, que substitui o conjunto de validação daquele capítulo. Alguns imóveis foram alugados mais de uma vez, e todos os contratos de um mesmo imóvel ficam na mesma parte. Sem isso, o modelo poderia ser avaliado em um apartamento cujo aluguel já conhece.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>inicio_teste <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(<span class="st">"2025-09-01"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -410,13 +409,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>cv <span class="ot">&lt;-</span> <span class="fu">group_vfold_cv</span>(treino, <span class="at">group =</span> id_imovel, <span class="at">v =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Alguns imóveis foram alugados mais de uma vez. O <code>group_vfold_cv()</code> mantém todos os contratos de um imóvel na mesma parte. Sem isso, o modelo poderia ser avaliado em um apartamento cujo aluguel já conhece.</p>
 </section>
 <section id="pré-processamento" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="pré-processamento"><span class="header-section-number">6.3</span> Pré-processamento</h2>
-<p>A receita abaixo prepara as variáveis. Os distritos com menos de 1% dos imóveis são agrupados em “outros”, e cada um dos restantes é substituído pelo logaritmo médio do aluguel observado nele, uma codificação pelo <a href="./glossario.html#gl-alvo" class="termo" data-definicao="Alvo (variável alvo). Variável que o modelo aprende a prever, com uma definição precisa e um prazo, como a adesão a um programa nos 60 dias seguintes.">alvo</a> que capta a desigualdade entre distritos vizinhos sem criar dezenas de colunas. A zona vira um conjunto de colunas com 0 e 1.</p>
-<p>Nos dados faltantes, criamos as variáveis que indicam a falta e preenchemos o condomínio e o IPTU por m² com a mediana. Os valores totais são recalculados com a área.</p>
-<p>Como a receita é reestimada dentro de cada <em>fold</em>, nem as medianas nem o valor do imóvel avaliado vazam para o treinamento.</p>
+<p>Antes do ajuste, as variáveis passam por um preparo. Os distritos com menos de 1% dos imóveis são agrupados em “outros”, e cada um dos restantes é substituído pelo logaritmo médio do aluguel observado nele, uma codificação pelo <a href="./glossario.html#gl-alvo" class="termo" data-definicao="Alvo (variável alvo). Variável que o modelo aprende a prever, com uma definição precisa e um prazo, como a adesão a um programa nos 60 dias seguintes.">alvo</a> que capta a desigualdade entre distritos vizinhos sem criar dezenas de colunas. A zona vira um conjunto de colunas com 0 e 1.</p>
+<p>Nos dados faltantes, criamos as variáveis que indicam a falta e preenchemos o condomínio e o IPTU por m² com a mediana. Os valores totais são recalculados com a área. Como esse preparo é reestimado dentro de cada <em>fold</em>, nem as medianas nem o valor do imóvel avaliado vazam para o treinamento.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>receita <span class="ot">&lt;-</span> <span class="fu">recipe</span>(valor_log <span class="sc">~</span> ., <span class="at">data =</span> treino) <span class="sc">|&gt;</span> </span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">update_role</span>(id_imovel, <span class="at">new_role =</span> <span class="st">"identificador"</span>) <span class="sc">|&gt;</span> </span>
@@ -452,36 +449,76 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>                           <span class="at">models =</span> <span class="fu">list</span>(<span class="at">rf =</span> rf_spec, <span class="at">xgb =</span> xgb_spec)) <span class="sc">|&gt;</span> </span>
 <span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">option_add</span>(<span class="at">param_info =</span> xgb_params, <span class="at">id =</span> <span class="st">"receita_xgb"</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">workflow_map</span>(<span class="st">"tune_grid"</span>, <span class="at">resamples =</span> cv, <span class="at">grid =</span> <span class="dv">20</span>,</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>               <span class="at">metrics =</span> <span class="fu">metric_set</span>(rmse), <span class="at">seed =</span> <span class="dv">123</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="fu">rank_results</span>(resultados, <span class="at">select_best =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(wflow_id, <span class="at">rmse =</span> mean, <span class="at">erro_padrao =</span> std_err, rank) <span class="sc">|&gt;</span> </span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>               <span class="at">metrics =</span> <span class="fu">metric_set</span>(rmse), <span class="at">seed =</span> <span class="dv">123</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>O melhor modelo na validação cruzada foi o XGBoost (<a href="#tbl-otimizado-cv" class="quarto-xref">Tabela&nbsp;<span>6.1</span></a>), com os hiperparâmetros da <a href="#tbl-otimizado-params" class="quarto-xref">Tabela&nbsp;<span>6.2</span></a>.</p>
+<div class="cell">
+<div id="tbl-otimizado-cv" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-otimizado-cv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;6.1: Melhor resultado de cada família de modelos na validação cruzada, em RMSE do logaritmo do aluguel
+</figcaption>
+<div aria-describedby="tbl-otimizado-cv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: left;">wflow_id</th>
-<th style="text-align: right;">rmse</th>
-<th style="text-align: right;">erro_padrao</th>
-<th style="text-align: right;">rank</th>
+<th style="text-align: left;">Modelo</th>
+<th style="text-align: right;">RMSE</th>
+<th style="text-align: right;">Erro padrão</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">receita_xgb</td>
-<td style="text-align: right;">0.1976</td>
-<td style="text-align: right;">0.0016</td>
-<td style="text-align: right;">1</td>
+<td style="text-align: left;">XGBoost</td>
+<td style="text-align: right;">0,1974</td>
+<td style="text-align: right;">0,0015</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">receita_rf</td>
-<td style="text-align: right;">0.2134</td>
-<td style="text-align: right;">0.0017</td>
-<td style="text-align: right;">2</td>
+<td style="text-align: left;">Floresta aleatória</td>
+<td style="text-align: right;">0,2134</td>
+<td style="text-align: right;">0,0017</td>
 </tr>
 </tbody>
 </table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div id="tbl-otimizado-params" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-otimizado-params-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;6.2: Hiperparâmetros escolhidos para o modelo vencedor
+</figcaption>
+<div aria-describedby="tbl-otimizado-params-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Hiperparâmetro</th>
+<th style="text-align: left;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mínimo de contratos para dividir um nó (min_n)</td>
+<td style="text-align: left;">30</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Profundidade máxima das árvores (tree_depth)</td>
+<td style="text-align: left;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Taxa de aprendizado (learn_rate)</td>
+<td style="text-align: left;">0,0739</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
 </div>
 </div>
 <div class="cell">
@@ -498,68 +535,65 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>wf_final <span class="ot">&lt;-</span> resultados <span class="sc">|&gt;</span> </span>
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">extract_workflow</span>(melhor_id) <span class="sc">|&gt;</span> </span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">finalize_workflow</span>(melhores_params)</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>melhores_params</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 4
-  min_n tree_depth learn_rate .config         
-  &lt;int&gt;      &lt;int&gt;      &lt;dbl&gt; &lt;chr&gt;           
-1    30          3     0.0739 pre0_mod15_post0</code></pre>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">finalize_workflow</span>(melhores_params)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</div>
-<p>O melhor modelo na validação cruzada foi o XGBoost, com os hiperparâmetros acima.</p>
 </section>
-<section id="avaliação-no-conjunto-de-teste" class="level2" data-number="6.5">
-<h2 data-number="6.5" class="anchored" data-anchor-id="avaliação-no-conjunto-de-teste"><span class="header-section-number">6.5</span> Avaliação no conjunto de teste</h2>
-<p>Ajustamos o modelo vencedor em todo o conjunto de treinamento e avaliamos no teste, voltando para a escala em reais. Para comparar, ajustamos também uma versão simplificada da floresta do capítulo (sem distrito, sem ajuste de hiperparâmetros, valor na escala original).</p>
+<section id="sec-aluguel-otimizado-teste" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="sec-aluguel-otimizado-teste"><span class="header-section-number">6.5</span> Avaliação no conjunto de teste</h2>
+<p>Ajustamos o modelo vencedor em todo o conjunto de treinamento e avaliamos no teste, voltando para a escala em reais. Para comparar, ajustamos também uma versão simplificada da floresta do <a href="03_regressao.html" class="quarto-xref"><span>Capítulo 5</span></a> (sem distrito, sem ajuste de hiperparâmetros, valor na escala original).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(randomForest)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>ajuste_final <span class="ot">&lt;-</span> <span class="fu">fit</span>(wf_final, <span class="at">data =</span> treino)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>resultado_teste <span class="ot">&lt;-</span> teste <span class="sc">|&gt;</span> </span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">previsto =</span> <span class="fu">exp</span>(<span class="fu">predict</span>(ajuste_final, teste)<span class="sc">$</span>.pred))</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co"># referência: floresta do capítulo (versão simplificada)</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>receita_cap <span class="ot">&lt;-</span> <span class="fu">recipe</span>(valor_log <span class="sc">~</span> ., <span class="at">data =</span> treino) <span class="sc">|&gt;</span> </span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_rm</span>(distrito, id_imovel) <span class="sc">|&gt;</span> </span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_indicate_na</span>(condo_m2, iptu_m2) <span class="sc">|&gt;</span> </span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_impute_median</span>(condo_m2, iptu_m2) <span class="sc">|&gt;</span> </span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_mutate</span>(<span class="at">condominio =</span> condo_m2 <span class="sc">*</span> area, <span class="at">iptu_mensal =</span> iptu_m2 <span class="sc">*</span> area, </span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>              <span class="at">zona =</span> <span class="fu">factor</span>(zona)) <span class="sc">|&gt;</span> </span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_rm</span>(condo_m2, iptu_m2) <span class="sc">|&gt;</span> </span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">prep</span>()</span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>treino_cap <span class="ot">&lt;-</span> <span class="fu">bake</span>(receita_cap, treino) <span class="sc">|&gt;</span> </span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">valor_fechado =</span> <span class="fu">exp</span>(valor_log)) <span class="sc">|&gt;</span> </span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>valor_log)</span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>rf_cap <span class="ot">&lt;-</span> <span class="fu">randomForest</span>(valor_fechado <span class="sc">~</span> ., <span class="at">data =</span> treino_cap)</span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>pred_cap <span class="ot">&lt;-</span> <span class="fu">predict</span>(rf_cap, <span class="fu">bake</span>(receita_cap, teste))</span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>metricas_reais <span class="ot">&lt;-</span> <span class="cf">function</span>(obs, pred) {</span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(<span class="at">REQM =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((obs <span class="sc">-</span> pred)<span class="sc">^</span><span class="dv">2</span>)),</span>
-<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>         <span class="at">MAE =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(obs <span class="sc">-</span> pred)),</span>
-<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>         <span class="st">`</span><span class="at">Erro % mediano</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">median</span>(<span class="fu">abs</span>(obs <span class="sc">-</span> pred) <span class="sc">/</span> obs))</span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>comparacao <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
-<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Capítulo anterior (floresta, sem distrito)"</span> <span class="ot">=</span> <span class="fu">metricas_reais</span>(teste<span class="sc">$</span>valor_fechado, pred_cap),</span>
-<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Modelo otimizado"</span> <span class="ot">=</span> <span class="fu">metricas_reais</span>(resultado_teste<span class="sc">$</span>valor_fechado, </span>
-<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>                                              resultado_teste<span class="sc">$</span>previsto),</span>
-<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">.id =</span> <span class="st">"Modelo"</span></span>
-<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(comparacao, <span class="at">digits =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(randomForest)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>ajuste_final <span class="ot">&lt;-</span> <span class="fu">fit</span>(wf_final, <span class="at">data =</span> treino)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>resultado_teste <span class="ot">&lt;-</span> teste <span class="sc">|&gt;</span> </span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">previsto =</span> <span class="fu">exp</span>(<span class="fu">predict</span>(ajuste_final, teste)<span class="sc">$</span>.pred))</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co"># referência: floresta do capítulo (versão simplificada)</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>receita_cap <span class="ot">&lt;-</span> <span class="fu">recipe</span>(valor_log <span class="sc">~</span> ., <span class="at">data =</span> treino) <span class="sc">|&gt;</span> </span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_rm</span>(distrito, id_imovel) <span class="sc">|&gt;</span> </span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_indicate_na</span>(condo_m2, iptu_m2) <span class="sc">|&gt;</span> </span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_impute_median</span>(condo_m2, iptu_m2) <span class="sc">|&gt;</span> </span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_mutate</span>(<span class="at">condominio =</span> condo_m2 <span class="sc">*</span> area, <span class="at">iptu_mensal =</span> iptu_m2 <span class="sc">*</span> area, </span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>              <span class="at">zona =</span> <span class="fu">factor</span>(zona)) <span class="sc">|&gt;</span> </span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_rm</span>(condo_m2, iptu_m2) <span class="sc">|&gt;</span> </span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">prep</span>()</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>treino_cap <span class="ot">&lt;-</span> <span class="fu">bake</span>(receita_cap, treino) <span class="sc">|&gt;</span> </span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">valor_fechado =</span> <span class="fu">exp</span>(valor_log)) <span class="sc">|&gt;</span> </span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>valor_log)</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>rf_cap <span class="ot">&lt;-</span> <span class="fu">randomForest</span>(valor_fechado <span class="sc">~</span> ., <span class="at">data =</span> treino_cap)</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>pred_cap <span class="ot">&lt;-</span> <span class="fu">predict</span>(rf_cap, <span class="fu">bake</span>(receita_cap, teste))</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>metricas_reais <span class="ot">&lt;-</span> <span class="cf">function</span>(obs, pred) {</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(<span class="at">REQM =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((obs <span class="sc">-</span> pred)<span class="sc">^</span><span class="dv">2</span>)),</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>         <span class="at">MAE =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(obs <span class="sc">-</span> pred)),</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>         <span class="st">`</span><span class="at">Erro % mediano</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">median</span>(<span class="fu">abs</span>(obs <span class="sc">-</span> pred) <span class="sc">/</span> obs))</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>comparacao <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Capítulo anterior (floresta, sem distrito)"</span> <span class="ot">=</span> <span class="fu">metricas_reais</span>(teste<span class="sc">$</span>valor_fechado, pred_cap),</span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Modelo otimizado"</span> <span class="ot">=</span> <span class="fu">metricas_reais</span>(resultado_teste<span class="sc">$</span>valor_fechado, </span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>                                              resultado_teste<span class="sc">$</span>previsto),</span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">.id =</span> <span class="st">"Modelo"</span></span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div id="tbl-otimizado-teste" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-otimizado-teste-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;6.3: Erros no conjunto de teste, em reais e em percentual do aluguel
+</figcaption>
+<div aria-describedby="tbl-otimizado-teste-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 60%">
-<col style="width: 9%">
+<col style="width: 59%">
+<col style="width: 11%">
 <col style="width: 8%">
-<col style="width: 21%">
+<col style="width: 20%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -572,113 +606,76 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Capítulo anterior (floresta, sem distrito)</td>
-<td style="text-align: right;">1031.9</td>
-<td style="text-align: right;">656.5</td>
-<td style="text-align: right;">13.9</td>
+<td style="text-align: right;">1.031,9</td>
+<td style="text-align: right;">656,5</td>
+<td style="text-align: right;">13,9</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Modelo otimizado</td>
-<td style="text-align: right;">987.8</td>
-<td style="text-align: right;">629.5</td>
-<td style="text-align: right;">13.2</td>
+<td style="text-align: right;">987,8</td>
+<td style="text-align: right;">629,5</td>
+<td style="text-align: right;">13,2</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p>O erro absoluto médio (<a href="./glossario.html#gl-mae" class="termo" data-definicao="MAE (erro absoluto médio). Média dos erros de previsão, sem considerar o sinal. Está na mesma unidade da variável prevista, como reais.">MAE</a>) passou de R$ 657 para R$ 629, e o erro percentual mediano, de 13,9% para 13,2%. O erro percentual mediano tem leitura direta, pois em metade dos imóveis a sugestão erra menos do que esse percentual do aluguel real.</p>
+</figure>
+</div>
+</div>
+<p>Na <a href="#tbl-otimizado-teste" class="quarto-xref">Tabela&nbsp;<span>6.3</span></a>, o erro absoluto médio (<a href="./glossario.html#gl-mae" class="termo" data-definicao="MAE (erro absoluto médio). Média dos erros de previsão, sem considerar o sinal. Está na mesma unidade da variável prevista, como reais.">MAE</a>) passou de R$ 657 para R$ 629, e o erro percentual mediano, de 13,9% para 13,2%. O erro percentual mediano tem leitura direta, pois em metade dos imóveis a sugestão erra menos do que esse percentual do aluguel real.</p>
 </section>
-<section id="sugerindo-o-aluguel-de-um-novo-imóvel" class="level2" data-number="6.6">
-<h2 data-number="6.6" class="anchored" data-anchor-id="sugerindo-o-aluguel-de-um-novo-imóvel"><span class="header-section-number">6.6</span> Sugerindo o aluguel de um novo imóvel</h2>
+<section id="sec-aluguel-otimizado-sugestao" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="sec-aluguel-otimizado-sugestao"><span class="header-section-number">6.6</span> Sugerindo o aluguel de um novo imóvel</h2>
 <p>Para o uso em produção, o modelo é reajustado com todos os dados. Além do valor sugerido, é útil informar uma faixa. Para calculá-la, usamos a razão entre o aluguel observado e o previsto nas previsões da validação cruzada (cada imóvel previsto por um modelo que não o viu) e tomamos os <a href="./glossario.html#gl-percentil" class="termo" data-definicao="Percentil. Valor abaixo do qual está uma dada porcentagem dos dados. O percentil 90 é o valor que separa os 90% menores dos 10% maiores.">percentis</a> 10 e 90.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>modelo_producao <span class="ot">&lt;-</span> <span class="fu">fit</span>(wf_final, <span class="at">data =</span> dados_aluguel <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="fu">all_of</span>(manter)))</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>oof <span class="ot">&lt;-</span> <span class="fu">fit_resamples</span>(wf_final, <span class="at">resamples =</span> cv,</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>                     <span class="at">control =</span> <span class="fu">control_resamples</span>(<span class="at">save_pred =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span> </span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">collect_predictions</span>()</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>faixa <span class="ot">&lt;-</span> <span class="fu">quantile</span>(<span class="fu">exp</span>(oof<span class="sc">$</span>valor_log <span class="sc">-</span> oof<span class="sc">$</span>.pred), <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.10</span>, <span class="fl">0.90</span>))</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>distritos <span class="ot">&lt;-</span> dados_aluguel <span class="sc">|&gt;</span> </span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(distrito, zona, dist_centro_km, renda_media)</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>sugerir_aluguel <span class="ot">&lt;-</span> <span class="cf">function</span>(novo) {</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  novo <span class="ot">&lt;-</span> novo <span class="sc">|&gt;</span> </span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">left_join</span>(distritos, <span class="at">by =</span> <span class="st">"distrito"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">id_imovel =</span> <span class="dv">0</span>,   <span class="co"># exigido pela receita, mas não usado na previsão</span></span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>           <span class="at">condo_m2 =</span> condominio <span class="sc">/</span> area,</span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>           <span class="at">iptu_m2 =</span> iptu_mensal <span class="sc">/</span> area)</span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="fu">predict</span>(modelo_producao, novo)<span class="sc">$</span>.pred)</span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(<span class="at">sugerido =</span> p, <span class="at">minimo =</span> p <span class="sc">*</span> faixa[[<span class="dv">1</span>]], <span class="at">maximo =</span> p <span class="sc">*</span> faixa[[<span class="dv">2</span>]])</span>
-<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>modelo_producao <span class="ot">&lt;-</span> <span class="fu">fit</span>(wf_final, <span class="at">data =</span> dados_aluguel <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="fu">all_of</span>(manter)))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>oof <span class="ot">&lt;-</span> <span class="fu">fit_resamples</span>(wf_final, <span class="at">resamples =</span> cv,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>                     <span class="at">control =</span> <span class="fu">control_resamples</span>(<span class="at">save_pred =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">collect_predictions</span>()</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>faixa <span class="ot">&lt;-</span> <span class="fu">quantile</span>(<span class="fu">exp</span>(oof<span class="sc">$</span>valor_log <span class="sc">-</span> oof<span class="sc">$</span>.pred), <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.10</span>, <span class="fl">0.90</span>))</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>distritos <span class="ot">&lt;-</span> dados_aluguel <span class="sc">|&gt;</span> </span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(distrito, zona, dist_centro_km, renda_media)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>sugerir_aluguel <span class="ot">&lt;-</span> <span class="cf">function</span>(novo) {</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  novo <span class="ot">&lt;-</span> novo <span class="sc">|&gt;</span> </span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">left_join</span>(distritos, <span class="at">by =</span> <span class="st">"distrito"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">id_imovel =</span> <span class="dv">0</span>,   <span class="co"># exigido pela receita, mas não usado na previsão</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>           <span class="at">condo_m2 =</span> condominio <span class="sc">/</span> area,</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>           <span class="at">iptu_m2 =</span> iptu_mensal <span class="sc">/</span> area)</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="fu">predict</span>(modelo_producao, novo)<span class="sc">$</span>.pred)</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(<span class="at">sugerido =</span> p, <span class="at">minimo =</span> p <span class="sc">*</span> faixa[[<span class="dv">1</span>]], <span class="at">maximo =</span> p <span class="sc">*</span> faixa[[<span class="dv">2</span>]])</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>A faixa foi calculada na validação cruzada. O conjunto de teste permite conferir se ela se sustenta em imóveis publicados depois:</p>
+<p>A faixa foi calculada na validação cruzada, e o conjunto de teste permite conferir se ela se sustenta em imóveis publicados depois.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>cobertura <span class="ot">&lt;-</span> resultado_teste <span class="sc">|&gt;</span> </span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">dentro =</span> <span class="fu">mean</span>(valor_fechado <span class="sc">&gt;=</span> previsto <span class="sc">*</span> faixa[[<span class="dv">1</span>]] <span class="sc">&amp;</span> </span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>                            valor_fechado <span class="sc">&lt;=</span> previsto <span class="sc">*</span> faixa[[<span class="dv">2</span>]]),</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">abaixo =</span> <span class="fu">mean</span>(valor_fechado <span class="sc">&lt;</span> previsto <span class="sc">*</span> faixa[[<span class="dv">1</span>]]),</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">acima  =</span> <span class="fu">mean</span>(valor_fechado <span class="sc">&gt;</span> previsto <span class="sc">*</span> faixa[[<span class="dv">2</span>]]))</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(cobertura, <span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: right;">dentro</th>
-<th style="text-align: right;">abaixo</th>
-<th style="text-align: right;">acima</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">0.812</td>
-<td style="text-align: right;">0.064</td>
-<td style="text-align: right;">0.124</td>
-</tr>
-</tbody>
-</table>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>cobertura <span class="ot">&lt;-</span> resultado_teste <span class="sc">|&gt;</span> </span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">dentro =</span> <span class="fu">mean</span>(valor_fechado <span class="sc">&gt;=</span> previsto <span class="sc">*</span> faixa[[<span class="dv">1</span>]] <span class="sc">&amp;</span> </span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>                            valor_fechado <span class="sc">&lt;=</span> previsto <span class="sc">*</span> faixa[[<span class="dv">2</span>]]),</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">abaixo =</span> <span class="fu">mean</span>(valor_fechado <span class="sc">&lt;</span> previsto <span class="sc">*</span> faixa[[<span class="dv">1</span>]]),</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">acima  =</span> <span class="fu">mean</span>(valor_fechado <span class="sc">&gt;</span> previsto <span class="sc">*</span> faixa[[<span class="dv">2</span>]]))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>A meta era ter 80% dos imóveis dentro da faixa, com 10% de cada lado. No teste, ficaram dentro 81,2%, com 6,4% abaixo e 12,4% acima. Em produção, os dois lados precisam ser acompanhados, porque, se os aluguéis subirem e o modelo não for retreinado, a proporção acima da faixa tende a crescer.</p>
-<p>Exemplo de uso, com um imóvel publicado em janeiro de 2026 sem o valor do condomínio (o nome do distrito deve existir na base):</p>
+<p>Para o apartamento de Pinheiros usado como exemplo no <a href="03_regressao.html" class="quarto-xref"><span>Capítulo 5</span></a>, cadastrado em janeiro de 2026 sem o valor do condomínio, a sugestão é de R$ 6.035, com faixa de R$ 4.679 a R$ 7.757. O nome do distrito precisa existir na base.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>novo_imovel <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">distrito =</span> <span class="st">"Pinheiros"</span>, <span class="at">area =</span> <span class="dv">65</span>, <span class="at">quartos =</span> <span class="dv">2</span>, <span class="at">suites =</span> <span class="dv">1</span>, </span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>                      <span class="at">banheiros =</span> <span class="dv">2</span>, <span class="at">vagas =</span> <span class="dv">1</span>, <span class="at">andar =</span> <span class="dv">8</span>, <span class="at">ano_construcao =</span> <span class="dv">2012</span>, </span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>                      <span class="at">elevador =</span> <span class="dv">1</span>, <span class="at">piscina =</span> <span class="dv">1</span>, <span class="at">mobiliado =</span> <span class="dv">0</span>, </span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>                      <span class="at">condominio =</span> <span class="cn">NA_real_</span>, <span class="at">iptu_mensal =</span> <span class="dv">210</span>,</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>                      <span class="at">latitude =</span> <span class="sc">-</span><span class="fl">23.563</span>, <span class="at">longitude =</span> <span class="sc">-</span><span class="fl">46.690</span>, <span class="at">mes =</span> <span class="dv">24</span>)</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sugerir_aluguel</span>(novo_imovel) <span class="sc">|&gt;</span> </span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), brl)) <span class="sc">|&gt;</span> </span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: left;">sugerido</th>
-<th style="text-align: left;">minimo</th>
-<th style="text-align: left;">maximo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">R$ 6.035</td>
-<td style="text-align: left;">R$ 4.679</td>
-<td style="text-align: left;">R$ 7.757</td>
-</tr>
-</tbody>
-</table>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>novo_imovel <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">distrito =</span> <span class="st">"Pinheiros"</span>, <span class="at">area =</span> <span class="dv">65</span>, <span class="at">quartos =</span> <span class="dv">2</span>, <span class="at">suites =</span> <span class="dv">1</span>, </span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>                      <span class="at">banheiros =</span> <span class="dv">2</span>, <span class="at">vagas =</span> <span class="dv">1</span>, <span class="at">andar =</span> <span class="dv">8</span>, <span class="at">ano_construcao =</span> <span class="dv">2012</span>, </span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>                      <span class="at">elevador =</span> <span class="dv">1</span>, <span class="at">piscina =</span> <span class="dv">1</span>, <span class="at">mobiliado =</span> <span class="dv">0</span>, </span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>                      <span class="at">condominio =</span> <span class="cn">NA_real_</span>, <span class="at">iptu_mensal =</span> <span class="dv">210</span>,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>                      <span class="at">latitude =</span> <span class="sc">-</span><span class="fl">23.563</span>, <span class="at">longitude =</span> <span class="sc">-</span><span class="fl">46.690</span>, <span class="at">mes =</span> <span class="dv">24</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>sugestao <span class="ot">&lt;-</span> <span class="fu">sugerir_aluguel</span>(novo_imovel)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="conclusão" class="level2" data-number="6.7">
 <h2 data-number="6.7" class="anchored" data-anchor-id="conclusão"><span class="header-section-number">6.7</span> Conclusão</h2>
-<p>Ajustar os hiperparâmetros, modelar o logaritmo do aluguel e incluir o distrito reduziram o erro absoluto médio de R$ 657 para R$ 629. Se esse ganho compensa um fluxo mais complexo e um treinamento mais demorado depende de quanto um erro menor vale para a decisão, conta que deve ser feita antes de investir na otimização de um modelo que já atende ao uso.</p>
-<p>A validação cruzada só estima bem o erro quando reproduz as condições de uso. Os imóveis alugados mais de uma vez precisaram ficar inteiros na mesma parte, e a codificação do distrito e o preenchimento dos faltantes foram reestimados dentro de cada parte, para que nenhuma informação do imóvel avaliado entrasse no treinamento. Os mesmos cuidados valem sempre que os dados têm grupos de observações relacionadas ou que uma etapa do pré-processamento aprende com o alvo.</p>
-<p>Informar uma faixa junto com o valor sugerido mostra a quem decide o tamanho da incerteza. A faixa calculada na validação cruzada conteve 81,2% dos imóveis do teste, perto da meta de 80%, e essa conferência com dados posteriores precisa continuar em produção, porque a faixa pressupõe que os novos imóveis se pareçam com os da base. Para imóveis atípicos, muito grandes ou de altíssimo padrão, o erro tende a ser maior.</p>
-<p>Modelos de árvores também não projetam a alta dos aluguéis, e sem retreinamento as sugestões ficam defasadas. A Chave Magna precisaria retreinar o modelo com frequência e comparar o valor sugerido com o aluguel fechado, e corrigir os valores por um índice de preços antes do treinamento é uma alternativa a testar. Os dados são simulados, e, como no capítulo anterior, o modelo aprende apenas com imóveis que foram alugados e apoia a decisão de quem define o preço, sem substituí-la.</p>
+<p>Ajustar os hiperparâmetros, transformar o alvo e incluir variáveis com muitas categorias podem reduzir o erro de um modelo. Se esse ganho compensa um fluxo mais complexo e um treinamento mais demorado depende de quanto um erro menor vale para a decisão, conta que deve ser feita antes de investir na otimização de um modelo que já atende ao uso.</p>
+<p>A validação cruzada só estima bem o erro quando reproduz as condições de uso. Observações relacionadas, como registros repetidos do mesmo item, precisam ficar inteiras na mesma parte, e as etapas do pré-processamento que aprendem com os dados, como a codificação de categorias pelo alvo e o preenchimento de faltantes, precisam ser reestimadas dentro de cada parte, para que nenhuma informação do caso avaliado entre no treinamento.</p>
+<p>Informar uma faixa junto com o valor sugerido mostra a quem decide o tamanho da incerteza. A cobertura da faixa precisa ser conferida com dados posteriores e acompanhada em produção, porque ela pressupõe que os casos novos se pareçam com os da base. Para casos atípicos, o erro tende a ser maior do que a faixa indica.</p>
+<p>Modelos de árvores também não extrapolam tendências, e, quando os preços sobem, as sugestões ficam defasadas sem retreinamento. Retreinar com frequência e comparar o valor sugerido com o valor fechado ajudam a perceber essa defasagem, e corrigir os preços por um índice antes do treinamento é uma alternativa a testar. Um modelo de preço aprende apenas com os negócios que chegaram a ser fechados e apoia a decisão de quem define o preço, sem substituí-la.</p>
 
 
 </section>

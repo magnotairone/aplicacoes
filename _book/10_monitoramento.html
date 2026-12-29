@@ -321,7 +321,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07_rag.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Conversando com seus documentos: RAG</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Conversando com seus documentos</span></span></a>
   </div>
 </li>
       </ul>
@@ -410,20 +410,14 @@ window.Quarto = {
 </header>
 
 
-<p>No capítulo de <a href="./02_classificacao_manutencao_preventiva.html">manutenção preditiva</a>, a MagPlast, uma fábrica de embalagens plásticas, construiu um modelo que aponta, a cada segunda-feira, quais das suas 200 injetoras têm maior risco de quebrar nos sete dias seguintes. O teste e o <a href="./glossario.html#gl-backtest" class="termo" data-definicao="Backtest. Simulação de como um modelo teria funcionado no passado, usando em cada data apenas o que se sabia naquele momento.">backtest</a> indicaram que as inspeções orientadas pelo modelo custariam menos do que manter só a preventiva, e a fábrica decidiu colocá-lo em uso em janeiro de 2025.</p>
+<p>No <a href="02_classificacao_manutencao_preventiva.html" class="quarto-xref"><span>Capítulo 4</span></a>, a Polímeros Magnus, uma fábrica de embalagens plásticas, construiu um modelo que aponta, a cada segunda-feira, quais das suas 200 injetoras têm maior risco de quebrar nos sete dias seguintes. O teste e o <a href="./glossario.html#gl-backtest" class="termo" data-definicao="Backtest. Simulação de como um modelo teria funcionado no passado, usando em cada data apenas o que se sabia naquele momento.">backtest</a> indicaram que as inspeções orientadas pelo modelo custariam menos do que manter só a preventiva, e a fábrica decidiu colocá-lo em uso em janeiro de 2025.</p>
 <p>Seis meses depois, a gerência pede um balanço. A equipe calcula as mesmas métricas do teste e encontra uma queda grande. A maior parte das máquinas apontadas não quebrou, e a maior parte das quebras aconteceu em máquinas que o modelo não apontou. Esses números não bastam para concluir que o modelo piorou, porque as inspeções mudaram o resultado que ele tentava prever.</p>
 <p>Para responder à gerência, é preciso saber como avaliar um modelo cujas previsões levam a ações que mudam o resultado previsto, quantas quebras as inspeções evitaram e quais alterações nos dados exigem uma reação.</p>
 <section id="o-modelo-em-uso" class="level2" data-number="11.1">
 <h2 data-number="11.1" class="anchored" data-anchor-id="o-modelo-em-uso"><span class="header-section-number">11.1</span> O modelo em uso</h2>
-<p>O modelo foi treinado com os dados até dezembro de 2024 e não foi atualizado no semestre. A cada segunda-feira, ele lê os dados registrados até o domingo e aponta as máquinas com probabilidade de quebra de pelo menos 10%, o <a href="./glossario.html#gl-limiar" class="termo" data-definicao="Limiar (ponto de corte). Probabilidade a partir da qual a previsão vira ação, como inspecionar uma máquina. Deve levar em conta o custo de cada tipo de erro.">limiar</a> escolhido no capítulo de manutenção. A equipe inspeciona essas máquinas ao longo da semana, começando pelas de maior risco. Quando a inspeção encontra um componente gasto, ele é trocado no mesmo dia.</p>
+<p>O modelo foi treinado com os dados até dezembro de 2024 e não foi atualizado no semestre. A cada segunda-feira, ele lê os dados registrados até o domingo e aponta as máquinas com probabilidade de quebra de pelo menos 10%, o <a href="./glossario.html#gl-limiar" class="termo" data-definicao="Limiar (ponto de corte). Probabilidade a partir da qual a previsão vira ação, como inspecionar uma máquina. Deve levar em conta o custo de cada tipo de erro.">limiar</a> escolhido no <a href="02_classificacao_manutencao_preventiva.html" class="quarto-xref"><span>Capítulo 4</span></a>. A equipe inspeciona essas máquinas ao longo da semana, começando pelas de maior risco. Quando a inspeção encontra um componente gasto, ele é trocado no mesmo dia.</p>
 <p>Antes de começar, a fábrica sorteou 40 das 200 máquinas para formar um <a href="./glossario.html#gl-grupo-de-controle" class="termo" data-definicao="Grupo de controle. Parte do público, de preferência sorteada, que não recebe a ação testada. A comparação com quem recebeu mostra o efeito da ação.">grupo de controle</a>. O modelo também calcula o risco delas, mas ninguém é avisado, e elas seguem apenas a manutenção preventiva. As outras 160 formam o grupo do modelo.</p>
-<p>A MagPlast é fictícia, e os dados são simulados. Eles continuam a história das mesmas máquinas. Usamos quatro arquivos:</p>
-<ul>
-<li><code>injetoras_previsoes.csv</code> guarda o que o sistema registrou a cada segunda-feira, com as variáveis usadas, a probabilidade prevista, o grupo da máquina e o resultado da inspeção.</li>
-<li><code>injetoras_ordens_monitoramento.csv</code> traz as ordens de serviço de 2025, com dois tipos novos, a inspeção e o reparo planejado.</li>
-<li><code>injetoras_leituras_monitoramento.csv</code> traz as leituras dos sensores em 2025.</li>
-<li><code>injetoras_semanas.csv</code> é a tabela semanal de 2023 e 2024, que serve de referência para as comparações.</li>
-</ul>
+<p>A Polímeros Magnus é fictícia, e os dados são simulados. Eles continuam a história das mesmas máquinas e estão em quatro arquivos. O <code>injetoras_previsoes.csv</code> guarda o que o sistema registrou a cada segunda-feira, com as variáveis usadas, a probabilidade prevista, o grupo da máquina e o resultado da inspeção. O <code>injetoras_ordens_monitoramento.csv</code> traz as ordens de serviço de 2025, com dois tipos novos, a inspeção e o reparo planejado, e o <code>injetoras_leituras_monitoramento.csv</code>, as leituras dos sensores em 2025. O <code>injetoras_semanas.csv</code> é a tabela semanal de 2023 e 2024, que serve de referência para as comparações.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.dates <span class="im">as</span> mdates</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -445,9 +439,14 @@ window.Quarto = {
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>previsoes[<span class="st">'quebrou'</span>] <span class="op">=</span> previsoes[<span class="st">'quebrou'</span>].fillna(<span class="dv">0</span>).astype(<span class="bu">int</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-mon-primeira-semana" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mon-primeira-semana-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;11.1: Os maiores riscos na primeira semana de uso
+</figcaption>
+<div aria-describedby="tbl-mon-primeira-semana-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
-<caption>Os maiores riscos na primeira semana de uso</caption>
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Máquina</th>
@@ -511,7 +510,10 @@ window.Quarto = {
 </table>
 </div>
 </div>
-<p>Em 25 semanas, o modelo emitiu 404 alertas, 283 deles em máquinas do grupo do modelo. A equipe fez 267 inspeções e encontrou problema em 134 (50%). Outras 16 foram canceladas porque a máquina já estava parada no dia marcado.</p>
+</figure>
+</div>
+</div>
+<p>A <a href="#tbl-mon-primeira-semana" class="quarto-xref">Tabela&nbsp;<span>11.1</span></a> mostra os maiores riscos da primeira semana e o que aconteceu com cada máquina. Em 25 semanas, o modelo emitiu 404 alertas, 283 deles em máquinas do grupo do modelo. A equipe fez 267 inspeções e encontrou problema em 134 (50%). Outras 16 foram canceladas porque a máquina já estava parada no dia marcado.</p>
 </section>
 <section id="sec-paradoxo" class="level2" data-number="11.2">
 <h2 data-number="11.2" class="anchored" data-anchor-id="sec-paradoxo"><span class="header-section-number">11.2</span> Quando o acerto parece erro</h2>
@@ -531,9 +533,14 @@ window.Quarto = {
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>                        {<span class="st">'Período'</span>: <span class="st">'Em uso (jan–jun/2025)'</span>, <span class="op">**</span>qualidade(do_modelo)}])</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-mon-balanco" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mon-balanco-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;11.2: O balanço da equipe, nas máquinas que podiam ser inspecionadas
+</figcaption>
+<div aria-describedby="tbl-mon-balanco-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
-<caption>O balanço da equipe, nas máquinas que podiam ser inspecionadas</caption>
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Período</th>
@@ -562,7 +569,10 @@ window.Quarto = {
 </table>
 </div>
 </div>
-<p>A precisão caiu de 21% para 6%, e o <em>recall</em>, de 37% para 12%. Lidos sem contexto, esses números sugerem um modelo que perdeu a utilidade, já que 94% dos alertas não foram seguidos de quebra.</p>
+</figure>
+</div>
+</div>
+<p>A precisão caiu de 21% para 6% (<a href="#tbl-mon-balanco" class="quarto-xref">Tabela&nbsp;<span>11.2</span></a>), e o <em>recall</em>, de 37% para 12%. Lidos sem contexto, esses números sugerem um modelo que perdeu a utilidade, já que 94% dos alertas não foram seguidos de quebra.</p>
 <p>O caso de uma máquina ajuda a entender o que aconteceu. A <a href="#fig-mon-reparo" class="quarto-xref">Figura&nbsp;<span>11.1</span></a> mostra a vibração da INJ-107, apontada pelo modelo no fim de maio.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>leituras <span class="op">=</span> pd.read_csv(<span class="st">'data/injetoras_leituras_monitoramento.csv'</span>, parse_dates<span class="op">=</span>[<span class="st">'data'</span>])</span>
@@ -614,10 +624,10 @@ Figura&nbsp;11.1: Vibração da injetora INJ-107 antes e depois do reparo planej
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    ax.bar_label(barras, labels<span class="op">=</span>[fmt_dec(g[medida], <span class="dv">0</span>) <span class="cf">for</span> g <span class="kw">in</span> grupos.values()], padding<span class="op">=</span><span class="dv">4</span>)</span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    ax.set_title(medida)</span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    ax.set_xlim(<span class="dv">0</span>, <span class="dv">60</span>)</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    ax.grid(axis<span class="op">=</span><span class="st">'y'</span>, visible<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].invert_yaxis()</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    ax.grid(axis<span class="op">=</span><span class="st">'y'</span>, visible<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].invert_yaxis()</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-mon-qualidade" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras horizontais em dois painéis. Precisão de 21% no teste, 18% no controle e 6% no grupo do modelo. Recall de 37% no teste, 50% no controle e 12% no grupo do modelo.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -632,15 +642,15 @@ Figura&nbsp;11.2: Precisão e recall no teste e em cada grupo durante o uso. Só
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># incerteza: sorteia máquinas com reposição, com todas as suas semanas</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> intervalo(d, medida, n<span class="op">=</span><span class="dv">1000</span>):</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    por_maquina <span class="op">=</span> d.groupby(<span class="st">'id_maquina'</span>).<span class="bu">apply</span>(<span class="kw">lambda</span> g: pd.Series({</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">'certos'</span>: (g[<span class="st">'alerta'</span>] <span class="op">&amp;</span> (g[<span class="st">'quebrou'</span>] <span class="op">==</span> <span class="dv">1</span>)).<span class="bu">sum</span>(),</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">'alertas'</span>: g[<span class="st">'alerta'</span>].<span class="bu">sum</span>(), <span class="st">'quebras'</span>: g[<span class="st">'quebrou'</span>].<span class="bu">sum</span>()}))</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    sorteio <span class="op">=</span> np.random.default_rng(<span class="dv">42</span>).integers(<span class="dv">0</span>, <span class="bu">len</span>(por_maquina), (n, <span class="bu">len</span>(por_maquina)))</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    somas <span class="op">=</span> por_maquina.to_numpy()[sorteio].<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    base <span class="op">=</span> somas[:, <span class="dv">1</span>] <span class="cf">if</span> medida <span class="op">==</span> <span class="st">'precisão'</span> <span class="cf">else</span> somas[:, <span class="dv">2</span>]</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.quantile(somas[:, <span class="dv">0</span>] <span class="op">/</span> base, [<span class="fl">0.025</span>, <span class="fl">0.975</span>])</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># incerteza: sorteia máquinas com reposição, com todas as suas semanas</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> intervalo(d, medida, n<span class="op">=</span><span class="dv">1000</span>):</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    por_maquina <span class="op">=</span> d.groupby(<span class="st">'id_maquina'</span>).<span class="bu">apply</span>(<span class="kw">lambda</span> g: pd.Series({</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">'certos'</span>: (g[<span class="st">'alerta'</span>] <span class="op">&amp;</span> (g[<span class="st">'quebrou'</span>] <span class="op">==</span> <span class="dv">1</span>)).<span class="bu">sum</span>(),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">'alertas'</span>: g[<span class="st">'alerta'</span>].<span class="bu">sum</span>(), <span class="st">'quebras'</span>: g[<span class="st">'quebrou'</span>].<span class="bu">sum</span>()}))</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    sorteio <span class="op">=</span> np.random.default_rng(<span class="dv">42</span>).integers(<span class="dv">0</span>, <span class="bu">len</span>(por_maquina), (n, <span class="bu">len</span>(por_maquina)))</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    somas <span class="op">=</span> por_maquina.to_numpy()[sorteio].<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    base <span class="op">=</span> somas[:, <span class="dv">1</span>] <span class="cf">if</span> medida <span class="op">==</span> <span class="st">'precisão'</span> <span class="cf">else</span> somas[:, <span class="dv">2</span>]</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.quantile(somas[:, <span class="dv">0</span>] <span class="op">/</span> base, [<span class="fl">0.025</span>, <span class="fl">0.975</span>])</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Onde ninguém age, a precisão é de 18% e o <em>recall</em>, de 50%, valores próximos dos obtidos no teste ou acima deles. Nessas máquinas, o modelo apontou metade das quebras do semestre. Como o controle é pequeno, a incerteza é grande, e os <a href="./glossario.html#gl-intervalo-de-confianca" class="termo" data-definicao="Intervalo de confiança. Faixa de valores plausíveis para uma medida calculada em uma amostra. Quanto menor a amostra, mais larga a faixa.">intervalos de confiança</a> de 95% vão de 13% a 23% para a precisão e de 34% a 66% para o <em>recall</em>. Ainda assim, o <em>recall</em> fica bem acima do observado no grupo do modelo, cujo intervalo vai de 7% a 18%.</p>
 <p>Se a precisão tivesse caído na mesma proporção no controle, onde não há inspeções, a explicação mais provável seria uma piora do modelo, e seria preciso investigar a causa. As métricas do grupo do modelo, sozinhas, não permitem distinguir as duas situações.</p>
@@ -649,28 +659,33 @@ Figura&nbsp;11.2: Precisão e recall no teste e em cada grupo durante o uso. Só
 <h3 data-number="11.3.2" class="anchored" data-anchor-id="o-efeito-das-inspeções"><span class="header-section-number">11.3.2</span> O efeito das inspeções</h3>
 <p>O sorteio também permite medir o efeito das inspeções. Como as 40 máquinas foram escolhidas ao acaso, a diferença entre os grupos no número de quebras por máquina se deve às inspeções e ao acaso do sorteio.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>cadastro <span class="op">=</span> pd.read_csv(<span class="st">'data/injetoras_maquinas.csv'</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>grupo_de <span class="op">=</span> previsoes.groupby(<span class="st">'id_maquina'</span>)[<span class="st">'grupo'</span>].first()</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>por_maquina <span class="op">=</span> (quebras[<span class="st">'id_maquina'</span>].value_counts()</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>               .reindex(cadastro[<span class="st">'id_maquina'</span>], fill_value<span class="op">=</span><span class="dv">0</span>).rename(<span class="st">'quebras'</span>).to_frame())</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>por_maquina[<span class="st">'grupo'</span>] <span class="op">=</span> grupo_de.reindex(por_maquina.index)</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> por_maquina.loc[por_maquina[<span class="st">'grupo'</span>] <span class="op">==</span> <span class="st">'controle'</span>, <span class="st">'quebras'</span>].to_numpy()</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> por_maquina.loc[por_maquina[<span class="st">'grupo'</span>] <span class="op">==</span> <span class="st">'modelo'</span>, <span class="st">'quebras'</span>].to_numpy()</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>reducao <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> m.mean() <span class="op">/</span> c.mean()</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">42</span>)</span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>simuladas <span class="op">=</span> [<span class="dv">1</span> <span class="op">-</span> rng.choice(m, <span class="bu">len</span>(m)).mean() <span class="op">/</span> rng.choice(c, <span class="bu">len</span>(c)).mean() <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5000</span>)]</span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>ic <span class="op">=</span> np.quantile(simuladas, [<span class="fl">0.025</span>, <span class="fl">0.975</span>])</span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>tab_efeito <span class="op">=</span> pd.DataFrame([</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    {<span class="st">'Grupo'</span>: <span class="st">'Controle'</span>, <span class="st">'Máquinas'</span>: <span class="bu">len</span>(c), <span class="st">'Quebras'</span>: c.<span class="bu">sum</span>(), <span class="st">'Quebras por máquina'</span>: <span class="bu">round</span>(c.mean(), <span class="dv">2</span>)},</span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    {<span class="st">'Grupo'</span>: <span class="st">'Modelo'</span>, <span class="st">'Máquinas'</span>: <span class="bu">len</span>(m), <span class="st">'Quebras'</span>: m.<span class="bu">sum</span>(), <span class="st">'Quebras por máquina'</span>: <span class="bu">round</span>(m.mean(), <span class="dv">2</span>)}])</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>cadastro <span class="op">=</span> pd.read_csv(<span class="st">'data/injetoras_maquinas.csv'</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>grupo_de <span class="op">=</span> previsoes.groupby(<span class="st">'id_maquina'</span>)[<span class="st">'grupo'</span>].first()</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>por_maquina <span class="op">=</span> (quebras[<span class="st">'id_maquina'</span>].value_counts()</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>               .reindex(cadastro[<span class="st">'id_maquina'</span>], fill_value<span class="op">=</span><span class="dv">0</span>).rename(<span class="st">'quebras'</span>).to_frame())</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>por_maquina[<span class="st">'grupo'</span>] <span class="op">=</span> grupo_de.reindex(por_maquina.index)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> por_maquina.loc[por_maquina[<span class="st">'grupo'</span>] <span class="op">==</span> <span class="st">'controle'</span>, <span class="st">'quebras'</span>].to_numpy()</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> por_maquina.loc[por_maquina[<span class="st">'grupo'</span>] <span class="op">==</span> <span class="st">'modelo'</span>, <span class="st">'quebras'</span>].to_numpy()</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>reducao <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> m.mean() <span class="op">/</span> c.mean()</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">42</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>simuladas <span class="op">=</span> [<span class="dv">1</span> <span class="op">-</span> rng.choice(m, <span class="bu">len</span>(m)).mean() <span class="op">/</span> rng.choice(c, <span class="bu">len</span>(c)).mean() <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5000</span>)]</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>ic <span class="op">=</span> np.quantile(simuladas, [<span class="fl">0.025</span>, <span class="fl">0.975</span>])</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>tab_efeito <span class="op">=</span> pd.DataFrame([</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    {<span class="st">'Grupo'</span>: <span class="st">'Controle'</span>, <span class="st">'Máquinas'</span>: <span class="bu">len</span>(c), <span class="st">'Quebras'</span>: c.<span class="bu">sum</span>(), <span class="st">'Quebras por máquina'</span>: <span class="bu">round</span>(c.mean(), <span class="dv">2</span>)},</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    {<span class="st">'Grupo'</span>: <span class="st">'Modelo'</span>, <span class="st">'Máquinas'</span>: <span class="bu">len</span>(m), <span class="st">'Quebras'</span>: m.<span class="bu">sum</span>(), <span class="st">'Quebras por máquina'</span>: <span class="bu">round</span>(m.mean(), <span class="dv">2</span>)}])</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-mon-efeito" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mon-efeito-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;11.3: Quebras de janeiro a junho de 2025, por grupo
+</figcaption>
+<div aria-describedby="tbl-mon-efeito-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
-<caption>Quebras de janeiro a junho de 2025, por grupo</caption>
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Grupo</th>
@@ -696,32 +711,35 @@ Figura&nbsp;11.2: Precisão e recall no teste e em cada grupo durante o uso. Só
 </table>
 </div>
 </div>
-<p>As máquinas do grupo do modelo quebraram 23% menos do que as do controle, com 0,90 quebras por máquina, contra 1,18. O intervalo de confiança de 95% vai de −20% a 48% e inclui o zero, de modo que o resultado é inconclusivo. As inspeções podem ter evitado quase metade das quebras ou nenhuma.</p>
-<p>Com os custos do capítulo de manutenção (R$ 500 por inspeção, R$ 2.000 por reparo planejado e R$ 10.000 por quebra), a estimativa corresponde a 44 quebras evitadas, no valor de R$ 440 mil. As inspeções e os reparos custaram R$ 402 mil. Por essa conta, o modelo praticamente empata, mas a incerteza sobre as quebras evitadas é grande demais para basear nela a decisão de manter ou desligar o modelo.</p>
+</figure>
+</div>
+</div>
+<p>As máquinas do grupo do modelo quebraram 23% menos do que as do controle (<a href="#tbl-mon-efeito" class="quarto-xref">Tabela&nbsp;<span>11.3</span></a>), com 0,90 quebras por máquina, contra 1,18. O intervalo de confiança de 95% vai de −20% a 48% e inclui o zero, de modo que o resultado é inconclusivo. As inspeções podem ter evitado quase metade das quebras ou nenhuma.</p>
+<p>Com os custos do <a href="02_classificacao_manutencao_preventiva.html" class="quarto-xref"><span>Capítulo 4</span></a> (R$ 500 por inspeção, R$ 2.000 por reparo planejado e R$ 10.000 por quebra), a estimativa corresponde a 44 quebras evitadas, no valor de R$ 440 mil. As inspeções e os reparos custaram R$ 402 mil. Por essa conta, o modelo praticamente empata, mas a incerteza sobre as quebras evitadas é grande demais para basear nela a decisão de manter ou desligar o modelo.</p>
 </section>
 <section id="sec-futuros" class="level3" data-number="11.3.3">
 <h3 data-number="11.3.3" class="anchored" data-anchor-id="sec-futuros"><span class="header-section-number">11.3.3</span> Por que seis meses não bastaram</h3>
 <p>As máquinas do controle quebraram em média 1,18 vezes no semestre, mas 17 das 40 não quebraram nenhuma vez, e a de pior resultado quebrou 6 vezes. Com essa variação, basta que o sorteio leve algumas das mais problemáticas para um lado ou para o outro para que a diferença mude bastante.</p>
 <p>Como a base é simulada, podemos ver esse acaso em ação. O arquivo <code>injetoras_futuros.csv</code> traz vinte versões do mesmo semestre, a primeira delas usada neste capítulo. Todas partem do mesmo passado e do mesmo modelo, com novos sorteios do grupo de controle e dos acontecimentos do dia a dia. Em cada versão, a simulação foi executada também sem o modelo, o que nenhuma fábrica consegue fazer.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>futuros <span class="op">=</span> pd.read_csv(<span class="st">'data/injetoras_futuros.csv'</span>)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>futuros[<span class="st">'estimada'</span>] <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> ((futuros[<span class="st">'quebras_modelo'</span>] <span class="op">/</span> <span class="dv">160</span>) <span class="op">/</span> (futuros[<span class="st">'quebras_controle'</span>] <span class="op">/</span> <span class="dv">40</span>))</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>custo_com <span class="op">=</span> (<span class="dv">500</span> <span class="op">*</span> futuros[<span class="st">'inspecoes'</span>] <span class="op">+</span> <span class="dv">2000</span> <span class="op">*</span> futuros[<span class="st">'reparos'</span>]</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>             <span class="op">+</span> <span class="dv">10_000</span> <span class="op">*</span> futuros[<span class="st">'quebras_com_modelo'</span>])</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>futuros[<span class="st">'economia'</span>] <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> custo_com <span class="op">/</span> (<span class="dv">10_000</span> <span class="op">*</span> futuros[<span class="st">'quebras_sem_modelo'</span>])</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>ordem <span class="op">=</span> futuros[<span class="st">'estimada'</span>].sort_values().index</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>cores <span class="op">=</span> [<span class="st">'C1'</span> <span class="cf">if</span> i <span class="op">==</span> <span class="dv">0</span> <span class="cf">else</span> <span class="st">'C0'</span> <span class="cf">for</span> i <span class="kw">in</span> ordem]</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">4</span>))</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>plt.bar(<span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">21</span>), <span class="dv">100</span> <span class="op">*</span> futuros.loc[ordem, <span class="st">'estimada'</span>], color<span class="op">=</span>cores)</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="dv">100</span> <span class="op">*</span> futuros[<span class="st">'estimada'</span>].mean(), color<span class="op">=</span><span class="st">'black'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, linewidth<span class="op">=</span><span class="fl">1.2</span>)</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>plt.text(<span class="fl">0.4</span>, <span class="dv">100</span> <span class="op">*</span> futuros[<span class="st">'estimada'</span>].mean() <span class="op">+</span> <span class="dv">1</span>, <span class="st">'Média das vinte versões'</span>)</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>plt.grid(axis<span class="op">=</span><span class="st">'x'</span>, visible<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>plt.xticks([])</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Versões do semestre, em ordem crescente (em laranja, a deste capítulo)'</span>)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Redução estimada (%)'</span>)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>futuros <span class="op">=</span> pd.read_csv(<span class="st">'data/injetoras_futuros.csv'</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>futuros[<span class="st">'estimada'</span>] <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> ((futuros[<span class="st">'quebras_modelo'</span>] <span class="op">/</span> <span class="dv">160</span>) <span class="op">/</span> (futuros[<span class="st">'quebras_controle'</span>] <span class="op">/</span> <span class="dv">40</span>))</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>custo_com <span class="op">=</span> (<span class="dv">500</span> <span class="op">*</span> futuros[<span class="st">'inspecoes'</span>] <span class="op">+</span> <span class="dv">2000</span> <span class="op">*</span> futuros[<span class="st">'reparos'</span>]</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>             <span class="op">+</span> <span class="dv">10_000</span> <span class="op">*</span> futuros[<span class="st">'quebras_com_modelo'</span>])</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>futuros[<span class="st">'economia'</span>] <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> custo_com <span class="op">/</span> (<span class="dv">10_000</span> <span class="op">*</span> futuros[<span class="st">'quebras_sem_modelo'</span>])</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>ordem <span class="op">=</span> futuros[<span class="st">'estimada'</span>].sort_values().index</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>cores <span class="op">=</span> [<span class="st">'C1'</span> <span class="cf">if</span> i <span class="op">==</span> <span class="dv">0</span> <span class="cf">else</span> <span class="st">'C0'</span> <span class="cf">for</span> i <span class="kw">in</span> ordem]</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">4</span>))</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>plt.bar(<span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">21</span>), <span class="dv">100</span> <span class="op">*</span> futuros.loc[ordem, <span class="st">'estimada'</span>], color<span class="op">=</span>cores)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="dv">100</span> <span class="op">*</span> futuros[<span class="st">'estimada'</span>].mean(), color<span class="op">=</span><span class="st">'black'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, linewidth<span class="op">=</span><span class="fl">1.2</span>)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>plt.text(<span class="fl">0.4</span>, <span class="dv">100</span> <span class="op">*</span> futuros[<span class="st">'estimada'</span>].mean() <span class="op">+</span> <span class="dv">1</span>, <span class="st">'Média das vinte versões'</span>)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>plt.grid(axis<span class="op">=</span><span class="st">'x'</span>, visible<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>plt.xticks([])</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Versões do semestre, em ordem crescente (em laranja, a deste capítulo)'</span>)</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Redução estimada (%)'</span>)</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-mon-futuros" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barras com a redução estimada das quebras em vinte versões do semestre, de cerca de 12% a 57%. A média é de 39%, e a versão usada no capítulo é a segunda menor, com 23%.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -736,12 +754,19 @@ Figura&nbsp;11.3: Redução das quebras estimada pelo grupo de controle em vinte
 </div>
 </div>
 <p>A redução estimada varia de 12% a 57%, com média de 39% (<a href="#fig-mon-futuros" class="quarto-xref">Figura&nbsp;<span>11.3</span></a>). A versão deste capítulo está entre as que subestimam o efeito, o que só se percebe na comparação com as demais. Na comparação com as versões sem o modelo, a economia média é de 24% e fica entre 13% e 34%. O modelo reduziu o custo em todas as versões, inclusive na deste capítulo.</p>
-<p>Como a fábrica só observa uma versão, a recomendação é manter o grupo de controle por mais tempo. Eu defenderia essa posição mesmo diante da pressão para inspecionar todas as máquinas, porque, sem o controle, a fábrica continuaria pagando pelas inspeções sem saber se elas funcionam. Cada mês adicional acrescenta quebras aos dois grupos e reduz a incerteza. Aumentar o grupo também ajuda, com o custo de deixar mais máquinas sem inspeção. Outra possibilidade é sortear as máquinas dentro de faixas de histórico de quebras, para que os dois grupos comecem mais parecidos.</p>
+<p>Como a fábrica só observa uma versão, a recomendação à gerência é manter o modelo em uso, com o grupo de controle por mais um semestre. Eu defenderia essa posição mesmo diante da pressão para inspecionar todas as máquinas, porque, sem o controle, a fábrica continuaria pagando pelas inspeções sem saber se elas funcionam. Cada mês adicional acrescenta quebras aos dois grupos e reduz a incerteza. Aumentar o grupo também ajuda, com o custo de deixar mais máquinas sem inspeção. Outra possibilidade é sortear as máquinas dentro de faixas de histórico de quebras, para que os dois grupos comecem mais parecidos.</p>
+<p>O grupo de controle precisa ser planejado antes da implantação, porque depois dela não há como recuperar o que teria acontecido sem a ação. Deixar máquinas em risco sem aviso só é aceitável quando a quebra traz apenas prejuízo financeiro. Se houver risco para pessoas, todas as máquinas apontadas devem ser inspecionadas, e o efeito precisa ser avaliado de outra forma, por exemplo com a implantação gradual por setor.</p>
 </section>
 </section>
 <section id="sec-sinais" class="level2" data-number="11.4">
 <h2 data-number="11.4" class="anchored" data-anchor-id="sec-sinais"><span class="header-section-number">11.4</span> O que acompanhar toda semana</h2>
-<p>O grupo de controle responde devagar, e a equipe precisa de sinais mais rápidos. A tabela reúne os principais e indica quando cada um fica disponível.</p>
+<p>O grupo de controle responde devagar, e a equipe precisa de sinais mais rápidos. A <a href="#tbl-mon-sinais" class="quarto-xref">Tabela&nbsp;<span>11.4</span></a> reúne os principais e indica quando cada um fica disponível.</p>
+<div id="tbl-mon-sinais" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mon-sinais-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;11.4: Sinais para acompanhar o modelo em uso
+</figcaption>
+<div aria-describedby="tbl-mon-sinais-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -783,37 +808,45 @@ Figura&nbsp;11.3: Redução das quebras estimada pelo grupo de controle em vinte
 </tr>
 </tbody>
 </table>
+</div>
+</figure>
+</div>
 <p>A proporção de inspeções que encontram problema substitui em parte a precisão, pois uma inspeção que encontra um componente gasto confirma o alerta sem esperar pela quebra. No semestre, isso aconteceu em 50% das inspeções. A taxa não tem um valor de referência no teste, já que não havia inspeções, e serve sobretudo para acompanhar a evolução. Ela também não diz se a máquina quebraria naquela semana.</p>
 </section>
 <section id="sec-entradas" class="level2" data-number="11.5">
 <h2 data-number="11.5" class="anchored" data-anchor-id="sec-entradas"><span class="header-section-number">11.5</span> Mudanças nos dados de entrada</h2>
-<p>A mudança nos dados que o modelo recebe, ou na relação entre eles e o resultado, é chamada de <em><a href="./glossario.html#gl-drift" class="termo" data-definicao="Drift. Mudança, ao longo do tempo, nos dados que o modelo recebe ou na relação entre eles e o resultado. Faz o modelo perder qualidade depois de implantado.">drift</a></em>. Uma medida comum para as variáveis de entrada é o <a href="./glossario.html#gl-psi" class="termo" data-definicao="PSI (índice de estabilidade populacional). Medida de quanto a distribuição de uma variável mudou entre dois períodos. Fica perto de zero quando nada mudou e, por convenção, indica mudança grande acima de 0,25. Do inglês population stability index.">índice de estabilidade populacional</a> (PSI, na sigla em inglês). Ele divide os valores de referência em faixas com o mesmo número de observações e compara a proporção de casos em cada faixa nos dois períodos:</p>
+<p>A mudança nos dados que o modelo recebe, ou na relação entre eles e o resultado, é chamada de <em><a href="./glossario.html#gl-drift" class="termo" data-definicao="Drift. Mudança, ao longo do tempo, nos dados que o modelo recebe ou na relação entre eles e o resultado. Faz o modelo perder qualidade depois de implantado.">drift</a></em>. Uma medida comum para as variáveis de entrada é o <a href="./glossario.html#gl-psi" class="termo" data-definicao="PSI (índice de estabilidade populacional). Medida de quanto a distribuição de uma variável mudou entre dois períodos. Fica perto de zero quando nada mudou e, por convenção, indica mudança grande acima de 0,25. Do inglês population stability index.">índice de estabilidade populacional</a> (PSI, na sigla em inglês). Ele divide os valores de referência em faixas com o mesmo número de observações e compara a proporção de casos em cada faixa nos dois períodos, na forma</p>
 <p><span class="math display">\[
 \text{PSI} = \sum_{i} (a_i - r_i)\,\ln\frac{a_i}{r_i},
 \]</span></p>
 <p>em que <span class="math inline">\(r_i\)</span> é a proporção de observações na faixa <span class="math inline">\(i\)</span> no período de referência e <span class="math inline">\(a_i\)</span>, a proporção no período atual. Um valor próximo de zero indica distribuições parecidas. Por convenção, valores acima de 0,10 pedem atenção e acima de 0,25 indicam uma mudança grande.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> psi(ref, atual, faixas<span class="op">=</span><span class="dv">10</span>):</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    cortes <span class="op">=</span> np.unique(np.nanquantile(ref, np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, faixas <span class="op">+</span> <span class="dv">1</span>)))</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    cortes[<span class="dv">0</span>], cortes[<span class="op">-</span><span class="dv">1</span>] <span class="op">=</span> <span class="op">-</span>np.inf, np.inf</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> proporcao(x):</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> x.dropna()</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> np.clip(np.histogram(x, cortes)[<span class="dv">0</span>] <span class="op">/</span> <span class="bu">len</span>(x), <span class="fl">0.001</span>, <span class="va">None</span>)</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    r, a <span class="op">=</span> proporcao(ref), proporcao(atual)</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ((a <span class="op">-</span> r) <span class="op">*</span> np.log(a <span class="op">/</span> r)).<span class="bu">sum</span>()</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>nomes <span class="op">=</span> {<span class="st">'temp_oleo_7d'</span>: <span class="st">'Temperatura do óleo'</span>, <span class="st">'pressao_7d'</span>: <span class="st">'Pressão'</span>,</span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>         <span class="st">'atraso_ciclo_7d'</span>: <span class="st">'Atraso do ciclo'</span>, <span class="st">'vibracao_7d'</span>: <span class="st">'Vibração'</span>,</span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>         <span class="st">'horas_7d'</span>: <span class="st">'Horas de uso na semana'</span>, <span class="st">'dias_desde_manut'</span>: <span class="st">'Dias desde a manutenção'</span>}</span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>mes <span class="op">=</span> previsoes[<span class="st">'segunda'</span>].dt.to_period(<span class="st">'M'</span>)</span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>tab_psi <span class="op">=</span> pd.DataFrame({m.strftime(<span class="st">'%m/%Y'</span>): {nome: psi(referencia[v], d[v]) <span class="cf">for</span> v, nome <span class="kw">in</span> nomes.items()}</span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>                        <span class="cf">for</span> m, d <span class="kw">in</span> previsoes.groupby(mes)}).<span class="bu">round</span>(<span class="dv">2</span>)</span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>tab_psi <span class="op">=</span> tab_psi.reset_index(names<span class="op">=</span><span class="st">'Variável'</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> psi(ref, atual, faixas<span class="op">=</span><span class="dv">10</span>):</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    cortes <span class="op">=</span> np.unique(np.nanquantile(ref, np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, faixas <span class="op">+</span> <span class="dv">1</span>)))</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    cortes[<span class="dv">0</span>], cortes[<span class="op">-</span><span class="dv">1</span>] <span class="op">=</span> <span class="op">-</span>np.inf, np.inf</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> proporcao(x):</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> x.dropna()</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> np.clip(np.histogram(x, cortes)[<span class="dv">0</span>] <span class="op">/</span> <span class="bu">len</span>(x), <span class="fl">0.001</span>, <span class="va">None</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    r, a <span class="op">=</span> proporcao(ref), proporcao(atual)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ((a <span class="op">-</span> r) <span class="op">*</span> np.log(a <span class="op">/</span> r)).<span class="bu">sum</span>()</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>nomes <span class="op">=</span> {<span class="st">'temp_oleo_7d'</span>: <span class="st">'Temperatura do óleo'</span>, <span class="st">'pressao_7d'</span>: <span class="st">'Pressão'</span>,</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>         <span class="st">'atraso_ciclo_7d'</span>: <span class="st">'Atraso do ciclo'</span>, <span class="st">'vibracao_7d'</span>: <span class="st">'Vibração'</span>,</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>         <span class="st">'horas_7d'</span>: <span class="st">'Horas de uso na semana'</span>, <span class="st">'dias_desde_manut'</span>: <span class="st">'Dias desde a manutenção'</span>}</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>mes <span class="op">=</span> previsoes[<span class="st">'segunda'</span>].dt.to_period(<span class="st">'M'</span>)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>tab_psi <span class="op">=</span> pd.DataFrame({m.strftime(<span class="st">'%m/%Y'</span>): {nome: psi(referencia[v], d[v]) <span class="cf">for</span> v, nome <span class="kw">in</span> nomes.items()}</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>                        <span class="cf">for</span> m, d <span class="kw">in</span> previsoes.groupby(mes)}).<span class="bu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>tab_psi <span class="op">=</span> tab_psi.reset_index(names<span class="op">=</span><span class="st">'Variável'</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-mon-psi" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mon-psi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;11.5: PSI de cada mês em relação a 2023 e 2024
+</figcaption>
+<div aria-describedby="tbl-mon-psi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
-<caption>PSI de cada mês em relação a 2023 e 2024</caption>
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Variável</th>
@@ -884,39 +917,42 @@ Figura&nbsp;11.3: Redução das quebras estimada pelo grupo de controle em vinte
 </table>
 </div>
 </div>
-<p>A temperatura do óleo dispara o alerta desde janeiro, e os dias desde a manutenção, a partir de maio. As demais variáveis ficam abaixo ou pouco acima de 0,10. A tabela, porém, exagera a mudança na temperatura e não mostra um problema na vibração.</p>
+</figure>
+</div>
+</div>
+<p>Na <a href="#tbl-mon-psi" class="quarto-xref">Tabela&nbsp;<span>11.5</span></a>, a temperatura do óleo dispara o alerta desde janeiro, e os dias desde a manutenção, a partir de maio. As demais variáveis ficam abaixo ou pouco acima de 0,10. A tabela, porém, exagera a mudança na temperatura e não mostra um problema na vibração.</p>
 <section id="temperatura-e-vibração" class="level3" data-number="11.5.1">
 <h3 data-number="11.5.1" class="anchored" data-anchor-id="temperatura-e-vibração"><span class="header-section-number">11.5.1</span> Temperatura e vibração</h3>
 <p>No caso da temperatura, a referência reúne os dois anos anteriores inteiros, enquanto cada mês de 2025 representa uma só estação. O óleo fica mais quente no verão e mais frio no inverno, como em todos os anos. A comparação adequada é com os mesmos meses dos anos anteriores, e nela o PSI da temperatura fica próximo de zero (<a href="#fig-mon-psi" class="quarto-xref">Figura&nbsp;<span>11.4</span></a>, à esquerda).</p>
 <p>Na vibração, o PSI da fábrica toda permanece baixo. Quando a conta é feita por setor, o de Tampas ultrapassa 0,25 em fevereiro e continua assim (<a href="#fig-mon-psi" class="quarto-xref">Figura&nbsp;<span>11.4</span></a>, à direita). As máquinas dos outros setores, que são a maioria, escondiam a mudança.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>meses <span class="op">=</span> <span class="bu">sorted</span>(mes.unique())</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>rotulos <span class="op">=</span> [m.strftime(<span class="st">'%m/%Y'</span>) <span class="cf">for</span> m <span class="kw">in</span> meses]</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>por_mes <span class="op">=</span> [previsoes[mes <span class="op">==</span> m] <span class="cf">for</span> m <span class="kw">in</span> meses]</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>ref_mes <span class="op">=</span> [referencia[referencia[<span class="st">'segunda'</span>].dt.month <span class="op">==</span> m.month] <span class="cf">for</span> m <span class="kw">in</span> meses]</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>tampas <span class="op">=</span> <span class="kw">lambda</span> d: d.loc[d[<span class="st">'setor'</span>] <span class="op">==</span> <span class="st">'Tampas'</span>, <span class="st">'vibracao_7d'</span>]</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>series <span class="op">=</span> {</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Temperatura do óleo'</span>: {</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Dois anos inteiros'</span>: [psi(referencia[<span class="st">'temp_oleo_7d'</span>], d[<span class="st">'temp_oleo_7d'</span>]) <span class="cf">for</span> d <span class="kw">in</span> por_mes],</span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Mesmo mês de 2023 e 2024'</span>: [psi(r[<span class="st">'temp_oleo_7d'</span>], d[<span class="st">'temp_oleo_7d'</span>])</span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>                                     <span class="cf">for</span> r, d <span class="kw">in</span> <span class="bu">zip</span>(ref_mes, por_mes)]},</span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Vibração'</span>: {</span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Setor de Tampas'</span>: [psi(tampas(referencia), tampas(d)) <span class="cf">for</span> d <span class="kw">in</span> por_mes],</span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Fábrica toda'</span>: [psi(referencia[<span class="st">'vibracao_7d'</span>], d[<span class="st">'vibracao_7d'</span>]) <span class="cf">for</span> d <span class="kw">in</span> por_mes]}}</span>
-<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">4</span>))</span>
-<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (titulo, linhas) <span class="kw">in</span> <span class="bu">zip</span>(axes, series.items()):</span>
-<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> nome, valores <span class="kw">in</span> linhas.items():</span>
-<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>        ax.plot(rotulos, valores, marker<span class="op">=</span><span class="st">'o'</span>, label<span class="op">=</span>nome)</span>
-<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>    ax.axhline(<span class="fl">0.25</span>, color<span class="op">=</span><span class="st">'black'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>    ax.set_title(titulo)</span>
-<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>    ax.set_ylim(<span class="dv">0</span>, <span class="fl">1.75</span> <span class="cf">if</span> titulo.startswith(<span class="st">'Temp'</span>) <span class="cf">else</span> <span class="fl">0.65</span>)</span>
-<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>    ax.tick_params(axis<span class="op">=</span><span class="st">'x'</span>, labelsize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>    ax.legend(title<span class="op">=</span><span class="st">''</span>, loc<span class="op">=</span><span class="st">'upper right'</span>)</span>
-<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">'PSI'</span>)</span>
-<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>meses <span class="op">=</span> <span class="bu">sorted</span>(mes.unique())</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>rotulos <span class="op">=</span> [m.strftime(<span class="st">'%m/%Y'</span>) <span class="cf">for</span> m <span class="kw">in</span> meses]</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>por_mes <span class="op">=</span> [previsoes[mes <span class="op">==</span> m] <span class="cf">for</span> m <span class="kw">in</span> meses]</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>ref_mes <span class="op">=</span> [referencia[referencia[<span class="st">'segunda'</span>].dt.month <span class="op">==</span> m.month] <span class="cf">for</span> m <span class="kw">in</span> meses]</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>tampas <span class="op">=</span> <span class="kw">lambda</span> d: d.loc[d[<span class="st">'setor'</span>] <span class="op">==</span> <span class="st">'Tampas'</span>, <span class="st">'vibracao_7d'</span>]</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>series <span class="op">=</span> {</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Temperatura do óleo'</span>: {</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Dois anos inteiros'</span>: [psi(referencia[<span class="st">'temp_oleo_7d'</span>], d[<span class="st">'temp_oleo_7d'</span>]) <span class="cf">for</span> d <span class="kw">in</span> por_mes],</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Mesmo mês de 2023 e 2024'</span>: [psi(r[<span class="st">'temp_oleo_7d'</span>], d[<span class="st">'temp_oleo_7d'</span>])</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>                                     <span class="cf">for</span> r, d <span class="kw">in</span> <span class="bu">zip</span>(ref_mes, por_mes)]},</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Vibração'</span>: {</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Setor de Tampas'</span>: [psi(tampas(referencia), tampas(d)) <span class="cf">for</span> d <span class="kw">in</span> por_mes],</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Fábrica toda'</span>: [psi(referencia[<span class="st">'vibracao_7d'</span>], d[<span class="st">'vibracao_7d'</span>]) <span class="cf">for</span> d <span class="kw">in</span> por_mes]}}</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">4</span>))</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (titulo, linhas) <span class="kw">in</span> <span class="bu">zip</span>(axes, series.items()):</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> nome, valores <span class="kw">in</span> linhas.items():</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>        ax.plot(rotulos, valores, marker<span class="op">=</span><span class="st">'o'</span>, label<span class="op">=</span>nome)</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    ax.axhline(<span class="fl">0.25</span>, color<span class="op">=</span><span class="st">'black'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    ax.set_title(titulo)</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    ax.set_ylim(<span class="dv">0</span>, <span class="fl">1.75</span> <span class="cf">if</span> titulo.startswith(<span class="st">'Temp'</span>) <span class="cf">else</span> <span class="fl">0.65</span>)</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    ax.tick_params(axis<span class="op">=</span><span class="st">'x'</span>, labelsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    ax.legend(title<span class="op">=</span><span class="st">''</span>, loc<span class="op">=</span><span class="st">'upper right'</span>)</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">'PSI'</span>)</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-mon-psi" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dois gráficos de linhas de janeiro a junho de 2025. À esquerda, o PSI da temperatura chega a 1,2 em janeiro na comparação com os dois anos inteiros e fica perto de zero na comparação com o mesmo mês. À direita, o PSI da vibração fica acima de 0,3 em Tampas a partir de fevereiro e abaixo de 0,1 na fábrica toda.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -932,35 +968,22 @@ Figura&nbsp;11.4: PSI mensal da temperatura do óleo, conforme a referência usa
 </div>
 <p>Quando uma variável muda em um único setor, de uma semana para outra, a primeira hipótese é um problema de medição. A equipe confirmou que os sensores de vibração de Tampas foram recalibrados em 13 de janeiro. Para estimar o tamanho da mudança, comparamos cada máquina com ela mesma antes e depois dessa data e usamos os outros setores como referência.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>um_mes <span class="op">=</span> pd.Timedelta(days<span class="op">=</span><span class="dv">28</span>)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>calibracao <span class="op">=</span> pd.Timestamp(<span class="st">'2025-01-13'</span>)</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>anteriores <span class="op">=</span> pd.read_csv(<span class="st">'data/injetoras_leituras.csv'</span>, parse_dates<span class="op">=</span>[<span class="st">'data'</span>])</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>vib <span class="op">=</span> pd.concat([anteriores, leituras]).merge(cadastro[[<span class="st">'id_maquina'</span>, <span class="st">'setor'</span>]], on<span class="op">=</span><span class="st">'id_maquina'</span>)</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>vib <span class="op">=</span> vib[vib[<span class="st">'data'</span>].between(calibracao <span class="op">-</span> um_mes, calibracao <span class="op">+</span> um_mes)]</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>medias <span class="op">=</span> (vib.assign(depois<span class="op">=</span>vib[<span class="st">'data'</span>] <span class="op">&gt;=</span> calibracao)</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>             .pivot_table(index<span class="op">=</span>[<span class="st">'setor'</span>, <span class="st">'id_maquina'</span>], columns<span class="op">=</span><span class="st">'depois'</span>, values<span class="op">=</span><span class="st">'vibracao'</span>))</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>razao <span class="op">=</span> (medias[<span class="va">True</span>] <span class="op">/</span> medias[<span class="va">False</span>]).groupby(<span class="st">'setor'</span>).median()</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>fator <span class="op">=</span> razao[<span class="st">'Tampas'</span>] <span class="op">/</span> razao.drop(<span class="st">'Tampas'</span>).mean()</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Vibração em Tampas depois da calibração: </span><span class="sc">{</span>fmt_dec(<span class="dv">100</span> <span class="op">*</span> (fator <span class="op">-</span> <span class="dv">1</span>), <span class="dv">0</span>)<span class="sc">}</span><span class="ss">% maior"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Vibração em Tampas depois da calibração: 15% maior</code></pre>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>um_mes <span class="op">=</span> pd.Timedelta(days<span class="op">=</span><span class="dv">28</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>calibracao <span class="op">=</span> pd.Timestamp(<span class="st">'2025-01-13'</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>anteriores <span class="op">=</span> pd.read_csv(<span class="st">'data/injetoras_leituras.csv'</span>, parse_dates<span class="op">=</span>[<span class="st">'data'</span>])</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>vib <span class="op">=</span> pd.concat([anteriores, leituras]).merge(cadastro[[<span class="st">'id_maquina'</span>, <span class="st">'setor'</span>]], on<span class="op">=</span><span class="st">'id_maquina'</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>vib <span class="op">=</span> vib[vib[<span class="st">'data'</span>].between(calibracao <span class="op">-</span> um_mes, calibracao <span class="op">+</span> um_mes)]</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>medias <span class="op">=</span> (vib.assign(depois<span class="op">=</span>vib[<span class="st">'data'</span>] <span class="op">&gt;=</span> calibracao)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>             .pivot_table(index<span class="op">=</span>[<span class="st">'setor'</span>, <span class="st">'id_maquina'</span>], columns<span class="op">=</span><span class="st">'depois'</span>, values<span class="op">=</span><span class="st">'vibracao'</span>))</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>razao <span class="op">=</span> (medias[<span class="va">True</span>] <span class="op">/</span> medias[<span class="va">False</span>]).groupby(<span class="st">'setor'</span>).median()</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>fator <span class="op">=</span> razao[<span class="st">'Tampas'</span>] <span class="op">/</span> razao.drop(<span class="st">'Tampas'</span>).mean()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>As leituras de Tampas passaram a ser 15% maiores, sem mudança equivalente nos outros setores. Para saber se isso afetou as previsões, a equipe corrigiu as leituras, dividindo-as por esse fator, e calculou de novo a probabilidade de cada semana. O resultado está na coluna <code>prob_corrigida</code> do arquivo de previsões.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>em_tampas <span class="op">=</span> previsoes[(previsoes[<span class="st">'setor'</span>] <span class="op">==</span> <span class="st">'Tampas'</span>) <span class="op">&amp;</span> (previsoes[<span class="st">'segunda'</span>] <span class="op">&gt;</span> calibracao)]</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>com_erro <span class="op">=</span> em_tampas[<span class="st">'alerta'</span>]</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>corrigido <span class="op">=</span> em_tampas[<span class="st">'prob_corrigida'</span>] <span class="op">&gt;=</span> <span class="fl">0.10</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>a_mais <span class="op">=</span> em_tampas[com_erro <span class="op">&amp;</span> <span class="op">~</span>corrigido]      <span class="co"># só existem por causa da recalibração</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Alertas em Tampas com as leituras recalibradas:"</span>, com_erro.<span class="bu">sum</span>())</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Alertas em Tampas com as leituras recalibradas: 135</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Alertas em Tampas com as leituras corrigidas:"</span>, corrigido.<span class="bu">sum</span>())</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Alertas em Tampas com as leituras corrigidas: 103</code></pre>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>em_tampas <span class="op">=</span> previsoes[(previsoes[<span class="st">'setor'</span>] <span class="op">==</span> <span class="st">'Tampas'</span>) <span class="op">&amp;</span> (previsoes[<span class="st">'segunda'</span>] <span class="op">&gt;</span> calibracao)]</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>com_erro <span class="op">=</span> em_tampas[<span class="st">'alerta'</span>]</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>corrigido <span class="op">=</span> em_tampas[<span class="st">'prob_corrigida'</span>] <span class="op">&gt;=</span> <span class="fl">0.10</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>a_mais <span class="op">=</span> em_tampas[com_erro <span class="op">&amp;</span> <span class="op">~</span>corrigido]      <span class="co"># só existem por causa da recalibração</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>O modelo emitiu 135 alertas em Tampas depois da recalibração, contra 103 que teria emitido com as leituras corrigidas. Dos 38 alertas que só existiram por causa da nova escala, 30 levaram a uma inspeção, e apenas 5 delas encontraram problema. O erro de medição, portanto, consumiu trabalho da equipe em máquinas que, na maior parte, não precisavam dele.</p>
 <p>A correção deve ser feita no dado, antes do cálculo das variáveis. Treinar o modelo de novo com as leituras sem correção não resolveria, porque o histórico de Tampas passaria a misturar duas escalas de medida.</p>
@@ -969,19 +992,24 @@ Figura&nbsp;11.4: PSI mensal da temperatura do óleo, conforme a referência usa
 <h3 data-number="11.5.2" class="anchored" data-anchor-id="a-preventiva-de-120-dias"><span class="header-section-number">11.5.2</span> A preventiva de 120 dias</h3>
 <p>A mudança nos dias desde a manutenção tem uma causa conhecida. Em abril, a fábrica ampliou o intervalo da preventiva de 90 para 120 dias para reduzir paradas programadas. O grupo de controle permite observar o que aconteceu com as quebras, porque nele não há inspeções que as evitem.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>previsoes[<span class="st">'trimestre'</span>] <span class="op">=</span> np.where(previsoes[<span class="st">'segunda'</span>] <span class="op">&lt;</span> <span class="st">'2025-04-01'</span>, <span class="st">'Jan–mar'</span>, <span class="st">'Abr–jun'</span>)</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>tab_prev <span class="op">=</span> (previsoes.groupby([<span class="st">'trimestre'</span>, <span class="st">'grupo'</span>], sort<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>            .agg(quebras<span class="op">=</span>(<span class="st">'quebrou'</span>, <span class="st">'sum'</span>), semanas<span class="op">=</span>(<span class="st">'quebrou'</span>, <span class="st">'size'</span>)).reset_index())</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>tab_prev[<span class="st">'taxa'</span>] <span class="op">=</span> (<span class="dv">100</span> <span class="op">*</span> tab_prev[<span class="st">'quebras'</span>] <span class="op">/</span> tab_prev[<span class="st">'semanas'</span>]).<span class="bu">round</span>(<span class="dv">1</span>)</span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>tab_prev <span class="op">=</span> (tab_prev.pivot(index<span class="op">=</span><span class="st">'grupo'</span>, columns<span class="op">=</span><span class="st">'trimestre'</span>, values<span class="op">=</span><span class="st">'taxa'</span>)</span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>            [[<span class="st">'Jan–mar'</span>, <span class="st">'Abr–jun'</span>]].reset_index())</span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>tab_prev[<span class="st">'grupo'</span>] <span class="op">=</span> tab_prev[<span class="st">'grupo'</span>].<span class="bu">map</span>({<span class="st">'controle'</span>: <span class="st">'Controle'</span>, <span class="st">'modelo'</span>: <span class="st">'Modelo'</span>})</span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>tab_prev.columns <span class="op">=</span> [<span class="st">'Grupo'</span>, <span class="st">'Jan–mar (%)'</span>, <span class="st">'Abr–jun (%)'</span>]</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>previsoes[<span class="st">'trimestre'</span>] <span class="op">=</span> np.where(previsoes[<span class="st">'segunda'</span>] <span class="op">&lt;</span> <span class="st">'2025-04-01'</span>, <span class="st">'Jan–mar'</span>, <span class="st">'Abr–jun'</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>tab_prev <span class="op">=</span> (previsoes.groupby([<span class="st">'trimestre'</span>, <span class="st">'grupo'</span>], sort<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>            .agg(quebras<span class="op">=</span>(<span class="st">'quebrou'</span>, <span class="st">'sum'</span>), semanas<span class="op">=</span>(<span class="st">'quebrou'</span>, <span class="st">'size'</span>)).reset_index())</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>tab_prev[<span class="st">'taxa'</span>] <span class="op">=</span> (<span class="dv">100</span> <span class="op">*</span> tab_prev[<span class="st">'quebras'</span>] <span class="op">/</span> tab_prev[<span class="st">'semanas'</span>]).<span class="bu">round</span>(<span class="dv">1</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>tab_prev <span class="op">=</span> (tab_prev.pivot(index<span class="op">=</span><span class="st">'grupo'</span>, columns<span class="op">=</span><span class="st">'trimestre'</span>, values<span class="op">=</span><span class="st">'taxa'</span>)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>            [[<span class="st">'Jan–mar'</span>, <span class="st">'Abr–jun'</span>]].reset_index())</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>tab_prev[<span class="st">'grupo'</span>] <span class="op">=</span> tab_prev[<span class="st">'grupo'</span>].<span class="bu">map</span>({<span class="st">'controle'</span>: <span class="st">'Controle'</span>, <span class="st">'modelo'</span>: <span class="st">'Modelo'</span>})</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>tab_prev.columns <span class="op">=</span> [<span class="st">'Grupo'</span>, <span class="st">'Jan–mar (%)'</span>, <span class="st">'Abr–jun (%)'</span>]</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-mon-preventiva" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mon-preventiva-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;11.6: Semanas com quebra, por trimestre e grupo
+</figcaption>
+<div aria-describedby="tbl-mon-preventiva-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
-<caption>Semanas com quebra, por trimestre e grupo</caption>
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Grupo</th>
@@ -1004,13 +1032,22 @@ Figura&nbsp;11.4: PSI mensal da temperatura do óleo, conforme a referência usa
 </table>
 </div>
 </div>
-<p>A proporção de semanas com quebra passou de 2,7% para 6,3% no controle e de 3,0% para 4,1% no grupo do modelo. Também aumentou a parte das inspeções que encontra problema, de 38% para 66%, o que é compatível com máquinas mais gastas. São poucos casos no controle (14 e 30 quebras), e outros fatores mudaram entre os trimestres, de modo que a comparação não prova que a causa foi a preventiva. Mesmo assim, os indícios apontam na mesma direção e justificam rever a decisão.</p>
+</figure>
+</div>
+</div>
+<p>A proporção de semanas com quebra passou de 2,7% para 6,3% no controle (<a href="#tbl-mon-preventiva" class="quarto-xref">Tabela&nbsp;<span>11.6</span></a>) e de 3,0% para 4,1% no grupo do modelo. Também aumentou a parte das inspeções que encontra problema, de 38% para 66%, o que é compatível com máquinas mais gastas. São poucos casos no controle (14 e 30 quebras), e outros fatores mudaram entre os trimestres, de modo que a comparação não prova que a causa foi a preventiva. Mesmo assim, os indícios apontam na mesma direção e justificam rever a decisão.</p>
 <p>Nesse caso, não há erro de medição a corrigir. O que mudou foi a rotina da fábrica, e a decisão sobre o intervalo cabe à gerência de manutenção. Um novo treinamento poderia ajustar as previsões à nova rotina, mas não reduziria o desgaste acumulado entre as preventivas.</p>
 </section>
 </section>
 <section id="sec-reagir" class="level2" data-number="11.6">
 <h2 data-number="11.6" class="anchored" data-anchor-id="sec-reagir"><span class="header-section-number">11.6</span> Como reagir</h2>
-<p>As mudanças encontradas pediram respostas diferentes, e em nenhuma delas o primeiro passo foi treinar o modelo de novo. A tabela inclui também as duas leituras possíveis de uma queda na precisão.</p>
+<p>As mudanças encontradas pediram respostas diferentes, e em nenhuma delas o primeiro passo foi treinar o modelo de novo. A <a href="#tbl-mon-reagir" class="quarto-xref">Tabela&nbsp;<span>11.7</span></a> inclui também as duas leituras possíveis de uma queda na precisão. Os limites do PSI são convenções e não consideram o custo de cada mudança, e funcionam melhor como ponto de partida para investigar a causa do que como gatilho automático.</p>
+<div id="tbl-mon-reagir" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mon-reagir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;11.7: Situações encontradas e a resposta a cada uma
+</figcaption>
+<div aria-describedby="tbl-mon-reagir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1052,54 +1089,52 @@ Figura&nbsp;11.4: PSI mensal da temperatura do óleo, conforme a referência usa
 </tr>
 </tbody>
 </table>
+</div>
+</figure>
+</div>
 <p>O limiar é uma decisão à parte. Ele depende dos custos da inspeção, do reparo e da quebra e deve ser recalculado quando esses valores mudam, mesmo que o modelo continue bom.</p>
 <section id="sec-retreino" class="level3" data-number="11.6.1">
 <h3 data-number="11.6.1" class="anchored" data-anchor-id="sec-retreino"><span class="header-section-number">11.6.1</span> O cuidado ao treinar de novo</h3>
 <p>Em algum momento, o modelo precisará ser atualizado com dados recentes, e o efeito descrito na <a href="#sec-paradoxo" class="quarto-xref"><span>Seção 11.2</span></a> reaparece. A INJ-107 entraria no novo treinamento como uma máquina com vibração crescente que não quebrou. Com muitos casos assim, o novo modelo aprenderia que vibração crescente não é sinal de risco, e o sucesso do primeiro modelo prejudicaria o segundo.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>consertada <span class="op">=</span> previsoes[<span class="st">'resultado'</span>] <span class="op">==</span> <span class="st">'problema encontrado'</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Semanas em que o reparo impede saber se a máquina quebraria:"</span>, consertada.<span class="bu">sum</span>())</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Semanas em que o reparo impede saber se a máquina quebraria: 134</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>consertada <span class="op">=</span> previsoes[<span class="st">'resultado'</span>] <span class="op">==</span> <span class="st">'problema encontrado'</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>treino_novo <span class="op">=</span> previsoes[<span class="op">~</span>consertada]</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>treino_novo <span class="op">=</span> previsoes[<span class="op">~</span>consertada]</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>O mais simples é retirar do treinamento as semanas em que a inspeção levou a um reparo, porque não sabemos o que teria acontecido nelas. Essa solução tem um custo, já que descarta justamente os casos de maior risco, e o novo modelo tenderia a subestimar esse risco. O grupo de controle volta a ser útil aqui, por conter máquinas de alto risco cujo desfecho foi observado. Antes da troca, o modelo novo e o atual devem ser comparados no grupo de controle, pela mesma razão.</p>
+<p>O mais simples é retirar do treinamento as semanas em que a inspeção levou a um reparo, porque não sabemos o que teria acontecido nelas. No semestre, foram 134 semanas. Essa solução tem um custo, já que descarta justamente os casos de maior risco, e o novo modelo tenderia a subestimar esse risco. O grupo de controle volta a ser útil aqui, por conter máquinas de alto risco cujo desfecho foi observado. Antes da troca, o modelo novo e o atual devem ser comparados no grupo de controle, pela mesma razão.</p>
 </section>
 </section>
 <section id="sec-painel" class="level2" data-number="11.7">
 <h2 data-number="11.7" class="anchored" data-anchor-id="sec-painel"><span class="header-section-number">11.7</span> O painel da equipe</h2>
 <p>Os sinais das seções anteriores cabem em um painel de quatro gráficos, atualizado a cada segunda-feira (<a href="#fig-mon-painel" class="quarto-xref">Figura&nbsp;<span>11.5</span></a>).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> previsoes.assign(mes<span class="op">=</span>mes)</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>por_semana <span class="op">=</span> g[g[<span class="st">'grupo'</span>] <span class="op">==</span> <span class="st">'modelo'</span>].groupby(<span class="st">'mes'</span>).agg(a<span class="op">=</span>(<span class="st">'alerta'</span>, <span class="st">'sum'</span>), s<span class="op">=</span>(<span class="st">'segunda'</span>, <span class="st">'nunique'</span>))</span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>encontrou <span class="op">=</span> (feitas[<span class="st">'resultado'</span>] <span class="op">==</span> <span class="st">'problema encontrado'</span>).groupby(feitas[<span class="st">'segunda'</span>].dt.to_period(<span class="st">'M'</span>)).mean()</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>taxa <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> g.pivot_table(index<span class="op">=</span><span class="st">'mes'</span>, columns<span class="op">=</span><span class="st">'grupo'</span>, values<span class="op">=</span><span class="st">'quebrou'</span>)</span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">6</span>))</span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>, <span class="dv">0</span>].bar(rotulos, por_semana[<span class="st">'a'</span>] <span class="op">/</span> por_semana[<span class="st">'s'</span>])</span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>, <span class="dv">0</span>].set_title(<span class="st">'Alertas por semana'</span>)</span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>, <span class="dv">1</span>].bar(rotulos, <span class="dv">100</span> <span class="op">*</span> encontrou)</span>
-<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>, <span class="dv">1</span>].set_title(<span class="st">'Inspeções que encontram problema (%)'</span>)</span>
-<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">0</span>].plot(rotulos, taxa[<span class="st">'controle'</span>], marker<span class="op">=</span><span class="st">'o'</span>, label<span class="op">=</span><span class="st">'Controle'</span>)</span>
-<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">0</span>].plot(rotulos, taxa[<span class="st">'modelo'</span>], marker<span class="op">=</span><span class="st">'o'</span>, label<span class="op">=</span><span class="st">'Modelo'</span>)</span>
-<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">0</span>].set_title(<span class="st">'Semanas com quebra (%)'</span>)</span>
-<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">0</span>].set_ylim(<span class="dv">0</span>, <span class="va">None</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">0</span>].legend(title<span class="op">=</span><span class="st">''</span>)</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">1</span>].plot(rotulos, series[<span class="st">'Vibração'</span>][<span class="st">'Setor de Tampas'</span>], marker<span class="op">=</span><span class="st">'o'</span>, label<span class="op">=</span><span class="st">'Vibração em Tampas'</span>)</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">1</span>].plot(rotulos, [psi(r[<span class="st">'dias_desde_manut'</span>], d[<span class="st">'dias_desde_manut'</span>])</span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>                          <span class="cf">for</span> r, d <span class="kw">in</span> <span class="bu">zip</span>(ref_mes, por_mes)], marker<span class="op">=</span><span class="st">'o'</span>, label<span class="op">=</span><span class="st">'Dias desde a manutenção'</span>)</span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">1</span>].axhline(<span class="fl">0.25</span>, color<span class="op">=</span><span class="st">'black'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">1</span>].set_title(<span class="st">'PSI'</span>)</span>
-<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">1</span>].set_ylim(<span class="dv">0</span>, <span class="dv">1</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">1</span>].legend(title<span class="op">=</span><span class="st">''</span>, loc<span class="op">=</span><span class="st">'upper left'</span>)</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax <span class="kw">in</span> axes.ravel():</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    ax.tick_params(axis<span class="op">=</span><span class="st">'x'</span>, labelsize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax <span class="kw">in</span> axes[<span class="dv">0</span>]:</span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    ax.grid(axis<span class="op">=</span><span class="st">'x'</span>, visible<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> previsoes.assign(mes<span class="op">=</span>mes)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>por_semana <span class="op">=</span> g[g[<span class="st">'grupo'</span>] <span class="op">==</span> <span class="st">'modelo'</span>].groupby(<span class="st">'mes'</span>).agg(a<span class="op">=</span>(<span class="st">'alerta'</span>, <span class="st">'sum'</span>), s<span class="op">=</span>(<span class="st">'segunda'</span>, <span class="st">'nunique'</span>))</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>encontrou <span class="op">=</span> (feitas[<span class="st">'resultado'</span>] <span class="op">==</span> <span class="st">'problema encontrado'</span>).groupby(feitas[<span class="st">'segunda'</span>].dt.to_period(<span class="st">'M'</span>)).mean()</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>taxa <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> g.pivot_table(index<span class="op">=</span><span class="st">'mes'</span>, columns<span class="op">=</span><span class="st">'grupo'</span>, values<span class="op">=</span><span class="st">'quebrou'</span>)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">6</span>))</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>, <span class="dv">0</span>].bar(rotulos, por_semana[<span class="st">'a'</span>] <span class="op">/</span> por_semana[<span class="st">'s'</span>])</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>, <span class="dv">0</span>].set_title(<span class="st">'Alertas por semana'</span>)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>, <span class="dv">1</span>].bar(rotulos, <span class="dv">100</span> <span class="op">*</span> encontrou)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>, <span class="dv">1</span>].set_title(<span class="st">'Inspeções que encontram problema (%)'</span>)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">0</span>].plot(rotulos, taxa[<span class="st">'controle'</span>], marker<span class="op">=</span><span class="st">'o'</span>, label<span class="op">=</span><span class="st">'Controle'</span>)</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">0</span>].plot(rotulos, taxa[<span class="st">'modelo'</span>], marker<span class="op">=</span><span class="st">'o'</span>, label<span class="op">=</span><span class="st">'Modelo'</span>)</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">0</span>].set_title(<span class="st">'Semanas com quebra (%)'</span>)</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">0</span>].set_ylim(<span class="dv">0</span>, <span class="va">None</span>)</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">0</span>].legend(title<span class="op">=</span><span class="st">''</span>)</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">1</span>].plot(rotulos, series[<span class="st">'Vibração'</span>][<span class="st">'Setor de Tampas'</span>], marker<span class="op">=</span><span class="st">'o'</span>, label<span class="op">=</span><span class="st">'Vibração em Tampas'</span>)</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">1</span>].plot(rotulos, [psi(r[<span class="st">'dias_desde_manut'</span>], d[<span class="st">'dias_desde_manut'</span>])</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>                          <span class="cf">for</span> r, d <span class="kw">in</span> <span class="bu">zip</span>(ref_mes, por_mes)], marker<span class="op">=</span><span class="st">'o'</span>, label<span class="op">=</span><span class="st">'Dias desde a manutenção'</span>)</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">1</span>].axhline(<span class="fl">0.25</span>, color<span class="op">=</span><span class="st">'black'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">1</span>].set_title(<span class="st">'PSI'</span>)</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">1</span>].set_ylim(<span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">1</span>].legend(title<span class="op">=</span><span class="st">''</span>, loc<span class="op">=</span><span class="st">'upper left'</span>)</span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax <span class="kw">in</span> axes.ravel():</span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>    ax.tick_params(axis<span class="op">=</span><span class="st">'x'</span>, labelsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax <span class="kw">in</span> axes[<span class="dv">0</span>]:</span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>    ax.grid(axis<span class="op">=</span><span class="st">'x'</span>, visible<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-mon-painel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Quatro gráficos mensais. Os alertas por semana caem de 17 para cerca de 9. As inspeções que encontram problema passam de menos da metade no primeiro trimestre para mais da metade no segundo. As semanas com quebra aumentam mais no controle do que no grupo do modelo a partir de abril. O PSI da vibração em Tampas passa de 0,25 em fevereiro, e o dos dias desde a manutenção, em maio.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1118,10 +1153,9 @@ Figura&nbsp;11.5: Painel de acompanhamento do modelo, por mês.
 </section>
 <section id="conclusão" class="level2" data-number="11.8">
 <h2 data-number="11.8" class="anchored" data-anchor-id="conclusão"><span class="header-section-number">11.8</span> Conclusão</h2>
-<p>Quando a previsão leva a uma ação que muda o resultado, as métricas do teste deixam de medir a qualidade do modelo. Na MagPlast, a precisão e o <em>recall</em> caíram porque as inspeções evitavam as quebras que o modelo apontava, e um modelo ruim produziria números parecidos. A mesma situação aparece em um banco que nega crédito aos clientes de maior risco ou em uma empresa que oferece desconto a quem está prestes a cancelar.</p>
-<p>O grupo de controle permite separar os dois casos e precisa ser planejado antes da implantação, porque depois dela não há como recuperar o que teria acontecido sem a ação. Ele também exige tempo. Com 40 máquinas e 47 quebras no controle, o efeito medido em seis meses é inconclusivo, e as vinte versões simuladas do semestre mostraram quanto o acaso pesa nessa estimativa. Por isso, a recomendação à gerência é manter o modelo em uso, com o controle por mais um semestre. Deixar máquinas em risco sem aviso só é aceitável quando a quebra traz apenas prejuízo financeiro. Se houver risco para pessoas, todas as máquinas apontadas devem ser inspecionadas, e o efeito precisa ser avaliado de outra forma, por exemplo com a implantação gradual por setor.</p>
-<p>Uma mudança nos dados pede primeiro a investigação da causa. Na MagPlast, o alerta da temperatura vinha da comparação entre estações, a vibração de Tampas era um problema de medição, a ser corrigido no dado, e a preventiva de 120 dias era uma mudança na rotina da fábrica, cuja decisão cabe à gerência de manutenção. Em nenhum dos casos o primeiro passo foi treinar o modelo de novo. Os limites do PSI são convenções e não consideram o custo de cada mudança, e funcionam melhor como ponto de partida para essa investigação do que como gatilho automático.</p>
-<p>Todo esse acompanhamento depende de registros. É preciso guardar o que foi previsto, com que versão do modelo e do limiar, e o que aconteceu depois de cada ação. Sem o resultado das inspeções, um novo treinamento aprenderia que os sinais de uma máquina consertada a tempo são inofensivos. Os dados deste capítulo são simulados e representam uma única fábrica.</p>
+<p>Quando a previsão leva a uma ação que muda o resultado, as métricas usadas no teste deixam de medir a qualidade do modelo. Uma queda na precisão pode significar que o modelo piorou ou que as ações estão funcionando, e os números dos casos atendidos, sozinhos, não separam as duas situações. O mesmo acontece na concessão de crédito, na retenção de clientes e em outros problemas em que o modelo orienta uma intervenção.</p>
+<p>Um grupo de controle sorteado permite separar os dois casos, mas precisa ser planejado antes da implantação e exige tempo e tamanho suficientes para que o acaso não domine a estimativa. Ele também tem um custo, porque casos de risco ficam sem ação, e esse custo deve ser pesado contra o que está em jogo. Quando há risco para pessoas, outras formas de avaliação, como a implantação gradual, são mais adequadas.</p>
+<p>Uma mudança nos dados de entrada pede primeiro a investigação da causa. Ela pode vir da sazonalidade, de um problema de medição ou de uma mudança na operação, e cada causa pede uma resposta diferente, que raramente é treinar o modelo de novo. Todo esse acompanhamento depende de registrar o que foi previsto, com qual versão do modelo, e o que aconteceu depois de cada ação. Sem esse registro, um novo treinamento pode aprender com casos em que a ação mudou o desfecho e passar a tratar como inofensivos os sinais que levaram a ela.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Como os dados foram simulados">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1134,7 +1168,7 @@ Figura&nbsp;11.5: Painel de acompanhamento do modelo, por mês.
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>O script <code>scripts/gera_producao_manutencao.py</code> continua, dia a dia, a história das 200 injetoras criada para o capítulo de manutenção. O modelo faz as previsões dentro da simulação, com os dados registrados até cada domingo, e as inspeções alteram o estado das máquinas.</p>
+<p>O script <code>scripts/gera_producao_manutencao.py</code> continua, dia a dia, a história das 200 injetoras criada para o <a href="02_classificacao_manutencao_preventiva.html" class="quarto-xref"><span>Capítulo 4</span></a>. O modelo faz as previsões dentro da simulação, com os dados registrados até cada domingo, e as inspeções alteram o estado das máquinas.</p>
 <p>Uma inspeção encontra um componente com desgaste acima de 75% do limite em 90% das vezes, e o componente é trocado no mesmo dia. As quebras súbitas do comando elétrico não são detectadas, de modo que parte das quebras continuaria acontecendo mesmo com um modelo perfeito. Se a máquina já estiver parada no dia marcado, a inspeção é cancelada.</p>
 <p>A simulação inclui três mudanças. Desde outubro de 2024, as bombas de um novo fornecedor se desgastam 40% mais rápido no setor de Potes. Em 13 de janeiro de 2025, os sensores de vibração de Tampas passam a marcar 15% a mais. Em 1º de abril, o intervalo da preventiva passa de 90 para 120 dias.</p>
 <p>Os parâmetros da inspeção foram definidos antes de observar os resultados. Depois da primeira execução, a única regra alterada foi a cobrança do reparo, que passou a ser feita por visita, e não por componente trocado. O tipo de grupo de controle, com sorteio de máquinas, foi escolhido depois de comparado com o sorteio de alertas nas vinte versões, por detectar o efeito com mais frequência. A versão usada no capítulo é a primeira das vinte e não foi escolhida pelo resultado.</p>
@@ -1580,8 +1614,8 @@ window.addEventListener("load", function () {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./07_rag.html" class="pagination-link" aria-label="Conversando com seus documentos: RAG">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Conversando com seus documentos: RAG</span></span>
+      <a href="./07_rag.html" class="pagination-link" aria-label="Conversando com seus documentos">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Conversando com seus documentos</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
