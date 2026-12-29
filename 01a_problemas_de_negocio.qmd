@@ -1,6 +1,6 @@
 # Dos problemas de negócio aos modelos {#sec-problemas-negocio}
 
-O @sec-preciso-modelo trouxe pergunta para fazer antes de cada projeto, a de saber se um modelo é mesmo necessário para tomar a decisão. Às vezes ele é. Uma loja pode querer saber quais clientes vão aderir a um programa, a gestão de um aeroporto se o voo de amanhã vai atrasar, uma indústria se uma máquina vai falhar na próxima semana, e essas perguntas pedem um modelo que aprenda com o histórico e faça previsões sobre casos novos.
+O @sec-preciso-modelo trouxe uma pergunta para fazer antes de cada projeto, a de saber se um modelo é mesmo necessário para tomar a decisão. Às vezes ele é. Uma loja pode querer saber quais clientes vão aderir a um programa, a gestão de um aeroporto se o voo de amanhã vai atrasar, uma indústria se uma máquina vai falhar na próxima semana, e essas perguntas pedem um modelo que aprenda com o histórico e faça previsões sobre casos novos.
 
 Este capítulo mostra como transformar um objetivo de negócio em um problema que um modelo consiga resolver e como transformar as previsões em resultado para a empresa. Ele volta à MagnObra, desde o objetivo de atrair mais profissionais para o programa até a avaliação do dinheiro que o modelo traz. O interesse está nos clientes que não se cadastraram pela página voltada a profissionais, para os quais não havia uma regra simples.
 
@@ -112,7 +112,7 @@ O uso dos dados também tem limites legais. O histórico de compras e os endere�
 
 Quem executa a ação precisa ainda entender a indicação do modelo. A equipe de atendimento conversa melhor com o cliente se souber que ele comprou 40 sacos de cimento em três meses, com entregas em quatro endereços, do que se receber apenas uma probabilidade.
 
-Por fim, o modelo envelhece. Uma mudança nas condições do programa, a abertura de uma loja ou uma alta no preço do cimento alteram o comportamento dos clientes, e o histórico deixa de representar o presente. Esse fenômeno é chamado de *drift* e é um dos motivos pelos quais a fase de implantação do [CRISP-DM]{.termo} inclui monitoramento e manutenção, assunto do capítulo sobre o [modelo em produção](10_monitoramento.qmd).
+Por fim, o modelo envelhece. Uma mudança nas condições do programa, a abertura de uma loja ou uma alta no preço do cimento alteram o comportamento dos clientes, e o histórico deixa de representar o presente. Esse fenômeno é chamado de *drift* e é um dos motivos pelos quais a fase de implantação do [CRISP-DM]{.termo} inclui monitoramento e manutenção, assunto do @sec-monitoramento.
 
 ## O *Machine Learning Canvas*
 
