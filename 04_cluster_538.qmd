@@ -710,3 +710,10 @@ Uma forma prática de usar os grupos é montar uma matriz com o grupo de mix nas
 
 As segmentações devem ser refeitas sempre que houver dados novos de consumo, e a população e a renda, que mudam mais rápido, precisam ser atualizadas. Os países que mudam de grupo entre uma atualização e outra merecem atenção, porque neles o hábito de consumo está mudando.
 
+## Conclusão
+
+Uma segmentação responde à pergunta para a qual as variáveis foram preparadas. O mesmo algoritmo, aplicado aos mesmos dados, forma grupos diferentes conforme as variáveis entram em valores absolutos ou em proporções, e cada versão serve a uma decisão. Antes de agrupar, convém definir que decisão os grupos vão orientar, porque é ela que diz quais variáveis entram e como devem ser transformadas.
+
+Critérios como o cotovelo e a silhouette ajudam a escolher o número de grupos, mas raramente apontam um valor único, e a escolha final depende também de quantos grupos a área de negócio consegue tratar de forma diferente. Comparar o resultado de dois algoritmos é uma verificação barata. Quando métodos diferentes chegam a grupos parecidos, há mais confiança de que os grupos vêm dos dados, e não de uma particularidade do método.
+
+Variáveis que medem o tamanho de cada caso, como população ou faturamento, tendem a dominar o agrupamento e a formar grupos só de casos grandes. Elas costumam servir melhor depois, para medir quanto vale cada grupo e priorizar dentro dele. Ao juntar bases de fontes diferentes para isso, a chave de ligação raramente é perfeita, e registrar logo o que não casou evita descobrir o problema em um total que não fecha.

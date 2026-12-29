@@ -587,6 +587,14 @@ O painel precisa de um responsável. Convém definir de antemão quem o acompanh
 
 Além das previsões, é preciso guardar a versão do modelo e do limiar, as variáveis usadas em cada previsão, a data e o resultado de cada inspeção e o grupo de cada máquina. Todas as análises deste capítulo dependeram desse registro.
 
+## Conclusão
+
+Quando a previsão leva a uma ação que muda o resultado, as métricas usadas no teste deixam de medir a qualidade do modelo. Uma queda na precisão pode significar que o modelo piorou ou que as ações estão funcionando, e os números dos casos atendidos, sozinhos, não separam as duas situações. O mesmo acontece na concessão de crédito, na retenção de clientes e em outros problemas em que o modelo orienta uma intervenção.
+
+Um grupo de controle sorteado permite separar os dois casos, mas precisa ser planejado antes da implantação e exige tempo e tamanho suficientes para que o acaso não domine a estimativa. Ele também tem um custo, porque casos de risco ficam sem ação, e esse custo deve ser pesado contra o que está em jogo. Quando há risco para pessoas, outras formas de avaliação, como a implantação gradual, são mais adequadas.
+
+Uma mudança nos dados de entrada pede primeiro a investigação da causa. Ela pode vir da sazonalidade, de um problema de medição ou de uma mudança na operação, e cada causa pede uma resposta diferente, que raramente é treinar o modelo de novo. Todo esse acompanhamento depende de registrar o que foi previsto, com qual versão do modelo, e o que aconteceu depois de cada ação. Sem esse registro, um novo treinamento pode aprender com casos em que a ação mudou o desfecho e passar a tratar como inofensivos os sinais que levaram a ela.
+
 ::: {.callout-note collapse="true" title="Como os dados foram simulados"}
 O script `scripts/gera_producao_manutencao.py` continua, dia a dia, a história das 200 injetoras criada para o @sec-manutencao. O modelo faz as previsões dentro da simulação, com os dados registrados até cada domingo, e as inspeções alteram o estado das máquinas.
 

@@ -872,6 +872,14 @@ Com as regras que geramos (suporte mínimo de 1% e confiança mínima de 60%), e
 
 Os resultados têm limites. Os dados são simulados e cobrem três meses de uma única loja. Ao agregar os produtos em categorias, perdemos as associações entre marcas, que podem interessar a fornecedores. As regras também dependem do suporte e da confiança mínimos escolhidos, e, com tantas combinações possíveis, algumas aparecem por acaso.
 
+## Conclusão
+
+A preparação dos dados define o que o algoritmo consegue encontrar. O nível em que os itens são agrupados, a retirada de registros sem relação com o comportamento de compra e a manutenção das transações com um único item mudam o suporte e a confiança de todas as regras, e essas decisões merecem tanto cuidado quanto a escolha dos parâmetros.
+
+Algoritmos de regras de associação produzem muito mais combinações do que é possível usar, e nenhuma medida isolada as ordena bem. A confiança favorece os itens populares, e o lift, associações fortes que alcançam poucos casos. Para priorizar, ajuda estimar em quantos casos a regra ainda pode agir e quanto vale cada um. Algumas das associações mais úteis também não aparecem na base inteira, porque só existem em certos dias ou contextos e ficam diluídas no conjunto, e separar os dados por período ou contexto pode revelá-las.
+
+Antes de transformar uma regra em ação, é preciso saber de onde ela vem. Promoções, rupturas de estoque e mudanças de layout criam associações que desaparecem quando a ação termina, e cruzar as regras com o calendário comercial evita planejar a partir de um efeito da própria empresa. Mesmo uma regra estável mede apenas a compra conjunta, e o efeito de uma oferta só se conhece com um teste com grupo de controle.
+
 ::: {.callout-note collapse="true" title="Como os dados foram simulados"}
 Cada nota fiscal foi gerada a partir de uma missão de compra sorteada de acordo com o dia da semana: compra do mês, café da manhã, compra rápida, churrasco (mais frequente de sexta a domingo), feijoada (mais frequente às quartas e aos sábados), jantar de massa, limpeza, doce (brigadeiro), hortifrúti e lanche. Cada missão define a chance de cada categoria entrar na cesta, e alguns itens avulsos são sorteados de acordo com a popularidade de cada produto. Sobre esse comportamento de base, a simulação acrescentou três padrões:
 

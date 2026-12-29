@@ -1177,6 +1177,14 @@ Se o objetivo é reduzir o tempo de busca por informação, é isso que deve ser
 
 O manual usado aqui é curto e bem estruturado. Documentos reais são mais longos, têm tabelas e imagens, se contradizem e ficam desatualizados. A avaliação também tem limites, com apenas 40 perguntas, escritas por quem escreveu o manual, em uma única rodada, e os resultados dependem da divisão, de $k$, dos modelos e do *prompt*. Antes de colocar o assistente em uso, seria preciso testá-lo com perguntas escritas pelos atendentes. Combinar a busca por significado com a busca por palavras-chave e reordenar os trechos antes de enviá-los ao modelo são melhorias a avaliar.
 
+## Conclusão
+
+Um assistente que parece funcionar em algumas perguntas ainda não foi avaliado. A avaliação precisa de um conjunto de perguntas com gabarito, de preferência escritas por quem vai usar o sistema, e de medidas separadas para a busca e para a resposta. Separar os erros em que o trecho certo não chegou ao modelo dos erros em que ele chegou e não foi bem usado mostra se a melhoria deve vir da divisão dos documentos e da busca ou do *prompt* e do modelo.
+
+A busca sempre devolve algum trecho, mesmo quando o documento não trata do assunto, e o modelo pode responder com segurança a partir de um trecho errado. Mostrar as fontes e manter uma pessoa conferindo as respostas fazem parte da solução. O quanto o sistema deve se abster depende do custo de cada tipo de erro para quem o usa.
+
+O RAG também não é a única forma de usar documentos com um modelo de linguagem. Quando o material é pequeno, enviá-lo inteiro no *prompt* é mais simples e pode funcionar tão bem quanto. A busca passa a compensar quando os documentos são muitos ou grandes, quando o custo por pergunta pesa ou quando é preciso controlar quem tem acesso a cada documento. Em qualquer caso, a avaliação deve ser repetida sempre que o documento, o modelo ou os parâmetros mudarem.
+
 ## Anexo: comparação entre dois modelos de linguagem {.unnumbered}
 
 ::: {.callout-note collapse="true" title="gpt-4o-mini e gpt-5.5"}

@@ -677,3 +677,11 @@ O critério que considero mais útil é perguntar o que a empresa faria de difer
 O tamanho dos grupos também precisa ser lido junto com o seu valor. Os clientes esporádicos (C, `r py$num$C_pct`) e inativos (D, `r py$num$D_pct`) somam `r py$num$CD_pct` da base, mas respondem por apenas `r py$num$CD_pct_gasto` do gasto. Estimular ou reativar esses clientes só compensa se o retorno superar o custo da ação, o que deve ser testado em pequena escala. Se houver dados de margem, a verba deve considerar o lucro, já que um grupo que gasta mais não é necessariamente o mais lucrativo. Como exercício, pense em qual dos quatro grupos você deixaria de atender primeiro se o orçamento de marketing fosse cortado pela metade.
 
 Os perfis foram construídos para ilustrar o método, e em uma base real os grupos tendem a ser menos nítidos. O k-médias assume grupos aproximadamente esféricos e é sensível a valores atípicos e a variáveis com muitos zeros, como os gastos por categoria. Aplicar o logaritmo aos gastos antes do agrupamento e avaliar a estabilidade dos grupos com outras sementes e subamostras são verificações que ficaram de fora.
+
+## Conclusão
+
+O número de grupos indicado pela estatística e o número que a empresa consegue operar nem sempre coincidem. Um critério útil é perguntar o que seria feito de diferente com cada grupo. Grupos que receberiam a mesma ação formam, na prática, um só segmento, e um grupo que reúne públicos com necessidades diferentes merece ser separado, mesmo que a separação estatística fique um pouco pior.
+
+O tamanho de um grupo também não indica quanto ele vale. Antes de dividir uma verba entre os grupos, vale comparar a participação de cada um no total de clientes com a participação no faturamento e, quando houver dados de margem, no lucro.
+
+Uma segmentação descreve o comportamento passado e não prevê a resposta a uma ação. O efeito de uma campanha só se conhece com um grupo de controle, e a migração de clientes entre grupos ao longo do tempo costuma dizer mais do que a foto de uma única data. Para classificar casos novos, é preciso guardar, junto com o modelo, tudo o que foi usado para preparar os dados, como as médias e os desvios da padronização, e calcular as variáveis desses casos da mesma forma que no treinamento.
