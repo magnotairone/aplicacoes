@@ -4,7 +4,8 @@ editor_options:
   chunk_output_type: console
 ---
 
-```{r include=FALSE}
+```{r}
+#| include: false
 knitr::opts_chunk$set(
   warning = FALSE,
   message = FALSE,
@@ -14,19 +15,17 @@ knitr::opts_chunk$set(
 
 # Um modelo otimizado para sugerir o aluguel {#sec-aluguel-otimizado}
 
-O capítulo anterior mostrou que é possível estimar o valor fechado do aluguel a partir do que se sabe no cadastro, mas com um erro típico ainda relevante para fixar um preço. Neste anexo, melhoramos aquele modelo para que a Chave Magna possa sugerir, na hora do cadastro, um preço e também uma faixa em que o aluguel provavelmente vai ficar.
+O @sec-aluguel mostrou que é possível estimar o valor fechado do aluguel a partir do que se sabe no cadastro, mas com um erro típico ainda relevante para fixar um preço. Neste anexo, melhoramos aquele modelo para que a Chave Magna possa sugerir, na hora do cadastro, um preço e também uma faixa em que o aluguel provavelmente vai ficar.
 
-O anexo é mais técnico que os capítulos e pode ser pulado por quem tem interesse apenas na aplicação. O resultado principal está na seção de avaliação no [conjunto de teste]{.termo v="treinamento-validacao-e-teste"} e na função que sugere o aluguel de um novo imóvel.
+O anexo é mais técnico que os capítulos e pode ser pulado por quem tem interesse apenas na aplicação. O resultado principal está na avaliação no [conjunto de teste]{.termo v="treinamento-validacao-e-teste"} (@sec-aluguel-otimizado-teste) e na função que sugere o aluguel de um novo imóvel (@sec-aluguel-otimizado-sugestao).
 
-No capítulo anterior, a [floresta aleatória]{.termo} não usou o nome do distrito, manteve os parâmetros padrão e modelou o valor na escala original. Aqui, o distrito entra como variável, com os menores agrupados e cada um codificado pelo seu nível de preço. O modelo passa a prever o logaritmo do valor fechado, o que reduz o peso dos imóveis muito caros. Os [hiperparâmetros]{.termo v="hiperparametro"} são ajustados com [validação cruzada]{.termo}, em uma comparação entre a floresta aleatória e o [XGBoost]{.termo}, que também combina muitas árvores, mas ajusta cada uma para corrigir os erros das anteriores.
+No @sec-aluguel, a [floresta aleatória]{.termo} não usou o nome do distrito, manteve os parâmetros padrão e modelou o valor na escala original. Aqui, o distrito entra como variável, com os menores agrupados e cada um codificado pelo seu nível de preço. O modelo passa a prever o logaritmo do valor fechado, o que reduz o peso dos imóveis muito caros. Os [hiperparâmetros]{.termo v="hiperparametro"} são ajustados com [validação cruzada]{.termo}, em uma comparação entre a floresta aleatória e o [XGBoost]{.termo}, que também combina muitas árvores, mas ajusta cada uma para corrigir os erros das anteriores.
 
 O código usa o pacote `tidymodels`, mais adequado a esse tipo de fluxo, e o ajuste dos modelos pode levar alguns minutos.
 
 ## Dados e variáveis
 
-Partimos da base montada no capítulo anterior, `aluguel_base_modelo.csv`, com uma linha por contrato, já limpa e com os valores faltantes de condomínio e IPTU ainda em branco. Os dados são simulados, como descrito naquele capítulo.
-
-Condomínio e IPTU entram também por m², um indicador do padrão do prédio que não se confunde com o tamanho do imóvel.
+Partimos da base montada no @sec-aluguel, `aluguel_base_modelo.csv`, com uma linha por contrato, já limpa e com os valores faltantes de condomínio e IPTU ainda em branco. Os dados são simulados, como descrito naquele capítulo. Condomínio e IPTU entram também por m², um indicador do padrão do prédio que não se confunde com o tamanho do imóvel.
 
 ```{r}
 library(tidyverse)
@@ -50,7 +49,7 @@ dados_aluguel <- read_csv("data/aluguel_base_modelo.csv") |>
 
 ## Divisão dos dados e validação cruzada
 
-Mantemos a divisão do capítulo, de modo que os erros sejam comparáveis: o teste reúne os imóveis publicados a partir de setembro de 2025, e o treinamento, os contratos assinados até a véspera. O treinamento é dividido em 5 partes (*folds*) para a validação cruzada, que substitui o conjunto de validação do capítulo.
+Mantemos a divisão do @sec-aluguel, para que os erros sejam comparáveis. O teste reúne os imóveis publicados a partir de setembro de 2025, e o treinamento, os contratos assinados até a véspera. O treinamento é dividido em 5 partes (*folds*) para a validação cruzada, que substitui o conjunto de validação daquele capítulo. Alguns imóveis foram alugados mais de uma vez, e todos os contratos de um mesmo imóvel ficam na mesma parte. Sem isso, o modelo poderia ser avaliado em um apartamento cujo aluguel já conhece.
 
 ```{r}
 inicio_teste <- as.Date("2025-09-01")
@@ -68,15 +67,11 @@ set.seed(123)
 cv <- group_vfold_cv(treino, group = id_imovel, v = 5)
 ```
 
-Alguns imóveis foram alugados mais de uma vez. O `group_vfold_cv()` mantém todos os contratos de um imóvel na mesma parte. Sem isso, o modelo poderia ser avaliado em um apartamento cujo aluguel já conhece.
-
 ## Pré-processamento
 
-A receita abaixo prepara as variáveis. Os distritos com menos de 1% dos imóveis são agrupados em "outros", e cada um dos restantes é substituído pelo logaritmo médio do aluguel observado nele, uma codificação pelo [alvo]{.termo} que capta a desigualdade entre distritos vizinhos sem criar dezenas de colunas. A zona vira um conjunto de colunas com 0 e 1.
+Antes do ajuste, as variáveis passam por um preparo. Os distritos com menos de 1% dos imóveis são agrupados em "outros", e cada um dos restantes é substituído pelo logaritmo médio do aluguel observado nele, uma codificação pelo [alvo]{.termo} que capta a desigualdade entre distritos vizinhos sem criar dezenas de colunas. A zona vira um conjunto de colunas com 0 e 1.
 
-Nos dados faltantes, criamos as variáveis que indicam a falta e preenchemos o condomínio e o IPTU por m² com a mediana. Os valores totais são recalculados com a área.
-
-Como a receita é reestimada dentro de cada *fold*, nem as medianas nem o valor do imóvel avaliado vazam para o treinamento.
+Nos dados faltantes, criamos as variáveis que indicam a falta e preenchemos o condomínio e o IPTU por m² com a mediana. Os valores totais são recalculados com a área. Como esse preparo é reestimado dentro de cada *fold*, nem as medianas nem o valor do imóvel avaliado vazam para o treinamento.
 
 ```{r}
 receita <- recipe(valor_log ~ ., data = treino) |> 
@@ -94,7 +89,9 @@ receita <- recipe(valor_log ~ ., data = treino) |>
 
 Comparamos duas famílias de modelos, cada uma com 20 combinações de hiperparâmetros escolhidas para cobrir de maneira uniforme os valores possíveis. O critério é o [RMSE]{.termo v="reqm"} do log do aluguel na validação cruzada.
 
-```{r cache=TRUE}
+```{r}
+#| label: ajuste-modelos
+#| cache: true
 rf_spec <- rand_forest(mtry = tune(), min_n = tune(), trees = 500) |> 
   set_engine("ranger") |> 
   set_mode("regression")
@@ -115,13 +112,11 @@ resultados <- workflow_set(preproc = list(receita = receita),
   option_add(param_info = xgb_params, id = "receita_xgb") |> 
   workflow_map("tune_grid", resamples = cv, grid = 20,
                metrics = metric_set(rmse), seed = 123, verbose = FALSE)
-
-rank_results(resultados, select_best = TRUE) |> 
-  select(wflow_id, rmse = mean, erro_padrao = std_err, rank) |> 
-  knitr::kable(digits = 4)
 ```
 
 ```{r}
+#| label: melhor-modelo
+#| include: false
 melhor_id <- rank_results(resultados, select_best = TRUE) |> 
   slice(1) |> 
   pull(wflow_id)
@@ -136,15 +131,44 @@ melhores_params <- resultados |>
 wf_final <- resultados |> 
   extract_workflow(melhor_id) |> 
   finalize_workflow(melhores_params)
-
-melhores_params
 ```
 
-O melhor modelo na validação cruzada foi o `r modelo_vencedor`, com os hiperparâmetros acima.
+O melhor modelo na validação cruzada foi o `r modelo_vencedor` (@tbl-otimizado-cv), com os hiperparâmetros da @tbl-otimizado-params.
 
-## Avaliação no conjunto de teste
+```{r}
+#| echo: false
+#| label: tbl-otimizado-cv
+#| tbl-cap: "Melhor resultado de cada família de modelos na validação cruzada, em RMSE do logaritmo do aluguel"
+rank_results(resultados, select_best = TRUE) |> 
+  mutate(Modelo = if_else(str_detect(wflow_id, "xgb"), "XGBoost", "Floresta aleatória")) |> 
+  select(Modelo, RMSE = mean, `Erro padrão` = std_err) |> 
+  knitr::kable(digits = 4, format.args = list(decimal.mark = ","))
+```
 
-Ajustamos o modelo vencedor em todo o conjunto de treinamento e avaliamos no teste, voltando para a escala em reais. Para comparar, ajustamos também uma versão simplificada da floresta do capítulo (sem distrito, sem ajuste de hiperparâmetros, valor na escala original).
+```{r}
+#| echo: false
+#| label: tbl-otimizado-params
+#| tbl-cap: "Hiperparâmetros escolhidos para o modelo vencedor"
+melhores_params |> 
+  select(-.config) |> 
+  mutate(across(everything(), ~ format(signif(.x, 3), decimal.mark = ","))) |> 
+  pivot_longer(everything(), names_to = "Hiperparâmetro", values_to = "Valor") |> 
+  mutate(`Hiperparâmetro` = recode(`Hiperparâmetro`,
+    mtry = "Variáveis sorteadas em cada divisão (mtry)",
+    min_n = "Mínimo de contratos para dividir um nó (min_n)",
+    tree_depth = "Profundidade máxima das árvores (tree_depth)",
+    learn_rate = "Taxa de aprendizado (learn_rate)")) |> 
+  knitr::kable()
+```
+
+```{r}
+#| ref.label: melhor-modelo
+#| eval: false
+```
+
+## Avaliação no conjunto de teste {#sec-aluguel-otimizado-teste}
+
+Ajustamos o modelo vencedor em todo o conjunto de treinamento e avaliamos no teste, voltando para a escala em reais. Para comparar, ajustamos também uma versão simplificada da floresta do @sec-aluguel (sem distrito, sem ajuste de hiperparâmetros, valor na escala original).
 
 ```{r}
 library(randomForest)
@@ -184,13 +208,18 @@ comparacao <- bind_rows(
                                               resultado_teste$previsto),
   .id = "Modelo"
 )
-
-knitr::kable(comparacao, digits = 1)
 ```
 
-O erro absoluto médio ([MAE]{.termo}) passou de `r brl(comparacao$MAE[1])` para `r brl(comparacao$MAE[2])`, e o erro percentual mediano, de `r dec(comparacao$"Erro % mediano"[1])`% para `r dec(comparacao$"Erro % mediano"[2])`%. O erro percentual mediano tem leitura direta, pois em metade dos imóveis a sugestão erra menos do que esse percentual do aluguel real.
+```{r}
+#| echo: false
+#| label: tbl-otimizado-teste
+#| tbl-cap: "Erros no conjunto de teste, em reais e em percentual do aluguel"
+knitr::kable(comparacao, digits = 1, format.args = list(decimal.mark = ",", big.mark = "."))
+```
 
-## Sugerindo o aluguel de um novo imóvel
+Na @tbl-otimizado-teste, o erro absoluto médio ([MAE]{.termo}) passou de `r brl(comparacao$MAE[1])` para `r brl(comparacao$MAE[2])`, e o erro percentual mediano, de `r dec(comparacao$"Erro % mediano"[1])`% para `r dec(comparacao$"Erro % mediano"[2])`%. O erro percentual mediano tem leitura direta, pois em metade dos imóveis a sugestão erra menos do que esse percentual do aluguel real.
+
+## Sugerindo o aluguel de um novo imóvel {#sec-aluguel-otimizado-sugestao}
 
 Para o uso em produção, o modelo é reajustado com todos os dados. Além do valor sugerido, é útil informar uma faixa. Para calculá-la, usamos a razão entre o aluguel observado e o previsto nas previsões da validação cruzada (cada imóvel previsto por um modelo que não o viu) e tomamos os [percentis]{.termo v="percentil"} 10 e 90.
 
@@ -217,7 +246,7 @@ sugerir_aluguel <- function(novo) {
 }
 ```
 
-A faixa foi calculada na validação cruzada. O conjunto de teste permite conferir se ela se sustenta em imóveis publicados depois:
+A faixa foi calculada na validação cruzada, e o conjunto de teste permite conferir se ela se sustenta em imóveis publicados depois.
 
 ```{r}
 cobertura <- resultado_teste |> 
@@ -225,32 +254,35 @@ cobertura <- resultado_teste |>
                             valor_fechado <= previsto * faixa[[2]]),
             abaixo = mean(valor_fechado < previsto * faixa[[1]]),
             acima  = mean(valor_fechado > previsto * faixa[[2]]))
-
-knitr::kable(cobertura, digits = 3)
 ```
 
 A meta era ter 80% dos imóveis dentro da faixa, com 10% de cada lado. No teste, ficaram dentro `r dec(100 * cobertura$dentro)`%, com `r dec(100 * cobertura$abaixo)`% abaixo e `r dec(100 * cobertura$acima)`% acima. Em produção, os dois lados precisam ser acompanhados, porque, se os aluguéis subirem e o modelo não for retreinado, a proporção acima da faixa tende a crescer.
 
-Exemplo de uso, com um imóvel publicado em janeiro de 2026 sem o valor do condomínio (o nome do distrito deve existir na base):
-
 ```{r}
+#| label: novo-imovel-otimizado
+#| include: false
 novo_imovel <- tibble(distrito = "Pinheiros", area = 65, quartos = 2, suites = 1, 
                       banheiros = 2, vagas = 1, andar = 8, ano_construcao = 2012, 
                       elevador = 1, piscina = 1, mobiliado = 0, 
                       condominio = NA_real_, iptu_mensal = 210,
                       latitude = -23.563, longitude = -46.690, mes = 24)
 
-sugerir_aluguel(novo_imovel) |> 
-  mutate(across(everything(), brl)) |> 
-  knitr::kable()
+sugestao <- sugerir_aluguel(novo_imovel)
+```
+
+Para o apartamento de Pinheiros usado como exemplo no @sec-aluguel, cadastrado em janeiro de 2026 sem o valor do condomínio, a sugestão é de `r brl(sugestao$sugerido)`, com faixa de `r brl(sugestao$minimo)` a `r brl(sugestao$maximo)`. O nome do distrito precisa existir na base.
+
+```{r}
+#| ref.label: novo-imovel-otimizado
+#| eval: false
 ```
 
 ## Conclusão
 
-Ajustar os hiperparâmetros, modelar o logaritmo do aluguel e incluir o distrito reduziram o erro absoluto médio de `r brl(comparacao$MAE[1])` para `r brl(comparacao$MAE[2])`. Se esse ganho compensa um fluxo mais complexo e um treinamento mais demorado depende de quanto um erro menor vale para a decisão, conta que deve ser feita antes de investir na otimização de um modelo que já atende ao uso.
+Ajustar os hiperparâmetros, transformar o alvo e incluir variáveis com muitas categorias podem reduzir o erro de um modelo. Se esse ganho compensa um fluxo mais complexo e um treinamento mais demorado depende de quanto um erro menor vale para a decisão, conta que deve ser feita antes de investir na otimização de um modelo que já atende ao uso.
 
-A validação cruzada só estima bem o erro quando reproduz as condições de uso. Os imóveis alugados mais de uma vez precisaram ficar inteiros na mesma parte, e a codificação do distrito e o preenchimento dos faltantes foram reestimados dentro de cada parte, para que nenhuma informação do imóvel avaliado entrasse no treinamento. Os mesmos cuidados valem sempre que os dados têm grupos de observações relacionadas ou que uma etapa do pré-processamento aprende com o alvo.
+A validação cruzada só estima bem o erro quando reproduz as condições de uso. Observações relacionadas, como registros repetidos do mesmo item, precisam ficar inteiras na mesma parte, e as etapas do pré-processamento que aprendem com os dados, como a codificação de categorias pelo alvo e o preenchimento de faltantes, precisam ser reestimadas dentro de cada parte, para que nenhuma informação do caso avaliado entre no treinamento.
 
-Informar uma faixa junto com o valor sugerido mostra a quem decide o tamanho da incerteza. A faixa calculada na validação cruzada conteve `r dec(100 * cobertura$dentro)`% dos imóveis do teste, perto da meta de 80%, e essa conferência com dados posteriores precisa continuar em produção, porque a faixa pressupõe que os novos imóveis se pareçam com os da base. Para imóveis atípicos, muito grandes ou de altíssimo padrão, o erro tende a ser maior.
+Informar uma faixa junto com o valor sugerido mostra a quem decide o tamanho da incerteza. A cobertura da faixa precisa ser conferida com dados posteriores e acompanhada em produção, porque ela pressupõe que os casos novos se pareçam com os da base. Para casos atípicos, o erro tende a ser maior do que a faixa indica.
 
-Modelos de árvores também não projetam a alta dos aluguéis, e sem retreinamento as sugestões ficam defasadas. A Chave Magna precisaria retreinar o modelo com frequência e comparar o valor sugerido com o aluguel fechado, e corrigir os valores por um índice de preços antes do treinamento é uma alternativa a testar. Os dados são simulados, e, como no capítulo anterior, o modelo aprende apenas com imóveis que foram alugados e apoia a decisão de quem define o preço, sem substituí-la.
+Modelos de árvores também não extrapolam tendências, e, quando os preços sobem, as sugestões ficam defasadas sem retreinamento. Retreinar com frequência e comparar o valor sugerido com o valor fechado ajudam a perceber essa defasagem, e corrigir os preços por um índice antes do treinamento é uma alternativa a testar. Um modelo de preço aprende apenas com os negócios que chegaram a ser fechados e apoia a decisão de quem define o preço, sem substituí-la.

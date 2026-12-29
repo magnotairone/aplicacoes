@@ -6,7 +6,8 @@ editor_options:
 
 # Segmentação de mercados de bebidas no mundo {#sec-bebidas}
 
-```{r include=FALSE}
+```{r}
+#| include: false
 knitr::opts_chunk$set(
   warning = FALSE,
   message = FALSE,
@@ -38,24 +39,19 @@ fmt_int <- function(x) format(round(x), big.mark = ".", decimal.mark = ",", scie
 fmt_dec <- function(x, d = 1) formatC(x, format = "f", digits = d, big.mark = ".", decimal.mark = ",")
 pct <- function(x, d = 1) paste0(fmt_dec(100 * x, d), "%")
 txt_lista <- function(x) if (length(x) == 0) "nenhum" else paste(x, collapse = ", ")
+
+# nomes das variáveis nas tabelas
+nomes_var <- c(pais = "País", cerveja = "Cerveja", destilados = "Destilados", vinho = "Vinho",
+               litros_alcool = "Litros de álcool", porcoes = "Porções")
 ```
 
-A Magnolia Drinks é uma multinacional de bebidas que atua em dezenas de países, com três linhas de produto: cerveja, vinho e destilados. Definir uma estratégia diferente para cada país é caro e difícil de coordenar, e tratar todos da mesma forma ignora diferenças enormes de hábito. A empresa decidiu, então, organizar os países em poucos grupos de mercado, cada um com um portfólio prioritário e uma postura própria, que pode ser defender, crescer, entrar ou não priorizar.
+A Magnolia Drinks é uma multinacional de bebidas que atua em dezenas de países, com três linhas de produto: cerveja, vinho e destilados. Definir uma estratégia diferente para cada país é caro e difícil de coordenar, e tratar todos da mesma forma ignora diferenças enormes de hábito. A empresa decidiu, então, organizar os países em poucos grupos de mercado, cada um com um portfólio prioritário e uma postura própria, que pode ser defender, crescer, entrar ou não priorizar. Para isso, ela precisa saber em quais países o hábito de consumo é mais forte, qual linha de produto deve liderar em cada grupo e quanto vale cada grupo de mercados.
 
-Para isso, ela precisa saber em quais países o hábito de consumo é mais forte, qual linha de produto deve liderar em cada grupo e quanto vale cada grupo de mercados.
-
-As duas primeiras questões são tratadas com o k-médias (*k-means*), um dos algoritmos de [agrupamento]{.termo} mais usados. Este capítulo apresenta a técnica em detalhes, com uma base pequena em que é possível ver o que o algoritmo faz, e a compara com uma alternativa, o [agrupamento hierárquico]{.termo}. O capítulo seguinte aplica o k-médias a uma base de clientes, com mais variáveis e foco na implantação. Para medir o valor dos grupos, enriquecemos a base com dados externos de população e renda.
-
-Depois de apresentar os dados e a análise exploratória, o capítulo explica como o k-médias funciona e faz duas segmentações, uma pelo volume consumido e outra pelo mix de bebidas. Em seguida, compara o resultado com o do agrupamento hierárquico, junta dados de população e renda do Banco Mundial para calcular quanto vale cada grupo e termina com o mapa dos grupos e o uso prático da segmentação. O trabalho é feito em R.
+As duas primeiras questões são tratadas com o k-médias (*k-means*), um dos algoritmos de [agrupamento]{.termo} mais usados. Este capítulo apresenta a técnica em detalhes, com uma base pequena em que é possível ver o que o algoritmo faz, e a compara com uma alternativa, o [agrupamento hierárquico]{.termo}. O @sec-clientes aplica o k-médias a uma base de clientes, com mais variáveis e foco na implantação. Para medir o valor dos grupos, enriquecemos a base com dados de população e renda do Banco Mundial. O trabalho é feito em R.
 
 ## Dados
 
-A Magnolia Drinks é fictícia, mas os dados de consumo são reais. A base vem de uma reportagem do site [FiveThirtyEight](https://fivethirtyeight.com/features/dear-mona-followup-where-do-people-drink-the-most-beer-wine-and-spirits/), com dados da Organização Mundial da Saúde (OMS) de 2010, e pode ser baixada [neste repositório](https://github.com/fivethirtyeight/data/tree/master/alcohol-consumption). Para cada país, ela traz:
-
-- `cerveja`, `destilados` e `vinho`: consumo médio anual por pessoa, em porções (uma lata de cerveja, uma dose de destilado ou uma taça de vinho);
-- `litros_alcool`: consumo médio anual por pessoa, em litros de álcool puro, somando todas as bebidas.
-
-Os valores são médias por pessoa de 15 anos ou mais.
+A Magnolia Drinks é fictícia, mas os dados de consumo são reais. A base vem de uma reportagem do site [FiveThirtyEight](https://fivethirtyeight.com/features/dear-mona-followup-where-do-people-drink-the-most-beer-wine-and-spirits/), com dados da Organização Mundial da Saúde (OMS) de 2010, e pode ser baixada [neste repositório](https://github.com/fivethirtyeight/data/tree/master/alcohol-consumption). Para cada país, ela traz o consumo médio anual por pessoa de 15 anos ou mais de cerveja, destilados e vinho, em porções (uma lata de cerveja, uma dose de destilado ou uma taça de vinho), e o total de álcool puro consumido, em litros, somando todas as bebidas (@tbl-bebidas-dados).
 
 Os dados são de um único ano, 2010. Hábitos de consumo mudam devagar, mas uma decisão real exigiria dados recentes, além de informações que a base não tem, como preço, margem, concorrência e regulação.
 
@@ -76,7 +72,11 @@ bebidas <- c("cerveja", "destilados", "vinho")
 
 ```{r}
 #| echo: false
-tabela(slice_head(dados, n = 5))
+#| label: tbl-bebidas-dados
+#| tbl-cap: "Os cinco primeiros países da base"
+slice_head(dados, n = 5) |>
+  rename_with(~ unname(nomes_var[.x])) |>
+  tabela()
 ```
 
 ```{r}
@@ -86,11 +86,11 @@ n_zero <- sum(dados$porcoes == 0)
 n_baixo <- sum(dados$porcoes < 20)
 ```
 
-A base tem `r n_paises` países. A coluna `porcoes` soma as três bebidas e será usada mais adiante.
+A base tem `r n_paises` países. Na leitura, criamos também a coluna `porcoes`, que soma as três bebidas e será usada mais adiante.
 
 ## Análise exploratória
 
-As três bebidas têm distribuições bem [assimétricas]{.termo v="assimetria"} (@fig-bebidas-histogramas): muitos países com consumo baixo e poucos com consumo muito alto. O vinho é o caso mais extremo, com consumo próximo de zero na maior parte dos países.
+As três bebidas têm distribuições bem [assimétricas]{.termo v="assimetria"}, com muitos países de consumo baixo e poucos de consumo muito alto (@fig-bebidas-histogramas). O vinho é o caso mais extremo, com consumo próximo de zero na maior parte dos países.
 
 ```{r}
 #| label: fig-bebidas-histogramas
@@ -108,7 +108,7 @@ dados |>
   labs(x = "Porções por pessoa por ano", y = "Número de países")
 ```
 
-Os cinco maiores consumidores de cada bebida:
+A @tbl-bebidas-top5 lista os cinco maiores consumidores de cada bebida. As três bebidas são positivamente [correlacionadas]{.termo v="correlação"} (@tbl-bebidas-cor), ou seja, países que bebem mais de uma tendem a beber mais das outras, mas a correlação está longe de 1, e cada uma traz informação própria. Já `litros_alcool` é, em boa parte, uma combinação das três, e por isso não entra no agrupamento, já que incluí-la contaria o mesmo consumo duas vezes. Ela volta mais adiante, para medir o tamanho de cada mercado.
 
 ```{r}
 top5 <- function(bebida) {
@@ -122,10 +122,12 @@ tab_top5 <- bind_cols(tibble(Posição = 1:5), purrr::map(bebidas, top5))
 
 ```{r}
 #| echo: false
-tabela(tab_top5)
+#| label: tbl-bebidas-top5
+#| tbl-cap: "Os cinco maiores consumidores de cada bebida, em porções por pessoa por ano"
+tab_top5 |>
+  rename_with(~ unname(nomes_var[.x]), all_of(bebidas)) |>
+  tabela()
 ```
-
-E a [correlação]{.termo} entre as variáveis:
 
 ```{r}
 tab_cor <- dados |>
@@ -137,25 +139,23 @@ tab_cor <- dados |>
 
 ```{r}
 #| echo: false
-tabela(tab_cor)
+#| label: tbl-bebidas-cor
+#| tbl-cap: "Correlação entre o consumo das bebidas e o total de álcool puro"
+tab_cor |>
+  mutate(Variável = unname(nomes_var[Variável])) |>
+  rename_with(~ unname(nomes_var[.x]), -Variável) |>
+  tabela()
 ```
 
-As três bebidas são positivamente correlacionadas (países que bebem mais de uma tendem a beber mais das outras), mas a correlação está longe de 1, e cada uma traz informação própria. Já `litros_alcool` é, em boa parte, uma combinação das três, e por isso não entra no agrupamento, já que incluí-la contaria o mesmo consumo duas vezes. Ela volta mais adiante, para medir o tamanho de cada mercado.
-
-Por fim, `r n_zero` países têm consumo zero nas três bebidas, e `r n_baixo` consomem menos de 20 porções por pessoa por ano (menos de duas por mês).
+Na base, `r n_zero` países têm consumo zero nas três bebidas, e `r n_baixo` consomem menos de 20 porções por pessoa por ano (menos de duas por mês).
 
 ## Como o k-médias funciona {#sec-kmeans}
 
 O k-médias divide as observações (aqui, países) em $k$ grupos, de forma que os países de um mesmo grupo sejam parecidos entre si e diferentes dos países dos outros grupos. O número $k$ é escolhido por quem faz a análise.
 
-O algoritmo segue quatro passos:
+O algoritmo começa sorteando $k$ pontos iniciais, os centroides, um para cada grupo. Em seguida, atribui cada país ao centroide mais próximo, pela distância euclidiana, e recalcula cada centroide como a média dos países do seu grupo, daí o nome "k-médias". Esses dois passos se repetem até que os grupos parem de mudar.
 
-1. Sorteia $k$ pontos iniciais, os centroides, um para cada grupo.
-2. Atribui cada país ao centroide mais próximo (pela distância euclidiana).
-3. Recalcula cada centroide como a média dos países do seu grupo (daí o nome "k-médias").
-4. Repete os passos 2 e 3 até que os grupos parem de mudar.
-
-O resultado depende do sorteio inicial. Por isso, o algoritmo é rodado várias vezes com sorteios diferentes (argumento `nstart`) e fica com a melhor solução, a que tem a menor soma de quadrados dentro dos grupos: a soma das distâncias ao quadrado entre cada país e o centroide do seu grupo. Quanto menor essa soma, mais compactos são os grupos.
+O resultado depende do sorteio inicial. Por isso, o algoritmo é rodado várias vezes com sorteios diferentes e fica com a melhor solução, a que tem a menor soma de quadrados dentro dos grupos, isto é, a soma das distâncias ao quadrado entre cada país e o centroide do seu grupo. Quanto menor essa soma, mais compactos são os grupos.
 
 ### Por que padronizar {#sec-padronizar}
 
@@ -167,15 +167,13 @@ Aqui as três bebidas estão na mesma unidade (porções), mas com dispersões d
 
 Não existe um $k$ "correto", mas dois critérios ajudam na escolha. O método do cotovelo parte do fato de que a soma de quadrados dentro dos grupos sempre diminui quando aumentamos $k$ (com um grupo por país, ela seria zero). Procuramos o ponto em que a queda deixa de ser acentuada, o "cotovelo" do gráfico. É um critério subjetivo.
 
-O coeficiente de silhouette compara, para cada país, $a$, a distância média aos países do próprio grupo, com $b$, a distância média aos países do grupo vizinho mais próximo:
+O coeficiente de silhouette compara, para cada país, $a$, a distância média aos países do próprio grupo, com $b$, a distância média aos países do grupo vizinho mais próximo, na forma
 
 $$
 s = \frac{b - a}{\max(a, b)}.
 $$
 
-O valor vai de -1 a 1. Perto de 1, o país está bem no seu grupo; perto de 0, está na fronteira entre dois grupos; negativo, estaria melhor no grupo vizinho. A média de $s$ entre todos os países resume a qualidade do agrupamento, e valores maiores são melhores.
-
-A função abaixo calcula os dois critérios para vários valores de $k$.
+O valor vai de -1 a 1. Perto de 1, o país está bem no seu grupo, e perto de 0, está na fronteira entre dois grupos. Um valor negativo indica que ele estaria melhor no grupo vizinho. A média de $s$ entre todos os países resume a qualidade do agrupamento, e valores maiores são melhores.
 
 ```{r}
 avalia_k <- function(x, ks = 2:8) {
@@ -204,7 +202,7 @@ grafico_k <- function(criterios) {
 
 Por fim, o k-médias numera os grupos de forma arbitrária (o grupo "1" de uma execução pode ser o "3" de outra). Para não depender dessa numeração, damos a cada grupo um nome calculado a partir do seu centroide, como o de baixo consumo ou o de maior consumo de vinho.
 
-## Segmentação 1: volume (onde o consumo é forte?)
+## Segmentação pelo volume
 
 Na primeira segmentação, agrupamos os países pelo volume consumido de cada bebida, com as três variáveis padronizadas. A @fig-bebidas-k-volume mostra os dois critérios.
 
@@ -229,7 +227,7 @@ sil_max <- function(criterios) max(criterios[["Silhouette médio"]])
 k_sil_max <- function(criterios) criterios$k[which.max(criterios[["Silhouette médio"]])]
 ```
 
-A soma de quadrados cai bastante até $k=4$ e mais devagar a partir daí. O silhouette médio com $k=4$ é `r fmt_dec(sil(crit_volume, 4), 2)`, `r if (k_sil_max(crit_volume) == 4) "o maior entre os valores testados" else paste0("próximo do maior valor testado (", fmt_dec(sil_max(crit_volume), 2), ", com k = ", k_sil_max(crit_volume), ")")`. Os dois critérios apontam na mesma direção, e ficamos com 4 grupos: um de baixo consumo e três de consumo alto, cada um puxado por uma bebida diferente.
+A soma de quadrados cai bastante até $k=4$ e mais devagar a partir daí. O silhouette médio com $k=4$ é `r fmt_dec(sil(crit_volume, 4), 2)`, `r if (k_sil_max(crit_volume) == 4) "o maior entre os valores testados" else paste0("próximo do maior valor testado (", fmt_dec(sil_max(crit_volume), 2), ", com k = ", k_sil_max(crit_volume), ")")`. Os dois critérios apontam na mesma direção, e ficamos com 4 grupos, um de baixo consumo e três de consumo alto, cada um puxado por uma bebida diferente.
 
 ```{r}
 set.seed(42)
@@ -242,7 +240,7 @@ total_grupo <- tapply(dados$porcoes, km_volume$cluster, mean)
 nome_volume <- centroides |>
   mutate(bebida = bebidas[max.col(as.matrix(centroides[bebidas]))],
          nome = if_else(grupo == which.min(total_grupo), "Baixo consumo",
-                        paste("Alto consumo:", bebida)),
+                        paste("Alto consumo de", bebida)),
          nome = make.unique(nome, sep = " "))
 
 # distância de cada país ao centroide do seu grupo: os mais próximos são os
@@ -254,7 +252,15 @@ dados <- dados |>
          dist_volume = dist_centroide(x_volume, km_volume))
 ```
 
-A tabela mostra o consumo médio de cada bebida em cada grupo, na escala original, e três exemplos de países: os mais próximos do centroide, ou seja, os mais típicos do grupo. A @fig-bebidas-volume mostra todos os países.
+```{r}
+#| include: false
+n_grupo <- function(col, nome) sum(dados[[col]] == nome)
+n_baixo_volume <- n_grupo("grupo_volume", "Baixo consumo")
+```
+
+A @tbl-bebidas-perfil-volume mostra o consumo médio de cada bebida em cada grupo, na escala original, e, como exemplos, os três países mais próximos do centroide, que são os mais típicos do grupo. A @fig-bebidas-volume mostra todos os países. O grupo de baixo consumo reúne `r n_baixo_volume` países (`r pct(n_baixo_volume / n_paises, 0)` da base), mercados em que se bebe pouco por pessoa. Os três grupos de consumo alto têm perfis bem diferentes, cada um puxado por uma bebida. O nome indica a bebida que mais diferencia o grupo, e não a única consumida, e o grupo de alto consumo de vinho, por exemplo, também bebe bastante cerveja.
+
+Para a Magnolia Drinks, esta segmentação responde onde o hábito de consumo é forte, mas não diz, por si só, o que vender em cada lugar, já que um país do grupo de baixo consumo pode beber quase só destilados, e outro, quase só cerveja.
 
 ```{r}
 perfil_volume <- dados |>
@@ -267,7 +273,11 @@ perfil_volume <- dados |>
 
 ```{r}
 #| echo: false
-tabela(perfil_volume)
+#| label: tbl-bebidas-perfil-volume
+#| tbl-cap: "Consumo médio de cada bebida nos grupos de volume, em porções por pessoa por ano"
+perfil_volume |>
+  rename_with(~ unname(nomes_var[.x]), all_of(bebidas)) |>
+  tabela()
 ```
 
 ```{r}
@@ -288,15 +298,7 @@ dados |>
        color = NULL, shape = NULL, size = "Destilados")
 ```
 
-```{r}
-#| include: false
-n_grupo <- function(col, nome) sum(dados[[col]] == nome)
-n_baixo_volume <- n_grupo("grupo_volume", "Baixo consumo")
-```
-
-O grupo de baixo consumo reúne `r n_baixo_volume` países (`r pct(n_baixo_volume / n_paises, 0)` da base): são mercados em que se bebe pouco por pessoa. Os três grupos de consumo alto têm perfis bem diferentes, cada um puxado por uma bebida. O nome indica a bebida que mais diferencia o grupo, e não a única consumida: o grupo de alto consumo de vinho, por exemplo, também bebe bastante cerveja. Para a Magnolia Drinks, esta segmentação responde onde o hábito de consumo é forte, mas não diz, por si só, o que vender em cada lugar: um país do grupo de baixo consumo pode beber quase só destilados, e outro, quase só cerveja.
-
-## Segmentação 2: mix (o que se bebe?)
+## Segmentação pelo mix
 
 Na segunda segmentação, agrupamos os países pela participação de cada bebida no consumo total, sem olhar para o volume. Um país com 600 porções por ano, metade de vinho, fica igual a um com 60 porções, metade de vinho.
 
@@ -348,6 +350,8 @@ dados <- dados |>
 ordem_mix <- c(sort(unique(dados_mix$grupo_mix)), "Fora do escopo", "Sem dados")
 ```
 
+A @tbl-bebidas-perfil-mix mostra a participação média de cada bebida nos grupos, com três países típicos de cada um, e a @fig-bebidas-mix mostra todos os países. O nome de cada grupo lista as bebidas que respondem por pelo menos 30% do consumo no centroide, da maior para a menor. Os grupos de mix dizem qual linha de produto lidera em cada mercado. Nos grupos com uma só bebida no nome, ela domina o consumo e deve puxar o portfólio. Nos grupos com duas bebidas, elas dividem o consumo, e o portfólio precisa equilibrá-las. É o caso de países conhecidos pela cerveja, como Alemanha e Reino Unido, em que o vinho também tem participação bem acima da média mundial.
+
 ```{r}
 perfil_mix <- dados_mix |>
   group_by(Grupo = grupo_mix) |>
@@ -360,6 +364,8 @@ perfil_mix <- dados_mix |>
 
 ```{r}
 #| echo: false
+#| label: tbl-bebidas-perfil-mix
+#| tbl-cap: "Participação média de cada bebida no consumo dos grupos de mix"
 tabela(perfil_mix)
 ```
 
@@ -383,22 +389,7 @@ dados_mix |>
        caption = "A participação dos destilados é o que falta para 100%.")
 ```
 
-A @fig-bebidas-mix mostra os grupos. O nome de cada um lista as bebidas que respondem por pelo menos 30% do consumo no centroide, da maior para a menor. Os grupos de mix dizem qual linha de produto lidera em cada mercado. Nos grupos com uma só bebida no nome, ela domina o consumo e deve puxar o portfólio. Nos grupos com duas bebidas, elas dividem o consumo, e o portfólio precisa equilibrá-las. É o caso de países conhecidos pela cerveja, como Alemanha e Reino Unido, em que o vinho também tem participação bem acima da média mundial.
-
-### Volume e mix: duas perguntas diferentes
-
-A tabela abaixo cruza as duas segmentações. Cada célula é o número de países que estão naquele grupo de volume (linha) e naquele grupo de mix (coluna).
-
-```{r}
-tab_cruzada <- dados |>
-  count(`Grupo (volume)` = grupo_volume, grupo_mix) |>
-  pivot_wider(names_from = grupo_mix, values_from = n, values_fill = 0)
-```
-
-```{r}
-#| echo: false
-tabela(tab_cruzada)
-```
+### O cruzamento das duas segmentações
 
 ```{r}
 #| include: false
@@ -409,23 +400,30 @@ n_mix_no_baixo <- dados |>
   nrow()
 ```
 
-Os países de baixo consumo se espalham por `r n_mix_no_baixo` grupos de mix diferentes, porque beber pouco não diz nada sobre o que se bebe. Um exemplo é a Índia. Pelo volume, ela está no grupo "`r india$grupo_volume`", com `r india$porcoes` porções por pessoa por ano; pelo mix, está no grupo "`r india$grupo_mix`", porque `r pct(india$destilados / india$porcoes, 0)` do que se bebe ali são destilados. As duas leituras são verdadeiras e servem a decisões diferentes. O volume ajuda a priorizar mercados, e o mix, a definir o portfólio de cada um.
+A @tbl-bebidas-cruzada cruza as duas segmentações, e cada célula é o número de países que estão naquele grupo de volume (linha) e naquele grupo de mix (coluna). Os países de baixo consumo se espalham por `r n_mix_no_baixo` grupos de mix diferentes, porque beber pouco não diz nada sobre o que se bebe. Um exemplo é a Índia. Pelo volume, ela está no grupo "`r india$grupo_volume`", com `r india$porcoes` porções por pessoa por ano. Pelo mix, está no grupo "`r india$grupo_mix`", porque `r pct(india$destilados / india$porcoes, 0)` do que se bebe ali são destilados. As duas leituras são verdadeiras e servem a decisões diferentes. O volume ajuda a priorizar mercados, e o mix, a definir o portfólio de cada um.
+
+```{r}
+tab_cruzada <- dados |>
+  count(`Grupo (volume)` = grupo_volume, grupo_mix) |>
+  pivot_wider(names_from = grupo_mix, values_from = n, values_fill = 0)
+```
+
+```{r}
+#| echo: false
+#| label: tbl-bebidas-cruzada
+#| tbl-cap: "Número de países em cada combinação de grupo de volume e grupo de mix"
+tabela(tab_cruzada)
+```
 
 O mesmo algoritmo, aplicado aos mesmos dados, produziu duas segmentações diferentes, porque as variáveis foram preparadas de formas diferentes. Quem pergunta qual delas é a certa precisa dizer antes para quê. Na minha opinião, a escolha das variáveis merece mais discussão com a área de negócio do que a escolha do algoritmo ou do número de grupos, porque é ela que define o que significa dizer que dois países são parecidos.
 
-## Outro algoritmo: agrupamento hierárquico {#sec-hierarquico}
+## Agrupamento hierárquico {#sec-hierarquico}
 
-O k-médias exige escolher $k$ antes de rodar e entrega só a lista de grupos, sem dizer quais países são quase iguais nem quais grupos estão próximos entre si. O agrupamento hierárquico permite ver essas relações, porque constrói os grupos passo a passo:
-
-1. Começa com cada país sozinho em um grupo.
-2. Junta os dois grupos mais próximos.
-3. Repete o passo 2 até que todos os países estejam em um único grupo.
+O k-médias exige escolher $k$ antes de rodar e entrega só a lista de grupos, sem dizer quais países são quase iguais nem quais grupos estão próximos entre si. O agrupamento hierárquico permite ver essas relações, porque constrói os grupos passo a passo. Ele começa com cada país sozinho em um grupo e, a cada passo, junta os dois grupos mais próximos, até que todos os países estejam em um único grupo.
 
 O resultado é uma árvore, o [dendrograma]{.termo}, que registra a ordem das junções. A altura de cada junção indica o quanto os dois grupos eram diferentes, de modo que as junções baixas unem países parecidos, e as altas, grupos distintos.
 
-Falta definir o que é a distância entre dois grupos, a chamada *ligação*. Usamos o método de Ward, que junta, a cada passo, os dois grupos cuja união menos aumenta a soma de quadrados dentro dos grupos. É o mesmo critério que o k-médias procura minimizar, o que torna os dois resultados comparáveis. Outras ligações, como a simples (distância entre os dois países mais próximos de cada grupo), podem produzir grupos bem diferentes.
-
-Aplicamos o método às participações do mix, as mesmas usadas na segmentação anterior:
+Falta definir o que é a distância entre dois grupos, a chamada *ligação*. Usamos o método de Ward, que junta, a cada passo, os dois grupos cuja união menos aumenta a soma de quadrados dentro dos grupos. É o mesmo critério que o k-médias procura minimizar, o que torna os dois resultados comparáveis. Outras ligações, como a simples (distância entre os dois países mais próximos de cada grupo), podem produzir grupos bem diferentes. Aplicamos o método às mesmas participações usadas na segmentação por mix.
 
 ```{r}
 rownames(x_mix) <- dados_mix$pais
@@ -452,11 +450,11 @@ rect.hclust(hc_mix, k = 4, border = "#D55E00")
 alturas <- rev(hc_mix$height)  # da última junção para a primeira
 ```
 
-Para obter os grupos, cortamos a árvore em uma altura: cada ramo abaixo do corte vira um grupo. A própria @fig-bebidas-dendrograma ajuda a escolher $k$, porque um bom corte passa por um intervalo grande entre duas junções. Ir de 4 para 3 grupos exige uma junção na altura `r fmt_dec(alturas[3], 2)`, quase o dobro da anterior (`r fmt_dec(alturas[4], 2)`), a que leva de 5 para 4. Ou seja, até 4 grupos juntamos países relativamente parecidos e, a partir daí, passamos a misturar perfis distintos. Os mesmos 4 grupos da segmentação por mix são, portanto, uma escolha razoável também aqui.
+Para obter os grupos, cortamos a árvore em uma altura, e cada ramo abaixo do corte vira um grupo. A própria @fig-bebidas-dendrograma ajuda a escolher $k$, porque um bom corte passa por um intervalo grande entre duas junções. Ir de 4 para 3 grupos exige uma junção na altura `r fmt_dec(alturas[3], 2)`, quase o dobro da anterior (`r fmt_dec(alturas[4], 2)`), a que leva de 5 para 4. Ou seja, até 4 grupos juntamos países relativamente parecidos e, a partir daí, passamos a misturar perfis distintos. Os mesmos 4 grupos da segmentação por mix são, portanto, uma escolha razoável também aqui.
 
-### Os dois algoritmos concordam?
+### Comparação com o k-médias
 
-A tabela cruza os grupos do corte (linhas) com os grupos de mix do k-médias (colunas). Como a numeração dos ramos é arbitrária, o que importa é se cada linha se concentra em uma só coluna.
+A @tbl-bebidas-hc-kmedias cruza os grupos do corte (linhas) com os grupos de mix do k-médias (colunas). Como a numeração dos ramos é arbitrária, o que importa é se cada linha se concentra em uma só coluna.
 
 ```{r}
 grupos_hc <- cutree(hc_mix, k = 4)
@@ -468,6 +466,8 @@ tab_hc_kmedias <- as.data.frame.matrix(tab_hc) |>
 
 ```{r}
 #| echo: false
+#| label: tbl-bebidas-hc-kmedias
+#| tbl-cap: "Número de países em cada ramo do agrupamento hierárquico e em cada grupo de mix do k-médias"
 tabela(tab_hc_kmedias)
 ```
 
@@ -477,11 +477,11 @@ n_concorda <- sum(apply(tab_hc, 1, max))
 sil_hc <- mean(silhouette(grupos_hc, dist(x_mix))[, "sil_width"])
 ```
 
-Cada ramo corresponde a um grupo do k-médias, e `r n_concorda` dos `r nrow(x_mix)` países (`r pct(n_concorda / nrow(x_mix), 0)`) ficam no grupo correspondente. Os demais estão na fronteira entre dois perfis. O silhouette médio também é próximo: `r fmt_dec(sil_hc, 2)` no hierárquico e `r fmt_dec(sil(crit_mix, 4), 2)` no k-médias. Quando dois algoritmos diferentes chegam a grupos parecidos, temos mais confiança de que a segmentação reflete os dados, e não uma particularidade do método. Por isso, seguimos com os grupos do k-médias no restante do capítulo.
+Cada ramo corresponde a um grupo do k-médias, e `r n_concorda` dos `r nrow(x_mix)` países (`r pct(n_concorda / nrow(x_mix), 0)`) ficam no grupo correspondente. Os demais estão na fronteira entre dois perfis. O silhouette médio também é próximo, com `r fmt_dec(sil_hc, 2)` no hierárquico e `r fmt_dec(sil(crit_mix, 4), 2)` no k-médias. Quando dois algoritmos diferentes chegam a grupos parecidos, temos mais confiança de que a segmentação reflete os dados, e não uma particularidade do método. Por isso, seguimos com os grupos do k-médias no restante do capítulo.
 
-### Com quem o Brasil se parece?
+### Os mercados mais parecidos com o Brasil
 
-A vantagem do dendrograma é permitir olhar dentro de um grupo. Suponha que a Magnolia Drinks teve sucesso com um portfólio no Brasil e quer saber em que países testá-lo primeiro. O grupo do Brasil tem dezenas de países. Cortando a árvore mais embaixo, em 10 grupos, chegamos a um ramo menor, com os mercados de mix mais parecido com o brasileiro:
+A vantagem do dendrograma é permitir olhar dentro de um grupo. Suponha que a Magnolia Drinks teve sucesso com um portfólio no Brasil e quer saber em que países testá-lo primeiro. O grupo do Brasil tem dezenas de países. Cortando a árvore mais embaixo, em 10 grupos, chegamos a um ramo menor, com os mercados de mix mais parecido com o brasileiro (@fig-bebidas-ramo-brasil).
 
 ```{r}
 grupos_10 <- cutree(hc_mix, k = 10)
@@ -512,19 +512,15 @@ coph_brasil <- coph_brasil[names(coph_brasil) != "Brazil"]
 vizinhos <- names(coph_brasil)[coph_brasil == min(coph_brasil)]
 ```
 
-O ramo tem `r length(ramo_brasil)` países. Na @fig-bebidas-ramo-brasil, a leitura é feita da direita para a esquerda: quanto antes um país se junta ao Brasil, mais parecido é o seu mix. O país mais próximo do Brasil é: `r txt_lista(vizinhos)`. Vale lembrar que a semelhança é só no mix: o volume, a renda e o tamanho desses mercados podem ser muito diferentes, e essas informações entram na próxima etapa.
+O ramo tem `r length(ramo_brasil)` países. Na figura, a leitura é feita da direita para a esquerda, e quanto antes um país se junta ao Brasil, mais parecido é o seu mix. A primeira junção do Brasil é com `r txt_lista(vizinhos)`. A semelhança é só no mix, e o volume, a renda e o tamanho desses mercados podem ser muito diferentes. Essas informações entram na próxima etapa.
 
-O hierárquico é mais indicado para bases pequenas, em que interessa ver a relação entre os casos ou não há uma ideia prévia de $k$. Os grupos não dependem de sorteio, mas uma junção feita no início nunca é desfeita. O k-médias funciona melhor em bases grandes e em segmentações que precisam classificar casos novos, o que se faz pelo centroide mais próximo. Como o hierárquico calcula a distância entre todos os pares, os 60 mil clientes do próximo capítulo exigiriam cerca de 1,8 bilhão de distâncias, ou mais de 14 GB de memória, e o dendrograma seria ilegível.
+O hierárquico é mais indicado para bases pequenas, em que interessa ver a relação entre os casos ou não há uma ideia prévia de $k$. Os grupos não dependem de sorteio, mas uma junção feita no início nunca é desfeita. O k-médias funciona melhor em bases grandes e em segmentações que precisam classificar casos novos, o que se faz pelo centroide mais próximo. Como o hierárquico calcula a distância entre todos os pares, os 60 mil clientes do @sec-clientes exigiriam cerca de 1,8 bilhão de distâncias, ou mais de 14 GB de memória, e o dendrograma seria ilegível.
 
 ## Enriquecimento com dados externos
 
 Até aqui, os grupos dizem como cada país consome, por pessoa. Para saber quanto vale cada grupo, falta o tamanho dos mercados, já que um país com consumo moderado e 100 milhões de adultos pode valer mais do que vários países pequenos de consumo alto.
 
-Dados públicos de população, renda, clima ou localização muitas vezes complementam bem as variáveis internas de uma empresa. Aqui, usamos os indicadores do Banco Mundial para 2010, o mesmo ano dos dados da OMS:
-
-- população de 15 anos ou mais, a mesma base do consumo por pessoa da OMS;
-- PIB per capita em paridade de poder de compra (PPC), em dólares internacionais constantes, uma medida de renda comparável entre países;
-- região e faixa de renda de cada país.
+Dados públicos de população, renda, clima ou localização muitas vezes complementam bem as variáveis internas de uma empresa. Aqui, usamos os indicadores do Banco Mundial para 2010, o mesmo ano dos dados da OMS. Eles trazem a população de 15 anos ou mais, a mesma base do consumo por pessoa da OMS, o PIB per capita em paridade de poder de compra (PPC), em dólares internacionais constantes, que mede a renda de forma comparável entre países, e a região e a faixa de renda de cada país.
 
 Os dados foram baixados da API do Banco Mundial pelo script `scripts/baixa_dados_banco_mundial.py` e gravados em `data/banco_mundial_2010.csv`.
 
@@ -534,11 +530,11 @@ População e renda não entram no agrupamento. Se a população entrasse, China
 banco_mundial <- read_csv("data/banco_mundial_2010.csv", show_col_types = FALSE)
 ```
 
-### Cruzando as bases: o problema dos nomes
+### O cruzamento pelo nome do país
 
 Para juntar as duas bases, precisamos de uma chave comum. O Banco Mundial identifica cada país pelo código ISO de três letras (`BRA`, `FRA`), mas a base da OMS traz só o nome do país, em inglês e com grafias próprias ("Bosnia-Herzegovina", "Antigua & Barbuda"). Cruzar pelo nome falharia em muitos casos.
 
-O pacote `countrycode` converte nomes de países, escritos de várias formas, em códigos padronizados:
+O pacote `countrycode` converte nomes de países, escritos de várias formas, em códigos padronizados.
 
 ```{r}
 dados <- dados |>
@@ -548,14 +544,14 @@ dados <- dados |>
 sem_codigo <- dados |> filter(is.na(iso3)) |> pull(pais)
 ```
 
-O pacote reconheceu todos os nomes, exceto: `r txt_lista(sem_codigo)`. O nome "Micronesia" é ambíguo: pode ser a região da Oceania ou o país Estados Federados da Micronésia, que é o caso aqui. A correção é manual e fica registrada no código:
+O pacote só não reconheceu `r txt_lista(sem_codigo)`. O nome "Micronesia" é ambíguo, porque pode designar a região da Oceania ou o país Estados Federados da Micronésia, que é o caso aqui, e a correção é feita à mão.
 
 ```{r}
 dados <- dados |>
   mutate(iso3 = if_else(pais == "Micronesia", "FSM", iso3))
 ```
 
-Em seguida, juntamos as bases pelo código e verificamos quantos países ficaram sem dados do Banco Mundial:
+Em seguida, juntamos as bases pelo código e verificamos quantos países ficaram sem dados do Banco Mundial.
 
 ```{r}
 dados <- dados |>
@@ -565,14 +561,11 @@ sem_populacao <- dados |> filter(is.na(populacao_15mais)) |> pull(pais)
 sem_pib <- dados |> filter(!is.na(populacao_15mais), is.na(pib_per_capita_ppc)) |> pull(pais)
 ```
 
-- Sem população (o país não está na base do Banco Mundial): `r txt_lista(sem_populacao)`.
-- Com população, mas sem PIB per capita: `r txt_lista(sem_pib)`.
-
-Faltas como essas são normais ao cruzar bases de fontes diferentes, por causa de territórios que não são membros do Banco Mundial ou de países sem estatísticas confiáveis no período. Convém verificar e registrar o que não casou logo após a junção, para não descobrir o problema depois, em um total que não fecha. Nas contas a seguir, esses países ficam de fora dos totais.
+Ficaram sem população `r length(sem_populacao)` países, que não constam da base do Banco Mundial (`r txt_lista(sem_populacao)`). Outros `r length(sem_pib)` países têm população, mas não têm PIB per capita (`r txt_lista(sem_pib)`). Faltas como essas são normais ao cruzar bases de fontes diferentes, por causa de territórios que não são membros do Banco Mundial ou de países sem estatísticas confiáveis no período. Convém verificar e registrar o que não casou logo após a junção, para não descobrir o problema depois, em um total que não fecha. Nas contas a seguir, esses países ficam de fora dos totais.
 
 ## Quanto vale cada grupo
 
-Com a população, calculamos o tamanho de cada mercado em litros de álcool puro por ano:
+Com a população, calculamos o tamanho de cada mercado em litros de álcool puro por ano,
 
 $$
 \text{volume do mercado} = \text{litros de álcool puro por pessoa} \times \text{população de 15 anos ou mais}.
@@ -596,20 +589,6 @@ valor_grupo <- function(grupo) {
 }
 ```
 
-Pelo volume (onde):
-
-```{r}
-#| echo: false
-tabela(valor_grupo("grupo_volume"))
-```
-
-Pelo mix (o que):
-
-```{r}
-#| echo: false
-tabela(valor_grupo("grupo_mix"))
-```
-
 ```{r}
 #| include: false
 com_pop <- filter(dados, !is.na(volume_mercado))
@@ -625,9 +604,23 @@ lider_maior_grupo <- com_pop |>
   slice_max(volume_mercado, n = 1)
 ```
 
-Na primeira tabela, o grupo de maior volume é o "`r maior_grupo$Grupo`", com `r maior_grupo$"% do volume total"` do total, puxado por `r lider_maior_grupo$pais`. E o grupo de baixo consumo reúne `r pct(pct_adultos_baixo, 0)` da população adulta dos países com dados e responde por `r pct(pct_volume_baixo, 0)` do volume total de álcool. O maior mercado desse grupo, `r maior_baixo$pais`, consome sozinho cerca de `r fmt_int(maior_baixo$volume_mercado / 1e6)` milhões de litros de álcool puro por ano, mais do que `r n_altos_menores` dos `r nrow(altos)` países dos grupos de consumo alto. Consumo baixo por pessoa não significa, necessariamente, mercado pequeno.
+A @tbl-bebidas-valor-volume resume o tamanho dos grupos de volume, e a @tbl-bebidas-valor-mix, o dos grupos de mix. Entre os grupos de volume, o de maior volume total é o "`r maior_grupo$Grupo`", com `r maior_grupo$"% do volume total"` do total, puxado por `r lider_maior_grupo$pais`. E o grupo de baixo consumo reúne `r pct(pct_adultos_baixo, 0)` da população adulta dos países com dados e responde por `r pct(pct_volume_baixo, 0)` do volume total de álcool. O maior mercado desse grupo, `r maior_baixo$pais`, consome sozinho cerca de `r fmt_int(maior_baixo$volume_mercado / 1e6)` milhões de litros de álcool puro por ano, mais do que `r n_altos_menores` dos `r nrow(altos)` países dos grupos de consumo alto. Consumo baixo por pessoa não significa, necessariamente, mercado pequeno.
 
-A @fig-bebidas-mercados mostra cada país pela população adulta e pela renda, com o tamanho do ponto proporcional ao volume do mercado e a cor indicando o grupo de mix. Os 12 maiores mercados estão identificados.
+```{r}
+#| echo: false
+#| label: tbl-bebidas-valor-volume
+#| tbl-cap: "Tamanho e renda dos grupos de volume"
+tabela(valor_grupo("grupo_volume"))
+```
+
+```{r}
+#| echo: false
+#| label: tbl-bebidas-valor-mix
+#| tbl-cap: "Tamanho e renda dos grupos de mix"
+tabela(valor_grupo("grupo_mix"))
+```
+
+A @fig-bebidas-mercados mostra cada país pela população adulta e pela renda, com o tamanho do ponto proporcional ao volume do mercado e a cor indicando o grupo de mix. Os 12 maiores mercados estão identificados. A figura ajuda a priorizar dentro de cada grupo. Países grandes e de renda alta, no alto à direita, combinam volume e potencial para produtos premium, e países grandes e de renda baixa têm volume, mas pedem produtos de preço acessível.
 
 ```{r}
 #| label: fig-bebidas-mercados
@@ -656,9 +649,7 @@ dados |>
        color = "Grupo (mix)", size = "Volume (milhões de litros)")
 ```
 
-Essa figura ajuda a priorizar dentro de cada grupo: países grandes e de renda alta (no alto, à direita) combinam volume e potencial para produtos premium; países grandes e de renda baixa têm volume, mas pedem produtos de preço acessível.
-
-A tabela a seguir lista os 10 maiores mercados e os dois grupos de cada um: o de volume indica a força do hábito, e o de mix indica com qual linha de produto entrar.
+A @tbl-bebidas-maiores lista os 10 maiores mercados com os dois grupos de cada um. O grupo de volume indica a força do hábito, e o de mix, com qual linha de produto entrar.
 
 ```{r}
 tab_maiores <- dados |>
@@ -672,6 +663,8 @@ tab_maiores <- dados |>
 
 ```{r}
 #| echo: false
+#| label: tbl-bebidas-maiores
+#| tbl-cap: "Os 10 maiores mercados em volume de álcool puro"
 tabela(tab_maiores)
 ```
 
@@ -711,16 +704,16 @@ As duas segmentações organizam a estratégia internacional da Magnolia Drinks 
 
 Os grupos não substituem o estudo de cada país antes de uma decisão de entrada, porque regulação, impostos, concorrência e canais de distribuição podem inviabilizar um mercado que parece atraente na segmentação. E os países "Fora do escopo" não são uma oportunidade de expansão, já que, em muitos deles, o consumo é baixo por razões culturais, religiosas ou legais que devem ser respeitadas.
 
+Os dados de consumo também têm limites. Eles são de 2010, não distinguem marcas, preço ou qualidade e podem não captar bem as bebidas produzidas e vendidas de forma informal, e alguns países ficaram sem dados do Banco Mundial. A estabilidade dos grupos com outras sementes e outros valores de $k$ não foi testada, e convém fazê-lo antes de usar a segmentação em uma decisão. Para decidir onde investir, a empresa precisaria ainda de dados de preço, impostos e da sua participação em cada mercado.
+
 Uma forma prática de usar os grupos é montar uma matriz com o grupo de mix nas linhas e a prioridade (definida pelo volume do mercado e pela renda) nas colunas, e atribuir a cada célula uma postura.
 
 As segmentações devem ser refeitas sempre que houver dados novos de consumo, e a população e a renda, que mudam mais rápido, precisam ser atualizadas. Os países que mudam de grupo entre uma atualização e outra merecem atenção, porque neles o hábito de consumo está mudando.
 
 ## Conclusão
 
-Uma segmentação responde à pergunta para a qual as variáveis foram preparadas. Com o mesmo algoritmo e os mesmos dados, agrupar os países pelo volume e pelo mix levou a grupos diferentes, e a Magnolia Drinks precisava dos dois, um para saber onde o hábito de consumo é forte e outro para escolher a linha de produto. Antes de agrupar, convém definir que decisão os grupos vão orientar, porque é ela que diz quais variáveis entram, como são transformadas e quantos grupos fazem sentido.
+Uma segmentação responde à pergunta para a qual as variáveis foram preparadas. O mesmo algoritmo, aplicado aos mesmos dados, forma grupos diferentes conforme as variáveis entram em valores absolutos ou em proporções, e cada versão serve a uma decisão. Antes de agrupar, convém definir que decisão os grupos vão orientar, porque é ela que diz quais variáveis entram e como devem ser transformadas.
 
-O cotovelo e a silhouette ajudam a escolher o número de grupos, mas a escolha final também é de negócio. Comparar os resultados de dois algoritmos dá mais segurança de que os grupos refletem os dados e não uma particularidade do método. Aqui, o agrupamento hierárquico manteve a maior parte dos países no grupo correspondente do k-médias e permitiu olhar dentro de cada grupo, por exemplo para encontrar os países com o mix mais parecido com o do Brasil.
+Critérios como o cotovelo e a silhouette ajudam a escolher o número de grupos, mas raramente apontam um valor único, e a escolha final depende também de quantos grupos a área de negócio consegue tratar de forma diferente. Comparar o resultado de dois algoritmos é uma verificação barata. Quando métodos diferentes chegam a grupos parecidos, há mais confiança de que os grupos vêm dos dados, e não de uma particularidade do método.
 
-Variáveis que medem o tamanho de cada caso, como a população, costumam servir melhor na priorização do que no agrupamento. Se entrassem no k-médias, China e Índia formariam um grupo só por serem grandes. Usadas depois, elas mostraram quanto vale cada grupo e trouxeram para o topo da lista mercados grandes com consumo baixo por pessoa, como `r maior_baixo$pais`. Juntar bases de fontes diferentes exige uma chave comum e o registro do que não casou.
-
-A segmentação organiza a estratégia, mas não substitui o estudo de cada mercado. Os dados de consumo são de 2010, não distinguem marcas, preço ou qualidade e podem não captar bem as bebidas produzidas e vendidas de forma informal, e alguns países ficaram sem dados do Banco Mundial. A estabilidade dos grupos com outras sementes e valores de $k$ não foi testada, e, para decidir onde investir, a empresa precisaria ainda de dados de preço, impostos, regulação e da sua participação em cada mercado.
+Variáveis que medem o tamanho de cada caso, como população ou faturamento, tendem a dominar o agrupamento e a formar grupos só de casos grandes. Elas costumam servir melhor depois, para medir quanto vale cada grupo e priorizar dentro dele. Ao juntar bases de fontes diferentes para isso, a chave de ligação raramente é perfeita, e registrar logo o que não casou evita descobrir o problema em um total que não fecha.

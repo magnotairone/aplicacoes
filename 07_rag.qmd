@@ -11,7 +11,7 @@ format:
       theme: neutral
 ---
 
-# Conversando com seus documentos: RAG {#sec-rag}
+# Conversando com seus documentos {#sec-rag}
 
 ```{r}
 #| include: false
@@ -25,6 +25,10 @@ python_local <- "C:/Users/m_tai/AppData/Local/Programs/Python/Python313/python.e
 if (file.exists(python_local)) use_python(python_local, required = TRUE)
 
 tabela <- function(df, caption = NULL) {
+  # primeira letra maiúscula nos nomes das colunas (exceto os de uma letra, como k,
+  # e os nomes de modelos, como gpt-4o-mini)
+  longos <- nchar(names(df)) > 1 & !startsWith(names(df), "gpt")
+  names(df)[longos] <- sub("^(.)", "\\U\\1", names(df)[longos], perl = TRUE)
   knitr::kable(df, "html", caption = caption,
                format.args = list(decimal.mark = ",", big.mark = "")) |>
     kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
@@ -62,7 +66,7 @@ O Grão Magnum é um clube de assinatura de cafés. A equipe de atendimento rece
 
 O clube e o manual são fictícios. Se usássemos um documento público, o modelo de linguagem poderia já conhecê-lo, e não saberíamos se ele acertou por causa do documento ou do que viu no treinamento. Com regras inventadas, essa dúvida desaparece, e a situação fica parecida com a de um documento interno de empresa.
 
-Depois de explicar como o RAG funciona, o capítulo apresenta com exemplos pequenos a [tokenização]{.termo v="token"} e os [embeddings]{.termo v="embedding"}, que permitem ao computador lidar com texto. Em seguida, lê e divide o manual, monta o banco vetorial e constrói o assistente, primeiro em duas etapas e depois com um agente. A avaliação compara as respostas com e sem o documento, e a última seção trata de custos, segurança e manutenção. Quem tem interesse apenas na aplicação pode ler "Como o RAG funciona" e seguir direto para "O assistente" e "Avaliação". O trabalho é feito em Python, com a biblioteca LangChain.
+A [tokenização]{.termo v="token"} e os [embeddings]{.termo v="embedding"}, que permitem ao computador lidar com texto, são apresentados com exemplos pequenos antes da construção do assistente. Quem tem interesse apenas na aplicação pode ler "Como o RAG funciona" e seguir direto para "O assistente" e "Avaliação". O trabalho é feito em Python, com a biblioteca LangChain.
 
 ## Como o RAG funciona
 
@@ -109,7 +113,7 @@ Quem já usou o LangChain encontrará diferenças, porque este capítulo usa a A
 
 Para executar o código deste capítulo, é preciso ter uma chave de API da OpenAI e, para usar o Pinecone como banco vetorial, também uma chave do Pinecone. As chaves devem ficar em variáveis de ambiente (`OPENAI_API_KEY` e `PINECONE_API_KEY`), e nunca no código ou no repositório.
 
-Os pacotes de Python são instalados uma única vez, pelo terminal:
+Os pacotes de Python são instalados uma única vez, pelo terminal.
 
 ```bash
 python -m pip install langchain langchain-openai langchain-text-splitters langchain-community pypdf tiktoken numpy pandas scipy scikit-learn matplotlib
@@ -160,7 +164,7 @@ Na prática, o uso do modelo é cobrado por token, e a [janela de contexto]{.ter
 
 A maioria dos modelos atuais usa variações do algoritmo BPE (*Byte Pair Encoding*). O algoritmo começa com cada caractere como um token e passa a, repetidamente, juntar o par de símbolos vizinhos mais frequente em um novo símbolo. Pares comuns viram pedaços de palavra, e palavras muito frequentes acabam virando um único token.
 
-O BPE tem duas fases. No treinamento, ele aprende uma lista de regras de fusão a partir de um texto:
+O BPE tem duas fases. No treinamento, ele aprende uma lista de regras de fusão a partir de um texto, nos passos a seguir.
 
 1. Separe o texto em palavras e conte quantas vezes cada uma aparece.
 2. Escreva cada palavra como uma sequência de caracteres e acrescente um marcador de fim de palavra (aqui, `_`). O marcador permite distinguir, por exemplo, um `a` no meio de uma palavra de um `a` no final.
@@ -168,9 +172,9 @@ O BPE tem duas fases. No treinamento, ele aprende uma lista de regras de fusão 
 4. Escolha o par mais frequente e junte-o em um único símbolo em todas as palavras. Guarde essa fusão como uma nova regra.
 5. Volte ao passo 3 e repita até atingir o número de fusões desejado. Esse número controla o tamanho do vocabulário.
 
-Na aplicação, usa essas regras para quebrar qualquer palavra em tokens. Para tokenizar uma palavra, escreva-a como caracteres seguidos de `_` e aplique as regras aprendidas na mesma ordem em que foram aprendidas. O que sobrar no fim são os tokens.
+Na aplicação, ele usa essas regras para quebrar qualquer palavra em tokens. Para tokenizar uma palavra, escreva-a como caracteres seguidos de `_` e aplique as regras aprendidas na mesma ordem em que foram aprendidas. O que sobrar no fim são os tokens.
 
-Considere, por exemplo, o texto "casa casas caso casa". As palavras e suas frequências são `casa` (2), `casas` (1) e `caso` (1), que começam assim:
+Considere, por exemplo, o texto "casa casas caso casa". As palavras e suas frequências são `casa` (2), `casas` (1) e `caso` (1), que começam como na @tbl-rag-bpe.
 
 | Palavra | Frequência | Símbolos |
 |---|---|---|
@@ -178,13 +182,15 @@ Considere, por exemplo, o texto "casa casas caso casa". As palavras e suas frequ
 | casas | 1 | `c a s a s _` |
 | caso | 1 | `c a s o _` |
 
+: Palavras do exemplo antes da primeira fusão {#tbl-rag-bpe}
+
 O par mais frequente é `a` + `s`, com 5 ocorrências (2 em `casa`, 2 em `casas` e 1 em `caso`). Na primeira fusão, ele vira o símbolo `as`, e as palavras ficam `c as a _`, `c as as _` e `c as o _`. Agora o mais frequente é `c` + `as`, com 4 ocorrências, e a segunda fusão produz `cas a _`, `cas as _` e `cas o _`. Na terceira, há um empate entre `cas` + `a` e `a` + `_`, com 2 ocorrências cada. Nesse caso fica o primeiro par encontrado, `cas` + `a`, e `casa` vira `casa _`.
 
-Com essas três regras, a palavra `casas` vira `cas as _`, e não `casa s _`, como talvez se esperasse. Isso acontece por causa da ordem das regras. A regra 1 junta os dois pares `a` + `s` de `casas`, e a palavra fica `c as as _`; a regra 2 a transforma em `cas as _`. Quando chega a vez da regra 3 (`cas` + `a`), não há mais um `a` sozinho depois de `cas`, e ela não se aplica. Por isso, o BPE nem sempre divide as palavras como uma pessoa dividiria.
+Com essas três regras, a palavra `casas` vira `cas as _`, e não `casa s _`, como talvez se esperasse. Isso acontece por causa da ordem das regras. A regra 1 junta os dois pares `a` + `s` de `casas`, e a palavra fica `c as as _`. A regra 2 a transforma em `cas as _`. Quando chega a vez da regra 3 (`cas` + `a`), não há mais um `a` sozinho depois de `cas`, e ela não se aplica. Por isso, o BPE nem sempre divide as palavras como uma pessoa dividiria.
 
 Uma palavra que não estava no texto, como `casinha`, aproveita o que já foi aprendido e vira `cas i n h a _`. As partes conhecidas viram pedaços maiores, e o resto fica letra a letra.
 
-O código abaixo implementa essas duas fases, usando um texto um pouco maior, sobre atendimento. A função `treinar_bpe()` faz os passos 1 a 5, e a função `tokenizar_bpe()` faz a aplicação.
+O código a seguir implementa as duas fases, com uma função para o treinamento, que segue os passos 1 a 5, e outra para a aplicação.
 
 ```{python}
 from collections import Counter
@@ -271,7 +277,7 @@ print("Pedaços:", [enc.decode_single_token_bytes(i).decode("utf-8", errors="rep
 print("Tokens:", len(ids), "| caracteres:", len(frase))
 ```
 
-O mesmo conteúdo costuma gerar mais tokens em português do que em inglês, e termos técnicos, números e emojis podem ser quebrados em vários pedaços, como mostra a comparação abaixo:
+O mesmo conteúdo costuma gerar mais tokens em português do que em inglês, e termos técnicos, números e emojis podem ser quebrados em vários pedaços, como mostra a comparação a seguir.
 
 ```{python}
 exemplos = [
@@ -409,13 +415,25 @@ frases = [
 
 vetores = np.array(embeddings.embed_documents(frases))
 sim = pd.DataFrame(cosine_similarity(vetores).round(2), index=frases, columns=range(1, len(frases) + 1))
-sim
 ```
 
-As frases com o mesmo sentido (as duas primeiras, e as duas seguintes) têm similaridade maior entre si do que com as demais, mesmo compartilhando poucas palavras. A separação nem sempre é grande, e o valor absoluto da similaridade importa menos do que a ordem, porque a busca devolve os trechos mais parecidos.
+```{python}
+#| include: false
+tab_sim = sim.reset_index().rename(columns={"index": "frase"})
+tab_sim.columns = [str(c) for c in tab_sim.columns]
+```
+
+```{r}
+#| echo: false
+#| label: tbl-rag-similaridade
+#| tbl-cap: "Similaridade do cosseno entre os embeddings das frases (as colunas seguem a ordem das linhas)"
+tabela(py$tab_sim)
+```
+
+Na @tbl-rag-similaridade, as frases com o mesmo sentido (as duas primeiras, e as duas seguintes) têm similaridade maior entre si do que com as demais, mesmo compartilhando poucas palavras. A separação nem sempre é grande, e o valor absoluto da similaridade importa menos do que a ordem, porque a busca devolve os trechos mais parecidos.
 
 ::: {.callout-tip collapse="true" title="Visualizando embeddings com o PCA"}
-Vetores de 1536 dimensões não podem ser desenhados, mas podemos projetá-los em duas dimensões com o [PCA]{.termo}, como no [capítulo de clientes do Super Magno](05_cluster_pda.qmd). Frases de assuntos parecidos tendem a formar grupos no gráfico.
+Vetores de 1536 dimensões não podem ser desenhados, mas podemos projetá-los em duas dimensões com o [PCA]{.termo}, como no @sec-clientes. Frases de assuntos parecidos tendem a formar grupos no gráfico.
 
 ```{python}
 #| eval: false
@@ -486,7 +504,7 @@ O pedaço impresso mostra dois problemas. O corte ignora os assuntos, e um mesmo
 
 ### Dividindo por seção
 
-Um manual já vem organizado, e podemos usar essa organização. A função abaixo percorre as linhas do texto e começa um pedaço novo a cada título de seção. Ela junta o texto de seções que continuam na página seguinte e guarda, nos metadados, o número da seção, o título e a página em que a seção começa.
+Um manual já vem organizado, e podemos usar essa organização, começando um pedaço novo a cada título de seção. O texto das seções que continuam na página seguinte é juntado, e os metadados guardam o número da seção, o título e a página em que ela começa.
 
 ```{python}
 import re
@@ -604,7 +622,7 @@ rag["busca"] = (
 
 ### A busca sempre devolve alguma coisa
 
-Fazemos agora uma busca que não tem nenhuma relação com o manual: *“`r py$PERGUNTA_FORA_DO_ESCOPO`”*.
+Fazemos agora uma busca sem nenhuma relação com o manual, *“`r py$PERGUNTA_FORA_DO_ESCOPO`”*.
 
 ```{python}
 mostrar_busca(PERGUNTA_FORA_DO_ESCOPO)
@@ -612,7 +630,7 @@ mostrar_busca(PERGUNTA_FORA_DO_ESCOPO)
 
 A busca devolve `r py$K` trechos mesmo assim, porque procura os mais parecidos, e sempre há algum mais parecido do que os outros. Ela não sabe dizer "não há nada sobre isso". Por isso, o *prompt* precisa instruir o modelo a se abster.
 
-Uma alternativa seria exigir uma pontuação mínima e descartar os trechos abaixo dela. Para ver se isso funciona, calculamos a pontuação do melhor trecho para as 40 perguntas da avaliação, apresentadas adiante.
+Uma alternativa seria exigir uma pontuação mínima e descartar os trechos abaixo dela. Para ver se isso funciona, calculamos a pontuação do melhor trecho para as 40 perguntas da avaliação, apresentadas adiante (@tbl-rag-pontuacao).
 
 ```{python}
 perguntas = pd.read_csv("data/perguntas_manual.csv", keep_default_na=False)
@@ -630,7 +648,9 @@ tab_pontuacao = (perguntas.groupby("grupo")["pontuacao"]
 
 ```{r}
 #| echo: false
-tabela(py$tab_pontuacao, "Pontuação do trecho mais parecido, por tipo de pergunta")
+#| label: tbl-rag-pontuacao
+#| tbl-cap: "Pontuação do trecho mais parecido, por tipo de pergunta"
+tabela(py$tab_pontuacao)
 ```
 
 ```{python}
@@ -660,7 +680,7 @@ rag["limiar"] = (
 
 ### O modelo sozinho
 
-Como ponto de partida, fazemos a pergunta ao modelo de linguagem sem o manual: *“`r py$PERGUNTA`”*.
+Como ponto de partida, fazemos ao modelo de linguagem, sem o manual, a pergunta *“`r py$PERGUNTA`”*.
 
 ```{python}
 from langchain.chat_models import init_chat_model
@@ -824,7 +844,7 @@ mostrar(perguntar(PERGUNTA_FORA_DO_ESCOPO, id_sessao="conversa-2"))
 
 Instruir o modelo a "responder somente com base nos trechos" reduz, mas não elimina, respostas inventadas ou incorretas. Por isso, mostramos sempre as seções recuperadas, para que a pessoa confira, e medimos o comportamento do sistema na avaliação.
 
-### Por que não enviar o manual inteiro?
+### O manual inteiro no prompt
 
 O manual deste capítulo é curto e caberia inteiro no *prompt* de um modelo atual. Enviar o documento completo é, nesse caso, uma alternativa legítima e mais simples, que também vamos avaliar.
 
@@ -832,7 +852,7 @@ O RAG passa a valer a pena quando os documentos são muitos ou não cabem no con
 
 ### Conversando pelo console
 
-A função abaixo cria um chat simples no console, que mantém o histórico enquanto a sessão durar (precisa de uma sessão interativa, por isso não é executada na renderização do livro).
+Para conversar com o assistente pelo console, basta um laço que lê a pergunta, chama o agente e mostra a resposta, com o histórico mantido enquanto a sessão durar. Ele precisa de uma sessão interativa e, por isso, não é executado na renderização do livro.
 
 ```{python}
 #| eval: false
@@ -874,7 +894,7 @@ Um assistente que "parece funcionar" em duas ou três perguntas ainda não foi a
 
 ### Perguntas com gabarito
 
-Montamos 40 perguntas, de seis tipos. As 32 primeiras são respondidas pelo manual, e as 8 últimas não são, para verificar se o assistente se abstém.
+Montamos 40 perguntas, de seis tipos. As 32 primeiras são respondidas pelo manual, e as 8 últimas não são, para verificar se o assistente se abstém (@tbl-rag-tipos).
 
 ```{python}
 exemplos_tipo = (perguntas.groupby("tipo", sort=False)
@@ -883,7 +903,9 @@ exemplos_tipo = (perguntas.groupby("tipo", sort=False)
 
 ```{r}
 #| echo: false
-tabela(py$exemplos_tipo, "Tipos de pergunta usados na avaliação")
+#| label: tbl-rag-tipos
+#| tbl-cap: "Tipos de pergunta usados na avaliação"
+tabela(py$exemplos_tipo)
 ```
 
 As perguntas de fato direto pedem um número ou nome que está em uma única seção. As de outro vocabulário usam palavras diferentes das do manual ("bolor", "pontos", "sumiu"). Nas de exceção, a resposta depende de uma regra especial, que muda a regra geral, e nas de combinação é preciso juntar duas regras ou fazer uma conta. Entre as que o manual não responde, as próximas tratam de assuntos do clube, e as demais não têm relação com ele.
@@ -892,9 +914,9 @@ Para cada pergunta respondida pelo manual, o gabarito tem duas informações. As
 
 O ideal é que as perguntas sejam escritas por pessoas diferentes, e não por quem escreveu o manual, como fizemos aqui. Perguntas de atendimentos reais são ainda melhores.
 
-### A busca traz o que é preciso?
+### Avaliação da busca
 
-A medida é a taxa de recuperação completa, isto é, a proporção de perguntas em que todas as evidências estão entre os $k$ trechos recuperados. Como o conjunto é pequeno, reportamos o [intervalo de confiança]{.termo} de Wilson para proporções. Comparamos as duas formas de dividir o manual, por tamanho fixo e por seção, com a busca direta (a pergunta como foi escrita).
+A medida é a taxa de recuperação completa, isto é, a proporção de perguntas em que todas as evidências estão entre os $k$ trechos recuperados. Como o conjunto é pequeno, reportamos o [intervalo de confiança]{.termo} de Wilson para proporções. Comparamos as duas formas de dividir o manual, por tamanho fixo e por seção, com a busca direta (a pergunta como foi escrita), na @tbl-rag-recuperacao.
 
 ```{python}
 def normalizar_espacos(texto):
@@ -929,12 +951,15 @@ for k in (1, 2, 4, 8):
         resultados.append({"k": k, "divisão": nome, "perguntas": int(ok.sum()), "de": len(ok),
                            "taxa": ok.mean(), "ic_inferior": inf, "ic_superior": sup})
 
-tab_k = pd.DataFrame(resultados).round(2)
+tab_k = (pd.DataFrame(resultados).round(2)
+         .rename(columns={"ic_inferior": "IC inferior", "ic_superior": "IC superior"}))
 ```
 
 ```{r}
 #| echo: false
-tabela(py$tab_k, "Recuperação completa das evidências, por forma de divisão e número de trechos (IC de 95%)")
+#| label: tbl-rag-recuperacao
+#| tbl-cap: "Recuperação completa das evidências, por forma de divisão e número de trechos (IC de 95%)"
+tabela(py$tab_k)
 ```
 
 Recuperar mais trechos, com um $k$ maior, aumenta a chance de trazer tudo, mas também a quantidade de texto (e de tokens) enviada ao modelo e a chance de o trecho certo se perder no meio dos outros.
@@ -968,9 +993,9 @@ rag["divisao"] = (
 
 A etapa de recuperação também pode usar outros métodos. A busca por palavras-chave (como o BM25) funciona bem quando a pergunta traz um termo exato, como um código ou o nome de um produto, e a busca híbrida a combina com a busca por significado.
 
-### O documento melhora as respostas?
+### Efeito do documento nas respostas
 
-Comparamos quatro sistemas, com o mesmo modelo (`gpt-4o-mini`). No primeiro, sem documento, ele responde só com o que aprendeu no treinamento, com a opção de dizer "Não sei". No segundo, o manual completo vai no *prompt*, sem busca. O terceiro é o RAG de duas etapas, que busca os `r py$K` trechos mais parecidos com a pergunta, e o quarto é o agente, que escreve as consultas e pode buscar mais de uma vez.
+Comparamos quatro sistemas, com o mesmo modelo (`gpt-4o-mini`). No primeiro, sem documento, ele responde só com o que aprendeu no treinamento, com a opção de dizer "Não sei". No segundo, o manual completo vai no *prompt*, sem busca. O terceiro é o RAG de duas etapas, que busca os `r py$K` trechos mais parecidos com a pergunta, e o quarto é o agente, que escreve as consultas e pode buscar mais de uma vez. A @tbl-rag-sistemas resume o resultado de cada um.
 
 Uma resposta é considerada correta quando contém todos os fatos do gabarito, e, nas perguntas que o manual não responde, quando o assistente se abstém. A correção é automática, por padrões de texto. Trata-se de uma aproximação, que pode aceitar uma resposta que contém o número certo, mas explica errado, ou recusar uma formulação inesperada.
 
@@ -1002,7 +1027,9 @@ tab_sistemas = tab_sistemas.rename_axis("sistema").reset_index()
 
 ```{r}
 #| echo: false
-tabela(py$tab_sistemas, "Perguntas respondidas pelo manual: resultado de cada sistema (tokens e segundos são médias por pergunta)")
+#| label: tbl-rag-sistemas
+#| tbl-cap: "Resultado de cada sistema nas perguntas respondidas pelo manual (tokens e segundos são médias por pergunta)"
+tabela(py$tab_sistemas)
 ```
 
 ```{python}
@@ -1048,16 +1075,20 @@ rag["alternativas"] = (
 
 `r py$rag$sistemas`
 
-Como as perguntas são as mesmas, comparamos os sistemas aos pares, com o teste de McNemar.
+Como as perguntas são as mesmas, comparamos os sistemas aos pares, com o teste de McNemar (@tbl-rag-mcnemar).
 
 ```{r}
 #| echo: false
-tabela(py$tab_mcnemar, "Comparação pareada entre os sistemas, nas perguntas respondidas pelo manual")
+#| label: tbl-rag-mcnemar
+#| tbl-cap: "Comparação pareada entre os sistemas, nas perguntas respondidas pelo manual"
+tabela(py$tab_mcnemar)
 ```
 
 `r py$rag$alternativas`
 
 ### Onde cada sistema erra
+
+A @tbl-rag-por-tipo mostra as respostas corretas por tipo de pergunta. Os fatos diretos são fáceis para todos. As dificuldades estão nas exceções e nas combinações, que exigem juntar regras. São poucas perguntas por tipo, então a tabela serve para orientar onde olhar, e não para concluir qual sistema é melhor em cada tipo.
 
 ```{python}
 tab_tipos = (mini[mini["sistema"] != "sem documento"]
@@ -1069,12 +1100,12 @@ tab_tipos = tab_tipos.reset_index()
 
 ```{r}
 #| echo: false
-tabela(py$tab_tipos, "Respostas corretas por tipo de pergunta (nos dois últimos, acertar é se abster)")
+#| label: tbl-rag-por-tipo
+#| tbl-cap: "Respostas corretas por tipo de pergunta (nos dois últimos, acertar é se abster)"
+tabela(py$tab_tipos)
 ```
 
-Os fatos diretos são fáceis para todos. As dificuldades estão nas exceções e nas combinações, que exigem juntar regras. São poucas perguntas por tipo, então a tabela serve para orientar onde olhar, e não para concluir qual sistema é melhor em cada tipo.
-
-Para separar os erros de busca dos erros de geração, cruzamos a recuperação com a resposta.
+Para separar os erros de busca dos erros de geração, cruzamos a recuperação com a resposta (@tbl-rag-cruzada).
 
 ```{python}
 com_busca = mini_manual[mini_manual["sistema"].isin(["RAG de duas etapas", "agente"])].copy()
@@ -1088,7 +1119,9 @@ tab_cruzada = (com_busca.groupby(["sistema", "evidências"])["resultado"].value_
 
 ```{r}
 #| echo: false
-tabela(py$tab_cruzada, "Recuperação das evidências e qualidade da resposta")
+#| label: tbl-rag-cruzada
+#| tbl-cap: "Recuperação das evidências e qualidade da resposta"
+tabela(py$tab_cruzada)
 ```
 
 ```{python}
@@ -1142,21 +1175,21 @@ Quando o manual muda, o índice precisa ser refeito. Guarde a versão do documen
 
 Se o objetivo é reduzir o tempo de busca por informação, é isso que deve ser medido, por exemplo com o tempo médio de atendimento e a consistência das respostas, comparando um grupo que usa o assistente com um [grupo de controle]{.termo}.
 
+O manual usado aqui é curto e bem estruturado. Documentos reais são mais longos, têm tabelas e imagens, se contradizem e ficam desatualizados. A avaliação também tem limites, com apenas 40 perguntas, escritas por quem escreveu o manual, em uma única rodada, e os resultados dependem da divisão, de $k$, dos modelos e do *prompt*. Antes de colocar o assistente em uso, seria preciso testá-lo com perguntas escritas pelos atendentes. Combinar a busca por significado com a busca por palavras-chave e reordenar os trechos antes de enviá-los ao modelo são melhorias a avaliar.
+
 ## Conclusão
 
-Avaliar um assistente baseado em documentos exige um conjunto de perguntas com gabarito, de preferência escritas por quem vai usá-lo, e medidas separadas para a busca e para a resposta. Com o manual, o modelo passou de `r sum(py$ok[["sem documento"]])` para `r sum(py$ok[["agente"]])` respostas corretas, em 32 perguntas, na versão com agente. Em parte dos erros que restaram, o trecho certo não chegou ao modelo, e em outra parte ele chegou, mas não foi usado corretamente. Separar os dois casos mostra se a melhoria deve vir da divisão do documento e da busca ou do *prompt* e do modelo.
+Um assistente que parece funcionar em algumas perguntas ainda não foi avaliado. A avaliação precisa de um conjunto de perguntas com gabarito, de preferência escritas por quem vai usar o sistema, e de medidas separadas para a busca e para a resposta. Separar os erros em que o trecho certo não chegou ao modelo dos erros em que ele chegou e não foi bem usado mostra se a melhoria deve vir da divisão dos documentos e da busca ou do *prompt* e do modelo.
 
-A busca sempre devolve algum trecho, mesmo quando o documento não trata do assunto, e o modelo pode responder com segurança a partir de um trecho errado. Por isso, a citação da seção e a conferência por quem atende fazem parte da solução. O quanto o assistente deve se abster depende do custo de cada erro. No atendimento, um "não encontrei" leva a pessoa a consultar o manual, enquanto uma regra inventada chega ao cliente.
+A busca sempre devolve algum trecho, mesmo quando o documento não trata do assunto, e o modelo pode responder com segurança a partir de um trecho errado. Mostrar as fontes e manter uma pessoa conferindo as respostas fazem parte da solução. O quanto o sistema deve se abster depende do custo de cada tipo de erro para quem o usa.
 
-O RAG também não é a única forma de usar um documento. O manual deste capítulo caberia inteiro no *prompt* de um modelo atual, e enviá-lo completo é uma alternativa mais simples. O RAG passa a compensar quando os documentos são muitos ou não cabem no contexto do modelo, ou quando o custo e o tempo de cada resposta pesam.
-
-O manual usado aqui é curto e bem estruturado. Documentos reais são mais longos, têm tabelas e imagens, se contradizem e ficam desatualizados. São também apenas 40 perguntas, escritas por quem escreveu o manual, em uma única rodada, e os resultados dependem da divisão, de $k$, dos modelos e do *prompt*. Antes de colocar o assistente em uso, seria preciso testá-lo com perguntas escritas pelos atendentes e repetir a avaliação a cada mudança de documento, de modelo ou de parâmetros. Combinar a busca por significado com a busca por palavras-chave e reordenar os trechos antes de enviá-los ao modelo são melhorias a avaliar.
+O RAG também não é a única forma de usar documentos com um modelo de linguagem. Quando o material é pequeno, enviá-lo inteiro no *prompt* é mais simples e pode funcionar tão bem quanto. A busca passa a compensar quando os documentos são muitos ou grandes, quando o custo por pergunta pesa ou quando é preciso controlar quem tem acesso a cada documento. Em qualquer caso, a avaliação deve ser repetida sempre que o documento, o modelo ou os parâmetros mudarem.
 
 ## Anexo: comparação entre dois modelos de linguagem {.unnumbered}
 
 ::: {.callout-note collapse="true" title="gpt-4o-mini e gpt-5.5"}
 
-O assistente deste capítulo usa o `gpt-4o-mini`, um modelo pequeno e barato. Para saber se um modelo mais recente e maior responde melhor, repetimos a avaliação do agente com o `gpt-5.5`, com o mesmo manual, os mesmos pedaços, o mesmo modelo de embeddings, o mesmo *prompt* e as mesmas 40 perguntas. Restam duas diferenças além do modelo: o `gpt-4o-mini` foi usado com `temperature = 0`, parâmetro que o `gpt-5.5` não aceita, e as respostas variam entre execuções (esta é uma única rodada).
+O assistente deste capítulo usa o `gpt-4o-mini`, um modelo pequeno e barato. Para saber se um modelo mais recente e maior responde melhor, repetimos a avaliação do agente com o `gpt-5.5`, com o mesmo manual, os mesmos pedaços, o mesmo modelo de embeddings, o mesmo *prompt* e as mesmas 40 perguntas. Restam duas diferenças além do modelo. O `gpt-4o-mini` foi usado com `temperature = 0`, parâmetro que o `gpt-5.5` não aceita, e as respostas variam entre execuções (esta é uma única rodada).
 
 ```{python}
 ag = res[res["sistema"] == "agente"]
@@ -1185,9 +1218,13 @@ def resumo_modelo(m):
 tab_modelos = pd.DataFrame({m: resumo_modelo(m) for m in modelos}).rename_axis("métrica").reset_index()
 ```
 
+A @tbl-rag-modelos compara os dois modelos.
+
 ```{r}
 #| echo: false
-tabela(py$tab_modelos, "Comparação entre os modelos, no agente")
+#| label: tbl-rag-modelos
+#| tbl-cap: "Comparação entre os modelos, no agente"
+tabela(py$tab_modelos)
 ```
 
 ```{python}
@@ -1225,11 +1262,13 @@ rag["custo"] = (
 
 `r py$rag$custo`
 
-É preciso lembrar que esta é uma única rodada, com 40 perguntas sobre um único manual, e que a correção é automática. As respostas completas estão no arquivo `data/avaliacao_rag.csv`, para conferência.
+Esta é uma única rodada, com 40 perguntas sobre um único manual, e que a correção é automática. As respostas completas estão no arquivo `data/avaliacao_rag.csv`, para conferência.
 
 #### O script da avaliação {.unnumbered}
 
-```{python, file="scripts/avaliacao_rag.py", eval=FALSE}
+```{python}
+#| file: scripts/avaliacao_rag.py
+#| eval: false
 ```
 
 :::

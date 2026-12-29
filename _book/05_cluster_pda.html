@@ -321,7 +321,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07_rag.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Conversando com seus documentos: RAG</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Conversando com seus documentos</span></span></a>
   </div>
 </li>
       </ul>
@@ -366,13 +366,13 @@ window.Quarto = {
    
   <ul>
   <li><a href="#dados-disponíveis" id="toc-dados-disponíveis" class="nav-link active" data-scroll-target="#dados-disponíveis"><span class="header-section-number">8.1</span> Dados disponíveis</a></li>
-  <li><a href="#análise-exploratória-de-dados" id="toc-análise-exploratória-de-dados" class="nav-link" data-scroll-target="#análise-exploratória-de-dados"><span class="header-section-number">8.2</span> Análise Exploratória de Dados</a></li>
+  <li><a href="#análise-exploratória-de-dados" id="toc-análise-exploratória-de-dados" class="nav-link" data-scroll-target="#análise-exploratória-de-dados"><span class="header-section-number">8.2</span> Análise exploratória de dados</a></li>
   <li><a href="#algoritmo-k-médias" id="toc-algoritmo-k-médias" class="nav-link" data-scroll-target="#algoritmo-k-médias"><span class="header-section-number">8.3</span> Algoritmo k-médias</a>
   <ul class="collapse">
-  <li><a href="#quanto-vale-cada-grupo" id="toc-quanto-vale-cada-grupo" class="nav-link" data-scroll-target="#quanto-vale-cada-grupo"><span class="header-section-number">8.3.1</span> Quanto vale cada grupo?</a></li>
+  <li><a href="#o-valor-de-cada-grupo" id="toc-o-valor-de-cada-grupo" class="nav-link" data-scroll-target="#o-valor-de-cada-grupo"><span class="header-section-number">8.3.1</span> O valor de cada grupo</a></li>
   <li><a href="#escolha-do-melhor-valor-de-k" id="toc-escolha-do-melhor-valor-de-k" class="nav-link" data-scroll-target="#escolha-do-melhor-valor-de-k"><span class="header-section-number">8.3.2</span> Escolha do melhor valor de <span class="math inline">\(k\)</span></a></li>
   </ul></li>
-  <li><a href="#visualização-dos-clusters-através-do-pca" id="toc-visualização-dos-clusters-através-do-pca" class="nav-link" data-scroll-target="#visualização-dos-clusters-através-do-pca"><span class="header-section-number">8.4</span> Visualização dos Clusters através do PCA</a></li>
+  <li><a href="#visualização-dos-clusters-através-do-pca" id="toc-visualização-dos-clusters-através-do-pca" class="nav-link" data-scroll-target="#visualização-dos-clusters-através-do-pca"><span class="header-section-number">8.4</span> Visualização dos clusters através do PCA</a></li>
   <li><a href="#uso-prático-da-segmentação" id="toc-uso-prático-da-segmentação" class="nav-link" data-scroll-target="#uso-prático-da-segmentação"><span class="header-section-number">8.5</span> Uso prático da segmentação</a></li>
   <li><a href="#discussão" id="toc-discussão" class="nav-link" data-scroll-target="#discussão"><span class="header-section-number">8.6</span> Discussão</a></li>
   <li><a href="#conclusão" id="toc-conclusão" class="nav-link" data-scroll-target="#conclusão"><span class="header-section-number">8.7</span> Conclusão</a></li>
@@ -402,14 +402,19 @@ window.Quarto = {
 
 
 <p>O Super Magno, uma rede de supermercados, envia as mesmas ofertas para todos os seus clientes. Quem compra toda semana recebe o mesmo cupom de quem não aparece há meses, e a verba de marketing se divide sem critério entre os dois. A equipe quer organizar a base em poucos grupos de clientes parecidos, para saber quem são os mais valiosos e como mantê-los, quais estão pouco ativos e poderiam receber uma oferta de reativação e onde o orçamento tem maior potencial de retorno.</p>
-<p>Esse é um problema de <a href="./glossario.html#gl-agrupamento" class="termo" data-definicao="Agrupamento (clustering). Técnica não supervisionada que divide observações em grupos, de modo que as do mesmo grupo sejam parecidas entre si e diferentes das demais.">agrupamento</a>, um tipo de <a href="./glossario.html#gl-aprendizado-nao-supervisionado" class="termo" data-definicao="Aprendizado não supervisionado. Conjunto de técnicas que procuram estrutura nos dados sem uma resposta conhecida a prever, como grupos de clientes ou produtos comprados juntos.">aprendizado não supervisionado</a>, porque nenhum cliente vem com um rótulo que diga a que grupo pertence. Usamos o <a href="./glossario.html#gl-k-medias" class="termo" data-definicao="K-médias (k-means). Algoritmo de agrupamento que divide as observações em k grupos, atribuindo cada uma ao centroide mais próximo e recalculando os centroides até os grupos pararem de mudar.">k-médias</a> (<em>k-means</em>), cujo funcionamento foi apresentado no capítulo anterior (<a href="04_cluster_538.html#sec-kmeans" class="quarto-xref"><span>Seção 7.3</span></a>), junto com a <a href="./glossario.html#gl-padronizacao" class="termo" data-definicao="Padronização. Transformação que subtrai a média de cada variável e divide pelo desvio padrão, para que variáveis em escalas diferentes tenham peso comparável.">padronização</a> das variáveis e os critérios para escolher o número de grupos.</p>
-<p>O capítulo de bebidas tinha poucos casos e poucas variáveis, e o objetivo era entender o método. Aqui são 60 mil clientes e 11 variáveis, e o foco está em usar a segmentação. Para isso, visualizamos os grupos com o <a href="./glossario.html#gl-pca" class="termo" data-definicao="PCA (análise de componentes principais). Técnica que resume muitas variáveis em poucas combinações delas, preservando o máximo possível da variação dos dados. É usada, por exemplo, para desenhar em duas dimensões.">PCA</a>, medimos o valor de cada um para o negócio e classificamos novos clientes. Com uma base desse tamanho, o agrupamento hierárquico (<a href="04_cluster_538.html#sec-hierarquico" class="quarto-xref"><span>Seção 7.6</span></a>) deixa de ser prático, e usamos só o k-médias.</p>
-<p>O capítulo apresenta os dados e a análise exploratória, padroniza as variáveis e aplica o k-médias com quatro grupos. Depois descreve o perfil e o valor de cada grupo, confere a escolha de <span class="math inline">\(k\)</span> com o cotovelo e a silhouette e visualiza os grupos com o PCA. As seções finais tratam do uso da segmentação nas campanhas e da diferença entre o número de grupos indicado pela estatística e o que o negócio consegue operar. O trabalho é feito em Python.</p>
+<p>Esse é um problema de <a href="./glossario.html#gl-agrupamento" class="termo" data-definicao="Agrupamento (clustering). Técnica não supervisionada que divide observações em grupos, de modo que as do mesmo grupo sejam parecidas entre si e diferentes das demais.">agrupamento</a>, um tipo de <a href="./glossario.html#gl-aprendizado-nao-supervisionado" class="termo" data-definicao="Aprendizado não supervisionado. Conjunto de técnicas que procuram estrutura nos dados sem uma resposta conhecida a prever, como grupos de clientes ou produtos comprados juntos.">aprendizado não supervisionado</a>, porque nenhum cliente vem com um rótulo que diga a que grupo pertence. Usamos o <a href="./glossario.html#gl-k-medias" class="termo" data-definicao="K-médias (k-means). Algoritmo de agrupamento que divide as observações em k grupos, atribuindo cada uma ao centroide mais próximo e recalculando os centroides até os grupos pararem de mudar.">k-médias</a> (<em>k-means</em>), cujo funcionamento foi apresentado na <a href="04_cluster_538.html#sec-kmeans" class="quarto-xref"><span>Seção 7.3</span></a>, junto com a <a href="./glossario.html#gl-padronizacao" class="termo" data-definicao="Padronização. Transformação que subtrai a média de cada variável e divide pelo desvio padrão, para que variáveis em escalas diferentes tenham peso comparável.">padronização</a> das variáveis e os critérios para escolher o número de grupos.</p>
+<p>O <a href="04_cluster_538.html" class="quarto-xref"><span>Capítulo 7</span></a> tinha poucos casos e poucas variáveis, e o objetivo era entender o método. Aqui são 60 mil clientes e 11 variáveis, e o foco está em usar a segmentação. Para isso, visualizamos os grupos com o <a href="./glossario.html#gl-pca" class="termo" data-definicao="PCA (análise de componentes principais). Técnica que resume muitas variáveis em poucas combinações delas, preservando o máximo possível da variação dos dados. É usada, por exemplo, para desenhar em duas dimensões.">PCA</a>, medimos o valor de cada um para o negócio e classificamos novos clientes. Com uma base desse tamanho, o agrupamento hierárquico (<a href="04_cluster_538.html#sec-hierarquico" class="quarto-xref"><span>Seção 7.6</span></a>) deixa de ser prático, e usamos só o k-médias. O trabalho é feito em Python.</p>
 <section id="dados-disponíveis" class="level2" data-number="8.1">
 <h2 data-number="8.1" class="anchored" data-anchor-id="dados-disponíveis"><span class="header-section-number">8.1</span> Dados disponíveis</h2>
 <p>O Super Magno e seus clientes são fictícios, e a base é simulada. O comportamento de compra foi gerado semana a semana (visitas e gasto por visita), de forma que as variáveis sejam coerentes entre si, pelo script <code>scripts/gera_clientes_mercado.py</code>.</p>
 <p>A base é uma foto tirada em uma data de referência, como as que um mercado extrai do seu sistema de CRM, e inclui os clientes com pelo menos uma compra nos 12 meses anteriores. Os gastos e a frequência referem-se a uma janela menor, de 6 meses (26 semanas). Por isso, um cliente cuja última compra foi há mais de 182 dias não comprou nada na janela, e seus gastos são zero.</p>
-<p>As 11 variáveis descrevem quem é o cliente, como ele compra e o que ele compra:</p>
+<p>As 11 variáveis, descritas na <a href="#tbl-clientes-variaveis" class="quarto-xref">Tabela&nbsp;<span>8.1</span></a>, dizem quem é o cliente, como ele compra e o que compra.</p>
+<div id="tbl-clientes-variaveis" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-clientes-variaveis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;8.1: Variáveis da base de clientes
+</figcaption>
+<div aria-describedby="tbl-clientes-variaveis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -468,6 +473,9 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
+</div>
+</figure>
+</div>
 <p>A recência, a frequência e o valor formam o modelo RFM (<em>Recency, Frequency, Monetary</em>), uma das formas mais tradicionais de segmentar clientes no varejo. Um <code>interesse</code> de 0,5 indica compras em metade das semanas. O gasto total mede o valor recente do cliente, e não o seu valor de vida (LTV), que exigiria uma visão de longo prazo e da margem de lucro.</p>
 <p>As cinco categorias não cobrem todas as compras, e por isso a soma delas é menor do que o gasto total. A diferença corresponde a carnes, higiene, padaria e outros itens que não estão na base.</p>
 <div class="callout callout-style-default callout-warning callout-titled" title="Dados pessoais e LGPD">
@@ -501,23 +509,21 @@ window.Quarto = {
 </div>
 </section>
 <section id="análise-exploratória-de-dados" class="level2" data-number="8.2">
-<h2 data-number="8.2" class="anchored" data-anchor-id="análise-exploratória-de-dados"><span class="header-section-number">8.2</span> Análise Exploratória de Dados</h2>
-<p>Primeiro, verificamos o tamanho da base.</p>
+<h2 data-number="8.2" class="anchored" data-anchor-id="análise-exploratória-de-dados"><span class="header-section-number">8.2</span> Análise exploratória de dados</h2>
+<p>A base tem 60.000 clientes, e a <a href="#tbl-clientes-amostra" class="quarto-xref">Tabela&nbsp;<span>8.2</span></a> mostra dez deles, sorteados, para conferir o formato e o preenchimento das colunas.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>n_linhas <span class="op">=</span> df.shape[<span class="dv">0</span>]</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Número de linhas na base: </span><span class="sc">{</span>n_linhas<span class="sc">}</span><span class="ss">."</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Número de linhas na base: 60000.</code></pre>
-</div>
-</div>
-<p>Uma amostra aleatória ajuda a conferir o formato e o preenchimento das colunas.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>amostra <span class="op">=</span> df.sample(<span class="dv">10</span>, random_state<span class="op">=</span><span class="dv">42</span>).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>amostra <span class="op">=</span> df.sample(<span class="dv">10</span>, random_state<span class="op">=</span><span class="dv">42</span>).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-clientes-amostra" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-clientes-amostra-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;8.2: Dez clientes sorteados da base
+</figcaption>
+<div aria-describedby="tbl-clientes-amostra-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <div style="border: 1px solid #ddd; padding: 5px; overflow-x: scroll; width:100%; ">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">idade</th>
@@ -669,21 +675,32 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>A função <code>describe()</code> resume a distribuição de cada variável. Os <a href="./glossario.html#gl-percentil" class="termo" data-definicao="Percentil. Valor abaixo do qual está uma dada porcentagem dos dados. O percentil 90 é o valor que separa os 90% menores dos 10% maiores.">percentis</a> extremos (1% e 99%) mostram clientes muito distantes da maioria, <a href="./glossario.html#gl-valor-atipico" class="termo" data-definicao="Valor atípico (outlier). Observação muito distante das demais. Pode ser um erro de registro ou um caso real e raro, e a origem deve ser investigada antes de removê-la.">valores atípicos</a> que podem deslocar os <a href="./glossario.html#gl-centroide" class="termo" data-definicao="Centroide. Ponto central de um grupo no k-médias, calculado como a média das observações que pertencem a ele.">centroides</a> do k-médias. As variáveis de gasto por categoria têm muitos zeros, porque nem todo cliente compra em todas as categorias. Isso torna as distribuições <a href="./glossario.html#gl-assimetria" class="termo" data-definicao="Assimetria. Característica de uma distribuição em que os valores se estendem mais para um dos lados. Nos atrasos de voos, poucos valores muito altos puxam a média para cima.">assimétricas</a>, o que o k-médias, baseado em distâncias, não trata bem.</p>
+</figure>
+</div>
+</div>
+<p>A <a href="#tbl-clientes-resumo" class="quarto-xref">Tabela&nbsp;<span>8.3</span></a> resume a distribuição de cada variável. Os <a href="./glossario.html#gl-percentil" class="termo" data-definicao="Percentil. Valor abaixo do qual está uma dada porcentagem dos dados. O percentil 90 é o valor que separa os 90% menores dos 10% maiores.">percentis</a> extremos (1% e 99%) mostram clientes muito distantes da maioria, <a href="./glossario.html#gl-valor-atipico" class="termo" data-definicao="Valor atípico (outlier). Observação muito distante das demais. Pode ser um erro de registro ou um caso real e raro, e a origem deve ser investigada antes de removê-la.">valores atípicos</a> que podem deslocar os <a href="./glossario.html#gl-centroide" class="termo" data-definicao="Centroide. Ponto central de um grupo no k-médias, calculado como a média das observações que pertencem a ele.">centroides</a> do k-médias. As variáveis de gasto por categoria têm muitos zeros, porque nem todo cliente compra em todas as categorias. Isso torna as distribuições <a href="./glossario.html#gl-assimetria" class="termo" data-definicao="Assimetria. Característica de uma distribuição em que os valores se estendem mais para um dos lados. Nos atrasos de voos, poucos valores muito altos puxam a média para cima.">assimétricas</a>, o que o k-médias, baseado em distâncias, não trata bem.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>desc <span class="op">=</span> df.describe(percentiles <span class="op">=</span> [<span class="fl">.01</span>, <span class="fl">.1</span>, <span class="fl">.25</span>, <span class="fl">.5</span>, <span class="fl">.75</span>, <span class="fl">.9</span>, <span class="fl">.99</span>]).T.<span class="bu">round</span>(<span class="dv">2</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>desc <span class="op">=</span> desc.drop(columns<span class="op">=</span><span class="st">"count"</span>).reset_index().rename(columns<span class="op">=</span>{<span class="st">"index"</span>: <span class="st">"Variável"</span>})</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>desc <span class="op">=</span> df.describe(percentiles <span class="op">=</span> [<span class="fl">.01</span>, <span class="fl">.1</span>, <span class="fl">.25</span>, <span class="fl">.5</span>, <span class="fl">.75</span>, <span class="fl">.9</span>, <span class="fl">.99</span>]).T.<span class="bu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>desc <span class="op">=</span> desc.drop(columns<span class="op">=</span><span class="st">"count"</span>).reset_index().rename(columns<span class="op">=</span>{</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"index"</span>: <span class="st">"Variável"</span>, <span class="st">"mean"</span>: <span class="st">"Média"</span>, <span class="st">"std"</span>: <span class="st">"Desvio padrão"</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"min"</span>: <span class="st">"Mínimo"</span>, <span class="st">"max"</span>: <span class="st">"Máximo"</span>})</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-clientes-resumo" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-clientes-resumo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;8.3: Resumo da distribuição das variáveis dos clientes
+</figcaption>
+<div aria-describedby="tbl-clientes-resumo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <div style="border: 1px solid #ddd; padding: 5px; overflow-x: scroll; width:100%; ">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Variável</th>
-<th data-quarto-table-cell-role="th">mean</th>
-<th data-quarto-table-cell-role="th">std</th>
-<th data-quarto-table-cell-role="th">min</th>
+<th data-quarto-table-cell-role="th">Média</th>
+<th data-quarto-table-cell-role="th">Desvio padrão</th>
+<th data-quarto-table-cell-role="th">Mínimo</th>
 <th data-quarto-table-cell-role="th">1%</th>
 <th data-quarto-table-cell-role="th">10%</th>
 <th data-quarto-table-cell-role="th">25%</th>
@@ -691,7 +708,7 @@ window.Quarto = {
 <th data-quarto-table-cell-role="th">75%</th>
 <th data-quarto-table-cell-role="th">90%</th>
 <th data-quarto-table-cell-role="th">99%</th>
-<th data-quarto-table-cell-role="th">max</th>
+<th data-quarto-table-cell-role="th">Máximo</th>
 </tr>
 </thead>
 <tbody>
@@ -854,16 +871,19 @@ window.Quarto = {
 </div>
 </div>
 </div>
+</figure>
+</div>
+</div>
 <p>A matriz de <a href="./glossario.html#gl-correlacao" class="termo" data-definicao="Correlação. Medida, de -1 a 1, de quanto duas variáveis variam juntas em linha reta. Uma correlação alta não prova que uma causa a outra.">correlação</a> (<a href="#fig-clientes-correlacao" class="quarto-xref">Figura&nbsp;<span>8.1</span></a>) mostra quais variáveis variam juntas, como costuma acontecer com categorias complementares, a exemplo de vinho e queijo. Uma correlação muito alta (acima de 0,9) indicaria redundância, pois as duas variáveis dariam peso dobrado à mesma informação no cálculo das distâncias.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>correlation_matrix <span class="op">=</span> df.corr()</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">7</span>))</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>chart <span class="op">=</span> sns.heatmap(correlation_matrix, annot<span class="op">=</span>correlation_matrix.<span class="bu">map</span>(<span class="kw">lambda</span> r: <span class="ss">f"</span><span class="sc">{</span><span class="bu">round</span>(r, <span class="dv">2</span>) <span class="op">+</span> <span class="dv">0</span><span class="sc">:.2f}</span><span class="ss">"</span>.replace(<span class="st">"."</span>, <span class="st">","</span>)),</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>                    fmt<span class="op">=</span><span class="st">""</span>, vmin<span class="op">=-</span><span class="dv">1</span>, vmax<span class="op">=</span><span class="dv">1</span>, center<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>chart.set_xticklabels(chart.get_xticklabels(), rotation<span class="op">=</span><span class="dv">45</span>, ha<span class="op">=</span><span class="st">"right"</span>)</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>correlation_matrix <span class="op">=</span> df.corr()</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">7</span>))</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>chart <span class="op">=</span> sns.heatmap(correlation_matrix, annot<span class="op">=</span>correlation_matrix.<span class="bu">map</span>(<span class="kw">lambda</span> r: <span class="ss">f"</span><span class="sc">{</span><span class="bu">round</span>(r, <span class="dv">2</span>) <span class="op">+</span> <span class="dv">0</span><span class="sc">:.2f}</span><span class="ss">"</span>.replace(<span class="st">"."</span>, <span class="st">","</span>)),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>                    fmt<span class="op">=</span><span class="st">""</span>, vmin<span class="op">=-</span><span class="dv">1</span>, vmax<span class="op">=</span><span class="dv">1</span>, center<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>chart.set_xticklabels(chart.get_xticklabels(), rotation<span class="op">=</span><span class="dv">45</span>, ha<span class="op">=</span><span class="st">"right"</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-clientes-correlacao" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Mapa de calor da matriz de correlação entre 11 variáveis dos clientes. As correlações mais fortes são entre o valor total gasto e os gastos com FLV, 0,90, o interesse, 0,86, e a mercearia, 0,78. Renda se correlaciona com vinho, 0,70, e queijo, 0,66. Dias desde a última compra tem correlação negativa com todas as outras, a mais forte com interesse, -0,63.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -879,17 +899,17 @@ Figura&nbsp;8.1: Matriz de correlação das variáveis dos clientes.
 </div>
 <p>A <a href="#fig-clientes-rfm" class="quarto-xref">Figura&nbsp;<span>8.2</span></a> isola as três variáveis do RFM. Esperamos que clientes que compram com mais frequência (<code>interesse</code>) gastem mais (<code>vlr_tran_total_6m</code>) e que o tempo desde a última compra (<code>dias_ult_compra</code>) tenha correlação negativa com o gasto.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>cols_correlation <span class="op">=</span> [<span class="st">'interesse'</span>, <span class="st">'dias_ult_compra'</span>, <span class="st">'vlr_tran_total_6m'</span>]</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>correlation_matrix <span class="op">=</span> df[cols_correlation].corr()</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">4.5</span>))</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>chart <span class="op">=</span> sns.heatmap(correlation_matrix, annot<span class="op">=</span>correlation_matrix.<span class="bu">map</span>(<span class="kw">lambda</span> r: <span class="ss">f"</span><span class="sc">{</span><span class="bu">round</span>(r, <span class="dv">2</span>) <span class="op">+</span> <span class="dv">0</span><span class="sc">:.2f}</span><span class="ss">"</span>.replace(<span class="st">"."</span>, <span class="st">","</span>)),</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>                    fmt<span class="op">=</span><span class="st">""</span>, vmin<span class="op">=-</span><span class="dv">1</span>, vmax<span class="op">=</span><span class="dv">1</span>, center<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>chart.set_xticklabels(chart.get_xticklabels(), rotation<span class="op">=</span><span class="dv">45</span>, ha<span class="op">=</span><span class="st">"right"</span>)</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>chart.set_yticklabels(chart.get_yticklabels(), rotation<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>cols_correlation <span class="op">=</span> [<span class="st">'interesse'</span>, <span class="st">'dias_ult_compra'</span>, <span class="st">'vlr_tran_total_6m'</span>]</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>correlation_matrix <span class="op">=</span> df[cols_correlation].corr()</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">4.5</span>))</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>chart <span class="op">=</span> sns.heatmap(correlation_matrix, annot<span class="op">=</span>correlation_matrix.<span class="bu">map</span>(<span class="kw">lambda</span> r: <span class="ss">f"</span><span class="sc">{</span><span class="bu">round</span>(r, <span class="dv">2</span>) <span class="op">+</span> <span class="dv">0</span><span class="sc">:.2f}</span><span class="ss">"</span>.replace(<span class="st">"."</span>, <span class="st">","</span>)),</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>                    fmt<span class="op">=</span><span class="st">""</span>, vmin<span class="op">=-</span><span class="dv">1</span>, vmax<span class="op">=</span><span class="dv">1</span>, center<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>chart.set_xticklabels(chart.get_xticklabels(), rotation<span class="op">=</span><span class="dv">45</span>, ha<span class="op">=</span><span class="st">"right"</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>chart.set_yticklabels(chart.get_yticklabels(), rotation<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-clientes-rfm" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Mapa de calor da matriz de correlação entre três variáveis. Interesse e valor total gasto têm correlação de 0,86. Dias desde a última compra tem correlação negativa com interesse, -0,63, e com valor total gasto, -0,54.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -907,105 +927,110 @@ Figura&nbsp;8.2: Matriz de correlação das variáveis de recência, frequência
 <p>As duas variáveis medem aspectos do mesmo comportamento, já que quem compra pouco tem, naturalmente, mais dias desde a última compra, e a correlação não mostra que o cliente vai abandonar o mercado. Para a equipe de marketing, a recência é um bom indicador de alerta para campanhas de reativação, desde que o número de dias seja calibrado pelo ciclo normal de compra. O abandono (<em>churn</em>) só pode ser confirmado observando o que acontece depois.</p>
 <p>Os códigos abaixo geram histogramas e boxplots de cada variável e gráficos de dispersão para cada par de variáveis. Eles não são executados aqui para não alongar o capítulo, mas podem ser úteis em sua própria análise.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> divide_chunks(l, n):</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">0</span>, <span class="bu">len</span>(l), n):</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">yield</span> l[i:i <span class="op">+</span> n]</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>num_cols <span class="op">=</span> <span class="dv">4</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>num_rows <span class="op">=</span> <span class="dv">2</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>total_plots <span class="op">=</span> num_cols <span class="op">*</span> num_rows</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>l_cols <span class="op">=</span> <span class="bu">list</span>(divide_chunks(cols, num_cols))</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> sub_cols <span class="kw">in</span> l_cols:</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    fig, axes <span class="op">=</span> plt.subplots(num_rows, num_cols, figsize<span class="op">=</span>(<span class="dv">15</span>,<span class="dv">5</span>))</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> idx, col <span class="kw">in</span> <span class="bu">enumerate</span>(sub_cols):</span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>        data <span class="op">=</span> df</span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>        ax_his <span class="op">=</span> axes[<span class="dv">0</span>, idx]</span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>        ax_box <span class="op">=</span> axes[<span class="dv">1</span>, idx]</span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>        ax_his.set_title(<span class="ss">f"</span><span class="sc">{</span>col<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>        sns.histplot(data<span class="op">=</span>data, x<span class="op">=</span>col, bins <span class="op">=</span> <span class="st">"doane"</span>, stat<span class="op">=</span><span class="st">"percent"</span>, common_norm<span class="op">=</span><span class="va">False</span>, ax<span class="op">=</span>ax_his)</span>
-<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>        sns.boxplot(data<span class="op">=</span>data, x<span class="op">=</span>col, flierprops<span class="op">=</span>{<span class="st">"marker"</span>: <span class="st">"x"</span>, <span class="st">"markersize"</span>: <span class="fl">0.001</span>}, ax<span class="op">=</span>ax_box)</span>
-<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>        ax_his.set_xlabel(<span class="st">""</span>)</span>
-<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>        ax_box.set_xlabel(<span class="st">""</span>)</span>
-<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>    axes <span class="op">=</span> axes.ravel(order <span class="op">=</span> <span class="st">"F"</span>)</span>
-<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(sub_cols) <span class="op">*</span> num_rows, num_cols <span class="op">*</span> num_rows):</span>
-<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>        axes[j].axis(<span class="st">"off"</span>)</span>
-<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
-<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> divide_chunks(l, n):</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">0</span>, <span class="bu">len</span>(l), n):</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">yield</span> l[i:i <span class="op">+</span> n]</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>num_cols <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>num_rows <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>total_plots <span class="op">=</span> num_cols <span class="op">*</span> num_rows</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>l_cols <span class="op">=</span> <span class="bu">list</span>(divide_chunks(cols, num_cols))</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> sub_cols <span class="kw">in</span> l_cols:</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    fig, axes <span class="op">=</span> plt.subplots(num_rows, num_cols, figsize<span class="op">=</span>(<span class="dv">15</span>,<span class="dv">5</span>))</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> idx, col <span class="kw">in</span> <span class="bu">enumerate</span>(sub_cols):</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>        data <span class="op">=</span> df</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>        ax_his <span class="op">=</span> axes[<span class="dv">0</span>, idx]</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>        ax_box <span class="op">=</span> axes[<span class="dv">1</span>, idx]</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>        ax_his.set_title(<span class="ss">f"</span><span class="sc">{</span>col<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>        sns.histplot(data<span class="op">=</span>data, x<span class="op">=</span>col, bins <span class="op">=</span> <span class="st">"doane"</span>, stat<span class="op">=</span><span class="st">"percent"</span>, common_norm<span class="op">=</span><span class="va">False</span>, ax<span class="op">=</span>ax_his)</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>        sns.boxplot(data<span class="op">=</span>data, x<span class="op">=</span>col, flierprops<span class="op">=</span>{<span class="st">"marker"</span>: <span class="st">"x"</span>, <span class="st">"markersize"</span>: <span class="fl">0.001</span>}, ax<span class="op">=</span>ax_box)</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>        ax_his.set_xlabel(<span class="st">""</span>)</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>        ax_box.set_xlabel(<span class="st">""</span>)</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>    axes <span class="op">=</span> axes.ravel(order <span class="op">=</span> <span class="st">"F"</span>)</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(sub_cols) <span class="op">*</span> num_rows, num_cols <span class="op">*</span> num_rows):</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>        axes[j].axis(<span class="st">"off"</span>)</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>total_elementos <span class="op">=</span> (<span class="bu">len</span>(cols) <span class="op">*</span> (<span class="bu">len</span>(cols) <span class="op">-</span> <span class="dv">1</span>)) <span class="op">//</span> <span class="dv">2</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>num_cols <span class="op">=</span> <span class="dv">5</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>num_rows <span class="op">=</span> <span class="bu">int</span>(np.ceil(total_elementos<span class="op">/</span>num_cols))</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(num_rows, num_cols, figsize<span class="op">=</span>(<span class="dv">20</span>, <span class="dv">30</span>))</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>idx_row_new, idx_col_new <span class="op">=</span> <span class="dv">0</span>, <span class="dv">0</span></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>df_sample <span class="op">=</span> df.sample(<span class="dv">200</span>, random_state <span class="op">=</span> <span class="dv">42</span>)</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, col_i <span class="kw">in</span> <span class="bu">enumerate</span>(cols):</span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j, col_j <span class="kw">in</span> <span class="bu">enumerate</span>(cols):</span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> i <span class="op">&lt;</span> j:</span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>            ax <span class="op">=</span> axes[idx_row_new, idx_col_new]</span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>            sns.scatterplot(data<span class="op">=</span>df_sample, x<span class="op">=</span>col_i, y<span class="op">=</span>col_j, ax<span class="op">=</span>ax)</span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>            idx_col_new <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> idx_col_new <span class="op">==</span> (num_cols):</span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>                idx_row_new <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>                idx_col_new <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>total_elementos <span class="op">=</span> (<span class="bu">len</span>(cols) <span class="op">*</span> (<span class="bu">len</span>(cols) <span class="op">-</span> <span class="dv">1</span>)) <span class="op">//</span> <span class="dv">2</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>num_cols <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>num_rows <span class="op">=</span> <span class="bu">int</span>(np.ceil(total_elementos<span class="op">/</span>num_cols))</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(num_rows, num_cols, figsize<span class="op">=</span>(<span class="dv">20</span>, <span class="dv">30</span>))</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>idx_row_new, idx_col_new <span class="op">=</span> <span class="dv">0</span>, <span class="dv">0</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>df_sample <span class="op">=</span> df.sample(<span class="dv">200</span>, random_state <span class="op">=</span> <span class="dv">42</span>)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, col_i <span class="kw">in</span> <span class="bu">enumerate</span>(cols):</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j, col_j <span class="kw">in</span> <span class="bu">enumerate</span>(cols):</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> i <span class="op">&lt;</span> j:</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>            ax <span class="op">=</span> axes[idx_row_new, idx_col_new]</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>            sns.scatterplot(data<span class="op">=</span>df_sample, x<span class="op">=</span>col_i, y<span class="op">=</span>col_j, ax<span class="op">=</span>ax)</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>            idx_col_new <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> idx_col_new <span class="op">==</span> (num_cols):</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>                idx_row_new <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>                idx_col_new <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="algoritmo-k-médias" class="level2" data-number="8.3">
 <h2 data-number="8.3" class="anchored" data-anchor-id="algoritmo-k-médias"><span class="header-section-number">8.3</span> Algoritmo k-médias</h2>
-<p>Antes de aplicar o k-médias, padronizamos as variáveis (<a href="04_cluster_538.html#sec-padronizar" class="quarto-xref"><span>Seção 7.3.1</span></a>). Isso é ainda mais importante do que no capítulo anterior, porque as escalas são muito diferentes. Sem padronização, a renda (na casa dos milhares) dominaria o <code>interesse</code> (de 0 a 1) apenas pela magnitude dos números.</p>
-<p>Guardamos a média e o desvio padrão de cada variável, pois serão necessários para classificar novos clientes no futuro. Mantemos duas versões dos dados, <code>df</code> (valores originais, usados para interpretar os grupos) e <code>df_norm</code> (valores padronizados, usados pelo k-médias, pelo <a href="./glossario.html#gl-metodo-do-cotovelo" class="termo" data-definicao="Método do cotovelo. Critério visual para escolher o número de grupos no k-médias. Procura-se o ponto em que acrescentar um grupo deixa de reduzir muito a distância entre as observações e seus centroides.">cotovelo</a>, pela <a href="./glossario.html#gl-silhouette" class="termo" data-definicao="Silhouette. Medida, de -1 a 1, de quanto cada observação está mais próxima do seu grupo do que do grupo vizinho. A média resume a qualidade de um agrupamento.">silhouette</a> e pelo PCA).</p>
+<p>Antes de aplicar o k-médias, padronizamos as variáveis (<a href="04_cluster_538.html#sec-padronizar" class="quarto-xref"><span>Seção 7.3.1</span></a>). Isso é ainda mais importante do que no <a href="04_cluster_538.html" class="quarto-xref"><span>Capítulo 7</span></a>, porque as escalas são muito diferentes. Sem padronização, a renda (na casa dos milhares) dominaria o <code>interesse</code> (de 0 a 1) apenas pela magnitude dos números.</p>
+<p>A média e o desvio padrão de cada variável ficam guardados, porque serão necessários para classificar novos clientes. Os valores padronizados são usados pelo k-médias, pelo <a href="./glossario.html#gl-metodo-do-cotovelo" class="termo" data-definicao="Método do cotovelo. Critério visual para escolher o número de grupos no k-médias. Procura-se o ponto em que acrescentar um grupo deixa de reduzir muito a distância entre as observações e seus centroides.">cotovelo</a>, pela <a href="./glossario.html#gl-silhouette" class="termo" data-definicao="Silhouette. Medida, de -1 a 1, de quanto cada observação está mais próxima do seu grupo do que do grupo vizinho. A média resume a qualidade de um agrupamento.">silhouette</a> e pelo PCA, e os valores originais, na interpretação dos grupos.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>media <span class="op">=</span> df.mean()</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>desvio <span class="op">=</span> df.std()</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>df_norm <span class="op">=</span> (df <span class="op">-</span> media) <span class="op">/</span> desvio</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co"># alternativa: min-max</span></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="co"># df_norm = (df - df.min()) / (df.max() - df.min())</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>media <span class="op">=</span> df.mean()</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>desvio <span class="op">=</span> df.std()</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>df_norm <span class="op">=</span> (df <span class="op">-</span> media) <span class="op">/</span> desvio</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co"># alternativa: min-max</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co"># df_norm = (df - df.min()) / (df.max() - df.min())</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Fixamos inicialmente <span class="math inline">\(k=4\)</span>, um número de segmentos que o time de marketing do Super Magno consegue operar, e verificamos essa escolha ao final desta seção.</p>
-<p>O algoritmo é executado 10 vezes com inicializações diferentes (<code>n_init = 10</code>), e o melhor resultado é mantido. Como os rótulos numéricos que ele atribui aos grupos são arbitrários e podem mudar de uma execução para outra, ordenamos os clusters pelo gasto mediano em 6 meses, do maior para o menor. O cluster A é sempre o de maior valor.</p>
+<p>Fixamos inicialmente <span class="math inline">\(k=4\)</span>, um número de segmentos que o time de marketing do Super Magno consegue operar, e verificamos essa escolha ao final desta seção. O algoritmo é executado 10 vezes com inicializações diferentes, e o melhor resultado é mantido. Como os rótulos numéricos que ele atribui aos grupos são arbitrários e podem mudar de uma execução para outra, ordenamos os clusters pelo gasto mediano em 6 meses, do maior para o menor. O cluster A é sempre o de maior valor.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>kmeans <span class="op">=</span> KMeans(n_clusters <span class="op">=</span> <span class="dv">4</span>, random_state<span class="op">=</span><span class="dv">42</span>, init <span class="op">=</span> <span class="st">'k-means++'</span>, n_init <span class="op">=</span> <span class="dv">10</span>)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>rotulos_brutos <span class="op">=</span> kmeans.fit_predict(df_norm)</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>gasto_mediano <span class="op">=</span> df.groupby(rotulos_brutos)[<span class="st">"vlr_tran_total_6m"</span>].median().sort_values(ascending<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>mapa <span class="op">=</span> {k: <span class="bu">chr</span>(<span class="dv">65</span> <span class="op">+</span> i) <span class="cf">for</span> i, k <span class="kw">in</span> <span class="bu">enumerate</span>(gasto_mediano.index)}</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>df_cluster <span class="op">=</span> df.copy()</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>df_cluster[<span class="st">"cluster"</span>] <span class="op">=</span> [mapa[k] <span class="cf">for</span> k <span class="kw">in</span> rotulos_brutos]</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>kmeans <span class="op">=</span> KMeans(n_clusters <span class="op">=</span> <span class="dv">4</span>, random_state<span class="op">=</span><span class="dv">42</span>, init <span class="op">=</span> <span class="st">'k-means++'</span>, n_init <span class="op">=</span> <span class="dv">10</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>rotulos_brutos <span class="op">=</span> kmeans.fit_predict(df_norm)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>gasto_mediano <span class="op">=</span> df.groupby(rotulos_brutos)[<span class="st">"vlr_tran_total_6m"</span>].median().sort_values(ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>mapa <span class="op">=</span> {k: <span class="bu">chr</span>(<span class="dv">65</span> <span class="op">+</span> i) <span class="cf">for</span> i, k <span class="kw">in</span> <span class="bu">enumerate</span>(gasto_mediano.index)}</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>df_cluster <span class="op">=</span> df.copy()</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>df_cluster[<span class="st">"cluster"</span>] <span class="op">=</span> [mapa[k] <span class="cf">for</span> k <span class="kw">in</span> rotulos_brutos]</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Para interpretar os grupos, usamos os valores originais (não padronizados) e calculamos as <a href="./glossario.html#gl-mediana" class="termo" data-definicao="Mediana. Valor que divide os dados ordenados ao meio. É pouco afetada por valores muito altos ou muito baixos, ao contrário da média.">medianas</a> e o número de clientes em cada um. O tamanho também importa, porque um cluster muito pequeno, com menos de 5% da base, por exemplo, pode ser um nicho específico ou apenas um conjunto de valores atípicos que o algoritmo isolou.</p>
+<p>Para interpretar os grupos, usamos os valores originais (não padronizados) e calculamos as <a href="./glossario.html#gl-mediana" class="termo" data-definicao="Mediana. Valor que divide os dados ordenados ao meio. É pouco afetada por valores muito altos ou muito baixos, ao contrário da média.">medianas</a> e o número de clientes em cada um (<a href="#tbl-clientes-perfil" class="quarto-xref">Tabela&nbsp;<span>8.4</span></a>). O tamanho também importa, porque um cluster muito pequeno, com menos de 5% da base, por exemplo, pode ser um nicho específico ou apenas um conjunto de valores atípicos que o algoritmo isolou.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>df_cluster_info <span class="op">=</span> df_cluster.groupby(<span class="st">"cluster"</span>).median().reset_index()</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>df_cluster_count <span class="op">=</span> df_cluster.groupby(<span class="st">"cluster"</span>).count()[<span class="st">"idade"</span>].reset_index()</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>df_cluster_count.columns <span class="op">=</span> [<span class="st">"cluster"</span>, <span class="st">"Clientes"</span>]</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>df_cluster_table <span class="op">=</span> pd.merge(df_cluster_info, df_cluster_count, how<span class="op">=</span><span class="st">"left"</span>, on<span class="op">=</span><span class="st">"cluster"</span>)</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>df_pivot <span class="op">=</span> df_cluster_table.set_index(<span class="st">"cluster"</span>).T</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>df_pivot.columns.name <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co"># texto formatado: uma casa decimal, e a contagem de clientes sem decimais</span></span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>df_pivot <span class="op">=</span> df_pivot.<span class="bu">apply</span>(<span class="kw">lambda</span> col: [fmt_int(v) <span class="cf">if</span> var <span class="op">==</span> <span class="st">"Clientes"</span> <span class="cf">else</span> fmt_dec(v, <span class="dv">1</span>)</span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>                                       <span class="cf">for</span> var, v <span class="kw">in</span> col.items()])</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>df_pivot <span class="op">=</span> df_pivot.reset_index().rename(columns<span class="op">=</span>{<span class="st">"index"</span>: <span class="st">"Variável (mediana)"</span>})</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>df_cluster_info <span class="op">=</span> df_cluster.groupby(<span class="st">"cluster"</span>).median().reset_index()</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>df_cluster_count <span class="op">=</span> df_cluster.groupby(<span class="st">"cluster"</span>).count()[<span class="st">"idade"</span>].reset_index()</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>df_cluster_count.columns <span class="op">=</span> [<span class="st">"cluster"</span>, <span class="st">"Clientes"</span>]</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>df_cluster_table <span class="op">=</span> pd.merge(df_cluster_info, df_cluster_count, how<span class="op">=</span><span class="st">"left"</span>, on<span class="op">=</span><span class="st">"cluster"</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>df_pivot <span class="op">=</span> df_cluster_table.set_index(<span class="st">"cluster"</span>).T</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>df_pivot.columns.name <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="co"># texto formatado: uma casa decimal, e a contagem de clientes sem decimais</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>df_pivot <span class="op">=</span> df_pivot.<span class="bu">apply</span>(<span class="kw">lambda</span> col: [fmt_int(v) <span class="cf">if</span> var <span class="op">==</span> <span class="st">"Clientes"</span> <span class="cf">else</span> fmt_dec(v, <span class="dv">1</span>)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>                                       <span class="cf">for</span> var, v <span class="kw">in</span> col.items()])</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>df_pivot <span class="op">=</span> df_pivot.reset_index().rename(columns<span class="op">=</span>{<span class="st">"index"</span>: <span class="st">"Variável (mediana)"</span>})</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-clientes-perfil" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-clientes-perfil-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;8.4: Mediana de cada variável e número de clientes por cluster
+</figcaption>
+<div aria-describedby="tbl-clientes-perfil-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Variável (mediana)</th>
@@ -1104,66 +1129,68 @@ Figura&nbsp;8.2: Matriz de correlação das variáveis de recência, frequência
 </table>
 </div>
 </div>
-<p>A função abaixo desenha os gráficos de radar.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_spider(df_plot, n_cols <span class="op">=</span> <span class="va">None</span>):</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    df_plot <span class="op">=</span> df_plot.copy()  <span class="co"># evita alterar o data frame original</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    num_col <span class="op">=</span> df_plot.columns.difference([<span class="st">"cluster"</span>])</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n_cols <span class="kw">is</span> <span class="va">None</span>:</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>        n_cols <span class="op">=</span> df_plot[<span class="st">'cluster'</span>].unique().shape[<span class="dv">0</span>]</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    df_plot[num_col] <span class="op">/=</span> df_plot[num_col].<span class="bu">max</span>()</span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    df_plot <span class="op">=</span> df_plot.fillna(<span class="dv">0</span>)</span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># mesma paleta usada no gráfico do PCA</span></span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    palette <span class="op">=</span> sns.color_palette(n_colors<span class="op">=</span><span class="bu">len</span>(df_plot.index))</span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># number of variable</span></span>
-<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>    categories <span class="op">=</span> <span class="bu">list</span>(df_plot)[<span class="dv">1</span>:]</span>
-<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>    N <span class="op">=</span> <span class="bu">len</span>(categories)</span>
-<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># What will be the angle of each axis in the plot? (we divide the plot / number of variable)</span></span>
-<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>    angles <span class="op">=</span> [n <span class="op">/</span> <span class="bu">float</span>(N) <span class="op">*</span> <span class="dv">2</span> <span class="op">*</span> np.pi <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(N)]</span>
-<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>    angles <span class="op">+=</span> angles[:<span class="dv">1</span>]</span>
-<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Initialise the spider plot</span></span>
-<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>    fig, axes <span class="op">=</span> plt.subplots(df_plot.shape[<span class="dv">0</span>] <span class="op">//</span> n_cols, n_cols, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">8.5</span>), subplot_kw<span class="op">=</span>{<span class="st">"projection"</span> : <span class="st">"polar"</span>})</span>
-<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>    axes <span class="op">=</span> axes.ravel()</span>
-<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> idx, ax <span class="kw">in</span> <span class="bu">enumerate</span>(axes):</span>
-<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>        color <span class="op">=</span> palette[idx]</span>
-<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a>        row <span class="op">=</span> df_plot.iloc[idx]</span>
-<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>        <span class="co"># If you want the first axis to be on top: a</span></span>
-<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a>        ax.set_theta_offset(np.pi <span class="op">/</span> <span class="dv">2</span>)</span>
-<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>        ax.set_theta_direction(<span class="op">-</span><span class="dv">1</span>)</span>
-<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Draw one axe per variable + add labels labels yet</span></span>
-<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a>        ax.set_xticks(angles[:<span class="op">-</span><span class="dv">1</span>], categories, color<span class="op">=</span><span class="st">'grey'</span>, size<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Draw ylabels</span></span>
-<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a>        ax.set_rlabel_position(<span class="dv">0</span>)</span>
-<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a>        ax.set_yticks([<span class="fl">0.33</span>,<span class="fl">0.66</span>,<span class="fl">0.99</span>], [<span class="st">"0.3"</span>,<span class="st">"0.6"</span>,<span class="st">"1"</span>], color<span class="op">=</span><span class="st">"grey"</span>, size<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a>        ax.set_ylim(<span class="dv">0</span>, <span class="dv">1</span>)</span>
-<span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a>        <span class="co"># pegando valores</span></span>
-<span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a>        values <span class="op">=</span> row.drop(<span class="st">"cluster"</span>).values.flatten().tolist()</span>
-<span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a>        values <span class="op">+=</span> values[:<span class="dv">1</span>]</span>
-<span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a>        ax.plot(angles, values, color<span class="op">=</span>color, linewidth<span class="op">=</span><span class="fl">1.5</span>, linestyle<span class="op">=</span><span class="st">'solid'</span>)</span>
-<span id="cb14-48"><a href="#cb14-48" aria-hidden="true" tabindex="-1"></a>        ax.fill(angles, values, color<span class="op">=</span>color, alpha<span class="op">=</span><span class="fl">0.4</span>)</span>
-<span id="cb14-49"><a href="#cb14-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-50"><a href="#cb14-50" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Add a title</span></span>
-<span id="cb14-51"><a href="#cb14-51" aria-hidden="true" tabindex="-1"></a>        ax.set_title(<span class="ss">f"Cluster </span><span class="sc">{</span>row[<span class="st">'cluster'</span>]<span class="sc">}</span><span class="ss">"</span>, size<span class="op">=</span><span class="dv">14</span>, color<span class="op">=</span>color, y<span class="op">=</span><span class="fl">1.1</span>)</span>
-<span id="cb14-52"><a href="#cb14-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-53"><a href="#cb14-53" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
-<span id="cb14-54"><a href="#cb14-54" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</figure>
 </div>
-<p>A <a href="#fig-clientes-radar" class="quarto-xref">Figura&nbsp;<span>8.3</span></a> mostra essas características em um gráfico de radar (<em>spider</em>). Cada eixo é escalado pelo maior valor mediano entre os grupos.</p>
+</div>
+<p>A <a href="#fig-clientes-radar" class="quarto-xref">Figura&nbsp;<span>8.3</span></a> mostra essas características em um gráfico de radar (<em>spider</em>), em que cada eixo é escalado pelo maior valor mediano entre os grupos. A tabela e a figura permitem descrever cada grupo e pensar em uma ação para ele.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>make_spider(df_cluster_info, n_cols<span class="op">=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_spider(df_plot, n_cols <span class="op">=</span> <span class="va">None</span>):</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    df_plot <span class="op">=</span> df_plot.copy()  <span class="co"># evita alterar o data frame original</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    num_col <span class="op">=</span> df_plot.columns.difference([<span class="st">"cluster"</span>])</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n_cols <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>        n_cols <span class="op">=</span> df_plot[<span class="st">'cluster'</span>].unique().shape[<span class="dv">0</span>]</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    df_plot[num_col] <span class="op">/=</span> df_plot[num_col].<span class="bu">max</span>()</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    df_plot <span class="op">=</span> df_plot.fillna(<span class="dv">0</span>)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># mesma paleta usada no gráfico do PCA</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    palette <span class="op">=</span> sns.color_palette(n_colors<span class="op">=</span><span class="bu">len</span>(df_plot.index))</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># number of variable</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>    categories <span class="op">=</span> <span class="bu">list</span>(df_plot)[<span class="dv">1</span>:]</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    N <span class="op">=</span> <span class="bu">len</span>(categories)</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># What will be the angle of each axis in the plot? (we divide the plot / number of variable)</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>    angles <span class="op">=</span> [n <span class="op">/</span> <span class="bu">float</span>(N) <span class="op">*</span> <span class="dv">2</span> <span class="op">*</span> np.pi <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(N)]</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>    angles <span class="op">+=</span> angles[:<span class="dv">1</span>]</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Initialise the spider plot</span></span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>    fig, axes <span class="op">=</span> plt.subplots(df_plot.shape[<span class="dv">0</span>] <span class="op">//</span> n_cols, n_cols, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">8.5</span>), subplot_kw<span class="op">=</span>{<span class="st">"projection"</span> : <span class="st">"polar"</span>})</span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>    axes <span class="op">=</span> axes.ravel()</span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> idx, ax <span class="kw">in</span> <span class="bu">enumerate</span>(axes):</span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>        color <span class="op">=</span> palette[idx]</span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>        row <span class="op">=</span> df_plot.iloc[idx]</span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a>        <span class="co"># If you want the first axis to be on top: a</span></span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>        ax.set_theta_offset(np.pi <span class="op">/</span> <span class="dv">2</span>)</span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>        ax.set_theta_direction(<span class="op">-</span><span class="dv">1</span>)</span>
+<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Draw one axe per variable + add labels labels yet</span></span>
+<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a>        ax.set_xticks(angles[:<span class="op">-</span><span class="dv">1</span>], categories, color<span class="op">=</span><span class="st">'grey'</span>, size<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Draw ylabels</span></span>
+<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a>        ax.set_rlabel_position(<span class="dv">0</span>)</span>
+<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a>        ax.set_yticks([<span class="fl">0.33</span>,<span class="fl">0.66</span>,<span class="fl">0.99</span>], [<span class="st">"0.3"</span>,<span class="st">"0.6"</span>,<span class="st">"1"</span>], color<span class="op">=</span><span class="st">"grey"</span>, size<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a>        ax.set_ylim(<span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb12-42"><a href="#cb12-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-43"><a href="#cb12-43" aria-hidden="true" tabindex="-1"></a>        <span class="co"># pegando valores</span></span>
+<span id="cb12-44"><a href="#cb12-44" aria-hidden="true" tabindex="-1"></a>        values <span class="op">=</span> row.drop(<span class="st">"cluster"</span>).values.flatten().tolist()</span>
+<span id="cb12-45"><a href="#cb12-45" aria-hidden="true" tabindex="-1"></a>        values <span class="op">+=</span> values[:<span class="dv">1</span>]</span>
+<span id="cb12-46"><a href="#cb12-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-47"><a href="#cb12-47" aria-hidden="true" tabindex="-1"></a>        ax.plot(angles, values, color<span class="op">=</span>color, linewidth<span class="op">=</span><span class="fl">1.5</span>, linestyle<span class="op">=</span><span class="st">'solid'</span>)</span>
+<span id="cb12-48"><a href="#cb12-48" aria-hidden="true" tabindex="-1"></a>        ax.fill(angles, values, color<span class="op">=</span>color, alpha<span class="op">=</span><span class="fl">0.4</span>)</span>
+<span id="cb12-49"><a href="#cb12-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-50"><a href="#cb12-50" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Add a title</span></span>
+<span id="cb12-51"><a href="#cb12-51" aria-hidden="true" tabindex="-1"></a>        ax.set_title(<span class="ss">f"Cluster </span><span class="sc">{</span>row[<span class="st">'cluster'</span>]<span class="sc">}</span><span class="ss">"</span>, size<span class="op">=</span><span class="dv">14</span>, color<span class="op">=</span>color, y<span class="op">=</span><span class="fl">1.1</span>)</span>
+<span id="cb12-52"><a href="#cb12-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-53"><a href="#cb12-53" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
+<span id="cb12-54"><a href="#cb12-54" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>make_spider(df_cluster_info, n_cols<span class="op">=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-clientes-radar" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Quatro gráficos de radar com o perfil médio de cada cluster em 11 variáveis, em escala de 0 a 1. O cluster A é alto em interesse, valor total, cerveja, FLV, mercearia, idade e score. O B é alto em idade, renda, score, vinho e queijo. O C fica entre médio e alto em idade e score e baixo nas demais. O D é baixo em quase tudo, menos em idade, score e dias desde a última compra, em que tem o maior valor.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1177,31 +1204,36 @@ Figura&nbsp;8.3: Perfil de cada cluster. Cada eixo é escalado pelo maior valor 
 </div>
 </div>
 </div>
-<p>A tabela e a figura permitem descrever cada grupo e pensar em uma ação para ele.</p>
 <p>O cluster A, que chamamos de Fiel do Dia a Dia, tem 10.441 clientes (17,4%). A renda é moderada (mediana de R$ 3.978) e o score de crédito, intermediário (586), mas é o grupo que mais gasta no semestre (mediana de R$ 2.785). Seus clientes compram em quase todas as semanas (interesse de 0,8), fizeram a última compra há 4 dias (mediana) e concentram no mercado o abastecimento da casa. Lideram com folga os gastos em mercearia (R$ 874), FLV (R$ 635) e cerveja (R$ 94), e quase não compram vinhos. A prioridade é mantê-los, por exemplo com um programa de pontos ou benefícios em perecíveis, que sustentam a visita semanal.</p>
 <p>O cluster B, Alta Renda Seletivo, tem 13.161 clientes (21,9%), com a maior renda da base (mediana de R$ 8.448), o melhor score (672) e a maior idade mediana (50 anos). Eles compram em cerca de 4 a cada 10 semanas (interesse de 0,4) e gastam R$ 1.897 no semestre, menos do que o cluster A apesar da renda muito maior. É o único grupo com gasto mediano relevante em vinhos (R$ 377) e queijos (R$ 234), mas gasta pouco em mercearia (R$ 151, menos até que o cluster C), e provavelmente abastece a casa em outro lugar. Ofertas de adega, queijos especiais e importados combinam com o que ele já compra, e incentivos para trazer a compra do mês aumentariam a parte do orçamento que fica no Super Magno.</p>
 <p>O cluster C, Consumidor Esporádico, é o maior e o mais jovem, com 24.603 clientes (41,0%) e idade mediana de 35 anos. A renda (R$ 3.183) e o score (561) são intermediários. Ele compra em cerca de 1 a cada 3 semanas (interesse de 0,3), com recência mediana de 14 dias. O gasto semestral é baixo (R$ 651) e se concentra em compras rápidas de mercearia (R$ 169), cerveja (R$ 41) e um pouco de FLV (R$ 48). Para esse grupo, o objetivo é aumentar a frequência, por exemplo com um desconto na segunda visita do mês, enviado pelo aplicativo.</p>
 <p>O cluster D, Inativo, tem 11.795 clientes (19,7%), a menor renda (R$ 2.745) e o menor score (544). A recência mediana é de 194 dias. No grupo, 53% dos clientes não compraram nada na janela, e os demais fizeram poucas compras no início dela e pararam. A base não permite dizer se são clientes perdidos para a concorrência ou pessoas que compraram uma única vez. Por isso, a reativação deve ser barata e testada com um <a href="./glossario.html#gl-grupo-de-controle" class="termo" data-definicao="Grupo de controle. Parte do público, de preferência sorteada, que não recebe a ação testada. A comparação com quem recebeu mostra o efeito da ação.">grupo de controle</a>, em uma campanha automatizada por e-mail ou aplicativo, antes de qualquer investimento em cupons.</p>
-<section id="quanto-vale-cada-grupo" class="level3" data-number="8.3.1">
-<h3 data-number="8.3.1" class="anchored" data-anchor-id="quanto-vale-cada-grupo"><span class="header-section-number">8.3.1</span> Quanto vale cada grupo?</h3>
-<p>O tamanho de um grupo não diz quanto ele pesa no faturamento. A tabela abaixo compara a participação de cada cluster no total de clientes com a sua participação no gasto total dos últimos 6 meses.</p>
+<section id="o-valor-de-cada-grupo" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="o-valor-de-cada-grupo"><span class="header-section-number">8.3.1</span> O valor de cada grupo</h3>
+<p>O tamanho de um grupo não diz quanto ele pesa no faturamento. A <a href="#tbl-clientes-valor" class="quarto-xref">Tabela&nbsp;<span>8.5</span></a> compara a participação de cada cluster no total de clientes com a sua participação no gasto total dos últimos 6 meses.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>resumo <span class="op">=</span> df_cluster.groupby(<span class="st">"cluster"</span>).agg(</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    clientes<span class="op">=</span>(<span class="st">"idade"</span>, <span class="st">"size"</span>),</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    gasto_total<span class="op">=</span>(<span class="st">"vlr_tran_total_6m"</span>, <span class="st">"sum"</span>),</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    gasto_mediano<span class="op">=</span>(<span class="st">"vlr_tran_total_6m"</span>, <span class="st">"median"</span>)</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>resumo[<span class="st">"</span><span class="sc">% c</span><span class="st">lientes"</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> resumo[<span class="st">"clientes"</span>] <span class="op">/</span> resumo[<span class="st">"clientes"</span>].<span class="bu">sum</span>()</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>resumo[<span class="st">"</span><span class="sc">% d</span><span class="st">o gasto"</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> resumo[<span class="st">"gasto_total"</span>] <span class="op">/</span> resumo[<span class="st">"gasto_total"</span>].<span class="bu">sum</span>()</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>tab_resumo <span class="op">=</span> resumo.<span class="bu">round</span>(<span class="dv">1</span>).reset_index().rename(columns<span class="op">=</span>{</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cluster"</span>: <span class="st">"Cluster"</span>, <span class="st">"clientes"</span>: <span class="st">"Clientes"</span>,</span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"gasto_total"</span>: <span class="st">"Gasto total (R$)"</span>, <span class="st">"gasto_mediano"</span>: <span class="st">"Gasto mediano (R$)"</span>})</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>resumo <span class="op">=</span> df_cluster.groupby(<span class="st">"cluster"</span>).agg(</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    clientes<span class="op">=</span>(<span class="st">"idade"</span>, <span class="st">"size"</span>),</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    gasto_total<span class="op">=</span>(<span class="st">"vlr_tran_total_6m"</span>, <span class="st">"sum"</span>),</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    gasto_mediano<span class="op">=</span>(<span class="st">"vlr_tran_total_6m"</span>, <span class="st">"median"</span>)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>resumo[<span class="st">"</span><span class="sc">% c</span><span class="st">lientes"</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> resumo[<span class="st">"clientes"</span>] <span class="op">/</span> resumo[<span class="st">"clientes"</span>].<span class="bu">sum</span>()</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>resumo[<span class="st">"</span><span class="sc">% d</span><span class="st">o gasto"</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> resumo[<span class="st">"gasto_total"</span>] <span class="op">/</span> resumo[<span class="st">"gasto_total"</span>].<span class="bu">sum</span>()</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>tab_resumo <span class="op">=</span> resumo.<span class="bu">round</span>(<span class="dv">1</span>).reset_index().rename(columns<span class="op">=</span>{</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cluster"</span>: <span class="st">"Cluster"</span>, <span class="st">"clientes"</span>: <span class="st">"Clientes"</span>,</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"gasto_total"</span>: <span class="st">"Gasto total (R$)"</span>, <span class="st">"gasto_mediano"</span>: <span class="st">"Gasto mediano (R$)"</span>})</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-clientes-valor" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-clientes-valor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;8.5: Participação de cada cluster no número de clientes e no gasto dos últimos 6 meses
+</figcaption>
+<div aria-describedby="tbl-clientes-valor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Cluster</th>
@@ -1249,6 +1281,9 @@ Figura&nbsp;8.3: Perfil de cada cluster. Cada eixo é escalado pelo maior valor 
 </table>
 </div>
 </div>
+</figure>
+</div>
+</div>
 <p>A receita é concentrada. O cluster A reúne 17,4% dos clientes, mas responde por 40,4% de todo o gasto do semestre (cerca de R$ 30,4 milhões). Juntos, os clusters A e B representam 39,3% da base e geram 75,8% da receita.</p>
 <p>O cluster D representa 19,7% dos clientes e contribui com 0,9% do gasto total (cerca de R$ 700 mil no semestre inteiro). O cluster C, o maior da base (41,0% dos clientes), responde por 23,3% do gasto. Um grupo grande e de baixo gasto pode dar um retorno imediato menor do que um pequeno grupo de clientes de alto valor, mas também pode ter mais espaço para crescer. A escolha depende do custo e do efeito esperado de cada ação.</p>
 <p>Os clusters A e D têm tamanhos parecidos, mas o A gera cerca de 43 vezes o gasto do D. Eu não dividiria a verba igualmente entre os dois. Protegeria primeiro o A, porque perder um cliente que compra toda semana custa muito mais do que deixar de reativar alguém que talvez nunca tenha sido cliente de fato, e usaria com o D apenas canais automatizados e baratos.</p>
@@ -1257,32 +1292,32 @@ Figura&nbsp;8.3: Perfil de cada cluster. Cada eixo é escalado pelo maior valor 
 <h3 data-number="8.3.2" class="anchored" data-anchor-id="escolha-do-melhor-valor-de-k"><span class="header-section-number">8.3.2</span> Escolha do melhor valor de <span class="math inline">\(k\)</span></h3>
 <p>Para verificar se <span class="math inline">\(k=4\)</span> é razoável, usamos o cotovelo e a silhouette (<a href="04_cluster_538.html#sec-escolha-k" class="quarto-xref"><span>Seção 7.3.2</span></a>) sobre os dados padronizados. No <code>scikit-learn</code>, a soma de quadrados dentro dos grupos se chama <em>inércia</em>. Com 60.000 clientes, a silhouette é calculada em uma amostra de 10.000 clientes, por custo computacional.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>inercia <span class="op">=</span> []</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>silhueta <span class="op">=</span> []</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>k_values <span class="op">=</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">8</span>)</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> k_values:</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    km <span class="op">=</span> KMeans(n_clusters<span class="op">=</span>k, random_state<span class="op">=</span><span class="dv">42</span>, init<span class="op">=</span><span class="st">'k-means++'</span>, n_init<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    rotulos <span class="op">=</span> km.fit_predict(df_norm)</span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    inercia.append(km.inertia_)</span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    silhueta.append(silhouette_score(df_norm, rotulos, sample_size<span class="op">=</span><span class="dv">10000</span>, random_state<span class="op">=</span><span class="dv">42</span>))</span>
-<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">4</span>))</span>
-<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].plot(k_values, inercia, marker<span class="op">=</span><span class="st">'o'</span>)</span>
-<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_title(<span class="st">'Método do Cotovelo'</span>)</span>
-<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_xlabel(<span class="st">'Número de Clusters (k)'</span>)</span>
-<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">'Inércia (soma dos quadrados intra-cluster)'</span>)</span>
-<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_xticks(<span class="bu">list</span>(k_values))</span>
-<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].plot(k_values, silhueta, marker<span class="op">=</span><span class="st">'o'</span>)</span>
-<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">'Coeficiente de silhouette'</span>)</span>
-<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_xlabel(<span class="st">'Número de Clusters (k)'</span>)</span>
-<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_ylabel(<span class="st">'Silhouette médio'</span>)</span>
-<span id="cb17-23"><a href="#cb17-23" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_xticks(<span class="bu">list</span>(k_values))</span>
-<span id="cb17-24"><a href="#cb17-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-25"><a href="#cb17-25" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb17-26"><a href="#cb17-26" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>inercia <span class="op">=</span> []</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>silhueta <span class="op">=</span> []</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>k_values <span class="op">=</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">8</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> k_values:</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    km <span class="op">=</span> KMeans(n_clusters<span class="op">=</span>k, random_state<span class="op">=</span><span class="dv">42</span>, init<span class="op">=</span><span class="st">'k-means++'</span>, n_init<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    rotulos <span class="op">=</span> km.fit_predict(df_norm)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    inercia.append(km.inertia_)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    silhueta.append(silhouette_score(df_norm, rotulos, sample_size<span class="op">=</span><span class="dv">10000</span>, random_state<span class="op">=</span><span class="dv">42</span>))</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">4</span>))</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].plot(k_values, inercia, marker<span class="op">=</span><span class="st">'o'</span>)</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_title(<span class="st">'Método do Cotovelo'</span>)</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_xlabel(<span class="st">'Número de Clusters (k)'</span>)</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">'Inércia (soma dos quadrados intra-cluster)'</span>)</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_xticks(<span class="bu">list</span>(k_values))</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].plot(k_values, silhueta, marker<span class="op">=</span><span class="st">'o'</span>)</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">'Coeficiente de silhouette'</span>)</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_xlabel(<span class="st">'Número de Clusters (k)'</span>)</span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_ylabel(<span class="st">'Silhouette médio'</span>)</span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_xticks(<span class="bu">list</span>(k_values))</span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-clientes-k" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dois gráficos de linha em função do número de clusters, de 2 a 7. À esquerda, a inércia cai de cerca de 440 mil para 220 mil, com quedas menores a partir de 4. À direita, o silhouette médio é maior com 3 clusters, cerca de 0,40, e cai para 0,30 com 4 e menos de 0,24 com 7.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1295,31 +1330,31 @@ Figura&nbsp;8.4: Critérios para a escolha do número de clusters.
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>k_sil <span class="op">=</span> <span class="bu">list</span>(k_values)[<span class="bu">int</span>(np.argmax(silhueta))]</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Maior silhouette: k = </span><span class="sc">{</span>k_sil<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Maior silhouette: k = 3</code></pre>
 </div>
-</div>
-<p>Na <a href="#fig-clientes-k" class="quarto-xref">Figura&nbsp;<span>8.4</span></a>, os dois critérios não apontam para o mesmo <span class="math inline">\(k\)</span>. A inércia cai de 442 mil (<span class="math inline">\(k=2\)</span>) para 274 mil (<span class="math inline">\(k=4\)</span>) e diminui de forma mais suave a partir daí, sem um “cotovelo” nítido.</p>
-<p>O maior valor da silhouette ocorre em <span class="math inline">\(k=3\)</span> (0,40). Com <span class="math inline">\(k=4\)</span>, cai para 0,30, ainda acima dos valores de <span class="math inline">\(k=5\)</span> a <span class="math inline">\(k=7\)</span> (de 0,23 a 0,29). Valores entre 0,2 e 0,4 são comuns em bases de clientes, em que os grupos se tocam nas bordas.</p>
-<p>Para entender por que a silhouette prefere 3 grupos, rodamos o k-médias também com <span class="math inline">\(k=3\)</span> e comparamos as duas segmentações. Na tabela abaixo, cada linha é um grupo encontrado com <span class="math inline">\(k=3\)</span>, e as colunas mostram de qual cluster da segmentação com <span class="math inline">\(k=4\)</span> (A, B, C ou D) vêm os seus clientes. O nome de cada linha resume essa composição.</p>
+<p>Na <a href="#fig-clientes-k" class="quarto-xref">Figura&nbsp;<span>8.4</span></a>, os dois critérios não apontam para o mesmo <span class="math inline">\(k\)</span>. A inércia cai de 442 mil (<span class="math inline">\(k=2\)</span>) para 274 mil (<span class="math inline">\(k=4\)</span>) e diminui de forma mais suave a partir daí, sem um “cotovelo” nítido. O maior valor da silhouette ocorre em <span class="math inline">\(k=3\)</span> (0,40). Com <span class="math inline">\(k=4\)</span>, cai para 0,30, ainda acima dos valores de <span class="math inline">\(k=5\)</span> a <span class="math inline">\(k=7\)</span> (de 0,23 a 0,29). Valores entre 0,2 e 0,4 são comuns em bases de clientes, em que os grupos se tocam nas bordas.</p>
+<p>Para entender por que a silhouette prefere 3 grupos, rodamos o k-médias também com <span class="math inline">\(k=3\)</span> e comparamos as duas segmentações. Na <a href="#tbl-clientes-k3" class="quarto-xref">Tabela&nbsp;<span>8.6</span></a>, cada linha é um grupo encontrado com <span class="math inline">\(k=3\)</span>, e as colunas mostram de qual cluster da segmentação com <span class="math inline">\(k=4\)</span> (A, B, C ou D) vêm os seus clientes. O nome de cada linha resume essa composição.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>rotulos_k3 <span class="op">=</span> KMeans(n_clusters<span class="op">=</span><span class="dv">3</span>, random_state<span class="op">=</span><span class="dv">42</span>, init<span class="op">=</span><span class="st">'k-means++'</span>, n_init<span class="op">=</span><span class="dv">10</span>).fit_predict(df_norm)</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>tab_k3 <span class="op">=</span> pd.crosstab(rotulos_k3, df_cluster[<span class="st">"cluster"</span>])</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>tab_k3.columns.name <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="co"># nome de cada grupo de k = 3: os clusters de k = 4 com pelo menos 10% dos seus clientes</span></span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> nome_grupo(linha):</span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    principais <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> linha.index <span class="cf">if</span> linha[c] <span class="op">&gt;=</span> <span class="fl">0.1</span> <span class="op">*</span> linha.<span class="bu">sum</span>()]</span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"≈ "</span> <span class="op">+</span> principais[<span class="dv">0</span>] <span class="cf">if</span> <span class="bu">len</span>(principais) <span class="op">==</span> <span class="dv">1</span> <span class="cf">else</span> <span class="st">" + "</span>.join(principais)</span>
-<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>tab_k3.index <span class="op">=</span> [nome_grupo(linha) <span class="cf">for</span> _, linha <span class="kw">in</span> tab_k3.iterrows()]</span>
-<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>tab_k3 <span class="op">=</span> tab_k3.sort_index(key<span class="op">=</span><span class="kw">lambda</span> s: s.<span class="bu">str</span>.replace(<span class="st">"≈ "</span>, <span class="st">""</span>)).reset_index().rename(columns<span class="op">=</span>{<span class="st">"index"</span>: <span class="st">"Grupo com k = 3"</span>})</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>rotulos_k3 <span class="op">=</span> KMeans(n_clusters<span class="op">=</span><span class="dv">3</span>, random_state<span class="op">=</span><span class="dv">42</span>, init<span class="op">=</span><span class="st">'k-means++'</span>, n_init<span class="op">=</span><span class="dv">10</span>).fit_predict(df_norm)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>tab_k3 <span class="op">=</span> pd.crosstab(rotulos_k3, df_cluster[<span class="st">"cluster"</span>])</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>tab_k3.columns.name <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co"># nome de cada grupo de k = 3: os clusters de k = 4 com pelo menos 10% dos seus clientes</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> nome_grupo(linha):</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    principais <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> linha.index <span class="cf">if</span> linha[c] <span class="op">&gt;=</span> <span class="fl">0.1</span> <span class="op">*</span> linha.<span class="bu">sum</span>()]</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"≈ "</span> <span class="op">+</span> principais[<span class="dv">0</span>] <span class="cf">if</span> <span class="bu">len</span>(principais) <span class="op">==</span> <span class="dv">1</span> <span class="cf">else</span> <span class="st">" + "</span>.join(principais)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>tab_k3.index <span class="op">=</span> [nome_grupo(linha) <span class="cf">for</span> _, linha <span class="kw">in</span> tab_k3.iterrows()]</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>tab_k3 <span class="op">=</span> tab_k3.sort_index(key<span class="op">=</span><span class="kw">lambda</span> s: s.<span class="bu">str</span>.replace(<span class="st">"≈ "</span>, <span class="st">""</span>)).reset_index().rename(columns<span class="op">=</span>{<span class="st">"index"</span>: <span class="st">"Grupo com k = 3"</span>})</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-clientes-k3" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-clientes-k3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;8.6: Origem, na segmentação com k = 4, dos clientes de cada grupo encontrado com k = 3
+</figcaption>
+<div aria-describedby="tbl-clientes-k3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Grupo com k = 3</th>
@@ -1355,65 +1390,54 @@ Figura&nbsp;8.4: Critérios para a escolha do número de clusters.
 </table>
 </div>
 </div>
-<p>As duas primeiras linhas mostram que dois dos grupos de <span class="math inline">\(k=3\)</span> são praticamente os clusters A e B. A terceira reúne quase todos os clientes do C e do D. Do ponto de vista estatístico, faz sentido, porque os dois têm renda, score e gasto baixos e ficam próximos no espaço das variáveis. Do ponto de vista do negócio, porém, são clientes muito diferentes. O C compra com regularidade e precisa de estímulo para comprar mais vezes, enquanto o D parou de comprar e precisa de uma ação de reativação. Juntá-los levaria a uma única campanha para dois problemas distintos.</p>
-<p>Por isso, mantemos <span class="math inline">\(k=4\)</span>. A separação estatística é um pouco menor, mas cada grupo corresponde a uma ação de marketing diferente.</p>
+</figure>
+</div>
+</div>
+<p>As duas primeiras linhas mostram que dois dos grupos de <span class="math inline">\(k=3\)</span> são praticamente os clusters A e B. A terceira reúne quase todos os clientes do C e do D. Do ponto de vista estatístico, faz sentido, porque os dois têm renda, score e gasto baixos e ficam próximos no espaço das variáveis. Do ponto de vista do negócio, porém, são clientes muito diferentes. O C compra com regularidade e precisa de estímulo para comprar mais vezes, enquanto o D parou de comprar e precisa de uma ação de reativação. Juntá-los levaria a uma única campanha para dois problemas distintos. Por isso, mantemos <span class="math inline">\(k=4\)</span>. A separação estatística é um pouco menor, mas cada grupo corresponde a uma ação de marketing diferente.</p>
 </section>
 </section>
 <section id="visualização-dos-clusters-através-do-pca" class="level2" data-number="8.4">
-<h2 data-number="8.4" class="anchored" data-anchor-id="visualização-dos-clusters-através-do-pca"><span class="header-section-number">8.4</span> Visualização dos Clusters através do PCA</h2>
+<h2 data-number="8.4" class="anchored" data-anchor-id="visualização-dos-clusters-através-do-pca"><span class="header-section-number">8.4</span> Visualização dos clusters através do PCA</h2>
 <p>O k-médias formou os grupos em um espaço de 11 dimensões, que não conseguimos visualizar. O PCA (análise de componentes principais) resume essas variáveis em duas novas, PC1 e PC2, que são as combinações das originais que preservam a maior parte possível da variabilidade dos dados. Para que a projeção represente o mesmo espaço em que o k-médias trabalhou, ele é aplicado aos dados padronizados. Na <a href="#fig-clientes-pca" class="quarto-xref">Figura&nbsp;<span>8.5</span></a>, cada ponto é um cliente, e a cor indica o seu cluster.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Dados padronizados, os mesmos usados pelo K-Means (sem a coluna 'cluster')</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> df_norm</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Inicialização e ajuste do PCA: 11 dimensões -&gt; 2 componentes principais</span></span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>pca <span class="op">=</span> PCA(n_components<span class="op">=</span><span class="dv">2</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>pca_components <span class="op">=</span> pca.fit_transform(X)</span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. DataFrame para visualização, com o cluster de cada cliente</span></span>
-<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>df_pca <span class="op">=</span> pd.DataFrame(data<span class="op">=</span>pca_components, columns<span class="op">=</span>[<span class="st">'PC1'</span>, <span class="st">'PC2'</span>])</span>
-<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>df_pca[<span class="st">'cluster'</span>] <span class="op">=</span> df_cluster[<span class="st">'cluster'</span>].values</span>
-<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Variância explicada</span></span>
-<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>var_explicada <span class="op">=</span> pca.explained_variance_ratio_</span>
-<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>total_var <span class="op">=</span> var_explicada.<span class="bu">sum</span>() <span class="op">*</span> <span class="dv">100</span></span>
-<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Variância explicada pelo PC1: </span><span class="sc">{</span>var_explicada[<span class="dv">0</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">%"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Variância explicada pelo PC1: 42.63%</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Variância explicada pelo PC2: </span><span class="sc">{</span>var_explicada[<span class="dv">1</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">%"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Variância explicada pelo PC2: 21.96%</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Variância total explicada pelos dois componentes: </span><span class="sc">{</span>total_var<span class="sc">:.2f}</span><span class="ss">%"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Variância total explicada pelos dois componentes: 64.60%</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Gráfico: uma amostra de 15 mil clientes, para que os pontos não se</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="co"># sobreponham a ponto de virar uma mancha sólida</span></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>df_pca_amostra <span class="op">=</span> df_pca.sample(<span class="dv">15000</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">6</span>))</span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(</span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">'PC1'</span>, y<span class="op">=</span><span class="st">'PC2'</span>,</span>
-<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>    hue<span class="op">=</span><span class="st">'cluster'</span>,</span>
-<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>    hue_order<span class="op">=</span><span class="bu">sorted</span>(df_pca[<span class="st">'cluster'</span>].unique()),</span>
-<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>df_pca_amostra,</span>
-<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>    alpha<span class="op">=</span><span class="fl">0.4</span>,</span>
-<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>    s<span class="op">=</span><span class="dv">12</span>,</span>
-<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>    edgecolor<span class="op">=</span><span class="va">None</span></span>
-<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>plt.legend(title<span class="op">=</span><span class="st">'Cluster'</span>, markerscale<span class="op">=</span><span class="dv">3</span>)</span>
-<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a><span class="co"># letra de cada cluster no centro do grupo</span></span>
-<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nome, centro <span class="kw">in</span> df_pca.groupby(<span class="st">'cluster'</span>)[[<span class="st">'PC1'</span>, <span class="st">'PC2'</span>]].mean().iterrows():</span>
-<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a>    plt.text(centro[<span class="st">'PC1'</span>], centro[<span class="st">'PC2'</span>], nome, size<span class="op">=</span><span class="dv">14</span>, weight<span class="op">=</span><span class="st">'bold'</span>, ha<span class="op">=</span><span class="st">'center'</span>,</span>
-<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a>             bbox<span class="op">=</span><span class="bu">dict</span>(facecolor<span class="op">=</span><span class="st">'white'</span>, edgecolor<span class="op">=</span><span class="st">'none'</span>, alpha<span class="op">=</span><span class="fl">0.8</span>, pad<span class="op">=</span><span class="dv">2</span>))</span>
-<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="ss">f'Componente Principal 1 (</span><span class="sc">{</span>var_explicada[<span class="dv">0</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">% var)'</span>.replace(<span class="st">'.'</span>, <span class="st">','</span>))</span>
-<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="ss">f'Componente Principal 2 (</span><span class="sc">{</span>var_explicada[<span class="dv">1</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">% var)'</span>.replace(<span class="st">'.'</span>, <span class="st">','</span>))</span>
-<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Dados padronizados, os mesmos usados pelo K-Means (sem a coluna 'cluster')</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> df_norm</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Inicialização e ajuste do PCA: 11 dimensões -&gt; 2 componentes principais</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>pca <span class="op">=</span> PCA(n_components<span class="op">=</span><span class="dv">2</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>pca_components <span class="op">=</span> pca.fit_transform(X)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. DataFrame para visualização, com o cluster de cada cliente</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>df_pca <span class="op">=</span> pd.DataFrame(data<span class="op">=</span>pca_components, columns<span class="op">=</span>[<span class="st">'PC1'</span>, <span class="st">'PC2'</span>])</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>df_pca[<span class="st">'cluster'</span>] <span class="op">=</span> df_cluster[<span class="st">'cluster'</span>].values</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Variância explicada por cada componente, usada nos rótulos dos eixos</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>var_explicada <span class="op">=</span> pca.explained_variance_ratio_</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Gráfico: uma amostra de 15 mil clientes, para que os pontos não se</span></span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a><span class="co"># sobreponham a ponto de virar uma mancha sólida</span></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>df_pca_amostra <span class="op">=</span> df_pca.sample(<span class="dv">15000</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">6</span>))</span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(</span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">'PC1'</span>, y<span class="op">=</span><span class="st">'PC2'</span>,</span>
+<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a>    hue<span class="op">=</span><span class="st">'cluster'</span>,</span>
+<span id="cb17-23"><a href="#cb17-23" aria-hidden="true" tabindex="-1"></a>    hue_order<span class="op">=</span><span class="bu">sorted</span>(df_pca[<span class="st">'cluster'</span>].unique()),</span>
+<span id="cb17-24"><a href="#cb17-24" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>df_pca_amostra,</span>
+<span id="cb17-25"><a href="#cb17-25" aria-hidden="true" tabindex="-1"></a>    alpha<span class="op">=</span><span class="fl">0.4</span>,</span>
+<span id="cb17-26"><a href="#cb17-26" aria-hidden="true" tabindex="-1"></a>    s<span class="op">=</span><span class="dv">12</span>,</span>
+<span id="cb17-27"><a href="#cb17-27" aria-hidden="true" tabindex="-1"></a>    edgecolor<span class="op">=</span><span class="va">None</span></span>
+<span id="cb17-28"><a href="#cb17-28" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-29"><a href="#cb17-29" aria-hidden="true" tabindex="-1"></a>plt.legend(title<span class="op">=</span><span class="st">'Cluster'</span>, markerscale<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb17-30"><a href="#cb17-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-31"><a href="#cb17-31" aria-hidden="true" tabindex="-1"></a><span class="co"># letra de cada cluster no centro do grupo</span></span>
+<span id="cb17-32"><a href="#cb17-32" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nome, centro <span class="kw">in</span> df_pca.groupby(<span class="st">'cluster'</span>)[[<span class="st">'PC1'</span>, <span class="st">'PC2'</span>]].mean().iterrows():</span>
+<span id="cb17-33"><a href="#cb17-33" aria-hidden="true" tabindex="-1"></a>    plt.text(centro[<span class="st">'PC1'</span>], centro[<span class="st">'PC2'</span>], nome, size<span class="op">=</span><span class="dv">14</span>, weight<span class="op">=</span><span class="st">'bold'</span>, ha<span class="op">=</span><span class="st">'center'</span>,</span>
+<span id="cb17-34"><a href="#cb17-34" aria-hidden="true" tabindex="-1"></a>             bbox<span class="op">=</span><span class="bu">dict</span>(facecolor<span class="op">=</span><span class="st">'white'</span>, edgecolor<span class="op">=</span><span class="st">'none'</span>, alpha<span class="op">=</span><span class="fl">0.8</span>, pad<span class="op">=</span><span class="dv">2</span>))</span>
+<span id="cb17-35"><a href="#cb17-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-36"><a href="#cb17-36" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="ss">f'Componente Principal 1 (</span><span class="sc">{</span>var_explicada[<span class="dv">0</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">% var)'</span>.replace(<span class="st">'.'</span>, <span class="st">','</span>))</span>
+<span id="cb17-37"><a href="#cb17-37" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="ss">f'Componente Principal 2 (</span><span class="sc">{</span>var_explicada[<span class="dv">1</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">% var)'</span>.replace(<span class="st">'.'</span>, <span class="st">','</span>))</span>
+<span id="cb17-38"><a href="#cb17-38" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-clientes-pca" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de dispersão dos clientes nos dois primeiros componentes principais, que explicam 64,6% da variância, com cor e letra indicando o cluster. O cluster B fica à direita no alto, o A à direita embaixo, o C no centro à esquerda e o D no extremo esquerdo. C e D são vizinhos e se tocam na borda.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1427,14 +1451,20 @@ Figura&nbsp;8.5: Clientes nos dois primeiros componentes principais, por cluster
 </div>
 </div>
 </div>
-<p>O peso (<em>loading</em>) de cada variável original em PC1 e PC2 indica o que cada componente representa. Quanto maior o valor absoluto, maior a contribuição da variável.</p>
+<p>O peso (<em>loading</em>) de cada variável original em PC1 e PC2 indica o que cada componente representa. Quanto maior o valor absoluto, maior a contribuição da variável (<a href="#tbl-clientes-loadings" class="quarto-xref">Tabela&nbsp;<span>8.7</span></a>).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>loadings <span class="op">=</span> pd.DataFrame(pca.components_.T, index<span class="op">=</span>cols, columns<span class="op">=</span>[<span class="st">'PC1'</span>, <span class="st">'PC2'</span>])</span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>tab_loadings <span class="op">=</span> loadings.<span class="bu">round</span>(<span class="dv">2</span>).reset_index().rename(columns<span class="op">=</span>{<span class="st">"index"</span>: <span class="st">"Variável"</span>})</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>loadings <span class="op">=</span> pd.DataFrame(pca.components_.T, index<span class="op">=</span>cols, columns<span class="op">=</span>[<span class="st">'PC1'</span>, <span class="st">'PC2'</span>])</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>tab_loadings <span class="op">=</span> loadings.<span class="bu">round</span>(<span class="dv">2</span>).reset_index().rename(columns<span class="op">=</span>{<span class="st">"index"</span>: <span class="st">"Variável"</span>})</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-clientes-loadings" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-clientes-loadings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;8.7: Peso de cada variável nos dois primeiros componentes principais
+</figcaption>
+<div aria-describedby="tbl-clientes-loadings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Variável</th>
@@ -1502,9 +1532,12 @@ Figura&nbsp;8.5: Clientes nos dois primeiros componentes principais, por cluster
 </table>
 </div>
 </div>
-<p>Os pesos permitem dar nome aos eixos da <a href="#fig-clientes-pca" class="quarto-xref">Figura&nbsp;<span>8.5</span></a>. A PC1 mede o engajamento, com pesos positivos para o gasto total, o <code>interesse</code> e os gastos em FLV e mercearia, e negativo para a recência. Da esquerda para a direita, vamos dos clientes inativos (D) aos mais engajados (A).</p>
-<p>A PC2 combina renda e produtos especiais, com pesos positivos para renda, score, vinhos e queijos, e negativos para mercearia e cerveja. Ele separa o Alta Renda Seletivo (B, acima) do Fiel do Dia a Dia (A, abaixo), dois grupos que gastam bastante, mas de formas diferentes.</p>
-<p>Com 11 variáveis, dois componentes dificilmente explicam toda a variabilidade dos dados. A variância explicada, mostrada nos eixos, indica quanto da informação original foi preservada na projeção. Se ela for baixa, alguns grupos podem parecer sobrepostos no gráfico mesmo estando separados nas 11 dimensões originais.</p>
+</figure>
+</div>
+</div>
+<p>Os pesos permitem dar nome aos eixos da <a href="#fig-clientes-pca" class="quarto-xref">Figura&nbsp;<span>8.5</span></a>. O PC1 mede o engajamento, com pesos positivos para o gasto total, o <code>interesse</code> e os gastos em FLV e mercearia, e negativo para a recência. Da esquerda para a direita, vamos dos clientes inativos (D) aos mais engajados (A).</p>
+<p>O PC2 combina renda e produtos especiais, com pesos positivos para renda, score, vinhos e queijos, e negativos para mercearia e cerveja. Ele separa o Alta Renda Seletivo (B, acima) do Fiel do Dia a Dia (A, abaixo), dois grupos que gastam bastante, mas de formas diferentes.</p>
+<p>Com 11 variáveis, dois componentes dificilmente explicam toda a variabilidade dos dados. A variância explicada, mostrada nos eixos, indica quanto da informação original foi preservada na projeção, e aqui os dois componentes explicam 64,6% dela. Se ela for baixa, alguns grupos podem parecer sobrepostos no gráfico mesmo estando separados nas 11 dimensões originais.</p>
 </section>
 <section id="uso-prático-da-segmentação" class="level2" data-number="8.5">
 <h2 data-number="8.5" class="anchored" data-anchor-id="uso-prático-da-segmentação"><span class="header-section-number">8.5</span> Uso prático da segmentação</h2>
@@ -1512,36 +1545,32 @@ Figura&nbsp;8.5: Clientes nos dois primeiros componentes principais, por cluster
 <p>Os grupos descrevem o comportamento passado e não preveem a resposta a uma oferta. Saber que um cliente está no cluster D não diz se ele vai voltar com um cupom. Também não devem ser usados para negar crédito ou condições a um cliente com base em renda ou score (veja o aviso sobre a <a href="./glossario.html#gl-lgpd" class="termo" data-definicao="LGPD. Lei Geral de Proteção de Dados (Lei nº 13.709/2018), que define as regras para o uso de dados pessoais no Brasil.">LGPD</a>).</p>
 <p>Em produção, em vez de refazer o agrupamento, guardamos o modelo, a média, o desvio padrão e o mapa de rótulos, e usamos a mesma padronização para atribuir novos clientes a um dos grupos. As variáveis do novo cliente precisam ser calculadas da mesma forma, com janela de 6 meses e recência contada até a data de referência.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> joblib</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="co"># guardar o necessário para classificar novos clientes</span></span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>artefatos <span class="op">=</span> {<span class="st">"kmeans"</span>: kmeans, <span class="st">"media"</span>: media, <span class="st">"desvio"</span>: desvio, <span class="st">"mapa"</span>: mapa}</span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>joblib.dump(artefatos, <span class="st">"modelo_segmentacao.joblib"</span>)</span>
-<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> classificar_clientes(novos, artefatos):</span>
-<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""`novos` é um DataFrame com as mesmas 11 colunas do treinamento."""</span></span>
-<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>    z <span class="op">=</span> (novos[cols] <span class="op">-</span> artefatos[<span class="st">"media"</span>]) <span class="op">/</span> artefatos[<span class="st">"desvio"</span>]</span>
-<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>    rotulos <span class="op">=</span> artefatos[<span class="st">"kmeans"</span>].predict(z)</span>
-<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [artefatos[<span class="st">"mapa"</span>][k] <span class="cf">for</span> k <span class="kw">in</span> rotulos]</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> joblib</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="co"># guardar o necessário para classificar novos clientes</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>artefatos <span class="op">=</span> {<span class="st">"kmeans"</span>: kmeans, <span class="st">"media"</span>: media, <span class="st">"desvio"</span>: desvio, <span class="st">"mapa"</span>: mapa}</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>joblib.dump(artefatos, <span class="st">"modelo_segmentacao.joblib"</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> classificar_clientes(novos, artefatos):</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""`novos` é um DataFrame com as mesmas 11 colunas do treinamento."""</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    z <span class="op">=</span> (novos[cols] <span class="op">-</span> artefatos[<span class="st">"media"</span>]) <span class="op">/</span> artefatos[<span class="st">"desvio"</span>]</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>    rotulos <span class="op">=</span> artefatos[<span class="st">"kmeans"</span>].predict(z)</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [artefatos[<span class="st">"mapa"</span>][k] <span class="cf">for</span> k <span class="kw">in</span> rotulos]</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>A foto da base precisa ser refeita periodicamente, por exemplo a cada mês, para acompanhar quantos clientes migram entre grupos. Um cliente que passa do A para o C é um alerta antes que ele chegue ao D. O próprio agrupamento também deve ser refeito de tempos em tempos, para verificar se o tamanho e o perfil dos grupos permanecem estáveis. E cada campanha deve ser testada com um grupo de controle, para saber se o resultado vem da ação ou do comportamento que o cliente já teria.</p>
 </section>
 <section id="discussão" class="level2" data-number="8.6">
 <h2 data-number="8.6" class="anchored" data-anchor-id="discussão"><span class="header-section-number">8.6</span> Discussão</h2>
-<p>Os critérios estatísticos ajudam, mas o número de clusters muitas vezes é definido fora do modelo.</p>
-<section id="o-k-estatístico-vs.-o-k-de-negócio" class="level4">
-<h4 class="anchored" data-anchor-id="o-k-estatístico-vs.-o-k-de-negócio">O “K” Estatístico vs.&nbsp;O “K” de Negócio</h4>
-<p>Se o time de marketing só consegue criar 3 campanhas, encontrar 10 clusters bem separados não ajuda. Cada novo segmento exige catálogo, artes, cupons e logística próprios, e, quando a redução da inércia ao aumentar <span class="math inline">\(k\)</span> é pequena, o custo de manter mais um grupo dificilmente se paga.</p>
+<p>Os critérios estatísticos ajudam, mas o número de clusters muitas vezes é definido fora do modelo. Se o time de marketing só consegue criar 3 campanhas, encontrar 10 clusters bem separados não ajuda. Cada novo segmento exige catálogo, artes, cupons e logística próprios, e, quando a redução da inércia ao aumentar <span class="math inline">\(k\)</span> é pequena, o custo de manter mais um grupo dificilmente se paga.</p>
 <p>O critério que considero mais útil é perguntar o que a empresa faria de diferente com cada grupo. Se dois clusters recebem a mesma oferta, eles são, na prática, um único segmento, qualquer que seja o valor da silhouette. Foi esse raciocínio que nos levou a manter separados o C e o D.</p>
-<p>O tamanho dos grupos também precisa ser lido junto com o seu valor. Os clientes esporádicos (C, 41,0%) e inativos (D, 19,7%) somam 60,7% da base, mas respondem por apenas 24,2% do gasto. Estimular ou reativar esses clientes só compensa se o retorno superar o custo da ação, o que deve ser testado em pequena escala. Como exercício, pense em qual dos quatro grupos você deixaria de atender primeiro se o orçamento de marketing fosse cortado pela metade.</p>
-</section>
+<p>O tamanho dos grupos também precisa ser lido junto com o seu valor. Os clientes esporádicos (C, 41,0%) e inativos (D, 19,7%) somam 60,7% da base, mas respondem por apenas 24,2% do gasto. Estimular ou reativar esses clientes só compensa se o retorno superar o custo da ação, o que deve ser testado em pequena escala. Se houver dados de margem, a verba deve considerar o lucro, já que um grupo que gasta mais não é necessariamente o mais lucrativo. Como exercício, pense em qual dos quatro grupos você deixaria de atender primeiro se o orçamento de marketing fosse cortado pela metade.</p>
+<p>Os perfis foram construídos para ilustrar o método, e em uma base real os grupos tendem a ser menos nítidos. O k-médias assume grupos aproximadamente esféricos e é sensível a valores atípicos e a variáveis com muitos zeros, como os gastos por categoria. Aplicar o logaritmo aos gastos antes do agrupamento e avaliar a estabilidade dos grupos com outras sementes e subamostras são verificações que ficaram de fora.</p>
 </section>
 <section id="conclusão" class="level2" data-number="8.7">
 <h2 data-number="8.7" class="anchored" data-anchor-id="conclusão"><span class="header-section-number">8.7</span> Conclusão</h2>
-<p>O número de segmentos de clientes depende tanto da estatística quanto do que a empresa consegue fazer com eles. A silhouette indicava três grupos no Super Magno, mas essa solução juntaria quem compra pouco com quem parou de comprar, dois públicos que pedem campanhas diferentes. Quando dois grupos receberiam a mesma ação, eles formam, na prática, um só segmento, e quando um grupo reúne públicos que pedem ações diferentes, vale separá-lo mesmo com uma silhouette um pouco menor.</p>
-<p>O tamanho de um grupo também não diz quanto ele vale. Os clientes esporádicos e inativos somam 60,7% da base e 24,2% do gasto, enquanto o Fiel do Dia a Dia reúne 17,4% dos clientes e 40,4% do gasto. A verba de cada campanha deve levar isso em conta e, se houver dados de margem, considerar o lucro, já que um grupo que gasta mais não é necessariamente o mais lucrativo.</p>
-<p>Os grupos descrevem o comportamento passado e não preveem a resposta a uma oferta. Saber que um cliente está entre os inativos não diz se ele volta com um cupom, e só um teste com grupo de controle mostra o efeito da campanha. A base também é uma foto em uma única data, e repeti-la periodicamente permite acompanhar quem muda de grupo. Um cliente que deixa de ser fiel e passa a esporádico é um alerta antes que se torne inativo.</p>
-<p>Os perfis foram construídos para ilustrar o método, e em uma base real os grupos tendem a ser menos nítidos. O k-médias assume grupos aproximadamente esféricos e é sensível a valores atípicos e a variáveis com muitos zeros, como os gastos por categoria. Aplicar o logaritmo aos gastos antes do agrupamento e avaliar a estabilidade dos grupos com outras sementes e subamostras são verificações que ficaram de fora.</p>
+<p>O número de grupos indicado pela estatística e o número que a empresa consegue operar nem sempre coincidem. Um critério útil é perguntar o que seria feito de diferente com cada grupo. Grupos que receberiam a mesma ação formam, na prática, um só segmento, e um grupo que reúne públicos com necessidades diferentes merece ser separado, mesmo que a separação estatística fique um pouco pior.</p>
+<p>O tamanho de um grupo também não indica quanto ele vale. Antes de dividir uma verba entre os grupos, vale comparar a participação de cada um no total de clientes com a participação no faturamento e, quando houver dados de margem, no lucro.</p>
+<p>Uma segmentação descreve o comportamento passado e não prevê a resposta a uma ação. O efeito de uma campanha só se conhece com um grupo de controle, e a migração de clientes entre grupos ao longo do tempo costuma dizer mais do que a foto de uma única data. Para classificar casos novos, é preciso guardar, junto com o modelo, tudo o que foi usado para preparar os dados, como as médias e os desvios da padronização, e calcular as variáveis desses casos da mesma forma que no treinamento.</p>
 
 
 </section>

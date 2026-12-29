@@ -321,7 +321,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07_rag.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Conversando com seus documentos: RAG</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Conversando com seus documentos</span></span></a>
   </div>
 </li>
       </ul>
@@ -372,19 +372,19 @@ window.Quarto = {
   <li><a href="#sec-padronizar" id="toc-sec-padronizar" class="nav-link" data-scroll-target="#sec-padronizar"><span class="header-section-number">7.3.1</span> Por que padronizar</a></li>
   <li><a href="#sec-escolha-k" id="toc-sec-escolha-k" class="nav-link" data-scroll-target="#sec-escolha-k"><span class="header-section-number">7.3.2</span> Como escolher <span class="math inline">\(k\)</span></a></li>
   </ul></li>
-  <li><a href="#segmentação-1-volume-onde-o-consumo-é-forte" id="toc-segmentação-1-volume-onde-o-consumo-é-forte" class="nav-link" data-scroll-target="#segmentação-1-volume-onde-o-consumo-é-forte"><span class="header-section-number">7.4</span> Segmentação 1: volume (onde o consumo é forte?)</a></li>
-  <li><a href="#segmentação-2-mix-o-que-se-bebe" id="toc-segmentação-2-mix-o-que-se-bebe" class="nav-link" data-scroll-target="#segmentação-2-mix-o-que-se-bebe"><span class="header-section-number">7.5</span> Segmentação 2: mix (o que se bebe?)</a>
+  <li><a href="#segmentação-pelo-volume" id="toc-segmentação-pelo-volume" class="nav-link" data-scroll-target="#segmentação-pelo-volume"><span class="header-section-number">7.4</span> Segmentação pelo volume</a></li>
+  <li><a href="#segmentação-pelo-mix" id="toc-segmentação-pelo-mix" class="nav-link" data-scroll-target="#segmentação-pelo-mix"><span class="header-section-number">7.5</span> Segmentação pelo mix</a>
   <ul class="collapse">
-  <li><a href="#volume-e-mix-duas-perguntas-diferentes" id="toc-volume-e-mix-duas-perguntas-diferentes" class="nav-link" data-scroll-target="#volume-e-mix-duas-perguntas-diferentes"><span class="header-section-number">7.5.1</span> Volume e mix: duas perguntas diferentes</a></li>
+  <li><a href="#o-cruzamento-das-duas-segmentações" id="toc-o-cruzamento-das-duas-segmentações" class="nav-link" data-scroll-target="#o-cruzamento-das-duas-segmentações"><span class="header-section-number">7.5.1</span> O cruzamento das duas segmentações</a></li>
   </ul></li>
-  <li><a href="#sec-hierarquico" id="toc-sec-hierarquico" class="nav-link" data-scroll-target="#sec-hierarquico"><span class="header-section-number">7.6</span> Outro algoritmo: agrupamento hierárquico</a>
+  <li><a href="#sec-hierarquico" id="toc-sec-hierarquico" class="nav-link" data-scroll-target="#sec-hierarquico"><span class="header-section-number">7.6</span> Agrupamento hierárquico</a>
   <ul class="collapse">
-  <li><a href="#os-dois-algoritmos-concordam" id="toc-os-dois-algoritmos-concordam" class="nav-link" data-scroll-target="#os-dois-algoritmos-concordam"><span class="header-section-number">7.6.1</span> Os dois algoritmos concordam?</a></li>
-  <li><a href="#com-quem-o-brasil-se-parece" id="toc-com-quem-o-brasil-se-parece" class="nav-link" data-scroll-target="#com-quem-o-brasil-se-parece"><span class="header-section-number">7.6.2</span> Com quem o Brasil se parece?</a></li>
+  <li><a href="#comparação-com-o-k-médias" id="toc-comparação-com-o-k-médias" class="nav-link" data-scroll-target="#comparação-com-o-k-médias"><span class="header-section-number">7.6.1</span> Comparação com o k-médias</a></li>
+  <li><a href="#os-mercados-mais-parecidos-com-o-brasil" id="toc-os-mercados-mais-parecidos-com-o-brasil" class="nav-link" data-scroll-target="#os-mercados-mais-parecidos-com-o-brasil"><span class="header-section-number">7.6.2</span> Os mercados mais parecidos com o Brasil</a></li>
   </ul></li>
   <li><a href="#enriquecimento-com-dados-externos" id="toc-enriquecimento-com-dados-externos" class="nav-link" data-scroll-target="#enriquecimento-com-dados-externos"><span class="header-section-number">7.7</span> Enriquecimento com dados externos</a>
   <ul class="collapse">
-  <li><a href="#cruzando-as-bases-o-problema-dos-nomes" id="toc-cruzando-as-bases-o-problema-dos-nomes" class="nav-link" data-scroll-target="#cruzando-as-bases-o-problema-dos-nomes"><span class="header-section-number">7.7.1</span> Cruzando as bases: o problema dos nomes</a></li>
+  <li><a href="#o-cruzamento-pelo-nome-do-país" id="toc-o-cruzamento-pelo-nome-do-país" class="nav-link" data-scroll-target="#o-cruzamento-pelo-nome-do-país"><span class="header-section-number">7.7.1</span> O cruzamento pelo nome do país</a></li>
   </ul></li>
   <li><a href="#quanto-vale-cada-grupo" id="toc-quanto-vale-cada-grupo" class="nav-link" data-scroll-target="#quanto-vale-cada-grupo"><span class="header-section-number">7.8</span> Quanto vale cada grupo</a></li>
   <li><a href="#os-grupos-de-mix-no-mapa" id="toc-os-grupos-de-mix-no-mapa" class="nav-link" data-scroll-target="#os-grupos-de-mix-no-mapa"><span class="header-section-number">7.9</span> Os grupos de mix no mapa</a></li>
@@ -415,18 +415,11 @@ window.Quarto = {
 </header>
 
 
-<p>A Magnolia Drinks é uma multinacional de bebidas que atua em dezenas de países, com três linhas de produto: cerveja, vinho e destilados. Definir uma estratégia diferente para cada país é caro e difícil de coordenar, e tratar todos da mesma forma ignora diferenças enormes de hábito. A empresa decidiu, então, organizar os países em poucos grupos de mercado, cada um com um portfólio prioritário e uma postura própria, que pode ser defender, crescer, entrar ou não priorizar.</p>
-<p>Para isso, ela precisa saber em quais países o hábito de consumo é mais forte, qual linha de produto deve liderar em cada grupo e quanto vale cada grupo de mercados.</p>
-<p>As duas primeiras questões são tratadas com o k-médias (<em>k-means</em>), um dos algoritmos de <a href="./glossario.html#gl-agrupamento" class="termo" data-definicao="Agrupamento (clustering). Técnica não supervisionada que divide observações em grupos, de modo que as do mesmo grupo sejam parecidas entre si e diferentes das demais.">agrupamento</a> mais usados. Este capítulo apresenta a técnica em detalhes, com uma base pequena em que é possível ver o que o algoritmo faz, e a compara com uma alternativa, o <a href="./glossario.html#gl-agrupamento-hierarquico" class="termo" data-definicao="Agrupamento hierárquico. Técnica de agrupamento que começa com cada observação em um grupo e junta, passo a passo, os dois grupos mais próximos, até restar um só. O resultado é representado por um dendrograma.">agrupamento hierárquico</a>. O capítulo seguinte aplica o k-médias a uma base de clientes, com mais variáveis e foco na implantação. Para medir o valor dos grupos, enriquecemos a base com dados externos de população e renda.</p>
-<p>Depois de apresentar os dados e a análise exploratória, o capítulo explica como o k-médias funciona e faz duas segmentações, uma pelo volume consumido e outra pelo mix de bebidas. Em seguida, compara o resultado com o do agrupamento hierárquico, junta dados de população e renda do Banco Mundial para calcular quanto vale cada grupo e termina com o mapa dos grupos e o uso prático da segmentação. O trabalho é feito em R.</p>
+<p>A Magnolia Drinks é uma multinacional de bebidas que atua em dezenas de países, com três linhas de produto: cerveja, vinho e destilados. Definir uma estratégia diferente para cada país é caro e difícil de coordenar, e tratar todos da mesma forma ignora diferenças enormes de hábito. A empresa decidiu, então, organizar os países em poucos grupos de mercado, cada um com um portfólio prioritário e uma postura própria, que pode ser defender, crescer, entrar ou não priorizar. Para isso, ela precisa saber em quais países o hábito de consumo é mais forte, qual linha de produto deve liderar em cada grupo e quanto vale cada grupo de mercados.</p>
+<p>As duas primeiras questões são tratadas com o k-médias (<em>k-means</em>), um dos algoritmos de <a href="./glossario.html#gl-agrupamento" class="termo" data-definicao="Agrupamento (clustering). Técnica não supervisionada que divide observações em grupos, de modo que as do mesmo grupo sejam parecidas entre si e diferentes das demais.">agrupamento</a> mais usados. Este capítulo apresenta a técnica em detalhes, com uma base pequena em que é possível ver o que o algoritmo faz, e a compara com uma alternativa, o <a href="./glossario.html#gl-agrupamento-hierarquico" class="termo" data-definicao="Agrupamento hierárquico. Técnica de agrupamento que começa com cada observação em um grupo e junta, passo a passo, os dois grupos mais próximos, até restar um só. O resultado é representado por um dendrograma.">agrupamento hierárquico</a>. O <a href="05_cluster_pda.html" class="quarto-xref"><span>Capítulo 8</span></a> aplica o k-médias a uma base de clientes, com mais variáveis e foco na implantação. Para medir o valor dos grupos, enriquecemos a base com dados de população e renda do Banco Mundial. O trabalho é feito em R.</p>
 <section id="dados" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="dados"><span class="header-section-number">7.1</span> Dados</h2>
-<p>A Magnolia Drinks é fictícia, mas os dados de consumo são reais. A base vem de uma reportagem do site <a href="https://fivethirtyeight.com/features/dear-mona-followup-where-do-people-drink-the-most-beer-wine-and-spirits/">FiveThirtyEight</a>, com dados da Organização Mundial da Saúde (OMS) de 2010, e pode ser baixada <a href="https://github.com/fivethirtyeight/data/tree/master/alcohol-consumption">neste repositório</a>. Para cada país, ela traz:</p>
-<ul>
-<li><code>cerveja</code>, <code>destilados</code> e <code>vinho</code>: consumo médio anual por pessoa, em porções (uma lata de cerveja, uma dose de destilado ou uma taça de vinho);</li>
-<li><code>litros_alcool</code>: consumo médio anual por pessoa, em litros de álcool puro, somando todas as bebidas.</li>
-</ul>
-<p>Os valores são médias por pessoa de 15 anos ou mais.</p>
+<p>A Magnolia Drinks é fictícia, mas os dados de consumo são reais. A base vem de uma reportagem do site <a href="https://fivethirtyeight.com/features/dear-mona-followup-where-do-people-drink-the-most-beer-wine-and-spirits/">FiveThirtyEight</a>, com dados da Organização Mundial da Saúde (OMS) de 2010, e pode ser baixada <a href="https://github.com/fivethirtyeight/data/tree/master/alcohol-consumption">neste repositório</a>. Para cada país, ela traz o consumo médio anual por pessoa de 15 anos ou mais de cerveja, destilados e vinho, em porções (uma lata de cerveja, uma dose de destilado ou uma taça de vinho), e o total de álcool puro consumido, em litros, somando todas as bebidas (<a href="#tbl-bebidas-dados" class="quarto-xref">Tabela&nbsp;<span>7.1</span></a>).</p>
 <p>Os dados são de um único ano, 2010. Hábitos de consumo mudam devagar, mas uma decisão real exigiria dados recentes, além de informações que a base não tem, como preço, margem, concorrência e regulação.</p>
 <p>O consumo é medido por pessoa, e um país pequeno com consumo alto pode ser um mercado menor do que um país populoso com consumo moderado. Por isso, mais adiante, juntamos dados de população. Em vários países, o consumo é quase nulo por razões culturais, religiosas ou legais, e nós os tratamos como fora do escopo da estratégia, e não como uma oportunidade.</p>
 <div class="cell">
@@ -442,16 +435,22 @@ window.Quarto = {
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>bebidas <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"cerveja"</span>, <span class="st">"destilados"</span>, <span class="st">"vinho"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-bebidas-dados" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bebidas-dados-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;7.1: Os cinco primeiros países da base
+</figcaption>
+<div aria-describedby="tbl-bebidas-dados-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th">pais</th>
-<th data-quarto-table-cell-role="th">cerveja</th>
-<th data-quarto-table-cell-role="th">destilados</th>
-<th data-quarto-table-cell-role="th">vinho</th>
-<th data-quarto-table-cell-role="th">litros_alcool</th>
-<th data-quarto-table-cell-role="th">porcoes</th>
+<th data-quarto-table-cell-role="th">País</th>
+<th data-quarto-table-cell-role="th">Cerveja</th>
+<th data-quarto-table-cell-role="th">Destilados</th>
+<th data-quarto-table-cell-role="th">Vinho</th>
+<th data-quarto-table-cell-role="th">Litros de álcool</th>
+<th data-quarto-table-cell-role="th">Porções</th>
 </tr>
 </thead>
 <tbody>
@@ -499,11 +498,14 @@ window.Quarto = {
 </table>
 </div>
 </div>
-<p>A base tem 193 países. A coluna <code>porcoes</code> soma as três bebidas e será usada mais adiante.</p>
+</figure>
+</div>
+</div>
+<p>A base tem 193 países. Na leitura, criamos também a coluna <code>porcoes</code>, que soma as três bebidas e será usada mais adiante.</p>
 </section>
 <section id="análise-exploratória" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="análise-exploratória"><span class="header-section-number">7.2</span> Análise exploratória</h2>
-<p>As três bebidas têm distribuições bem <a href="./glossario.html#gl-assimetria" class="termo" data-definicao="Assimetria. Característica de uma distribuição em que os valores se estendem mais para um dos lados. Nos atrasos de voos, poucos valores muito altos puxam a média para cima.">assimétricas</a> (<a href="#fig-bebidas-histogramas" class="quarto-xref">Figura&nbsp;<span>7.1</span></a>): muitos países com consumo baixo e poucos com consumo muito alto. O vinho é o caso mais extremo, com consumo próximo de zero na maior parte dos países.</p>
+<p>As três bebidas têm distribuições bem <a href="./glossario.html#gl-assimetria" class="termo" data-definicao="Assimetria. Característica de uma distribuição em que os valores se estendem mais para um dos lados. Nos atrasos de voos, poucos valores muito altos puxam a média para cima.">assimétricas</a>, com muitos países de consumo baixo e poucos de consumo muito alto (<a href="#fig-bebidas-histogramas" class="quarto-xref">Figura&nbsp;<span>7.1</span></a>). O vinho é o caso mais extremo, com consumo próximo de zero na maior parte dos países.</p>
 <div class="cell" data-grade="horizontal">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>dados <span class="sc">|&gt;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">all_of</span>(bebidas), <span class="at">names_to =</span> <span class="st">"bebida"</span>, <span class="at">values_to =</span> <span class="st">"porcoes_ano"</span>) <span class="sc">|&gt;</span></span>
@@ -524,7 +526,7 @@ Figura&nbsp;7.1: Distribuição do consumo de cada bebida entre os países.
 </div>
 </div>
 </div>
-<p>Os cinco maiores consumidores de cada bebida:</p>
+<p>A <a href="#tbl-bebidas-top5" class="quarto-xref">Tabela&nbsp;<span>7.2</span></a> lista os cinco maiores consumidores de cada bebida. As três bebidas são positivamente <a href="./glossario.html#gl-correlação" class="termo">correlacionadas</a> (<a href="#tbl-bebidas-cor" class="quarto-xref">Tabela&nbsp;<span>7.3</span></a>), ou seja, países que bebem mais de uma tendem a beber mais das outras, mas a correlação está longe de 1, e cada uma traz informação própria. Já <code>litros_alcool</code> é, em boa parte, uma combinação das três, e por isso não entra no agrupamento, já que incluí-la contaria o mesmo consumo duas vezes. Ela volta mais adiante, para medir o tamanho de cada mercado.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>top5 <span class="ot">&lt;-</span> <span class="cf">function</span>(bebida) {</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  dados <span class="sc">|&gt;</span></span>
@@ -535,14 +537,20 @@ Figura&nbsp;7.1: Distribuição do consumo de cada bebida entre os países.
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>tab_top5 <span class="ot">&lt;-</span> <span class="fu">bind_cols</span>(<span class="fu">tibble</span>(Posição <span class="ot">=</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>), purrr<span class="sc">::</span><span class="fu">map</span>(bebidas, top5))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-bebidas-top5" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bebidas-top5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;7.2: Os cinco maiores consumidores de cada bebida, em porções por pessoa por ano
+</figcaption>
+<div aria-describedby="tbl-bebidas-top5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Posição</th>
-<th data-quarto-table-cell-role="th">cerveja</th>
-<th data-quarto-table-cell-role="th">destilados</th>
-<th data-quarto-table-cell-role="th">vinho</th>
+<th data-quarto-table-cell-role="th">Cerveja</th>
+<th data-quarto-table-cell-role="th">Destilados</th>
+<th data-quarto-table-cell-role="th">Vinho</th>
 </tr>
 </thead>
 <tbody>
@@ -580,7 +588,9 @@ Figura&nbsp;7.1: Distribuição do consumo de cada bebida entre os países.
 </table>
 </div>
 </div>
-<p>E a <a href="./glossario.html#gl-correlacao" class="termo" data-definicao="Correlação. Medida, de -1 a 1, de quanto duas variáveis variam juntas em linha reta. Uma correlação alta não prova que uma causa a outra.">correlação</a> entre as variáveis:</p>
+</figure>
+</div>
+</div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>tab_cor <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">all_of</span>(bebidas), litros_alcool) <span class="sc">|&gt;</span></span>
@@ -589,41 +599,47 @@ Figura&nbsp;7.1: Distribuição do consumo de cada bebida entre os países.
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>(<span class="at">rownames =</span> <span class="st">"Variável"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-bebidas-cor" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bebidas-cor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;7.3: Correlação entre o consumo das bebidas e o total de álcool puro
+</figcaption>
+<div aria-describedby="tbl-bebidas-cor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Variável</th>
-<th data-quarto-table-cell-role="th">cerveja</th>
-<th data-quarto-table-cell-role="th">destilados</th>
-<th data-quarto-table-cell-role="th">vinho</th>
-<th data-quarto-table-cell-role="th">litros_alcool</th>
+<th data-quarto-table-cell-role="th">Cerveja</th>
+<th data-quarto-table-cell-role="th">Destilados</th>
+<th data-quarto-table-cell-role="th">Vinho</th>
+<th data-quarto-table-cell-role="th">Litros de álcool</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>cerveja</td>
+<td>Cerveja</td>
 <td>1,00</td>
 <td>0,46</td>
 <td>0,53</td>
 <td>0,84</td>
 </tr>
 <tr class="even">
-<td>destilados</td>
+<td>Destilados</td>
 <td>0,46</td>
 <td>1,00</td>
 <td>0,19</td>
 <td>0,65</td>
 </tr>
 <tr class="odd">
-<td>vinho</td>
+<td>Vinho</td>
 <td>0,53</td>
 <td>0,19</td>
 <td>1,00</td>
 <td>0,67</td>
 </tr>
 <tr class="even">
-<td>litros_alcool</td>
+<td>Litros de álcool</td>
 <td>0,84</td>
 <td>0,65</td>
 <td>0,67</td>
@@ -633,20 +649,16 @@ Figura&nbsp;7.1: Distribuição do consumo de cada bebida entre os países.
 </table>
 </div>
 </div>
-<p>As três bebidas são positivamente correlacionadas (países que bebem mais de uma tendem a beber mais das outras), mas a correlação está longe de 1, e cada uma traz informação própria. Já <code>litros_alcool</code> é, em boa parte, uma combinação das três, e por isso não entra no agrupamento, já que incluí-la contaria o mesmo consumo duas vezes. Ela volta mais adiante, para medir o tamanho de cada mercado.</p>
-<p>Por fim, 13 países têm consumo zero nas três bebidas, e 31 consomem menos de 20 porções por pessoa por ano (menos de duas por mês).</p>
+</figure>
+</div>
+</div>
+<p>Na base, 13 países têm consumo zero nas três bebidas, e 31 consomem menos de 20 porções por pessoa por ano (menos de duas por mês).</p>
 </section>
 <section id="sec-kmeans" class="level2" data-number="7.3">
 <h2 data-number="7.3" class="anchored" data-anchor-id="sec-kmeans"><span class="header-section-number">7.3</span> Como o k-médias funciona</h2>
 <p>O k-médias divide as observações (aqui, países) em <span class="math inline">\(k\)</span> grupos, de forma que os países de um mesmo grupo sejam parecidos entre si e diferentes dos países dos outros grupos. O número <span class="math inline">\(k\)</span> é escolhido por quem faz a análise.</p>
-<p>O algoritmo segue quatro passos:</p>
-<ol type="1">
-<li>Sorteia <span class="math inline">\(k\)</span> pontos iniciais, os centroides, um para cada grupo.</li>
-<li>Atribui cada país ao centroide mais próximo (pela distância euclidiana).</li>
-<li>Recalcula cada centroide como a média dos países do seu grupo (daí o nome “k-médias”).</li>
-<li>Repete os passos 2 e 3 até que os grupos parem de mudar.</li>
-</ol>
-<p>O resultado depende do sorteio inicial. Por isso, o algoritmo é rodado várias vezes com sorteios diferentes (argumento <code>nstart</code>) e fica com a melhor solução, a que tem a menor soma de quadrados dentro dos grupos: a soma das distâncias ao quadrado entre cada país e o centroide do seu grupo. Quanto menor essa soma, mais compactos são os grupos.</p>
+<p>O algoritmo começa sorteando <span class="math inline">\(k\)</span> pontos iniciais, os centroides, um para cada grupo. Em seguida, atribui cada país ao centroide mais próximo, pela distância euclidiana, e recalcula cada centroide como a média dos países do seu grupo, daí o nome “k-médias”. Esses dois passos se repetem até que os grupos parem de mudar.</p>
+<p>O resultado depende do sorteio inicial. Por isso, o algoritmo é rodado várias vezes com sorteios diferentes e fica com a melhor solução, a que tem a menor soma de quadrados dentro dos grupos, isto é, a soma das distâncias ao quadrado entre cada país e o centroide do seu grupo. Quanto menor essa soma, mais compactos são os grupos.</p>
 <section id="sec-padronizar" class="level3" data-number="7.3.1">
 <h3 data-number="7.3.1" class="anchored" data-anchor-id="sec-padronizar"><span class="header-section-number">7.3.1</span> Por que padronizar</h3>
 <p>Como o algoritmo usa distâncias, uma variável com valores maiores ou mais espalhados pesa mais no resultado. Se uma variável estivesse em reais e outra em milhares de reais, a primeira dominaria o agrupamento apenas por causa da unidade. A padronização (subtrair a média e dividir pelo desvio padrão) coloca todas as variáveis na mesma escala.</p>
@@ -655,12 +667,11 @@ Figura&nbsp;7.1: Distribuição do consumo de cada bebida entre os países.
 <section id="sec-escolha-k" class="level3" data-number="7.3.2">
 <h3 data-number="7.3.2" class="anchored" data-anchor-id="sec-escolha-k"><span class="header-section-number">7.3.2</span> Como escolher <span class="math inline">\(k\)</span></h3>
 <p>Não existe um <span class="math inline">\(k\)</span> “correto”, mas dois critérios ajudam na escolha. O método do cotovelo parte do fato de que a soma de quadrados dentro dos grupos sempre diminui quando aumentamos <span class="math inline">\(k\)</span> (com um grupo por país, ela seria zero). Procuramos o ponto em que a queda deixa de ser acentuada, o “cotovelo” do gráfico. É um critério subjetivo.</p>
-<p>O coeficiente de silhouette compara, para cada país, <span class="math inline">\(a\)</span>, a distância média aos países do próprio grupo, com <span class="math inline">\(b\)</span>, a distância média aos países do grupo vizinho mais próximo:</p>
+<p>O coeficiente de silhouette compara, para cada país, <span class="math inline">\(a\)</span>, a distância média aos países do próprio grupo, com <span class="math inline">\(b\)</span>, a distância média aos países do grupo vizinho mais próximo, na forma</p>
 <p><span class="math display">\[
 s = \frac{b - a}{\max(a, b)}.
 \]</span></p>
-<p>O valor vai de -1 a 1. Perto de 1, o país está bem no seu grupo; perto de 0, está na fronteira entre dois grupos; negativo, estaria melhor no grupo vizinho. A média de <span class="math inline">\(s\)</span> entre todos os países resume a qualidade do agrupamento, e valores maiores são melhores.</p>
-<p>A função abaixo calcula os dois critérios para vários valores de <span class="math inline">\(k\)</span>.</p>
+<p>O valor vai de -1 a 1. Perto de 1, o país está bem no seu grupo, e perto de 0, está na fronteira entre dois grupos. Um valor negativo indica que ele estaria melhor no grupo vizinho. A média de <span class="math inline">\(s\)</span> entre todos os países resume a qualidade do agrupamento, e valores maiores são melhores.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>avalia_k <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">ks =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">8</span>) {</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  distancias <span class="ot">&lt;-</span> <span class="fu">dist</span>(x)</span>
@@ -688,8 +699,8 @@ s = \frac{b - a}{\max(a, b)}.
 <p>Por fim, o k-médias numera os grupos de forma arbitrária (o grupo “1” de uma execução pode ser o “3” de outra). Para não depender dessa numeração, damos a cada grupo um nome calculado a partir do seu centroide, como o de baixo consumo ou o de maior consumo de vinho.</p>
 </section>
 </section>
-<section id="segmentação-1-volume-onde-o-consumo-é-forte" class="level2" data-number="7.4">
-<h2 data-number="7.4" class="anchored" data-anchor-id="segmentação-1-volume-onde-o-consumo-é-forte"><span class="header-section-number">7.4</span> Segmentação 1: volume (onde o consumo é forte?)</h2>
+<section id="segmentação-pelo-volume" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="segmentação-pelo-volume"><span class="header-section-number">7.4</span> Segmentação pelo volume</h2>
 <p>Na primeira segmentação, agrupamos os países pelo volume consumido de cada bebida, com as três variáveis padronizadas. A <a href="#fig-bebidas-k-volume" class="quarto-xref">Figura&nbsp;<span>7.2</span></a> mostra os dois critérios.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>x_volume <span class="ot">&lt;-</span> <span class="fu">scale</span>(dados[bebidas])</span>
@@ -709,7 +720,7 @@ Figura&nbsp;7.2: Critérios para a escolha do número de grupos na segmentação
 </div>
 </div>
 </div>
-<p>A soma de quadrados cai bastante até <span class="math inline">\(k=4\)</span> e mais devagar a partir daí. O silhouette médio com <span class="math inline">\(k=4\)</span> é 0,52, o maior entre os valores testados. Os dois critérios apontam na mesma direção, e ficamos com 4 grupos: um de baixo consumo e três de consumo alto, cada um puxado por uma bebida diferente.</p>
+<p>A soma de quadrados cai bastante até <span class="math inline">\(k=4\)</span> e mais devagar a partir daí. O silhouette médio com <span class="math inline">\(k=4\)</span> é 0,52, o maior entre os valores testados. Os dois critérios apontam na mesma direção, e ficamos com 4 grupos, um de baixo consumo e três de consumo alto, cada um puxado por uma bebida diferente.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>km_volume <span class="ot">&lt;-</span> <span class="fu">kmeans</span>(x_volume, <span class="at">centers =</span> <span class="dv">4</span>, <span class="at">nstart =</span> <span class="dv">25</span>)</span>
@@ -721,7 +732,7 @@ Figura&nbsp;7.2: Critérios para a escolha do número de grupos na segmentação
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>nome_volume <span class="ot">&lt;-</span> centroides <span class="sc">|&gt;</span></span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">bebida =</span> bebidas[<span class="fu">max.col</span>(<span class="fu">as.matrix</span>(centroides[bebidas]))],</span>
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>         <span class="at">nome =</span> <span class="fu">if_else</span>(grupo <span class="sc">==</span> <span class="fu">which.min</span>(total_grupo), <span class="st">"Baixo consumo"</span>,</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>                        <span class="fu">paste</span>(<span class="st">"Alto consumo:"</span>, bebida)),</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>                        <span class="fu">paste</span>(<span class="st">"Alto consumo de"</span>, bebida)),</span>
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>         <span class="at">nome =</span> <span class="fu">make.unique</span>(nome, <span class="at">sep =</span> <span class="st">" "</span>))</span>
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="co"># distância de cada país ao centroide do seu grupo: os mais próximos são os</span></span>
@@ -732,7 +743,8 @@ Figura&nbsp;7.2: Critérios para a escolha do número de grupos na segmentação
 <span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">grupo_volume =</span> nome_volume<span class="sc">$</span>nome[km_volume<span class="sc">$</span>cluster],</span>
 <span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>         <span class="at">dist_volume =</span> <span class="fu">dist_centroide</span>(x_volume, km_volume))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>A tabela mostra o consumo médio de cada bebida em cada grupo, na escala original, e três exemplos de países: os mais próximos do centroide, ou seja, os mais típicos do grupo. A <a href="#fig-bebidas-volume" class="quarto-xref">Figura&nbsp;<span>7.3</span></a> mostra todos os países.</p>
+<p>A <a href="#tbl-bebidas-perfil-volume" class="quarto-xref">Tabela&nbsp;<span>7.4</span></a> mostra o consumo médio de cada bebida em cada grupo, na escala original, e, como exemplos, os três países mais próximos do centroide, que são os mais típicos do grupo. A <a href="#fig-bebidas-volume" class="quarto-xref">Figura&nbsp;<span>7.3</span></a> mostra todos os países. O grupo de baixo consumo reúne 105 países (54% da base), mercados em que se bebe pouco por pessoa. Os três grupos de consumo alto têm perfis bem diferentes, cada um puxado por uma bebida. O nome indica a bebida que mais diferencia o grupo, e não a única consumida, e o grupo de alto consumo de vinho, por exemplo, também bebe bastante cerveja.</p>
+<p>Para a Magnolia Drinks, esta segmentação responde onde o hábito de consumo é forte, mas não diz, por si só, o que vender em cada lugar, já que um país do grupo de baixo consumo pode beber quase só destilados, e outro, quase só cerveja.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>perfil_volume <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="at">Grupo =</span> grupo_volume) <span class="sc">|&gt;</span></span>
@@ -742,21 +754,27 @@ Figura&nbsp;7.2: Critérios para a escolha do número de grupos na segmentação
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(cerveja <span class="sc">+</span> destilados <span class="sc">+</span> vinho))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-bebidas-perfil-volume" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bebidas-perfil-volume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;7.4: Consumo médio de cada bebida nos grupos de volume, em porções por pessoa por ano
+</figcaption>
+<div aria-describedby="tbl-bebidas-perfil-volume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Grupo</th>
 <th data-quarto-table-cell-role="th">Países</th>
-<th data-quarto-table-cell-role="th">cerveja</th>
-<th data-quarto-table-cell-role="th">destilados</th>
-<th data-quarto-table-cell-role="th">vinho</th>
+<th data-quarto-table-cell-role="th">Cerveja</th>
+<th data-quarto-table-cell-role="th">Destilados</th>
+<th data-quarto-table-cell-role="th">Vinho</th>
 <th data-quarto-table-cell-role="th">Exemplos</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Alto consumo: vinho</td>
+<td>Alto consumo de vinho</td>
 <td>27</td>
 <td>205</td>
 <td>92</td>
@@ -764,7 +782,7 @@ Figura&nbsp;7.2: Critérios para a escolha do número de grupos na segmentação
 <td>Croatia, United Kingdom, Australia</td>
 </tr>
 <tr class="even">
-<td>Alto consumo: cerveja</td>
+<td>Alto consumo de cerveja</td>
 <td>30</td>
 <td>251</td>
 <td>119</td>
@@ -772,7 +790,7 @@ Figura&nbsp;7.2: Critérios para a escolha do número de grupos na segmentação
 <td>Paraguay, Brazil, Panama</td>
 </tr>
 <tr class="odd">
-<td>Alto consumo: destilados</td>
+<td>Alto consumo de destilados</td>
 <td>31</td>
 <td>117</td>
 <td>230</td>
@@ -789,6 +807,9 @@ Figura&nbsp;7.2: Critérios para a escolha do número de grupos na segmentação
 </tr>
 </tbody>
 </table>
+</div>
+</div>
+</figure>
 </div>
 </div>
 <div class="cell">
@@ -811,10 +832,9 @@ Figura&nbsp;7.3: Consumo de cerveja e de vinho dos países, por grupo de volume.
 </div>
 </div>
 </div>
-<p>O grupo de baixo consumo reúne 105 países (54% da base): são mercados em que se bebe pouco por pessoa. Os três grupos de consumo alto têm perfis bem diferentes, cada um puxado por uma bebida. O nome indica a bebida que mais diferencia o grupo, e não a única consumida: o grupo de alto consumo de vinho, por exemplo, também bebe bastante cerveja. Para a Magnolia Drinks, esta segmentação responde onde o hábito de consumo é forte, mas não diz, por si só, o que vender em cada lugar: um país do grupo de baixo consumo pode beber quase só destilados, e outro, quase só cerveja.</p>
 </section>
-<section id="segmentação-2-mix-o-que-se-bebe" class="level2" data-number="7.5">
-<h2 data-number="7.5" class="anchored" data-anchor-id="segmentação-2-mix-o-que-se-bebe"><span class="header-section-number">7.5</span> Segmentação 2: mix (o que se bebe?)</h2>
+<section id="segmentação-pelo-mix" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="segmentação-pelo-mix"><span class="header-section-number">7.5</span> Segmentação pelo mix</h2>
 <p>Na segunda segmentação, agrupamos os países pela participação de cada bebida no consumo total, sem olhar para o volume. Um país com 600 porções por ano, metade de vinho, fica igual a um com 60 porções, metade de vinho.</p>
 <p>Os 31 países com menos de 20 porções por pessoa por ano ficam de fora e formam o grupo “Fora do escopo”. Com um consumo tão baixo, as participações são instáveis (um país com três porções, todas de vinho, seria “100% vinho”) e, com consumo zero, nem podem ser calculadas. Para os demais, as participações não são padronizadas, porque já estão na mesma escala, de 0 a 1, e somam 1 em cada país.</p>
 <div class="cell">
@@ -865,6 +885,7 @@ Figura&nbsp;7.4: Critérios para a escolha do número de grupos na segmentação
 <span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a><span class="co"># recebe sempre a mesma cor</span></span>
 <span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>ordem_mix <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">sort</span>(<span class="fu">unique</span>(dados_mix<span class="sc">$</span>grupo_mix)), <span class="st">"Fora do escopo"</span>, <span class="st">"Sem dados"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>A <a href="#tbl-bebidas-perfil-mix" class="quarto-xref">Tabela&nbsp;<span>7.5</span></a> mostra a participação média de cada bebida nos grupos, com três países típicos de cada um, e a <a href="#fig-bebidas-mix" class="quarto-xref">Figura&nbsp;<span>7.5</span></a> mostra todos os países. O nome de cada grupo lista as bebidas que respondem por pelo menos 30% do consumo no centroide, da maior para a menor. Os grupos de mix dizem qual linha de produto lidera em cada mercado. Nos grupos com uma só bebida no nome, ela domina o consumo e deve puxar o portfólio. Nos grupos com duas bebidas, elas dividem o consumo, e o portfólio precisa equilibrá-las. É o caso de países conhecidos pela cerveja, como Alemanha e Reino Unido, em que o vinho também tem participação bem acima da média mundial.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>perfil_mix <span class="ot">&lt;-</span> dados_mix <span class="sc">|&gt;</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="at">Grupo =</span> grupo_mix) <span class="sc">|&gt;</span></span>
@@ -875,8 +896,14 @@ Figura&nbsp;7.4: Critérios para a escolha do número de grupos na segmentação
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>         <span class="st">`</span><span class="at">% vinho</span><span class="st">`</span> <span class="ot">=</span> part_vinho)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-bebidas-perfil-mix" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bebidas-perfil-mix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;7.5: Participação média de cada bebida no consumo dos grupos de mix
+</figcaption>
+<div aria-describedby="tbl-bebidas-perfil-mix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Grupo</th>
@@ -924,6 +951,9 @@ Figura&nbsp;7.4: Critérios para a escolha do número de grupos na segmentação
 </table>
 </div>
 </div>
+</figure>
+</div>
+</div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>dados_mix <span class="sc">|&gt;</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(part_cerveja, part_vinho, <span class="at">color =</span> grupo_mix, <span class="at">shape =</span> grupo_mix)) <span class="sc">+</span></span>
@@ -946,18 +976,23 @@ Figura&nbsp;7.5: Participação da cerveja e do vinho no consumo dos países, po
 </div>
 </div>
 </div>
-<p>A <a href="#fig-bebidas-mix" class="quarto-xref">Figura&nbsp;<span>7.5</span></a> mostra os grupos. O nome de cada um lista as bebidas que respondem por pelo menos 30% do consumo no centroide, da maior para a menor. Os grupos de mix dizem qual linha de produto lidera em cada mercado. Nos grupos com uma só bebida no nome, ela domina o consumo e deve puxar o portfólio. Nos grupos com duas bebidas, elas dividem o consumo, e o portfólio precisa equilibrá-las. É o caso de países conhecidos pela cerveja, como Alemanha e Reino Unido, em que o vinho também tem participação bem acima da média mundial.</p>
-<section id="volume-e-mix-duas-perguntas-diferentes" class="level3" data-number="7.5.1">
-<h3 data-number="7.5.1" class="anchored" data-anchor-id="volume-e-mix-duas-perguntas-diferentes"><span class="header-section-number">7.5.1</span> Volume e mix: duas perguntas diferentes</h3>
-<p>A tabela abaixo cruza as duas segmentações. Cada célula é o número de países que estão naquele grupo de volume (linha) e naquele grupo de mix (coluna).</p>
+<section id="o-cruzamento-das-duas-segmentações" class="level3" data-number="7.5.1">
+<h3 data-number="7.5.1" class="anchored" data-anchor-id="o-cruzamento-das-duas-segmentações"><span class="header-section-number">7.5.1</span> O cruzamento das duas segmentações</h3>
+<p>A <a href="#tbl-bebidas-cruzada" class="quarto-xref">Tabela&nbsp;<span>7.6</span></a> cruza as duas segmentações, e cada célula é o número de países que estão naquele grupo de volume (linha) e naquele grupo de mix (coluna). Os países de baixo consumo se espalham por 4 grupos de mix diferentes, porque beber pouco não diz nada sobre o que se bebe. Um exemplo é a Índia. Pelo volume, ela está no grupo “Baixo consumo”, com 123 porções por pessoa por ano. Pelo mix, está no grupo “Destilados”, porque 93% do que se bebe ali são destilados. As duas leituras são verdadeiras e servem a decisões diferentes. O volume ajuda a priorizar mercados, e o mix, a definir o portfólio de cada um.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>tab_cruzada <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(<span class="st">`</span><span class="at">Grupo (volume)</span><span class="st">`</span> <span class="ot">=</span> grupo_volume, grupo_mix) <span class="sc">|&gt;</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> grupo_mix, <span class="at">values_from =</span> n, <span class="at">values_fill =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-bebidas-cruzada" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bebidas-cruzada-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;7.6: Número de países em cada combinação de grupo de volume e grupo de mix
+</figcaption>
+<div aria-describedby="tbl-bebidas-cruzada-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Grupo (volume)</th>
@@ -970,7 +1005,7 @@ Figura&nbsp;7.5: Participação da cerveja e do vinho no consumo dos países, po
 </thead>
 <tbody>
 <tr class="odd">
-<td>Alto consumo: cerveja</td>
+<td>Alto consumo de cerveja</td>
 <td>13</td>
 <td>16</td>
 <td>1</td>
@@ -978,7 +1013,7 @@ Figura&nbsp;7.5: Participação da cerveja e do vinho no consumo dos países, po
 <td>0</td>
 </tr>
 <tr class="even">
-<td>Alto consumo: destilados</td>
+<td>Alto consumo de destilados</td>
 <td>0</td>
 <td>13</td>
 <td>0</td>
@@ -986,7 +1021,7 @@ Figura&nbsp;7.5: Participação da cerveja e do vinho no consumo dos países, po
 <td>0</td>
 </tr>
 <tr class="odd">
-<td>Alto consumo: vinho</td>
+<td>Alto consumo de vinho</td>
 <td>0</td>
 <td>1</td>
 <td>26</td>
@@ -1005,21 +1040,17 @@ Figura&nbsp;7.5: Participação da cerveja e do vinho no consumo dos países, po
 </table>
 </div>
 </div>
-<p>Os países de baixo consumo se espalham por 4 grupos de mix diferentes, porque beber pouco não diz nada sobre o que se bebe. Um exemplo é a Índia. Pelo volume, ela está no grupo “Baixo consumo”, com 123 porções por pessoa por ano; pelo mix, está no grupo “Destilados”, porque 93% do que se bebe ali são destilados. As duas leituras são verdadeiras e servem a decisões diferentes. O volume ajuda a priorizar mercados, e o mix, a definir o portfólio de cada um.</p>
+</figure>
+</div>
+</div>
 <p>O mesmo algoritmo, aplicado aos mesmos dados, produziu duas segmentações diferentes, porque as variáveis foram preparadas de formas diferentes. Quem pergunta qual delas é a certa precisa dizer antes para quê. Na minha opinião, a escolha das variáveis merece mais discussão com a área de negócio do que a escolha do algoritmo ou do número de grupos, porque é ela que define o que significa dizer que dois países são parecidos.</p>
 </section>
 </section>
 <section id="sec-hierarquico" class="level2" data-number="7.6">
-<h2 data-number="7.6" class="anchored" data-anchor-id="sec-hierarquico"><span class="header-section-number">7.6</span> Outro algoritmo: agrupamento hierárquico</h2>
-<p>O k-médias exige escolher <span class="math inline">\(k\)</span> antes de rodar e entrega só a lista de grupos, sem dizer quais países são quase iguais nem quais grupos estão próximos entre si. O agrupamento hierárquico permite ver essas relações, porque constrói os grupos passo a passo:</p>
-<ol type="1">
-<li>Começa com cada país sozinho em um grupo.</li>
-<li>Junta os dois grupos mais próximos.</li>
-<li>Repete o passo 2 até que todos os países estejam em um único grupo.</li>
-</ol>
+<h2 data-number="7.6" class="anchored" data-anchor-id="sec-hierarquico"><span class="header-section-number">7.6</span> Agrupamento hierárquico</h2>
+<p>O k-médias exige escolher <span class="math inline">\(k\)</span> antes de rodar e entrega só a lista de grupos, sem dizer quais países são quase iguais nem quais grupos estão próximos entre si. O agrupamento hierárquico permite ver essas relações, porque constrói os grupos passo a passo. Ele começa com cada país sozinho em um grupo e, a cada passo, junta os dois grupos mais próximos, até que todos os países estejam em um único grupo.</p>
 <p>O resultado é uma árvore, o <a href="./glossario.html#gl-dendrograma" class="termo" data-definicao="Dendrograma. Gráfico em forma de árvore que mostra a ordem em que os grupos se juntam no agrupamento hierárquico. Quanto mais alta a junção, mais diferentes são os grupos unidos.">dendrograma</a>, que registra a ordem das junções. A altura de cada junção indica o quanto os dois grupos eram diferentes, de modo que as junções baixas unem países parecidos, e as altas, grupos distintos.</p>
-<p>Falta definir o que é a distância entre dois grupos, a chamada <em>ligação</em>. Usamos o método de Ward, que junta, a cada passo, os dois grupos cuja união menos aumenta a soma de quadrados dentro dos grupos. É o mesmo critério que o k-médias procura minimizar, o que torna os dois resultados comparáveis. Outras ligações, como a simples (distância entre os dois países mais próximos de cada grupo), podem produzir grupos bem diferentes.</p>
-<p>Aplicamos o método às participações do mix, as mesmas usadas na segmentação anterior:</p>
+<p>Falta definir o que é a distância entre dois grupos, a chamada <em>ligação</em>. Usamos o método de Ward, que junta, a cada passo, os dois grupos cuja união menos aumenta a soma de quadrados dentro dos grupos. É o mesmo critério que o k-médias procura minimizar, o que torna os dois resultados comparáveis. Outras ligações, como a simples (distância entre os dois países mais próximos de cada grupo), podem produzir grupos bem diferentes. Aplicamos o método às mesmas participações usadas na segmentação por mix.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(x_mix) <span class="ot">&lt;-</span> dados_mix<span class="sc">$</span>pais</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1042,10 +1073,10 @@ Figura&nbsp;7.6: Dendrograma dos países pelo mix de bebidas. Os retângulos mar
 </div>
 </div>
 </div>
-<p>Para obter os grupos, cortamos a árvore em uma altura: cada ramo abaixo do corte vira um grupo. A própria <a href="#fig-bebidas-dendrograma" class="quarto-xref">Figura&nbsp;<span>7.6</span></a> ajuda a escolher <span class="math inline">\(k\)</span>, porque um bom corte passa por um intervalo grande entre duas junções. Ir de 4 para 3 grupos exige uma junção na altura 2,35, quase o dobro da anterior (1,26), a que leva de 5 para 4. Ou seja, até 4 grupos juntamos países relativamente parecidos e, a partir daí, passamos a misturar perfis distintos. Os mesmos 4 grupos da segmentação por mix são, portanto, uma escolha razoável também aqui.</p>
-<section id="os-dois-algoritmos-concordam" class="level3" data-number="7.6.1">
-<h3 data-number="7.6.1" class="anchored" data-anchor-id="os-dois-algoritmos-concordam"><span class="header-section-number">7.6.1</span> Os dois algoritmos concordam?</h3>
-<p>A tabela cruza os grupos do corte (linhas) com os grupos de mix do k-médias (colunas). Como a numeração dos ramos é arbitrária, o que importa é se cada linha se concentra em uma só coluna.</p>
+<p>Para obter os grupos, cortamos a árvore em uma altura, e cada ramo abaixo do corte vira um grupo. A própria <a href="#fig-bebidas-dendrograma" class="quarto-xref">Figura&nbsp;<span>7.6</span></a> ajuda a escolher <span class="math inline">\(k\)</span>, porque um bom corte passa por um intervalo grande entre duas junções. Ir de 4 para 3 grupos exige uma junção na altura 2,35, quase o dobro da anterior (1,26), a que leva de 5 para 4. Ou seja, até 4 grupos juntamos países relativamente parecidos e, a partir daí, passamos a misturar perfis distintos. Os mesmos 4 grupos da segmentação por mix são, portanto, uma escolha razoável também aqui.</p>
+<section id="comparação-com-o-k-médias" class="level3" data-number="7.6.1">
+<h3 data-number="7.6.1" class="anchored" data-anchor-id="comparação-com-o-k-médias"><span class="header-section-number">7.6.1</span> Comparação com o k-médias</h3>
+<p>A <a href="#tbl-bebidas-hc-kmedias" class="quarto-xref">Tabela&nbsp;<span>7.7</span></a> cruza os grupos do corte (linhas) com os grupos de mix do k-médias (colunas). Como a numeração dos ramos é arbitrária, o que importa é se cada linha se concentra em uma só coluna.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>grupos_hc <span class="ot">&lt;-</span> <span class="fu">cutree</span>(hc_mix, <span class="at">k =</span> <span class="dv">4</span>)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>tab_hc <span class="ot">&lt;-</span> <span class="fu">table</span>(grupos_hc, dados_mix<span class="sc">$</span>grupo_mix)</span>
@@ -1054,8 +1085,14 @@ Figura&nbsp;7.6: Dendrograma dos países pelo mix de bebidas. Os retângulos mar
 <span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Ramo =</span> <span class="fu">paste</span>(<span class="st">"Ramo"</span>, <span class="fu">row_number</span>()), <span class="at">.before =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-bebidas-hc-kmedias" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bebidas-hc-kmedias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;7.7: Número de países em cada ramo do agrupamento hierárquico e em cada grupo de mix do k-médias
+</figcaption>
+<div aria-describedby="tbl-bebidas-hc-kmedias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Ramo</th>
@@ -1098,11 +1135,14 @@ Figura&nbsp;7.6: Dendrograma dos países pelo mix de bebidas. Os retângulos mar
 </table>
 </div>
 </div>
-<p>Cada ramo corresponde a um grupo do k-médias, e 153 dos 162 países (94%) ficam no grupo correspondente. Os demais estão na fronteira entre dois perfis. O silhouette médio também é próximo: 0,43 no hierárquico e 0,45 no k-médias. Quando dois algoritmos diferentes chegam a grupos parecidos, temos mais confiança de que a segmentação reflete os dados, e não uma particularidade do método. Por isso, seguimos com os grupos do k-médias no restante do capítulo.</p>
+</figure>
+</div>
+</div>
+<p>Cada ramo corresponde a um grupo do k-médias, e 153 dos 162 países (94%) ficam no grupo correspondente. Os demais estão na fronteira entre dois perfis. O silhouette médio também é próximo, com 0,43 no hierárquico e 0,45 no k-médias. Quando dois algoritmos diferentes chegam a grupos parecidos, temos mais confiança de que a segmentação reflete os dados, e não uma particularidade do método. Por isso, seguimos com os grupos do k-médias no restante do capítulo.</p>
 </section>
-<section id="com-quem-o-brasil-se-parece" class="level3" data-number="7.6.2">
-<h3 data-number="7.6.2" class="anchored" data-anchor-id="com-quem-o-brasil-se-parece"><span class="header-section-number">7.6.2</span> Com quem o Brasil se parece?</h3>
-<p>A vantagem do dendrograma é permitir olhar dentro de um grupo. Suponha que a Magnolia Drinks teve sucesso com um portfólio no Brasil e quer saber em que países testá-lo primeiro. O grupo do Brasil tem dezenas de países. Cortando a árvore mais embaixo, em 10 grupos, chegamos a um ramo menor, com os mercados de mix mais parecido com o brasileiro:</p>
+<section id="os-mercados-mais-parecidos-com-o-brasil" class="level3" data-number="7.6.2">
+<h3 data-number="7.6.2" class="anchored" data-anchor-id="os-mercados-mais-parecidos-com-o-brasil"><span class="header-section-number">7.6.2</span> Os mercados mais parecidos com o Brasil</h3>
+<p>A vantagem do dendrograma é permitir olhar dentro de um grupo. Suponha que a Magnolia Drinks teve sucesso com um portfólio no Brasil e quer saber em que países testá-lo primeiro. O grupo do Brasil tem dezenas de países. Cortando a árvore mais embaixo, em 10 grupos, chegamos a um ramo menor, com os mercados de mix mais parecido com o brasileiro (<a href="#fig-bebidas-ramo-brasil" class="quarto-xref">Figura&nbsp;<span>7.7</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>grupos_10 <span class="ot">&lt;-</span> <span class="fu">cutree</span>(hc_mix, <span class="at">k =</span> <span class="dv">10</span>)</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>ramo_brasil <span class="ot">&lt;-</span> <span class="fu">names</span>(grupos_10)[grupos_10 <span class="sc">==</span> grupos_10[<span class="st">"Brazil"</span>]]</span>
@@ -1125,28 +1165,23 @@ Figura&nbsp;7.7: Ramo do Brasil no dendrograma do mix de bebidas, no corte em 10
 </div>
 </div>
 </div>
-<p>O ramo tem 21 países. Na <a href="#fig-bebidas-ramo-brasil" class="quarto-xref">Figura&nbsp;<span>7.7</span></a>, a leitura é feita da direita para a esquerda: quanto antes um país se junta ao Brasil, mais parecido é o seu mix. O país mais próximo do Brasil é: Costa Rica. Vale lembrar que a semelhança é só no mix: o volume, a renda e o tamanho desses mercados podem ser muito diferentes, e essas informações entram na próxima etapa.</p>
-<p>O hierárquico é mais indicado para bases pequenas, em que interessa ver a relação entre os casos ou não há uma ideia prévia de <span class="math inline">\(k\)</span>. Os grupos não dependem de sorteio, mas uma junção feita no início nunca é desfeita. O k-médias funciona melhor em bases grandes e em segmentações que precisam classificar casos novos, o que se faz pelo centroide mais próximo. Como o hierárquico calcula a distância entre todos os pares, os 60 mil clientes do próximo capítulo exigiriam cerca de 1,8 bilhão de distâncias, ou mais de 14 GB de memória, e o dendrograma seria ilegível.</p>
+<p>O ramo tem 21 países. Na figura, a leitura é feita da direita para a esquerda, e quanto antes um país se junta ao Brasil, mais parecido é o seu mix. A primeira junção do Brasil é com Costa Rica. A semelhança é só no mix, e o volume, a renda e o tamanho desses mercados podem ser muito diferentes. Essas informações entram na próxima etapa.</p>
+<p>O hierárquico é mais indicado para bases pequenas, em que interessa ver a relação entre os casos ou não há uma ideia prévia de <span class="math inline">\(k\)</span>. Os grupos não dependem de sorteio, mas uma junção feita no início nunca é desfeita. O k-médias funciona melhor em bases grandes e em segmentações que precisam classificar casos novos, o que se faz pelo centroide mais próximo. Como o hierárquico calcula a distância entre todos os pares, os 60 mil clientes do <a href="05_cluster_pda.html" class="quarto-xref"><span>Capítulo 8</span></a> exigiriam cerca de 1,8 bilhão de distâncias, ou mais de 14 GB de memória, e o dendrograma seria ilegível.</p>
 </section>
 </section>
 <section id="enriquecimento-com-dados-externos" class="level2" data-number="7.7">
 <h2 data-number="7.7" class="anchored" data-anchor-id="enriquecimento-com-dados-externos"><span class="header-section-number">7.7</span> Enriquecimento com dados externos</h2>
 <p>Até aqui, os grupos dizem como cada país consome, por pessoa. Para saber quanto vale cada grupo, falta o tamanho dos mercados, já que um país com consumo moderado e 100 milhões de adultos pode valer mais do que vários países pequenos de consumo alto.</p>
-<p>Dados públicos de população, renda, clima ou localização muitas vezes complementam bem as variáveis internas de uma empresa. Aqui, usamos os indicadores do Banco Mundial para 2010, o mesmo ano dos dados da OMS:</p>
-<ul>
-<li>população de 15 anos ou mais, a mesma base do consumo por pessoa da OMS;</li>
-<li>PIB per capita em paridade de poder de compra (PPC), em dólares internacionais constantes, uma medida de renda comparável entre países;</li>
-<li>região e faixa de renda de cada país.</li>
-</ul>
+<p>Dados públicos de população, renda, clima ou localização muitas vezes complementam bem as variáveis internas de uma empresa. Aqui, usamos os indicadores do Banco Mundial para 2010, o mesmo ano dos dados da OMS. Eles trazem a população de 15 anos ou mais, a mesma base do consumo por pessoa da OMS, o PIB per capita em paridade de poder de compra (PPC), em dólares internacionais constantes, que mede a renda de forma comparável entre países, e a região e a faixa de renda de cada país.</p>
 <p>Os dados foram baixados da API do Banco Mundial pelo script <code>scripts/baixa_dados_banco_mundial.py</code> e gravados em <code>data/banco_mundial_2010.csv</code>.</p>
 <p>População e renda não entram no agrupamento. Se a população entrasse, China e Índia formariam um grupo só por serem grandes, mesmo com hábitos diferentes. Com a renda, os grupos passariam a separar países ricos e pobres, algo que já sabemos sem modelo. Em segmentação, é comum distinguir as variáveis ativas, que formam os grupos (aqui, o consumo), das variáveis descritivas, que os caracterizam depois (aqui, população e renda).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>banco_mundial <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/banco_mundial_2010.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="cruzando-as-bases-o-problema-dos-nomes" class="level3" data-number="7.7.1">
-<h3 data-number="7.7.1" class="anchored" data-anchor-id="cruzando-as-bases-o-problema-dos-nomes"><span class="header-section-number">7.7.1</span> Cruzando as bases: o problema dos nomes</h3>
+<section id="o-cruzamento-pelo-nome-do-país" class="level3" data-number="7.7.1">
+<h3 data-number="7.7.1" class="anchored" data-anchor-id="o-cruzamento-pelo-nome-do-país"><span class="header-section-number">7.7.1</span> O cruzamento pelo nome do país</h3>
 <p>Para juntar as duas bases, precisamos de uma chave comum. O Banco Mundial identifica cada país pelo código ISO de três letras (<code>BRA</code>, <code>FRA</code>), mas a base da OMS traz só o nome do país, em inglês e com grafias próprias (“Bosnia-Herzegovina”, “Antigua &amp; Barbuda”). Cruzar pelo nome falharia em muitos casos.</p>
-<p>O pacote <code>countrycode</code> converte nomes de países, escritos de várias formas, em códigos padronizados:</p>
+<p>O pacote <code>countrycode</code> converte nomes de países, escritos de várias formas, em códigos padronizados.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">iso3 =</span> <span class="fu">countrycode</span>(pais, <span class="at">origin =</span> <span class="st">"country.name"</span>, <span class="at">destination =</span> <span class="st">"iso3c"</span>,</span>
@@ -1154,12 +1189,12 @@ Figura&nbsp;7.7: Ramo do Brasil no dendrograma do mix de bebidas, no corte em 10
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>sem_codigo <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="fu">is.na</span>(iso3)) <span class="sc">|&gt;</span> <span class="fu">pull</span>(pais)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>O pacote reconheceu todos os nomes, exceto: Micronesia. O nome “Micronesia” é ambíguo: pode ser a região da Oceania ou o país Estados Federados da Micronésia, que é o caso aqui. A correção é manual e fica registrada no código:</p>
+<p>O pacote só não reconheceu Micronesia. O nome “Micronesia” é ambíguo, porque pode designar a região da Oceania ou o país Estados Federados da Micronésia, que é o caso aqui, e a correção é feita à mão.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">iso3 =</span> <span class="fu">if_else</span>(pais <span class="sc">==</span> <span class="st">"Micronesia"</span>, <span class="st">"FSM"</span>, iso3))</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Em seguida, juntamos as bases pelo código e verificamos quantos países ficaram sem dados do Banco Mundial:</p>
+<p>Em seguida, juntamos as bases pelo código e verificamos quantos países ficaram sem dados do Banco Mundial.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(banco_mundial, <span class="at">by =</span> <span class="st">"iso3"</span>)</span>
@@ -1167,16 +1202,12 @@ Figura&nbsp;7.7: Ramo do Brasil no dendrograma do mix de bebidas, no corte em 10
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>sem_populacao <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="fu">is.na</span>(populacao_15mais)) <span class="sc">|&gt;</span> <span class="fu">pull</span>(pais)</span>
 <span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>sem_pib <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(populacao_15mais), <span class="fu">is.na</span>(pib_per_capita_ppc)) <span class="sc">|&gt;</span> <span class="fu">pull</span>(pais)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<ul>
-<li>Sem população (o país não está na base do Banco Mundial): Cook Islands, Niue.</li>
-<li>Com população, mas sem PIB per capita: Cuba, North Korea, Djibouti, Eritrea, Monaco, Venezuela, Yemen.</li>
-</ul>
-<p>Faltas como essas são normais ao cruzar bases de fontes diferentes, por causa de territórios que não são membros do Banco Mundial ou de países sem estatísticas confiáveis no período. Convém verificar e registrar o que não casou logo após a junção, para não descobrir o problema depois, em um total que não fecha. Nas contas a seguir, esses países ficam de fora dos totais.</p>
+<p>Ficaram sem população 2 países, que não constam da base do Banco Mundial (Cook Islands, Niue). Outros 7 países têm população, mas não têm PIB per capita (Cuba, North Korea, Djibouti, Eritrea, Monaco, Venezuela, Yemen). Faltas como essas são normais ao cruzar bases de fontes diferentes, por causa de territórios que não são membros do Banco Mundial ou de países sem estatísticas confiáveis no período. Convém verificar e registrar o que não casou logo após a junção, para não descobrir o problema depois, em um total que não fecha. Nas contas a seguir, esses países ficam de fora dos totais.</p>
 </section>
 </section>
 <section id="quanto-vale-cada-grupo" class="level2" data-number="7.8">
 <h2 data-number="7.8" class="anchored" data-anchor-id="quanto-vale-cada-grupo"><span class="header-section-number">7.8</span> Quanto vale cada grupo</h2>
-<p>Com a população, calculamos o tamanho de cada mercado em litros de álcool puro por ano:</p>
+<p>Com a população, calculamos o tamanho de cada mercado em litros de álcool puro por ano,</p>
 <p><span class="math display">\[
 \text{volume do mercado} = \text{litros de álcool puro por pessoa} \times \text{população de 15 anos ou mais}.
 \]</span></p>
@@ -1197,10 +1228,16 @@ Figura&nbsp;7.7: Ramo do Brasil no dendrograma do mix de bebidas, no corte em 10
 <span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="st">`</span><span class="at">Volume (milhões de litros)</span><span class="st">`</span>))</span>
 <span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Pelo volume (onde):</p>
+<p>A <a href="#tbl-bebidas-valor-volume" class="quarto-xref">Tabela&nbsp;<span>7.8</span></a> resume o tamanho dos grupos de volume, e a <a href="#tbl-bebidas-valor-mix" class="quarto-xref">Tabela&nbsp;<span>7.9</span></a>, o dos grupos de mix. Entre os grupos de volume, o de maior volume total é o “Alto consumo de destilados”, com 39,1% do total, puxado por China. E o grupo de baixo consumo reúne 46% da população adulta dos países com dados e responde por 20% do volume total de álcool. O maior mercado desse grupo, India, consome sozinho cerca de 1.878 milhões de litros de álcool puro por ano, mais do que 84 dos 86 países dos grupos de consumo alto. Consumo baixo por pessoa não significa, necessariamente, mercado pequeno.</p>
 <div class="cell">
+<div id="tbl-bebidas-valor-volume" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bebidas-valor-volume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;7.8: Tamanho e renda dos grupos de volume
+</figcaption>
+<div aria-describedby="tbl-bebidas-valor-volume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Grupo</th>
@@ -1213,7 +1250,7 @@ Figura&nbsp;7.7: Ramo do Brasil no dendrograma do mix de bebidas, no corte em 10
 </thead>
 <tbody>
 <tr class="odd">
-<td>Alto consumo: destilados</td>
+<td>Alto consumo de destilados</td>
 <td>29</td>
 <td>1.564</td>
 <td>9.215</td>
@@ -1221,7 +1258,7 @@ Figura&nbsp;7.7: Ramo do Brasil no dendrograma do mix de bebidas, no corte em 10
 <td>39,1%</td>
 </tr>
 <tr class="even">
-<td>Alto consumo: cerveja</td>
+<td>Alto consumo de cerveja</td>
 <td>30</td>
 <td>736</td>
 <td>5.769</td>
@@ -1237,7 +1274,7 @@ Figura&nbsp;7.7: Ramo do Brasil no dendrograma do mix de bebidas, no corte em 10
 <td>19,7%</td>
 </tr>
 <tr class="even">
-<td>Alto consumo: vinho</td>
+<td>Alto consumo de vinho</td>
 <td>27</td>
 <td>405</td>
 <td>3.951</td>
@@ -1248,10 +1285,18 @@ Figura&nbsp;7.7: Ramo do Brasil no dendrograma do mix de bebidas, no corte em 10
 </table>
 </div>
 </div>
-<p>Pelo mix (o que):</p>
+</figure>
+</div>
+</div>
 <div class="cell">
+<div id="tbl-bebidas-valor-mix" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bebidas-valor-mix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;7.9: Tamanho e renda dos grupos de mix
+</figcaption>
+<div aria-describedby="tbl-bebidas-valor-mix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Grupo</th>
@@ -1307,8 +1352,10 @@ Figura&nbsp;7.7: Ramo do Brasil no dendrograma do mix de bebidas, no corte em 10
 </table>
 </div>
 </div>
-<p>Na primeira tabela, o grupo de maior volume é o “Alto consumo: destilados”, com 39,1% do total, puxado por China. E o grupo de baixo consumo reúne 46% da população adulta dos países com dados e responde por 20% do volume total de álcool. O maior mercado desse grupo, India, consome sozinho cerca de 1.878 milhões de litros de álcool puro por ano, mais do que 84 dos 86 países dos grupos de consumo alto. Consumo baixo por pessoa não significa, necessariamente, mercado pequeno.</p>
-<p>A <a href="#fig-bebidas-mercados" class="quarto-xref">Figura&nbsp;<span>7.8</span></a> mostra cada país pela população adulta e pela renda, com o tamanho do ponto proporcional ao volume do mercado e a cor indicando o grupo de mix. Os 12 maiores mercados estão identificados.</p>
+</figure>
+</div>
+</div>
+<p>A <a href="#fig-bebidas-mercados" class="quarto-xref">Figura&nbsp;<span>7.8</span></a> mostra cada país pela população adulta e pela renda, com o tamanho do ponto proporcional ao volume do mercado e a cor indicando o grupo de mix. Os 12 maiores mercados estão identificados. A figura ajuda a priorizar dentro de cada grupo. Países grandes e de renda alta, no alto à direita, combinam volume e potencial para produtos premium, e países grandes e de renda baixa têm volume, mas pedem produtos de preço acessível.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>maiores <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span> <span class="fu">slice_max</span>(volume_mercado, <span class="at">n =</span> <span class="dv">12</span>)</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1338,8 +1385,7 @@ Figura&nbsp;7.8: População adulta e PIB per capita dos países, por grupo de m
 </div>
 </div>
 </div>
-<p>Essa figura ajuda a priorizar dentro de cada grupo: países grandes e de renda alta (no alto, à direita) combinam volume e potencial para produtos premium; países grandes e de renda baixa têm volume, mas pedem produtos de preço acessível.</p>
-<p>A tabela a seguir lista os 10 maiores mercados e os dois grupos de cada um: o de volume indica a força do hábito, e o de mix indica com qual linha de produto entrar.</p>
+<p>A <a href="#tbl-bebidas-maiores" class="quarto-xref">Tabela&nbsp;<span>7.10</span></a> lista os 10 maiores mercados com os dois grupos de cada um. O grupo de volume indica a força do hábito, e o de mix, com qual linha de produto entrar.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>tab_maiores <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(volume_mercado, <span class="at">n =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
@@ -1350,8 +1396,14 @@ Figura&nbsp;7.8: População adulta e PIB per capita dos países, por grupo de m
 <span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Grupo (mix)</span><span class="st">`</span> <span class="ot">=</span> grupo_mix)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
+<div id="tbl-bebidas-maiores" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bebidas-maiores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;7.10: Os 10 maiores mercados em volume de álcool puro
+</figcaption>
+<div aria-describedby="tbl-bebidas-maiores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">País</th>
@@ -1366,14 +1418,14 @@ Figura&nbsp;7.8: População adulta e PIB per capita dos países, por grupo de m
 <td>China</td>
 <td>5.453</td>
 <td>10.476</td>
-<td>Alto consumo: destilados</td>
+<td>Alto consumo de destilados</td>
 <td>Destilados</td>
 </tr>
 <tr class="even">
 <td>USA</td>
 <td>2.161</td>
 <td>59.797</td>
-<td>Alto consumo: cerveja</td>
+<td>Alto consumo de cerveja</td>
 <td>Cerveja e destilados</td>
 </tr>
 <tr class="odd">
@@ -1387,14 +1439,14 @@ Figura&nbsp;7.8: População adulta e PIB per capita dos países, por grupo de m
 <td>Russian Federation</td>
 <td>1.394</td>
 <td>33.064</td>
-<td>Alto consumo: destilados</td>
+<td>Alto consumo de destilados</td>
 <td>Cerveja e destilados</td>
 </tr>
 <tr class="odd">
 <td>Brazil</td>
 <td>1.050</td>
 <td>18.062</td>
-<td>Alto consumo: cerveja</td>
+<td>Alto consumo de cerveja</td>
 <td>Cerveja e destilados</td>
 </tr>
 <tr class="even">
@@ -1408,32 +1460,35 @@ Figura&nbsp;7.8: População adulta e PIB per capita dos países, por grupo de m
 <td>Germany</td>
 <td>798</td>
 <td>54.826</td>
-<td>Alto consumo: vinho</td>
+<td>Alto consumo de vinho</td>
 <td>Vinho e cerveja</td>
 </tr>
 <tr class="even">
 <td>Japan</td>
 <td>777</td>
 <td>41.647</td>
-<td>Alto consumo: destilados</td>
+<td>Alto consumo de destilados</td>
 <td>Destilados</td>
 </tr>
 <tr class="odd">
 <td>France</td>
 <td>625</td>
 <td>49.130</td>
-<td>Alto consumo: vinho</td>
+<td>Alto consumo de vinho</td>
 <td>Vinho e cerveja</td>
 </tr>
 <tr class="even">
 <td>United Kingdom</td>
 <td>537</td>
 <td>47.683</td>
-<td>Alto consumo: vinho</td>
+<td>Alto consumo de vinho</td>
 <td>Vinho e cerveja</td>
 </tr>
 </tbody>
 </table>
+</div>
+</div>
+</figure>
 </div>
 </div>
 </section>
@@ -1470,15 +1525,15 @@ Figura&nbsp;7.9: Grupo de mix de cada país.
 <h2 data-number="7.10" class="anchored" data-anchor-id="uso-prático"><span class="header-section-number">7.10</span> Uso prático</h2>
 <p>As duas segmentações organizam a estratégia internacional da Magnolia Drinks em poucos blocos. O mix define a linha de produto que lidera o portfólio em cada grupo de mercados (e, com isso, campanhas, distribuição e lançamentos). O volume, combinado com a população e a renda, ajuda a decidir onde priorizar investimentos e com que posicionamento de preço.</p>
 <p>Os grupos não substituem o estudo de cada país antes de uma decisão de entrada, porque regulação, impostos, concorrência e canais de distribuição podem inviabilizar um mercado que parece atraente na segmentação. E os países “Fora do escopo” não são uma oportunidade de expansão, já que, em muitos deles, o consumo é baixo por razões culturais, religiosas ou legais que devem ser respeitadas.</p>
+<p>Os dados de consumo também têm limites. Eles são de 2010, não distinguem marcas, preço ou qualidade e podem não captar bem as bebidas produzidas e vendidas de forma informal, e alguns países ficaram sem dados do Banco Mundial. A estabilidade dos grupos com outras sementes e outros valores de <span class="math inline">\(k\)</span> não foi testada, e convém fazê-lo antes de usar a segmentação em uma decisão. Para decidir onde investir, a empresa precisaria ainda de dados de preço, impostos e da sua participação em cada mercado.</p>
 <p>Uma forma prática de usar os grupos é montar uma matriz com o grupo de mix nas linhas e a prioridade (definida pelo volume do mercado e pela renda) nas colunas, e atribuir a cada célula uma postura.</p>
 <p>As segmentações devem ser refeitas sempre que houver dados novos de consumo, e a população e a renda, que mudam mais rápido, precisam ser atualizadas. Os países que mudam de grupo entre uma atualização e outra merecem atenção, porque neles o hábito de consumo está mudando.</p>
 </section>
 <section id="conclusão" class="level2" data-number="7.11">
 <h2 data-number="7.11" class="anchored" data-anchor-id="conclusão"><span class="header-section-number">7.11</span> Conclusão</h2>
-<p>Uma segmentação responde à pergunta para a qual as variáveis foram preparadas. Com o mesmo algoritmo e os mesmos dados, agrupar os países pelo volume e pelo mix levou a grupos diferentes, e a Magnolia Drinks precisava dos dois, um para saber onde o hábito de consumo é forte e outro para escolher a linha de produto. Antes de agrupar, convém definir que decisão os grupos vão orientar, porque é ela que diz quais variáveis entram, como são transformadas e quantos grupos fazem sentido.</p>
-<p>O cotovelo e a silhouette ajudam a escolher o número de grupos, mas a escolha final também é de negócio. Comparar os resultados de dois algoritmos dá mais segurança de que os grupos refletem os dados e não uma particularidade do método. Aqui, o agrupamento hierárquico manteve a maior parte dos países no grupo correspondente do k-médias e permitiu olhar dentro de cada grupo, por exemplo para encontrar os países com o mix mais parecido com o do Brasil.</p>
-<p>Variáveis que medem o tamanho de cada caso, como a população, costumam servir melhor na priorização do que no agrupamento. Se entrassem no k-médias, China e Índia formariam um grupo só por serem grandes. Usadas depois, elas mostraram quanto vale cada grupo e trouxeram para o topo da lista mercados grandes com consumo baixo por pessoa, como India. Juntar bases de fontes diferentes exige uma chave comum e o registro do que não casou.</p>
-<p>A segmentação organiza a estratégia, mas não substitui o estudo de cada mercado. Os dados de consumo são de 2010, não distinguem marcas, preço ou qualidade e podem não captar bem as bebidas produzidas e vendidas de forma informal, e alguns países ficaram sem dados do Banco Mundial. A estabilidade dos grupos com outras sementes e valores de <span class="math inline">\(k\)</span> não foi testada, e, para decidir onde investir, a empresa precisaria ainda de dados de preço, impostos, regulação e da sua participação em cada mercado.</p>
+<p>Uma segmentação responde à pergunta para a qual as variáveis foram preparadas. O mesmo algoritmo, aplicado aos mesmos dados, forma grupos diferentes conforme as variáveis entram em valores absolutos ou em proporções, e cada versão serve a uma decisão. Antes de agrupar, convém definir que decisão os grupos vão orientar, porque é ela que diz quais variáveis entram e como devem ser transformadas.</p>
+<p>Critérios como o cotovelo e a silhouette ajudam a escolher o número de grupos, mas raramente apontam um valor único, e a escolha final depende também de quantos grupos a área de negócio consegue tratar de forma diferente. Comparar o resultado de dois algoritmos é uma verificação barata. Quando métodos diferentes chegam a grupos parecidos, há mais confiança de que os grupos vêm dos dados, e não de uma particularidade do método.</p>
+<p>Variáveis que medem o tamanho de cada caso, como população ou faturamento, tendem a dominar o agrupamento e a formar grupos só de casos grandes. Elas costumam servir melhor depois, para medir quanto vale cada grupo e priorizar dentro dele. Ao juntar bases de fontes diferentes para isso, a chave de ligação raramente é perfeita, e registrar logo o que não casou evita descobrir o problema em um total que não fecha.</p>
 
 
 </section>
