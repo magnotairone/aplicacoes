@@ -26,6 +26,7 @@ book:
       chapters:
         - 00_preciso_de_um_modelo.qmd
         - 01a_problemas_de_negocio.qmd
+        - 01b_treinar_modelo.qmd
     - part: Análise descritiva
       chapters:
         - 01_analise_descritiva.qmd

@@ -38,7 +38,7 @@ Sempre que possível, os capítulos seguem a lógica do CRISP-DM: começam pelo 
 
 Os dados dos casos são públicos ou simulados, e cada capítulo indica a origem e as limitações deles. Os resultados ilustram o uso das técnicas e não devem ser tomados como conclusões sobre os mercados ou setores retratados. Os termos técnicos estão reunidos em um [glossário](glossario.qmd), no fim do livro.
 
-O livro começa pelas perguntas que vêm antes de qualquer modelo: quando um modelo vale a pena, como transformar um problema de negócio em um problema de dados e o que uma boa análise descritiva já resolve sozinha. 
+O livro começa pelas perguntas que vêm antes de qualquer modelo: quando um modelo vale a pena, como transformar um problema de negócio em um problema de dados, como treinar e avaliar um modelo e o que uma boa análise descritiva já resolve sozinha. 
 
 Em seguida vêm os casos de aprendizado de máquina. Nos de aprendizado supervisionado, há algo a prever, como a quebra de uma máquina ou o preço de um aluguel, e um histórico em que a resposta já é conhecida. Nos de aprendizado não supervisionado, não há resposta a prever: o objetivo é encontrar grupos e padrões nos próprios dados, como perfis de clientes ou produtos comprados juntos.
 
@@ -50,6 +50,7 @@ A maioria dos casos pode ser lida de forma independente, e a @tbl-casos ajuda a 
 |:--|:--|:--|:--|
 | [Eu preciso de um modelo?](00_preciso_de_um_modelo.qmd) | Encontrar clientes profissionais fora do programa criado para eles | Capítulo conceitual | — |
 | [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd) | Traduzir um problema de negócio em um problema de dados | Capítulo conceitual | — |
+| [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd) | Escolher um modelo e estimar quanto ele erra em casos novos | Capítulo conceitual | — |
 | [Atrasos de voos](01_analise_descritiva.qmd) | Saber onde e quando os atrasos acontecem | Análise descritiva | R |
 | [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd) | Escolher quais máquinas inspecionar a cada semana | Classificação | Python |
 | [Aluguel de apartamentos](03_regressao.qmd) | Sugerir o valor do aluguel no cadastro do imóvel | Regressão | R |

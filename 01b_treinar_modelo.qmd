@@ -1,0 +1,308 @@
+# Como treinar e avaliar um modelo {#sec-treinar-modelo}
+
+```{r}
+#| include: false
+library(reticulate)
+
+# Python local do autor (Windows). Em outros ambientes, o reticulate usa o Python
+# definido em RETICULATE_PYTHON ou no ambiente do projeto.
+python_local <- "C:/Users/m_tai/AppData/Local/Programs/Python/Python313/python.exe"
+if (file.exists(python_local)) use_python(python_local, required = TRUE)
+
+# capítulo conceitual: o código só gera as figuras e não aparece para o leitor
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE, jupyter_compat = TRUE)
+```
+
+```{python}
+#| include: false
+import sys
+sys.path.insert(0, "estilo")
+import estilo_livro
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.patches import Patch
+from scipy.interpolate import make_smoothing_spline
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error
+from sklearn.tree import DecisionTreeRegressor
+
+base = pd.read_csv("data/magnobra_compras_profissionais.csv")
+y = base["compras_ano_seguinte"] / 1000   # em R$ mil
+X = pd.get_dummies(base[["tipo_profissional", "n_enderecos_entrega", "compras_ano_anterior"]],
+                   dtype=float)
+
+def erro(modelo, treino, avaliacao):
+    modelo.fit(X[treino], y[treino])
+    return mean_absolute_error(y[avaliacao], modelo.predict(X[avaliacao]))
+
+# as contas ficam aqui porque o texto cita os resultados antes das figuras
+
+# árvores de profundidade crescente (fig-treino-complexidade)
+# a validação reúne quem aderiu em 2024, e o treino, quem já tinha completado 12 meses
+treino = base["mes_adesao"] < "2023-01"
+validacao = base["mes_adesao"] >= "2024-01"
+niveis = list(range(1, 16))
+arvores = [DecisionTreeRegressor(max_depth=k, random_state=0) for k in niveis]
+no_treino = [erro(m, treino, treino) for m in arvores]
+na_validacao = [erro(m, treino, validacao) for m in arvores]
+melhor = niveis[int(np.argmin(na_validacao))]
+
+# dois modelos em cinco blocos de meses (fig-treino-folds)
+inicios = pd.period_range("2023-05", "2024-12", freq="M")[::4]
+modelos = {"Regressão linear": LinearRegression(),
+           "Árvore de decisão": DecisionTreeRegressor(max_depth=4, random_state=0)}
+erros = {nome: [] for nome in modelos}
+for inicio in inicios:
+    # só entra no treino quem completou 12 meses antes do início do bloco
+    antes = base["mes_adesao"] < str(inicio - 12)
+    bloco = base["mes_adesao"].between(str(inicio), str(inicio + 3))
+    for nome, modelo in modelos.items():
+        erros[nome].append(erro(modelo, antes, bloco))
+media_linear, media_arvore = [f"{np.mean(e):.2f}".replace(".", ",") for e in erros.values()]
+```
+
+O @sec-problemas-negocio terminou com o problema da MagnObra definido, com o alvo, a unidade de análise e o momento da previsão. Falta escolher um modelo que aprenda com esse histórico e estimar quanto ele deve errar quando for usado. As etapas são as mesmas para todos os modelos de aprendizado supervisionado deste livro.
+
+Os exemplos usam outra pergunta da MagnObra, que é quanto um profissional recém-chegado ao programa vai comprar nos 12 meses seguintes. A rede quer escolher, a cada mês, 50 dos novos participantes para receber a visita de um consultor, e prefere começar pelos que tendem a comprar mais. O alvo é um valor em reais, e o problema é, portanto, de regressão. Os números do texto são ilustrativos, e as figuras usam uma base simulada pequena.
+
+## O que é treinar um modelo {#sec-treino-parametros}
+
+O valor que um profissional compra no ano depende de características dele, como o ofício, o volume de obras e o que já comprava antes. Ninguém conhece a forma exata dessa relação. O modelo supõe uma forma para ela, e o treinamento procura, dentro dessa forma, a versão que menos erra nos dados disponíveis.
+
+Suponha que a MagnObra comece com uma fórmula simples, em que o valor comprado no ano é igual a
+
+$$
+\text{R\$ 4 mil} + 0{,}8 \times \text{compras do ano anterior} + \text{R\$ 1,5 mil} \times \text{endereços de entrega}.
+$$
+
+Para um eletricista que comprou R$ 10 mil no ano anterior e recebeu entregas em quatro endereços, a conta dá 4 + 8 + 6, ou R$ 18 mil. Os três números da fórmula são os *parâmetros* do modelo, e por enquanto são palpites. O treinamento compara as previsões com o que os profissionais do histórico de fato compraram e troca os palpites pelos valores que produzem o menor erro. O resultado poderia ser uma fórmula com R$ 5 mil, 0,7 e R$ 1,2 mil, por exemplo.
+
+Essa fórmula é uma [regressão linear]{.termo}. Uma [árvore de decisão]{.termo} supõe outra forma, uma sequência de perguntas sobre o profissional, e o treinamento define quais são as perguntas e em que ordem aparecem. Nos dois casos, a pessoa que modela escolhe a forma, e os dados determinam os parâmetros.
+
+Como os parâmetros vêm dos dados, um histórico diferente produz um modelo diferente. Se a rede treinasse a fórmula só com as lojas de uma capital, ela aprenderia os hábitos de compra dali, que podem não valer para o interior. Um período atípico, como o da pandemia, também ensina uma relação que talvez não se repita. Antes de treinar, vale verificar se o histórico se parece com a situação em que o modelo será usado.
+
+## Como medir o erro {#sec-treino-erro}
+
+O erro de uma previsão é a diferença entre o valor previsto e o observado. Se o modelo previu R$ 20 mil e o profissional comprou R$ 18 mil, o erro foi de R$ 2 mil para cima. A @tbl-treino-erros mostra as previsões de dois modelos para os mesmos cinco profissionais.
+
+| Profissional | Comprou | Previsão de A | Erro de A | Previsão de B | Erro de B |
+|:----|---:|---:|---:|---:|---:|
+| 1 | 18 | 20 | +2 | 18 | 0 |
+| 2 | 9 | 6 | −3 | 10 | +1 |
+| 3 | 25 | 26 | +1 | 24 | −1 |
+| 4 | 14 | 12 | −2 | 14 | 0 |
+| 5 | 32 | 34 | +2 | 24 | −8 |
+
+: Previsões de dois modelos para cinco profissionais, em R$ mil. Valores hipotéticos. {#tbl-treino-erros}
+
+Somar os erros não serve para resumi-los, porque os positivos cancelam os negativos. Os erros do modelo A somam zero, embora ele não tenha acertado nenhum dos cinco valores. O [MAE]{.termo}, ou erro absoluto médio, evita o cancelamento ao ignorar o sinal. O do modelo A é a média de 2, 3, 1, 2 e 2, que dá R$ 2 mil.
+
+O MAE do modelo B também é de R$ 2 mil, mas os erros se distribuem de outra maneira, já que ele quase acerta quatro profissionais e erra o quinto em R$ 8 mil. A diferença aparece no [REQM]{.termo}, a raiz do erro quadrático médio, que eleva cada erro ao quadrado antes de tirar a média e por isso dá mais peso aos erros grandes. O REQM é de R$ 2,1 mil no modelo A e de R$ 3,6 mil no modelo B. Se um erro grande sai caro, como o de deixar sem visita um profissional que compraria muito, o REQM é a medida mais adequada. Quando o prejuízo cresce na mesma proporção do erro, o MAE descreve melhor o problema e é mais fácil de explicar.
+
+O tamanho aceitável do erro depende do que a empresa faz hoje. Um modelo com MAE de R$ 3 mil é um avanço se a rede estima as compras de todos pela média e erra R$ 6 mil. O mesmo modelo seria um retrocesso se já houvesse outro em uso com erro de R$ 2 mil. Pela mesma razão, todos os candidatos precisam ser comparados com a mesma medida e sobre os mesmos profissionais.
+
+Em problemas de classificação, o raciocínio é igual e mudam as medidas, que contam acertos e erros por categoria. A @sec-precisao-recall mostra duas delas, a [precisão]{.termo} e o [*recall*]{.termo v="recall"}, em um caso em que os dois tipos de erro têm custos diferentes.
+
+## Sinal, ruído e sobreajuste {#sec-treino-sobreajuste}
+
+Dois profissionais com o mesmo ofício e o mesmo histórico podem comprar valores bem diferentes no ano seguinte, porque um conseguiu um contrato grande e o outro teve uma obra cancelada. Essa parte da variação, que as variáveis disponíveis não explicam, é o [ruído]{.termo}. A parte que se repete de um profissional para outro, como a de que quem comprou mais tende a continuar comprando mais, é o sinal que o modelo deve aprender.
+
+A @fig-treino-ajustes mostra três modelos treinados com os mesmos 40 profissionais. A reta é rígida demais e não acompanha as compras do ano seguinte, que sobem depressa no início e depois se estabilizam, um caso de [subajuste]{.termo}. A curva do meio segue a tendência e aceita que os pontos fiquem espalhados ao redor dela. A da direita passa perto de quase todos os pontos e, para isso, sobe e desce conforme o acaso de cada profissional. Esse é o [sobreajuste]{.termo} (*overfitting*), em que o modelo aprende o ruído como se fosse sinal.
+
+```{python}
+#| label: fig-treino-ajustes
+#| fig-cap: "Três ajustes aos mesmos 40 profissionais, do mais rígido ao mais flexível."
+#| fig-alt: >-
+#|   Três gráficos de dispersão com os mesmos 40 pontos, com as compras do ano anterior no
+#|   eixo horizontal e as do ano seguinte no vertical, em R$ mil. No primeiro, uma reta passa
+#|   acima dos primeiros pontos e abaixo de muitos dos que estão no meio. No segundo, uma curva suave sobe até
+#|   cerca de R$ 30 mil e depois se estabiliza, no meio dos pontos. No terceiro, uma curva cheia de oscilações
+#|   passa perto de quase todos os pontos.
+# um profissional por faixa de R$ 1 mil de compras anteriores, para os pontos se espalharem
+faixa = base[base["compras_ano_anterior"].between(2_000, 42_000)]
+grupo = faixa["compras_ano_anterior"] // 1000
+amostra = (faixa.groupby(grupo).sample(1, random_state=0)
+           .sort_values("compras_ano_anterior"))
+px, py_ = amostra["compras_ano_anterior"].to_numpy() / 1000, amostra["compras_ano_seguinte"].to_numpy() / 1000
+grade = np.linspace(px.min(), px.max(), 600)
+
+reta = np.polynomial.Polynomial.fit(px, py_, 1)
+ajustes = {"Rígido demais": reta(grade),
+           "Adequado": make_smoothing_spline(px, py_, lam=3000)(grade),
+           "Flexível demais": make_smoothing_spline(px, py_, lam=0.03)(grade)}
+
+fig, eixos = plt.subplots(1, 3, figsize=(9, 3.4), sharex=True, sharey=True)
+for i, (ax, (titulo, curva)) in enumerate(zip(eixos, ajustes.items())):
+    ax.scatter(px, py_, s=18, color=estilo_livro.CORES["cinza"])
+    ax.plot(grade, curva, color=f"C{[1, 0, 3][i]}")
+    ax.set_title(titulo)
+eixos[0].set_ylim(0, py_.max() * 1.12)
+eixos[0].set_ylabel("Compras do ano seguinte (R$ mil)")
+eixos[1].set_xlabel("Compras do ano anterior (R$ mil)")
+plt.tight_layout()
+plt.show()
+```
+
+A curva da direita tem o menor erro dos três nesses 40 profissionais e provavelmente erraria mais com outros 40, porque os imprevistos deles seriam diferentes. O erro medido nos dados de treinamento é, por isso, otimista. Os parâmetros foram escolhidos para reduzi-lo, e quanto mais flexível é o modelo, menos esse número diz sobre os casos novos.
+
+A @fig-treino-complexidade repete a comparação com árvores de decisão. A profundidade de uma árvore é o número máximo de perguntas em sequência, e quanto maior ela é, mais detalhes o modelo consegue aprender. O erro nos profissionais usados no treinamento cai a cada nível, até quase zerar. O erro nos profissionais que a árvore não conhecia cai no início, chega ao menor valor com profundidade `r py$melhor` e depois volta a subir, quando os novos níveis passam a registrar particularidades do treino.
+
+```{python}
+#| label: fig-treino-complexidade
+#| fig-cap: "Erro absoluto médio de árvores de decisão conforme a profundidade."
+#| fig-alt: >-
+#|   Gráfico com duas linhas que mostram o erro absoluto médio, em R$ mil, para árvores de
+#|   profundidade 1 a 15. A linha do treino cai continuamente, de cerca de 5 até perto de
+#|   zero. A linha da validação cai de cerca de 5,4 para 4, com o menor valor na profundidade
+#|   5, e depois sobe e oscila em torno de 5.
+fig, ax = plt.subplots(figsize=(8, 3.8))
+ax.plot(niveis, no_treino, marker="o", markersize=4, color="C0")
+ax.plot(niveis, na_validacao, marker="s", markersize=4, color="C1")
+ax.axvline(melhor, color=estilo_livro.CORES["cinza"], linewidth=1, linestyle="--", zorder=0)
+ax.text(15.2, no_treino[-1], "Treino", color="C0", va="center", fontweight="bold")
+ax.text(15.2, na_validacao[-1], "Validação", color="C1", va="center", fontweight="bold")
+ax.set_ylim(-0.2, None)
+ax.set_xticks(niveis)
+ax.set_xlabel("Profundidade da árvore")
+ax.set_ylabel("MAE (R$ mil)")
+ax.grid(axis="x", visible=False)
+plt.tight_layout()
+plt.show()
+```
+
+## A separação dos dados {#sec-treino-separacao}
+
+Para estimar o erro em casos novos, parte do histórico precisa ficar fora do treinamento. A divisão mais comum tem [três partes]{.termo v="treinamento-validacao-e-teste"}. O modelo aprende os parâmetros no *treino*. As alternativas são comparadas na *validação*, e é ali que se decide, por exemplo, entre a regressão linear e a árvore. O *teste* fica guardado até o fim e mede o erro do modelo escolhido.
+
+A validação não substitui o teste porque também acaba dando um resultado otimista. Entre dez modelos comparados nos mesmos profissionais, o vencedor pode dever parte da vantagem à sorte, e o acaso que o favoreceu ali não se repete em outros dados. O teste, que não participou de nenhuma escolha, está livre desse efeito.
+
+A maneira de dividir deve imitar o uso do modelo, e a @fig-treino-divisao compara três possibilidades. O sorteio funciona quando os casos são independentes e o futuro se parece com o passado. Se o modelo vai prever o que ainda não aconteceu, a divisão deve seguir o calendário, com o treino no período mais antigo e o teste no mais recente. A divisão por grupos é indicada quando o modelo será aplicado a lojas ou clientes que não estavam no histórico. Nesse caso, uma loja inteira fica em uma única parte, porque um modelo avaliado nas mesmas lojas em que aprendeu não mostra como se sairia em uma loja nova.
+
+```{python}
+#| label: fig-treino-divisao
+#| fig-cap: "Três formas de dividir um histórico de seis lojas ao longo de doze meses."
+#| fig-alt: >-
+#|   Três quadros com seis linhas, uma por loja, e doze colunas, uma por mês. No quadro do
+#|   sorteio, as células de treino, validação e teste estão misturadas. No quadro da divisão
+#|   pelo tempo, os oito primeiros meses são treino, os dois seguintes, validação, e os dois
+#|   últimos, teste. No quadro da divisão por grupos, quatro lojas inteiras são treino, uma é
+#|   validação e uma é teste.
+lojas, meses = 6, 12
+rng = np.random.default_rng(3)
+sorteio = rng.permutation(np.repeat([0, 1, 2], [48, 12, 12])).reshape(lojas, meses)
+tempo = np.tile(np.repeat([0, 1, 2], [8, 2, 2]), (lojas, 1))
+grupos = np.tile(np.array([0, 0, 0, 0, 1, 2])[:, None], (1, meses))
+cores = [estilo_livro.CORES[c] for c in ("petroleo", "laranja", "limao")]
+
+fig, eixos = plt.subplots(1, 3, figsize=(9, 2.9), sharey=True)
+for ax, titulo, quadro in zip(eixos, ["Por sorteio", "Pelo tempo", "Por grupos"],
+                              [sorteio, tempo, grupos]):
+    for i in range(lojas):
+        for j in range(meses):
+            ax.add_patch(plt.Rectangle((j + 0.55, i + 0.55), 0.9, 0.9,
+                                       color=cores[quadro[i, j]], linewidth=0))
+    ax.set_xlim(0.4, meses + 0.6)
+    ax.set_ylim(lojas + 0.6, 0.4)
+    ax.set_aspect("equal")
+    ax.set_xticks([1, 6, 12])
+    ax.set_yticks(range(1, lojas + 1), [f"Loja {i}" for i in range(1, lojas + 1)])
+    ax.set_title(titulo)
+    ax.set_xlabel("Mês")
+    ax.grid(False)
+    ax.spines["bottom"].set_visible(False)
+fig.legend(handles=[Patch(color=c, label=n) for c, n in zip(cores, ["Treino", "Validação", "Teste"])],
+           loc="lower center", ncol=3)
+plt.tight_layout(rect=(0, 0.08, 1, 1))
+plt.show()
+```
+
+O preparo dos dados segue a mesma separação. Quando os valores faltantes são preenchidos com a [mediana]{.termo} ou as variáveis passam por [padronização]{.termo}, a mediana, a média e o desvio padrão são calculados só com o treino e depois aplicados às outras partes. Se fossem calculados com a base inteira, o modelo receberia informações da validação e do teste, uma forma de [vazamento]{.termo v="vazamento-de-informacao"}.
+
+Na divisão pelo tempo, é preciso considerar ainda o prazo até que o alvo seja conhecido. As compras de 12 meses de quem aderiu em outubro só estarão completas em outubro do ano seguinte. Um modelo treinado em janeiro de 2024 só pode aprender, portanto, com quem aderiu até dezembro de 2022, e os participantes mais recentes ficam fora do treino.
+
+### Avaliação ao longo do tempo {#sec-treino-backtest}
+
+O teste mede o erro em um único período. O [backtest]{.termo} repete, para cada data do passado, a decisão que teria sido tomada com os dados disponíveis naquele dia. A MagnObra poderia refazer a escolha dos 50 profissionais de cada mês de 2023, sempre com um modelo treinado apenas com quem já tinha completado 12 meses de programa. Em seguida, compararia o que os escolhidos compraram com o que teriam comprado os indicados por uma regra simples, como a de visitar quem mais comprou no ano anterior.
+
+O resultado são doze comparações em vez de uma. Se o modelo supera a regra em dez dos doze meses, a vantagem é mais convincente do que a mesma diferença média concentrada em dois meses excepcionais. A @sec-backtest aplica esse procedimento a seis meses de inspeções em uma fábrica.
+
+## Validação cruzada e hiperparâmetros {#sec-treino-cruzada}
+
+Quando o histórico é pequeno, reservar uma parte só para a validação deixa poucos casos para o treino e torna a comparação sensível a quais profissionais caíram de cada lado. A [validação cruzada]{.termo} divide os dados em partes, em geral cinco ou dez, e treina o modelo uma vez para cada uma, usando as demais no treinamento e a que ficou de fora na avaliação. Todos os casos servem às duas finalidades, em rodadas diferentes, e o erro do modelo passa a ser a média das rodadas.
+
+Com dados no tempo, as partes são períodos consecutivos, e cada um é avaliado por um modelo treinado só com o que veio antes. A @fig-treino-folds compara dessa forma uma regressão linear e uma árvore em cinco blocos de quatro meses. A regressão erra menos em quatro blocos e a árvore, em um, o de janeiro a abril de 2024. Quem tivesse usado apenas esse período como validação escolheria a árvore. Na média dos cinco blocos, o erro é de R$ `r py$media_linear` mil na regressão e de R$ `r py$media_arvore` mil na árvore, uma diferença pequena diante da variação entre os períodos.
+
+```{python}
+#| label: fig-treino-folds
+#| fig-cap: "Erro absoluto médio de dois modelos em cinco blocos de meses. As linhas tracejadas indicam a média de cada modelo."
+#| fig-alt: >-
+#|   Gráfico de pontos com o erro absoluto médio, em R$ mil, da regressão linear e da árvore
+#|   de decisão em cinco blocos de quatro meses, de maio de 2023 a dezembro de 2024. Os erros
+#|   ficam entre 3,4 e 4,5. A regressão tem o menor erro em todos os blocos, exceto no de
+#|   janeiro a abril de 2024. As médias dos dois modelos são quase iguais.
+mes = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+rotulos = [f"{mes[i.month - 1]}–{mes[(i + 3).month - 1]}\n{i.year}" for i in inicios]
+fig, ax = plt.subplots(figsize=(8, 3.8))
+for i, (nome, valores) in enumerate(erros.items()):
+    ax.plot(range(5), valores, marker="os"[i], markersize=8, linestyle="none",
+            color=f"C{i}", label=nome)
+    ax.axhline(np.mean(valores), color=f"C{i}", linewidth=1, linestyle="--", zorder=0)
+ax.set_xticks(range(5), rotulos)
+ax.set_ylim(3, 5)
+ax.set_yticks([3, 3.5, 4, 4.5, 5])
+ax.set_ylabel("MAE (R$ mil)")
+ax.grid(axis="x", visible=False)
+ax.legend(loc="upper center", ncol=2)
+plt.tight_layout()
+plt.show()
+```
+
+A validação cruzada também é usada para escolher os [hiperparâmetros]{.termo v="hiperparametro"}, que são as configurações definidas antes do treinamento. A profundidade da árvore é um deles. As perguntas que a árvore faz são aprendidas com os dados, mas o limite de perguntas em sequência é definido por quem modela. O procedimento consiste em treinar o modelo com vários valores e ficar com o que tiver o menor erro médio nas partes de validação. O @sec-aluguel-otimizado faz essa busca com vários hiperparâmetros ao mesmo tempo.
+
+## A escolha do modelo {#sec-treino-escolha}
+
+O primeiro concorrente de um modelo é uma [referência]{.termo v="modelo-de-referencia"} simples, como prever a média para todos ou aplicar a regra em uso. Se o ganho sobre ela for pequeno, talvez não pague o custo de manter um modelo.
+
+Entre modelos com erros parecidos, como os da @fig-treino-folds, costumo preferir o mais simples. Ele é mais fácil de explicar e de manter, e há menos coisas que podem falhar quando os dados mudam. Um modelo mais complexo se justifica quando a redução do erro é clara, se repete nos vários períodos e tem valor para o negócio.
+
+O quanto é preciso entender das previsões depende da decisão. Na validação facial de um Pix, importa que o sistema reconheça a pessoa, e poucos usuários vão querer saber que traços do rosto pesaram na resposta. Na concessão de crédito, o cliente recusado pode pedir os critérios da decisão, e a LGPD prevê esse direito quando ela é automatizada. Um modelo um pouco menos preciso, mas que se consiga explicar, pode ser a melhor escolha nesse caso.
+
+A medida usada na comparação também deve refletir a decisão. O MAE trata todos os profissionais da mesma forma, enquanto a MagnObra vai visitar só 50 por mês. Para ela, um modelo que erra os valores mas coloca os maiores compradores no topo da lista é mais útil do que outro com MAE menor e a ordem trocada. Convém medir, então, quanto compraram os 50 primeiros da lista de cada modelo.
+
+Por último, a média pode esconder um grupo em que o modelo vai mal. Suponha um MAE geral de R$ 3 mil que chega a R$ 7 mil entre os arquitetos, que são poucos e às vezes compram por meio dos clientes. Calcular o erro separadamente por ofício, região ou loja revela o problema e permite decidir se é o caso de buscar mais dados sobre esse grupo ou de não usar o modelo nele.
+
+## O erro de generalização {#sec-treino-generalizacao}
+
+Feita a escolha, o modelo é treinado de novo com o treino e a validação juntos, para aproveitar todo o histórico disponível, e avaliado uma única vez no teste. O resultado estima o [erro de generalização]{.termo}, que é o erro esperado em casos que o modelo nunca viu.
+
+Esse número deve ficar perto do obtido na validação. Uma diferença grande pode indicar que o modelo se ajustou demais aos dados usados na escolha, que houve vazamento de informação ou que o período do teste é diferente dos anteriores, e convém descobrir a causa antes de usar o modelo. Se a equipe, insatisfeita com o resultado, ajusta o modelo e volta a medi-lo no mesmo teste até o erro cair, o teste passa a funcionar como uma segunda validação e perde a utilidade.
+
+O erro no teste é o que se informa à área de negócio, de preferência acompanhado do erro da referência nos mesmos dados. Dizer que o modelo erra em média R$ 3 mil, contra R$ 6 mil da estimativa pela média, permite julgar se ele serve para a decisão. O mesmo número será o ponto de comparação quando o modelo estiver em uso.
+
+## O modelo em uso {#sec-treino-uso}
+
+Um modelo aprovado no teste ainda precisa chegar a quem decide. A lista de visitas da MagnObra pode ser calculada em lote, uma vez por mês, e enviada aos consultores em uma planilha. A análise de fraude em um Pix precisa responder em tempo real, antes de o dinheiro sair da conta. Um capítulo no fim do livro trata dessas formas de colocar um modelo em uso. <!-- TODO: referenciar o capítulo de implantação -->
+
+Em qualquer uma delas, cada previsão deve ser gravada com a versão do modelo que a produziu. Um modelo retreinado todo mês sem esse registro deixa a empresa sem saber qual versão indicou um determinado profissional, e a investigação de um erro fica muito mais difícil.
+
+O erro também precisa ser acompanhado, com uma faixa aceitável definida em torno do erro de generalização. Quando ele sai dessa faixa, o primeiro passo é verificar que variável mudou. Um reajuste no preço do cimento, por exemplo, aumenta o valor das compras de todos e pode exigir um novo treinamento, enquanto um feriado prolongado tem efeito passageiro. O @sec-monitoramento trata desse acompanhamento e de uma dificuldade adicional, a de que a própria ação pode mudar o resultado previsto. Se a visita do consultor faz o profissional comprar mais, o modelo parecerá ter errado para baixo, e a diferença vai misturar o erro da previsão com o efeito da visita (@sec-paradoxo).
+
+## Conclusão
+
+A avaliação de um modelo procura responder, com os dados do passado, como ele vai se sair em casos que ainda não existem. A resposta só é confiável se a simulação respeitar as condições do uso real, com as informações disponíveis em cada data e os grupos em que o modelo será aplicado. Quando um resultado parece bom demais, costumo revisar a separação dos dados antes de comemorar.
+
+Os algoritmos mudam de um capítulo para outro, e esse procedimento continua o mesmo. Ele também mostra quanto o resultado depende do histórico, já que nenhum ajuste compensa registros errados ou um período que não representa o presente. Por isso, antes de treinar qualquer modelo, é preciso conhecer os dados, saber como foram registrados, como se distribuem e onde estão as falhas. O próximo capítulo trata dessa etapa com uma análise descritiva, que também ajuda a formular as perguntas de que os modelos depois vão tratar.
+
+::: {.callout-note collapse="true" title="Como os dados das figuras foram simulados"}
+O script `scripts/gera_treino_magnobra.py` cria 600 profissionais fictícios que aderiram ao programa entre janeiro de 2021 e dezembro de 2024. O valor comprado no ano seguinte cresce com as compras do ano anterior até um limite e depende também do número de endereços de entrega e do ofício. A esse valor se somam uma variação aleatória e, em cerca de 5% dos casos, um imprevisto, que pode ser um contrato grande ou uma obra cancelada.
+
+A relação foi construída para não ser uma reta, de modo que a diferença entre os ajustes da @fig-treino-ajustes ficasse visível. Em dados reais, essa diferença pode ser menos nítida.
+:::
+
+## Referências e materiais complementares
+
+O livro *An Introduction to Statistical Learning*, de Gareth James, Daniela Witten, Trevor Hastie e Robert Tibshirani [@james2021islr], apresenta com mais profundidade o sobreajuste, a validação cruzada e os principais modelos supervisionados. Está disponível gratuitamente no [site dos autores](https://www.statlearning.com), em versões com exemplos em R e em Python.
+
+O livro *Data Science for Business* [@provost2013data] trata dos mesmos conceitos do ponto de vista de quem precisa decidir se um modelo serve para o negócio.

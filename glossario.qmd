@@ -81,7 +81,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-backtest .verbete}
 **Backtest.** Simulação de como um modelo teria funcionado no passado, usando em cada data apenas o que se sabia naquele momento.
 
-*Ver* [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#sec-backtest).
+*Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-backtest); [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#sec-backtest).
 :::
 
 ::: {#gl-banco-vetorial .verbete}
@@ -181,7 +181,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-erro-de-generalizacao .verbete}
 **Erro de generalização.** Erro que se espera do modelo em dados que ele nunca viu. É estimado no conjunto de teste, separado desde o início.
 
-*Ver* [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#erro-de-generalização); [Aluguel de apartamentos](03_regressao.qmd#erro-de-generalização).
+*Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-generalizacao); [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#erro-de-generalização); [Aluguel de apartamentos](03_regressao.qmd#erro-de-generalização).
 :::
 
 ## F {.unnumbered}
@@ -217,7 +217,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-hiperparametro .verbete}
 **Hiperparâmetro.** Configuração do modelo definida antes do treinamento, como a profundidade máxima de uma árvore. Costuma ser escolhida por validação cruzada.
 
-*Ver* [Um modelo otimizado para o aluguel](03a_anexo_regressao.qmd#modelos-e-ajuste-de-hiperparâmetros).
+*Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-cruzada); [Um modelo otimizado para o aluguel](03a_anexo_regressao.qmd#modelos-e-ajuste-de-hiperparâmetros).
 :::
 
 ## I {.unnumbered}
@@ -293,7 +293,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-mae .verbete}
 **MAE (erro absoluto médio).** Média dos erros de previsão, sem considerar o sinal. Está na mesma unidade da variável prevista, como reais.
 
-*Ver* [Aluguel de apartamentos](03_regressao.qmd#comparação-na-validação).
+*Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-erro); [Aluguel de apartamentos](03_regressao.qmd#comparação-na-validação).
 :::
 
 ::: {#gl-mediana .verbete}
@@ -419,7 +419,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-reqm .verbete}
 **REQM (RMSE).** Raiz do erro quadrático médio, uma medida do erro de previsão na mesma unidade da variável prevista. Penaliza mais os erros grandes do que o MAE.
 
-*Ver* [Aluguel de apartamentos](03_regressao.qmd#comparação-na-validação).
+*Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-erro); [Aluguel de apartamentos](03_regressao.qmd#comparação-na-validação).
 :::
 
 ::: {#gl-rfm .verbete}
@@ -430,6 +430,12 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 
 ::: {.remissao}
 **RMSE.** Ver [REQM](#gl-reqm).
+:::
+
+::: {#gl-ruido .verbete}
+**Ruído.** Parte da variação do alvo que as variáveis disponíveis não explicam, como a compra maior de um profissional que conseguiu um contrato inesperado.
+
+*Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-sobreajuste).
 :::
 
 ## S {.unnumbered}
@@ -462,6 +468,18 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 *Ver* [Venda cruzada](06_mercado.qmd#escolher-o-nível-do-item).
 :::
 
+::: {#gl-sobreajuste .verbete}
+**Sobreajuste (*overfitting*).** Situação em que o modelo aprende particularidades dos dados de treinamento que não se repetem em outros casos. O erro é baixo no treino e bem maior em dados novos.
+
+*Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-sobreajuste).
+:::
+
+::: {#gl-subajuste .verbete}
+**Subajuste (*underfitting*).** Situação em que o modelo é simples demais para representar a relação entre as variáveis e o alvo. O erro é alto tanto no treino quanto em dados novos.
+
+*Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-sobreajuste).
+:::
+
 ::: {#gl-suporte .verbete}
 **Suporte.** Proporção de todas as cestas que contêm, juntos, os itens de uma regra de associação. Mede o alcance da regra.
 
@@ -485,7 +503,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-treinamento-validacao-e-teste .verbete}
 **Treinamento, validação e teste.** As três partes em que os dados são divididos. O modelo aprende na primeira, as escolhas são feitas na segunda e o desempenho final é medido uma única vez na terceira.
 
-*Ver* [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#sec-separacao-tempo); [Aluguel de apartamentos](03_regressao.qmd#separação-dos-dados).
+*Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-separacao); [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#sec-separacao-tempo); [Aluguel de apartamentos](03_regressao.qmd#separação-dos-dados).
 :::
 
 ## U {.unnumbered}
@@ -507,7 +525,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-validacao-cruzada .verbete}
 **Validação cruzada.** Procedimento que divide os dados em partes e treina o modelo várias vezes, avaliando-o a cada vez em uma parte que ficou de fora. Dá uma estimativa de erro mais estável do que uma única divisão.
 
-*Ver* [Um modelo otimizado para o aluguel](03a_anexo_regressao.qmd#divisão-dos-dados-e-validação-cruzada).
+*Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-cruzada); [Um modelo otimizado para o aluguel](03a_anexo_regressao.qmd#divisão-dos-dados-e-validação-cruzada).
 :::
 
 ::: {#gl-valor-atipico .verbete}
