@@ -16,6 +16,10 @@ library(kableExtra)
 python_local <- "C:/Users/m_tai/AppData/Local/Programs/Python/Python313/python.exe"
 if (file.exists(python_local)) use_python(python_local, required = TRUE)
 
+# como no Jupyter, só o valor da última linha de cada bloco é mostrado, e chamadas
+# como plt.xticks([]) não imprimem o valor de retorno no meio do código
+knitr::opts_chunk$set(jupyter_compat = TRUE)
+
 tabela <- function(df, caption = NULL) {
   knitr::kable(df, "html", caption = caption, row.names = FALSE,
                format.args = list(decimal.mark = ",", big.mark = ".")) |>
@@ -24,7 +28,7 @@ tabela <- function(df, caption = NULL) {
 }
 ```
 
-No capítulo de [manutenção preditiva](02_classificacao_manutencao_preventiva.qmd), a Polímeros Magnus, uma fábrica de embalagens plásticas, construiu um modelo que aponta, a cada segunda-feira, quais das suas 200 injetoras têm maior risco de quebrar nos sete dias seguintes. O teste e o [backtest]{.termo} indicaram que as inspeções orientadas pelo modelo custariam menos do que manter só a preventiva, e a fábrica decidiu colocá-lo em uso em janeiro de 2025.
+No @sec-manutencao, a Polímeros Magnus, uma fábrica de embalagens plásticas, construiu um modelo que aponta, a cada segunda-feira, quais das suas 200 injetoras têm maior risco de quebrar nos sete dias seguintes. O teste e o [backtest]{.termo} indicaram que as inspeções orientadas pelo modelo custariam menos do que manter só a preventiva, e a fábrica decidiu colocá-lo em uso em janeiro de 2025.
 
 Seis meses depois, a gerência pede um balanço. A equipe calcula as mesmas métricas do teste e encontra uma queda grande. A maior parte das máquinas apontadas não quebrou, e a maior parte das quebras aconteceu em máquinas que o modelo não apontou. Esses números não bastam para concluir que o modelo piorou, porque as inspeções mudaram o resultado que ele tentava prever.
 
@@ -57,16 +61,11 @@ def pct(x, d=0):
     return fmt_dec(100 * x, d).replace("-", "−") + "%"
 ```
 
-O modelo foi treinado com os dados até dezembro de 2024 e não foi atualizado no semestre. A cada segunda-feira, ele lê os dados registrados até o domingo e aponta as máquinas com probabilidade de quebra de pelo menos 10%, o [limiar]{.termo} escolhido no capítulo de manutenção. A equipe inspeciona essas máquinas ao longo da semana, começando pelas de maior risco. Quando a inspeção encontra um componente gasto, ele é trocado no mesmo dia.
+O modelo foi treinado com os dados até dezembro de 2024 e não foi atualizado no semestre. A cada segunda-feira, ele lê os dados registrados até o domingo e aponta as máquinas com probabilidade de quebra de pelo menos 10%, o [limiar]{.termo} escolhido no @sec-manutencao. A equipe inspeciona essas máquinas ao longo da semana, começando pelas de maior risco. Quando a inspeção encontra um componente gasto, ele é trocado no mesmo dia.
 
 Antes de começar, a fábrica sorteou 40 das 200 máquinas para formar um [grupo de controle]{.termo}. O modelo também calcula o risco delas, mas ninguém é avisado, e elas seguem apenas a manutenção preventiva. As outras 160 formam o grupo do modelo.
 
-A Polímeros Magnus é fictícia, e os dados são simulados. Eles continuam a história das mesmas máquinas. Usamos quatro arquivos:
-
-- `injetoras_previsoes.csv` guarda o que o sistema registrou a cada segunda-feira, com as variáveis usadas, a probabilidade prevista, o grupo da máquina e o resultado da inspeção.
-- `injetoras_ordens_monitoramento.csv` traz as ordens de serviço de 2025, com dois tipos novos, a inspeção e o reparo planejado.
-- `injetoras_leituras_monitoramento.csv` traz as leituras dos sensores em 2025.
-- `injetoras_semanas.csv` é a tabela semanal de 2023 e 2024, que serve de referência para as comparações.
+A Polímeros Magnus é fictícia, e os dados são simulados. Eles continuam a história das mesmas máquinas e estão em quatro arquivos. O `injetoras_previsoes.csv` guarda o que o sistema registrou a cada segunda-feira, com as variáveis usadas, a probabilidade prevista, o grupo da máquina e o resultado da inspeção. O `injetoras_ordens_monitoramento.csv` traz as ordens de serviço de 2025, com dois tipos novos, a inspeção e o reparo planejado, e o `injetoras_leituras_monitoramento.csv`, as leituras dos sensores em 2025. O `injetoras_semanas.csv` é a tabela semanal de 2023 e 2024, que serve de referência para as comparações.
 
 ```{python}
 import matplotlib.dates as mdates
@@ -113,10 +112,12 @@ ver = pd.DataFrame({
 
 ```{r}
 #| echo: false
-tabela(py$ver, "Os maiores riscos na primeira semana de uso")
+#| label: tbl-mon-primeira-semana
+#| tbl-cap: "Os maiores riscos na primeira semana de uso"
+tabela(py$ver)
 ```
 
-Em `r py$num$n_sem` semanas, o modelo emitiu `r py$num$n_alertas` alertas, `r py$num$al_modelo` deles em máquinas do grupo do modelo. A equipe fez `r py$num$n_insp` inspeções e encontrou problema em `r py$num$n_achou` (`r py$num$tx_achou`). Outras `r py$num$n_cancel` foram canceladas porque a máquina já estava parada no dia marcado.
+A @tbl-mon-primeira-semana mostra os maiores riscos da primeira semana e o que aconteceu com cada máquina. Em `r py$num$n_sem` semanas, o modelo emitiu `r py$num$n_alertas` alertas, `r py$num$al_modelo` deles em máquinas do grupo do modelo. A equipe fez `r py$num$n_insp` inspeções e encontrou problema em `r py$num$n_achou` (`r py$num$tx_achou`). Outras `r py$num$n_cancel` foram canceladas porque a máquina já estava parada no dia marcado.
 
 ## Quando o acerto parece erro {#sec-paradoxo}
 
@@ -139,7 +140,9 @@ balanco = pd.DataFrame([{'Período': 'Teste (abr–jun/2024)', **no_teste},
 
 ```{r}
 #| echo: false
-tabela(py$balanco, "O balanço da equipe, nas máquinas que podiam ser inspecionadas")
+#| label: tbl-mon-balanco
+#| tbl-cap: "O balanço da equipe, nas máquinas que podiam ser inspecionadas"
+tabela(py$balanco)
 ```
 
 ```{python}
@@ -153,13 +156,12 @@ num['pt'], num['rt'] = p1(no_teste['Precisão (%)']), p1(no_teste['Recall (%)'])
 num['fp_aparente'] = p1(100 - qm['Precisão (%)'])
 ```
 
-A precisão caiu de `r py$num$pt` para `r py$num$pm`, e o *recall*, de `r py$num$rt` para `r py$num$rm`. Lidos sem contexto, esses números sugerem um modelo que perdeu a utilidade, já que `r py$num$fp_aparente` dos alertas não foram seguidos de quebra.
+A precisão caiu de `r py$num$pt` para `r py$num$pm` (@tbl-mon-balanco), e o *recall*, de `r py$num$rt` para `r py$num$rm`. Lidos sem contexto, esses números sugerem um modelo que perdeu a utilidade, já que `r py$num$fp_aparente` dos alertas não foram seguidos de quebra.
 
 O caso de uma máquina ajuda a entender o que aconteceu. A @fig-mon-reparo mostra a vibração da INJ-107, apontada pelo modelo no fim de maio.
 
 ```{python}
 #| label: fig-mon-reparo
-#| results: hide
 #| fig-cap: "Vibração da injetora INJ-107 antes e depois do reparo planejado. A linha tracejada marca o dia da inspeção."
 #| fig-alt: >-
 #|   Linha da vibração diária e da média de sete dias, de abril a junho de 2025. A média sobe de cerca de 2,7 para 3,7 milímetros por segundo na segunda quinzena de maio e volta a ficar perto de 2,9 depois da inspeção de 26 de maio.
@@ -205,7 +207,6 @@ A @fig-mon-qualidade compara as métricas do mesmo modelo, no mesmo semestre, no
 
 ```{python}
 #| label: fig-mon-qualidade
-#| results: hide
 #| fig-cap: "Precisão e recall no teste e em cada grupo durante o uso. Só nas máquinas do grupo do modelo os alertas levam a inspeções."
 #| fig-alt: >-
 #|   Barras horizontais em dois painéis. Precisão de 21% no teste, 18% no controle e 6% no grupo do modelo. Recall de 37% no teste, 50% no controle e 12% no grupo do modelo.
@@ -273,7 +274,9 @@ tab_efeito = pd.DataFrame([
 
 ```{r}
 #| echo: false
-tabela(py$tab_efeito, "Quebras de janeiro a junho de 2025, por grupo")
+#| label: tbl-mon-efeito
+#| tbl-cap: "Quebras de janeiro a junho de 2025, por grupo"
+tabela(py$tab_efeito)
 ```
 
 ```{python}
@@ -288,9 +291,9 @@ num['evitadas'], num['gasto'] = fmt_int(evitadas), mil(gasto)
 num['val_evitadas'] = mil(10 * evitadas)
 ```
 
-As máquinas do grupo do modelo quebraram `r py$num$red` menos do que as do controle, com `r py$num$mm` quebras por máquina, contra `r py$num$mc`. O intervalo de confiança de 95% vai de `r py$num$red1` a `r py$num$red2` e inclui o zero, de modo que o resultado é inconclusivo. As inspeções podem ter evitado quase metade das quebras ou nenhuma.
+As máquinas do grupo do modelo quebraram `r py$num$red` menos do que as do controle (@tbl-mon-efeito), com `r py$num$mm` quebras por máquina, contra `r py$num$mc`. O intervalo de confiança de 95% vai de `r py$num$red1` a `r py$num$red2` e inclui o zero, de modo que o resultado é inconclusivo. As inspeções podem ter evitado quase metade das quebras ou nenhuma.
 
-Com os custos do capítulo de manutenção (R$ 500 por inspeção, R$ 2.000 por reparo planejado e R$ 10.000 por quebra), a estimativa corresponde a `r py$num$evitadas` quebras evitadas, no valor de `r py$num$val_evitadas`. As inspeções e os reparos custaram `r py$num$gasto`. Por essa conta, o modelo praticamente empata, mas a incerteza sobre as quebras evitadas é grande demais para basear nela a decisão de manter ou desligar o modelo.
+Com os custos do @sec-manutencao (R$ 500 por inspeção, R$ 2.000 por reparo planejado e R$ 10.000 por quebra), a estimativa corresponde a `r py$num$evitadas` quebras evitadas, no valor de `r py$num$val_evitadas`. As inspeções e os reparos custaram `r py$num$gasto`. Por essa conta, o modelo praticamente empata, mas a incerteza sobre as quebras evitadas é grande demais para basear nela a decisão de manter ou desligar o modelo.
 
 ### Por que seis meses não bastaram {#sec-futuros}
 
@@ -300,7 +303,6 @@ Como a base é simulada, podemos ver esse acaso em ação. O arquivo `injetoras_
 
 ```{python}
 #| label: fig-mon-futuros
-#| results: hide
 #| fig-cap: "Redução das quebras estimada pelo grupo de controle em vinte versões simuladas do semestre."
 #| fig-alt: >-
 #|   Barras com a redução estimada das quebras em vinte versões do semestre, de cerca de 12% a 57%. A média é de 39%, e a versão usada no capítulo é a segunda menor, com 23%.
@@ -335,11 +337,13 @@ num['posto'] = str(int((futuros['estimada'] < futuros['estimada'][0]).sum()))
 
 A redução estimada varia de `r py$num$f_min` a `r py$num$f_max`, com média de `r py$num$f_med` (@fig-mon-futuros). A versão deste capítulo está entre as que subestimam o efeito, o que só se percebe na comparação com as demais. Na comparação com as versões sem o modelo, a economia média é de `r py$num$e_med` e fica entre `r py$num$e_min` e `r py$num$e_max`. O modelo reduziu o custo em todas as versões, inclusive na deste capítulo.
 
-Como a fábrica só observa uma versão, a recomendação é manter o grupo de controle por mais tempo. Eu defenderia essa posição mesmo diante da pressão para inspecionar todas as máquinas, porque, sem o controle, a fábrica continuaria pagando pelas inspeções sem saber se elas funcionam. Cada mês adicional acrescenta quebras aos dois grupos e reduz a incerteza. Aumentar o grupo também ajuda, com o custo de deixar mais máquinas sem inspeção. Outra possibilidade é sortear as máquinas dentro de faixas de histórico de quebras, para que os dois grupos comecem mais parecidos.
+Como a fábrica só observa uma versão, a recomendação à gerência é manter o modelo em uso, com o grupo de controle por mais um semestre. Eu defenderia essa posição mesmo diante da pressão para inspecionar todas as máquinas, porque, sem o controle, a fábrica continuaria pagando pelas inspeções sem saber se elas funcionam. Cada mês adicional acrescenta quebras aos dois grupos e reduz a incerteza. Aumentar o grupo também ajuda, com o custo de deixar mais máquinas sem inspeção. Outra possibilidade é sortear as máquinas dentro de faixas de histórico de quebras, para que os dois grupos comecem mais parecidos.
+
+O grupo de controle precisa ser planejado antes da implantação, porque depois dela não há como recuperar o que teria acontecido sem a ação. Deixar máquinas em risco sem aviso só é aceitável quando a quebra traz apenas prejuízo financeiro. Se houver risco para pessoas, todas as máquinas apontadas devem ser inspecionadas, e o efeito precisa ser avaliado de outra forma, por exemplo com a implantação gradual por setor.
 
 ## O que acompanhar toda semana {#sec-sinais}
 
-O grupo de controle responde devagar, e a equipe precisa de sinais mais rápidos. A tabela reúne os principais e indica quando cada um fica disponível.
+O grupo de controle responde devagar, e a equipe precisa de sinais mais rápidos. A @tbl-mon-sinais reúne os principais e indica quando cada um fica disponível.
 
 | Sinal | O que mostra | Quando fica disponível |
 |---|---|---|
@@ -349,11 +353,13 @@ O grupo de controle responde devagar, e a equipe precisa de sinais mais rápidos
 | Quebras por máquina em cada grupo | se as inspeções evitam quebras | depois de alguns meses |
 | Precisão e *recall* no controle | se a previsão continua boa | depois de alguns meses |
 
+: Sinais para acompanhar o modelo em uso {#tbl-mon-sinais}
+
 A proporção de inspeções que encontram problema substitui em parte a precisão, pois uma inspeção que encontra um componente gasto confirma o alerta sem esperar pela quebra. No semestre, isso aconteceu em `r py$num$tx_achou` das inspeções. A taxa não tem um valor de referência no teste, já que não havia inspeções, e serve sobretudo para acompanhar a evolução. Ela também não diz se a máquina quebraria naquela semana.
 
 ## Mudanças nos dados de entrada {#sec-entradas}
 
-A mudança nos dados que o modelo recebe, ou na relação entre eles e o resultado, é chamada de *[drift]{.termo}*. Uma medida comum para as variáveis de entrada é o [índice de estabilidade populacional]{.termo v="psi"} (PSI, na sigla em inglês). Ele divide os valores de referência em faixas com o mesmo número de observações e compara a proporção de casos em cada faixa nos dois períodos:
+A mudança nos dados que o modelo recebe, ou na relação entre eles e o resultado, é chamada de *[drift]{.termo}*. Uma medida comum para as variáveis de entrada é o [índice de estabilidade populacional]{.termo v="psi"} (PSI, na sigla em inglês). Ele divide os valores de referência em faixas com o mesmo número de observações e compara a proporção de casos em cada faixa nos dois períodos, na forma
 
 $$
 \text{PSI} = \sum_{i} (a_i - r_i)\,\ln\frac{a_i}{r_i},
@@ -382,10 +388,12 @@ tab_psi = tab_psi.reset_index(names='Variável')
 
 ```{r}
 #| echo: false
-tabela(py$tab_psi, "PSI de cada mês em relação a 2023 e 2024")
+#| label: tbl-mon-psi
+#| tbl-cap: "PSI de cada mês em relação a 2023 e 2024"
+tabela(py$tab_psi)
 ```
 
-A temperatura do óleo dispara o alerta desde janeiro, e os dias desde a manutenção, a partir de maio. As demais variáveis ficam abaixo ou pouco acima de 0,10. A tabela, porém, exagera a mudança na temperatura e não mostra um problema na vibração.
+Na @tbl-mon-psi, a temperatura do óleo dispara o alerta desde janeiro, e os dias desde a manutenção, a partir de maio. As demais variáveis ficam abaixo ou pouco acima de 0,10. A tabela, porém, exagera a mudança na temperatura e não mostra um problema na vibração.
 
 ### Temperatura e vibração
 
@@ -395,7 +403,6 @@ Na vibração, o PSI da fábrica toda permanece baixo. Quando a conta é feita p
 
 ```{python}
 #| label: fig-mon-psi
-#| results: hide
 #| fig-cap: "PSI mensal da temperatura do óleo, conforme a referência usada, e da vibração, na fábrica toda e no setor de Tampas. A linha tracejada marca 0,25."
 #| fig-alt: >-
 #|   Dois gráficos de linhas de janeiro a junho de 2025. À esquerda, o PSI da temperatura chega a 1,2 em janeiro na comparação com os dois anos inteiros e fica perto de zero na comparação com o mesmo mês. À direita, o PSI da vibração fica acima de 0,3 em Tampas a partir de fevereiro e abaixo de 0,1 na fábrica toda.
@@ -440,7 +447,6 @@ medias = (vib.assign(depois=vib['data'] >= calibracao)
              .pivot_table(index=['setor', 'id_maquina'], columns='depois', values='vibracao'))
 razao = (medias[True] / medias[False]).groupby('setor').median()
 fator = razao['Tampas'] / razao.drop('Tampas').mean()
-print(f"Vibração em Tampas depois da calibração: {fmt_dec(100 * (fator - 1), 0)}% maior")
 ```
 
 ```{python}
@@ -455,9 +461,6 @@ em_tampas = previsoes[(previsoes['setor'] == 'Tampas') & (previsoes['segunda'] >
 com_erro = em_tampas['alerta']
 corrigido = em_tampas['prob_corrigida'] >= 0.10
 a_mais = em_tampas[com_erro & ~corrigido]      # só existem por causa da recalibração
-
-print("Alertas em Tampas com as leituras recalibradas:", com_erro.sum())
-print("Alertas em Tampas com as leituras corrigidas:", corrigido.sum())
 ```
 
 ```{python}
@@ -489,7 +492,9 @@ tab_prev.columns = ['Grupo', 'Jan–mar (%)', 'Abr–jun (%)']
 
 ```{r}
 #| echo: false
-tabela(py$tab_prev, "Semanas com quebra, por trimestre e grupo")
+#| label: tbl-mon-preventiva
+#| tbl-cap: "Semanas com quebra, por trimestre e grupo"
+tabela(py$tab_prev)
 ```
 
 ```{python}
@@ -503,13 +508,13 @@ fe = feitas.assign(t=np.where(feitas['segunda'] < '2025-04-01', 1, 2), a=feitas[
 num['a1'], num['a2'] = [pct(v) for v in fe.groupby('t')['a'].mean()]
 ```
 
-A proporção de semanas com quebra passou de `r py$num$c1` para `r py$num$c2` no controle e de `r py$num$m1` para `r py$num$m2` no grupo do modelo. Também aumentou a parte das inspeções que encontra problema, de `r py$num$a1` para `r py$num$a2`, o que é compatível com máquinas mais gastas. São poucos casos no controle (`r py$num$qc1` e `r py$num$qc2` quebras), e outros fatores mudaram entre os trimestres, de modo que a comparação não prova que a causa foi a preventiva. Mesmo assim, os indícios apontam na mesma direção e justificam rever a decisão.
+A proporção de semanas com quebra passou de `r py$num$c1` para `r py$num$c2` no controle (@tbl-mon-preventiva) e de `r py$num$m1` para `r py$num$m2` no grupo do modelo. Também aumentou a parte das inspeções que encontra problema, de `r py$num$a1` para `r py$num$a2`, o que é compatível com máquinas mais gastas. São poucos casos no controle (`r py$num$qc1` e `r py$num$qc2` quebras), e outros fatores mudaram entre os trimestres, de modo que a comparação não prova que a causa foi a preventiva. Mesmo assim, os indícios apontam na mesma direção e justificam rever a decisão.
 
 Nesse caso, não há erro de medição a corrigir. O que mudou foi a rotina da fábrica, e a decisão sobre o intervalo cabe à gerência de manutenção. Um novo treinamento poderia ajustar as previsões à nova rotina, mas não reduziria o desgaste acumulado entre as preventivas.
 
 ## Como reagir {#sec-reagir}
 
-As mudanças encontradas pediram respostas diferentes, e em nenhuma delas o primeiro passo foi treinar o modelo de novo. A tabela inclui também as duas leituras possíveis de uma queda na precisão.
+As mudanças encontradas pediram respostas diferentes, e em nenhuma delas o primeiro passo foi treinar o modelo de novo. A @tbl-mon-reagir inclui também as duas leituras possíveis de uma queda na precisão. Os limites do PSI são convenções e não consideram o custo de cada mudança, e funcionam melhor como ponto de partida para investigar a causa do que como gatilho automático.
 
 | Situação | Como apareceu | Resposta |
 |---|---|---|
@@ -519,6 +524,8 @@ As mudanças encontradas pediram respostas diferentes, e em nenhuma delas o prim
 | Precisão menor no grupo do modelo, sem queda clara no controle | Comparação entre os grupos | Nenhuma, pois é o efeito esperado das inspeções |
 | Precisão menor também no controle | Comparação entre os grupos | Investigar e, se for o caso, treinar de novo |
 
+: Situações encontradas e a resposta a cada uma {#tbl-mon-reagir}
+
 O limiar é uma decisão à parte. Ele depende dos custos da inspeção, do reparo e da quebra e deve ser recalculado quando esses valores mudam, mesmo que o modelo continue bom.
 
 ### O cuidado ao treinar de novo {#sec-retreino}
@@ -527,12 +534,15 @@ Em algum momento, o modelo precisará ser atualizado com dados recentes, e o efe
 
 ```{python}
 consertada = previsoes['resultado'] == 'problema encontrado'
-print("Semanas em que o reparo impede saber se a máquina quebraria:", consertada.sum())
-
 treino_novo = previsoes[~consertada]
 ```
 
-O mais simples é retirar do treinamento as semanas em que a inspeção levou a um reparo, porque não sabemos o que teria acontecido nelas. Essa solução tem um custo, já que descarta justamente os casos de maior risco, e o novo modelo tenderia a subestimar esse risco. O grupo de controle volta a ser útil aqui, por conter máquinas de alto risco cujo desfecho foi observado. Antes da troca, o modelo novo e o atual devem ser comparados no grupo de controle, pela mesma razão.
+```{python}
+#| include: false
+num['n_consertadas'] = fmt_int(consertada.sum())
+```
+
+O mais simples é retirar do treinamento as semanas em que a inspeção levou a um reparo, porque não sabemos o que teria acontecido nelas. No semestre, foram `r py$num$n_consertadas` semanas. Essa solução tem um custo, já que descarta justamente os casos de maior risco, e o novo modelo tenderia a subestimar esse risco. O grupo de controle volta a ser útil aqui, por conter máquinas de alto risco cujo desfecho foi observado. Antes da troca, o modelo novo e o atual devem ser comparados no grupo de controle, pela mesma razão.
 
 ## O painel da equipe {#sec-painel}
 
@@ -540,7 +550,6 @@ Os sinais das seções anteriores cabem em um painel de quatro gráficos, atuali
 
 ```{python}
 #| label: fig-mon-painel
-#| results: hide
 #| fig-cap: "Painel de acompanhamento do modelo, por mês."
 #| fig-alt: >-
 #|   Quatro gráficos mensais. Os alertas por semana caem de 17 para cerca de 9. As inspeções que encontram problema passam de menos da metade no primeiro trimestre para mais da metade no segundo. As semanas com quebra aumentam mais no controle do que no grupo do modelo a partir de abril. O PSI da vibração em Tampas passa de 0,25 em fevereiro, e o dos dias desde a manutenção, em maio.
@@ -578,18 +587,8 @@ O painel precisa de um responsável. Convém definir de antemão quem o acompanh
 
 Além das previsões, é preciso guardar a versão do modelo e do limiar, as variáveis usadas em cada previsão, a data e o resultado de cada inspeção e o grupo de cada máquina. Todas as análises deste capítulo dependeram desse registro.
 
-## Conclusão
-
-Quando a previsão leva a uma ação que muda o resultado, as métricas do teste deixam de medir a qualidade do modelo. Na Polímeros Magnus, a precisão e o *recall* caíram porque as inspeções evitavam as quebras que o modelo apontava, e um modelo ruim produziria números parecidos. A mesma situação aparece em um banco que nega crédito aos clientes de maior risco ou em uma empresa que oferece desconto a quem está prestes a cancelar.
-
-O grupo de controle permite separar os dois casos e precisa ser planejado antes da implantação, porque depois dela não há como recuperar o que teria acontecido sem a ação. Ele também exige tempo. Com 40 máquinas e `r py$num$q_controle` quebras no controle, o efeito medido em seis meses é inconclusivo, e as vinte versões simuladas do semestre mostraram quanto o acaso pesa nessa estimativa. Por isso, a recomendação à gerência é manter o modelo em uso, com o controle por mais um semestre. Deixar máquinas em risco sem aviso só é aceitável quando a quebra traz apenas prejuízo financeiro. Se houver risco para pessoas, todas as máquinas apontadas devem ser inspecionadas, e o efeito precisa ser avaliado de outra forma, por exemplo com a implantação gradual por setor.
-
-Uma mudança nos dados pede primeiro a investigação da causa. Na Polímeros Magnus, o alerta da temperatura vinha da comparação entre estações, a vibração de Tampas era um problema de medição, a ser corrigido no dado, e a preventiva de 120 dias era uma mudança na rotina da fábrica, cuja decisão cabe à gerência de manutenção. Em nenhum dos casos o primeiro passo foi treinar o modelo de novo. Os limites do PSI são convenções e não consideram o custo de cada mudança, e funcionam melhor como ponto de partida para essa investigação do que como gatilho automático.
-
-Todo esse acompanhamento depende de registros. É preciso guardar o que foi previsto, com que versão do modelo e do limiar, e o que aconteceu depois de cada ação. Sem o resultado das inspeções, um novo treinamento aprenderia que os sinais de uma máquina consertada a tempo são inofensivos. Os dados deste capítulo são simulados e representam uma única fábrica.
-
 ::: {.callout-note collapse="true" title="Como os dados foram simulados"}
-O script `scripts/gera_producao_manutencao.py` continua, dia a dia, a história das 200 injetoras criada para o capítulo de manutenção. O modelo faz as previsões dentro da simulação, com os dados registrados até cada domingo, e as inspeções alteram o estado das máquinas.
+O script `scripts/gera_producao_manutencao.py` continua, dia a dia, a história das 200 injetoras criada para o @sec-manutencao. O modelo faz as previsões dentro da simulação, com os dados registrados até cada domingo, e as inspeções alteram o estado das máquinas.
 
 Uma inspeção encontra um componente com desgaste acima de 75% do limite em 90% das vezes, e o componente é trocado no mesmo dia. As quebras súbitas do comando elétrico não são detectadas, de modo que parte das quebras continuaria acontecendo mesmo com um modelo perfeito. Se a máquina já estiver parada no dia marcado, a inspeção é cancelada.
 
