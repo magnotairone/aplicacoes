@@ -405,7 +405,7 @@ As quebras não se distribuem igualmente. Os 20% de máquinas com mais quebras c
 
 ### O que muda antes de uma quebra {#sec-manut-antes}
 
-A @fig-manut-trajetoria mostra as leituras diárias de uma injetora nos três meses anteriores a uma quebra da bomba hidráulica.
+A @fig-manut-trajetoria mostra as leituras diárias de uma injetora nos três meses anteriores a uma quebra da bomba hidráulica. A linha cinza traz a leitura de cada dia, e a linha mais grossa, a média de 7 dias. A vibração permanece estável por quase dois meses e começa a subir cerca de cinco semanas antes da quebra. A pressão cai no mesmo período, embora oscile bastante de um dia para o outro. Escolhemos esse caso porque o sinal é visível, e em muitas quebras ele é bem mais fraco.
 
 ```{python}
 #| label: fig-manut-trajetoria
@@ -431,8 +431,6 @@ axes[1].xaxis.set_major_formatter(mdates.DateFormatter('%d/%m'))
 plt.tight_layout()
 plt.show()
 ```
-
-A linha cinza traz a leitura de cada dia, e a linha mais grossa, a média de 7 dias. A vibração permanece estável por quase dois meses e começa a subir cerca de cinco semanas antes da quebra. A pressão cai no mesmo período, embora oscile bastante de um dia para o outro. Escolhemos esse caso porque o sinal é visível, e em muitas quebras ele é bem mais fraco.
 
 Para saber se esse comportamento é comum, juntamos todas as quebras e medimos quanto cada sensor se afastou do nível normal da própria máquina, definido como a média entre 60 e 41 dias antes da quebra (@fig-manut-antes).
 
@@ -539,9 +537,10 @@ O tempo desde a manutenção tem um comportamento diferente. A taxa cai para `r 
 
 ## Separação pelo tempo {#sec-separacao-tempo}
 
-Dividimos os dados em [treinamento, validação e teste]{.termo v="treinamento-validacao-e-teste"} pela ordem do calendário, porque na prática o modelo aprende com o passado e é aplicado ao futuro.
+Dividimos os dados em [treinamento, validação e teste]{.termo v="treinamento-validacao-e-teste"} pela ordem do calendário, porque na prática o modelo aprende com o passado e é aplicado ao futuro. O treino reúne as semanas de 2023, a validação, as do primeiro trimestre de 2024, e o teste, as do segundo trimestre. Como cada observação é uma semana que começa na segunda-feira, as datas no código são a primeira e a última segunda-feira de cada período.
 
 ```{python}
+#| echo: false
 periodos = {'Treino': ('2023-01-02', '2023-12-25'),
             'Validação': ('2024-01-01', '2024-03-25'),
             'Teste': ('2024-04-01', '2024-06-24')}
@@ -573,7 +572,8 @@ num['tx_treino'], num['tx_val'], num['tx_teste'] = [pct(d['quebra_7d'].mean())
 
 Na @tbl-manut-conjuntos, o treino reúne `r py$num$n_treino` observações, cerca de quatro vezes mais do que cada um dos outros conjuntos. A proporção de semanas com quebra é de `r py$num$tx_treino` no treino, `r py$num$tx_val` na validação e `r py$num$tx_teste` no teste.
 
-A @fig-manut-separacao mostra como os quatro períodos se sucedem no calendário, com o número de quebras de cada semana. O ano de 2023 inteiro serve para o treino, cada trimestre seguinte forma um conjunto, e o segundo semestre de 2024 é o período do backtest.
+
+A @fig-manut-separacao mostra como os períodos se sucedem no calendário, com o número de quebras de cada semana. Depois do teste vem o segundo semestre de 2024, reservado para o backtest.
 
 ```{python}
 #| label: fig-manut-separacao
