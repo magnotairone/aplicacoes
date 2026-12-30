@@ -7,7 +7,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-acuracia .verbete}
 **Acurácia.** Proporção de previsões corretas de um modelo de classificação. Engana quando uma das classes é rara, porque um modelo que nunca prevê essa classe já acerta quase sempre.
 
-*Ver* [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#avaliação-na-validação).
+*Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-confusao); [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#avaliação-na-validação).
 :::
 
 ::: {#gl-agente .verbete}
@@ -73,7 +73,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-auc .verbete}
 **AUC-ROC e AUC-PR.** Medidas de quanto um modelo de classificação ordena bem os casos por risco, sem depender de um limiar. A AUC-PR é mais informativa quando o evento é raro.
 
-*Ver* [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#avaliação-na-validação).
+*Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-roc); [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#avaliação-na-validação).
 :::
 
 ## B {.unnumbered}
@@ -99,7 +99,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-calibracao .verbete}
 **Calibração.** Correspondência entre a probabilidade prevista e a frequência observada. Em um modelo calibrado, o evento ocorre em cerca de 10% dos casos que recebem probabilidade de 10%.
 
-*Ver* [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#escolha-do-limiar).
+*Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-calibracao); [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#escolha-do-limiar).
 :::
 
 ::: {#gl-centroide .verbete}
@@ -149,7 +149,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-decil .verbete}
 **Decil.** Cada um dos dez grupos de mesmo tamanho obtidos ao ordenar as observações, por exemplo do maior para o menor risco previsto.
 
-*Ver* [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#capacidade-de-ordenar-o-risco-decis).
+*Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-decis); [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#capacidade-de-ordenar-o-risco-decis).
 :::
 
 ::: {#gl-dendrograma .verbete}
@@ -195,7 +195,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-falso-positivo-e-falso-negativo .verbete}
 **Falso positivo e falso negativo.** Os dois erros possíveis em uma classificação com duas classes. O falso positivo é um alarme sem evento, e o falso negativo é um evento que passou sem alarme. Os custos dos dois costumam ser diferentes.
 
-*Ver* [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#sec-custos).
+*Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-confusao); [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#sec-custos).
 :::
 
 ::: {#gl-floresta-aleatoria .verbete}
@@ -273,13 +273,13 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-lift .verbete}
 ***Lift*.** Quantas vezes um resultado é mais frequente em um grupo do que na média. Um *lift* de 4 na lista de clientes indica quatro vezes mais adesões do que na escolha ao acaso. Nas regras de associação, compara a confiança da regra com a frequência do consequente.
 
-*Ver* [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd#métricas-e-referência-de-comparação); [Venda cruzada](06_mercado.qmd#conceitos-básicos).
+*Ver* [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd#métricas-e-referência-de-comparação); [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-decis); [Venda cruzada](06_mercado.qmd#conceitos-básicos).
 :::
 
 ::: {#gl-limiar .verbete}
 **Limiar (ponto de corte).** Probabilidade a partir da qual a previsão vira ação, como inspecionar uma máquina. Deve levar em conta o custo de cada tipo de erro.
 
-*Ver* [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#escolha-do-limiar).
+*Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-classificacao); [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#escolha-do-limiar).
 :::
 
 ## M {.unnumbered}
@@ -294,6 +294,12 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 **MAE (erro absoluto médio).** Média dos erros de previsão, sem considerar o sinal. Está na mesma unidade da variável prevista, como reais.
 
 *Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-erro); [Aluguel de apartamentos](03_regressao.qmd#comparação-na-validação).
+:::
+
+::: {#gl-matriz-de-confusao .verbete}
+**Matriz de confusão.** Tabela que cruza as categorias previstas por um modelo de classificação com as observadas e separa os acertos dos falsos positivos e dos falsos negativos.
+
+*Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-confusao).
 :::
 
 ::: {#gl-mediana .verbete}
@@ -359,7 +365,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-precisao .verbete}
 **Precisão.** Entre os casos que o modelo apontou como positivos, a proporção que de fato era. Fora da classificação, o livro usa a palavra no sentido comum, de exatidão.
 
-*Ver* [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#avaliação-na-validação).
+*Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-confusao); [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#avaliação-na-validação).
 :::
 
 ::: {#gl-prompt .verbete}
@@ -389,7 +395,7 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 ::: {#gl-recall .verbete}
 ***Recall* (sensibilidade).** Entre os casos em que o evento de fato ocorreu, a proporção que o modelo detectou.
 
-*Ver* [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#avaliação-na-validação).
+*Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-confusao); [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#avaliação-na-validação).
 :::
 
 ::: {#gl-regra-de-associacao .verbete}
