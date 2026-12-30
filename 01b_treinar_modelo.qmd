@@ -285,7 +285,7 @@ A validação cruzada também é usada para escolher os [hiperparâmetros]{.term
 
 O primeiro concorrente de um modelo é uma [referência]{.termo v="modelo-de-referencia"} simples, como prever a média para todos ou aplicar a regra em uso. Se o ganho sobre ela for pequeno, talvez não pague o custo de manter um modelo.
 
-Entre modelos com erros parecidos, como os da @fig-treino-folds, costumo preferir o mais simples. Ele é mais fácil de explicar e de manter, e há menos coisas que podem falhar quando os dados mudam. Um modelo mais complexo se justifica quando a redução do erro se repete nos vários períodos e tem valor para o negócio.
+**Entre modelos com erros parecidos, como os da @fig-treino-folds, costumo preferir o mais simples.** Ele é mais fácil de explicar e de manter, e há menos coisas que podem falhar quando os dados mudam. Um modelo mais complexo se justifica quando a redução do erro se repete nos vários períodos e tem valor para o negócio.
 
 O quanto é preciso entender das previsões depende da decisão. Na validação facial de um Pix, importa que o sistema reconheça a pessoa, e saber que traços do rosto pesaram na resposta não muda o que ela vai fazer. Já um cliente que teve o crédito recusado por uma decisão automatizada pode pedir informações sobre os critérios usados, direito previsto na [LGPD]{.termo}. Nesse caso, um modelo que se consiga explicar pode ser a melhor escolha, mesmo que erre um pouco mais.
 
@@ -388,7 +388,7 @@ A curva ROC e os decis avaliam a ordem dos clientes e não dizem se as probabili
 
 ## Conclusão
 
-A avaliação de um modelo usa os dados do passado para estimar como ele vai se sair em casos que ainda não existem, e a estimativa só é confiável se respeitar as condições do uso real, com as informações disponíveis em cada data e os grupos em que o modelo será aplicado. Quando um resultado parece bom demais, costumo revisar a separação dos dados antes de comemorar.
+A avaliação de um modelo usa os dados do passado para estimar como ele vai se sair em casos que ainda não existem, e a estimativa só é confiável se respeitar as condições do uso real, com as informações disponíveis em cada data e os grupos em que o modelo será aplicado. **Quando um resultado parece bom demais, costumo revisar a separação dos dados antes de comemorar.**
 
 Os algoritmos mudam de um capítulo para outro, e esse procedimento continua o mesmo. Ele também mostra quanto o resultado depende do histórico, já que nenhum ajuste compensa registros errados ou um período que não representa o presente. Por isso, antes de treinar qualquer modelo, é preciso conhecer os dados, saber como foram registrados, como se distribuem e onde estão as falhas. O próximo capítulo trata dessa etapa com uma análise descritiva, que também ajuda a formular as perguntas de que os modelos depois vão tratar.
 
