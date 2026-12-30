@@ -121,13 +121,13 @@ Somar os erros não serve para resumi-los, porque os positivos cancelam os negat
 
 O MAE do modelo B também é de R$ 2 mil, mas os erros se distribuem de outra maneira, já que ele quase acerta quatro profissionais e erra o quinto em R$ 8 mil. A diferença aparece no [REQM]{.termo}, a raiz do erro quadrático médio, que eleva cada erro ao quadrado antes de tirar a média e por isso dá mais peso aos erros grandes. O REQM é de R$ 2,1 mil no modelo A e de R$ 3,6 mil no modelo B. Se um erro grande sai caro, como o de deixar sem visita um profissional que compraria muito, o REQM é a medida mais adequada. Quando o prejuízo cresce na mesma proporção do erro, o MAE descreve melhor o problema e é mais fácil de explicar.
 
-O tamanho aceitável do erro depende do que a empresa faz hoje. Um modelo com MAE de R$ 3 mil é um avanço se a rede estima as compras de todos pela média e erra R$ 6 mil. O mesmo modelo seria um retrocesso se já houvesse outro em uso com erro de R$ 2 mil. Pela mesma razão, todos os candidatos precisam ser comparados com a mesma medida e sobre os mesmos profissionais.
+O tamanho aceitável do erro depende do que a empresa faz hoje. Um modelo com MAE de R$ 3 mil é um avanço se a rede estima as compras de todos pela média e erra R$ 6 mil. O mesmo modelo seria um retrocesso se já houvesse outro em uso com erro de R$ 2 mil. A comparação só é válida quando todos os candidatos são avaliados com a mesma medida e sobre os mesmos profissionais.
 
-Em problemas de classificação, o raciocínio é igual e mudam as medidas, que contam acertos e erros por categoria. Elas são o assunto da @sec-treino-classificacao.
+Em problemas de classificação, o raciocínio é igual, mas as medidas contam acertos e erros por categoria (@sec-treino-classificacao).
 
 ## Sinal, ruído e sobreajuste {#sec-treino-sobreajuste}
 
-Dois profissionais com o mesmo ofício e o mesmo histórico podem comprar valores bem diferentes no ano seguinte, porque um conseguiu um contrato grande e o outro teve uma obra cancelada. Essa parte da variação, que as variáveis disponíveis não explicam, é o [ruído]{.termo}. A parte que se repete de um profissional para outro, como a de que quem comprou mais tende a continuar comprando mais, é o sinal que o modelo deve aprender.
+Dois profissionais com o mesmo ofício e o mesmo histórico podem comprar valores bem diferentes no ano seguinte, porque um conseguiu um contrato grande e o outro teve uma obra cancelada. Essa parte da variação, que as variáveis disponíveis não explicam, é o [ruído]{.termo}. O sinal, que o modelo deve aprender, é a parte que se repete de um profissional para outro, como a tendência de quem já comprava mais a continuar comprando mais.
 
 A @fig-treino-ajustes mostra três modelos treinados com os mesmos 40 profissionais. A reta é rígida demais e não acompanha as compras do ano seguinte, que sobem depressa no início e depois se estabilizam, um caso de [subajuste]{.termo}. A curva do meio segue a tendência e aceita que os pontos fiquem espalhados ao redor dela. A da direita passa perto de quase todos os pontos e, para isso, sobe e desce conforme o acaso de cada profissional. Esse é o [sobreajuste]{.termo} (*overfitting*), em que o modelo aprende o ruído como se fosse sinal.
 
@@ -165,7 +165,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-A curva da direita tem o menor erro dos três nesses 40 profissionais e provavelmente erraria mais com outros 40, porque os imprevistos deles seriam diferentes. O erro medido nos dados de treinamento é, por isso, otimista. Os parâmetros foram escolhidos para reduzi-lo, e quanto mais flexível é o modelo, menos esse número diz sobre os casos novos.
+A curva da direita tem o menor erro dos três nesses 40 profissionais e provavelmente erraria mais com outros 40, porque os imprevistos deles seriam diferentes. O erro medido nos dados de treinamento é otimista porque os parâmetros foram escolhidos justamente para reduzi-lo, e quanto mais flexível é o modelo, menos esse número diz sobre os casos novos.
 
 A @fig-treino-complexidade repete a comparação com árvores de decisão. A profundidade de uma árvore é o número máximo de perguntas em sequência, e quanto maior ela é, mais detalhes o modelo consegue aprender. O erro nos profissionais usados no treinamento cai a cada nível, até quase zerar. O erro nos profissionais que a árvore não conhecia cai no início, chega ao menor valor com profundidade `r py$melhor` e depois volta a subir, quando os novos níveis passam a registrar particularidades do treino.
 
@@ -194,9 +194,9 @@ plt.show()
 
 ## A separação dos dados {#sec-treino-separacao}
 
-Para estimar o erro em casos novos, parte do histórico precisa ficar fora do treinamento. A divisão mais comum tem [três partes]{.termo v="treinamento-validacao-e-teste"}. O modelo aprende os parâmetros no *treino*. As alternativas são comparadas na *validação*, e é ali que se decide, por exemplo, entre a regressão linear e a árvore. O *teste* fica guardado até o fim e mede o erro do modelo escolhido.
+Para estimar o erro em casos novos, parte do histórico precisa ficar fora do treinamento. A divisão mais comum tem [três partes]{.termo v="treinamento-validacao-e-teste"}. O modelo aprende os parâmetros no *treino*, e as alternativas, como a regressão linear e a árvore, são comparadas na *validação*. O *teste* fica guardado até o fim e mede o erro do modelo escolhido.
 
-A validação não substitui o teste porque também acaba dando um resultado otimista. Entre dez modelos comparados nos mesmos profissionais, o vencedor pode dever parte da vantagem à sorte, e o acaso que o favoreceu ali não se repete em outros dados. O teste, que não participou de nenhuma escolha, está livre desse efeito.
+A validação não substitui o teste porque também dá um resultado otimista. Entre dez modelos comparados nos mesmos profissionais, o vencedor pode dever parte da vantagem à sorte, e o acaso que o favoreceu ali não se repete em outros dados. O teste, que não participou de nenhuma escolha, está livre desse efeito.
 
 A maneira de dividir deve imitar o uso do modelo, e a @fig-treino-divisao compara três possibilidades. O sorteio funciona quando os casos são independentes e o futuro se parece com o passado. Se o modelo vai prever o que ainda não aconteceu, a divisão deve seguir o calendário, com o treino no período mais antigo e o teste no mais recente. A divisão por grupos é indicada quando o modelo será aplicado a lojas ou clientes que não estavam no histórico. Nesse caso, uma loja inteira fica em uma única parte, porque um modelo avaliado nas mesmas lojas em que aprendeu não mostra como se sairia em uma loja nova.
 
@@ -244,15 +244,15 @@ Na divisão pelo tempo, é preciso considerar ainda o prazo até que o alvo seja
 
 ### Avaliação ao longo do tempo {#sec-treino-backtest}
 
-O teste mede o erro em um único período. O [backtest]{.termo} repete, para cada data do passado, a decisão que teria sido tomada com os dados disponíveis naquele dia. A MagnObra poderia refazer a escolha dos 50 profissionais de cada mês de 2023, sempre com um modelo treinado apenas com quem já tinha completado 12 meses de programa. Em seguida, compararia o que os escolhidos compraram com o que teriam comprado os indicados por uma regra simples, como a de visitar quem mais comprou no ano anterior.
+O teste mede o erro em um único período. O [backtest]{.termo} repete, para cada data do passado, a decisão que teria sido tomada com os dados disponíveis naquele dia. A MagnObra poderia refazer a escolha dos 50 profissionais de cada mês de 2023, sempre com um modelo treinado apenas com quem já tinha completado 12 meses de programa. Em seguida, compararia o que os escolhidos compraram nos 12 meses seguintes com o que compraram os indicados por uma regra simples, como a de visitar quem mais comprou no ano anterior.
 
-O resultado são doze comparações em vez de uma. Se o modelo supera a regra em dez dos doze meses, a vantagem é mais convincente do que a mesma diferença média concentrada em dois meses excepcionais. A @sec-backtest aplica esse procedimento a seis meses de inspeções em uma fábrica.
+Com doze comparações, é possível ver se a vantagem do modelo se mantém. Superar a regra em dez dos doze meses é mais convincente do que obter a mesma diferença média graças a dois meses excepcionais. A @sec-backtest aplica esse procedimento a seis meses de inspeções em uma fábrica.
 
 ## Validação cruzada e hiperparâmetros {#sec-treino-cruzada}
 
 Quando o histórico é pequeno, reservar uma parte só para a validação deixa poucos casos para o treino e torna a comparação sensível a quais profissionais caíram de cada lado. A [validação cruzada]{.termo} divide os dados em partes, em geral cinco ou dez, e treina o modelo uma vez para cada uma, usando as demais no treinamento e a que ficou de fora na avaliação. Todos os casos servem às duas finalidades, em rodadas diferentes, e o erro do modelo passa a ser a média das rodadas.
 
-Com dados no tempo, as partes são períodos consecutivos, e cada um é avaliado por um modelo treinado só com o que veio antes. A @fig-treino-folds compara dessa forma uma regressão linear e uma árvore em cinco blocos de quatro meses. A regressão erra menos em quatro blocos e a árvore, em um, o de janeiro a abril de 2024. Quem tivesse usado apenas esse período como validação escolheria a árvore. Na média dos cinco blocos, o erro é de R$ `r py$media_linear` mil na regressão e de R$ `r py$media_arvore` mil na árvore, uma diferença pequena diante da variação entre os períodos.
+Com dados no tempo, as partes são períodos consecutivos, e cada um serve para avaliar um modelo treinado só com o que já era conhecido antes dele. A @fig-treino-folds compara dessa forma uma regressão linear e uma árvore em cinco blocos de quatro meses. A regressão erra menos em quatro blocos e a árvore, em um, o de janeiro a abril de 2024. Quem tivesse usado apenas esse período como validação escolheria a árvore. Na média dos cinco blocos, o erro é de R$ `r py$media_linear` mil na regressão e de R$ `r py$media_arvore` mil na árvore, uma diferença pequena diante da variação entre os períodos.
 
 ```{python}
 #| label: fig-treino-folds
@@ -285,13 +285,13 @@ A validação cruzada também é usada para escolher os [hiperparâmetros]{.term
 
 O primeiro concorrente de um modelo é uma [referência]{.termo v="modelo-de-referencia"} simples, como prever a média para todos ou aplicar a regra em uso. Se o ganho sobre ela for pequeno, talvez não pague o custo de manter um modelo.
 
-Entre modelos com erros parecidos, como os da @fig-treino-folds, costumo preferir o mais simples. Ele é mais fácil de explicar e de manter, e há menos coisas que podem falhar quando os dados mudam. Um modelo mais complexo se justifica quando a redução do erro é clara, se repete nos vários períodos e tem valor para o negócio.
+Entre modelos com erros parecidos, como os da @fig-treino-folds, costumo preferir o mais simples. Ele é mais fácil de explicar e de manter, e há menos coisas que podem falhar quando os dados mudam. Um modelo mais complexo se justifica quando a redução do erro se repete nos vários períodos e tem valor para o negócio.
 
-O quanto é preciso entender das previsões depende da decisão. Na validação facial de um Pix, importa que o sistema reconheça a pessoa, e poucos usuários vão querer saber que traços do rosto pesaram na resposta. Na concessão de crédito, o cliente recusado pode pedir os critérios da decisão, e a LGPD prevê esse direito quando ela é automatizada. Um modelo um pouco menos preciso, mas que se consiga explicar, pode ser a melhor escolha nesse caso.
+O quanto é preciso entender das previsões depende da decisão. Na validação facial de um Pix, importa que o sistema reconheça a pessoa, e saber que traços do rosto pesaram na resposta não muda o que ela vai fazer. Já um cliente que teve o crédito recusado por uma decisão automatizada pode pedir informações sobre os critérios usados, direito previsto na [LGPD]{.termo}. Nesse caso, um modelo que se consiga explicar pode ser a melhor escolha, mesmo que erre um pouco mais.
 
-A medida usada na comparação também deve refletir a decisão. O MAE trata todos os profissionais da mesma forma, enquanto a MagnObra vai visitar só 50 por mês. Para ela, um modelo que erra os valores mas coloca os maiores compradores no topo da lista é mais útil do que outro com MAE menor e a ordem trocada. Convém medir, então, quanto compraram os 50 primeiros da lista de cada modelo.
+A medida usada na comparação também deve refletir a decisão. O MAE trata todos os profissionais da mesma forma, enquanto a MagnObra vai visitar só 50 por mês. Para ela, um modelo que erra os valores mas coloca os maiores compradores no topo da lista é mais útil do que outro com MAE menor e a ordem trocada. Nesse caso, a comparação deve considerar quanto compraram os 50 primeiros da lista de cada modelo.
 
-Por último, a média pode esconder um grupo em que o modelo vai mal. Suponha um MAE geral de R$ 3 mil que chega a R$ 7 mil entre os arquitetos, que são poucos e às vezes compram por meio dos clientes. Calcular o erro separadamente por ofício, região ou loja revela o problema e permite decidir se é o caso de buscar mais dados sobre esse grupo ou de não usar o modelo nele.
+Por último, a média pode esconder um grupo em que o modelo vai mal. Suponha um MAE geral de R$ 3 mil que chega a R$ 7 mil entre os arquitetos, que são poucos e às vezes compram por meio dos clientes. O cálculo do erro por ofício ou por região revela o problema, e a rede pode então buscar mais dados sobre esse grupo ou deixar de usar o modelo nele.
 
 ## O erro de generalização {#sec-treino-generalizacao}
 
@@ -305,13 +305,13 @@ O erro no teste é o que se informa à área de negócio, de preferência acompa
 
 Um modelo aprovado no teste ainda precisa chegar a quem decide. A lista de visitas da MagnObra pode ser calculada em lote, uma vez por mês, e enviada aos consultores em uma planilha. A análise de fraude em um Pix precisa responder em tempo real, antes de o dinheiro sair da conta. Um capítulo no fim do livro trata dessas formas de colocar um modelo em uso. <!-- TODO: referenciar o capítulo de implantação -->
 
-Em qualquer uma delas, cada previsão deve ser gravada com a versão do modelo que a produziu. Um modelo retreinado todo mês sem esse registro deixa a empresa sem saber qual versão indicou um determinado profissional, e a investigação de um erro fica muito mais difícil.
+Em qualquer uma delas, cada previsão deve ser gravada com a versão do modelo que a produziu. Um modelo retreinado todo mês sem esse registro deixa a empresa sem saber qual versão indicou um determinado profissional e, portanto, sem como investigar a origem de um erro.
 
-O erro também precisa ser acompanhado, com uma faixa aceitável definida em torno do erro de generalização. Quando ele sai dessa faixa, o primeiro passo é verificar que variável mudou. Um reajuste no preço do cimento, por exemplo, aumenta o valor das compras de todos e pode exigir um novo treinamento, enquanto um feriado prolongado tem efeito passageiro. O @sec-monitoramento trata desse acompanhamento e de uma dificuldade adicional, a de que a própria ação pode mudar o resultado previsto. Se a visita do consultor faz o profissional comprar mais, o modelo parecerá ter errado para baixo, e a diferença vai misturar o erro da previsão com o efeito da visita (@sec-paradoxo).
+O erro também precisa ser acompanhado, com uma faixa aceitável definida em torno do erro de generalização. Quando ele sai dessa faixa, o primeiro passo é verificar que variável mudou. Um reajuste no preço do cimento, por exemplo, aumenta o valor das compras de todos e pode exigir um novo treinamento, enquanto a falta de um produto por algumas semanas tem efeito passageiro. O @sec-monitoramento trata desse acompanhamento e do que acontece quando a própria ação muda o resultado previsto. Se a visita do consultor faz o profissional comprar mais, o modelo parecerá ter errado para baixo, e a diferença vai misturar o erro da previsão com o efeito da visita (@sec-paradoxo).
 
 ## O que muda na classificação {#sec-treino-classificacao}
 
-Quando o alvo é uma categoria, como aderir ou não ao programa, as etapas anteriores continuam valendo. O modelo aprende parâmetros com o histórico, pode sofrer sobreajuste e precisa ser avaliado em dados separados. O que muda é a previsão e, com ela, a forma de medir o erro. Na divisão dos dados há ainda um cuidado adicional quando uma das categorias é rara, o de conferir se cada parte tem casos suficientes dela. Com 2% de adesão, uma validação com 500 clientes teria perto de dez adesões, pouco para comparar modelos.
+Quando o alvo é uma categoria, como aderir ou não ao programa, as etapas anteriores continuam valendo. O modelo aprende parâmetros com o histórico, pode sofrer sobreajuste e precisa ser avaliado em dados separados. Mudam a previsão e a forma de medir o erro. Quando uma das categorias é rara, é preciso também conferir se cada parte da divisão tem casos suficientes dela. Com 2% de adesão, uma validação com 500 clientes teria perto de dez adesões, pouco para comparar modelos.
 
 A maioria dos modelos de classificação devolve uma probabilidade. Para um cliente, a previsão pode ser de 7% de chance de aderir em 60 dias, e o que se observa depois é apenas se ele aderiu. A probabilidade só vira decisão com um [limiar]{.termo}, o valor a partir do qual o cliente recebe a campanha. Na MagnObra, o orçamento determina o limiar, que é a probabilidade do último cliente que cabe na lista.
 
@@ -376,21 +376,19 @@ plt.show()
 
 ### Decis e *lift* {#sec-treino-decis}
 
-Quando a decisão é escolher os primeiros de uma lista, a avaliação por [decis]{.termo v="decil"} costuma ser a mais fácil de levar para a área de negócio. Os 20 mil clientes são ordenados da maior para a menor probabilidade e divididos em dez grupos de 2 mil. O [*lift*]{.termo v="lift"} de cada grupo é a taxa de adesão dele dividida pela taxa geral, de 2%.
+Quando a decisão é escolher os primeiros de uma lista, a avaliação por [decis]{.termo v="decil"} é fácil de apresentar à área de negócio, porque mostra diretamente a taxa de adesão em cada trecho da lista. Os 20 mil clientes são ordenados da maior para a menor probabilidade e divididos em dez grupos de 2 mil. O [*lift*]{.termo v="lift"} de cada grupo é a taxa de adesão dele dividida pela taxa geral, de 2%.
 
-No gráfico à direita da @fig-treino-classificacao, o primeiro decil tem *lift* de `r py$lift_1`, ou seja, tem uma taxa de adesão que é `r py$lift_1` vezes a média, e o último, de `r py$lift_10`. Os três primeiros decis, com 30% dos clientes, reúnem `r py$adesoes_3`% das adesões. Na lista de mil clientes, que é a metade de cima do primeiro decil, a taxa de 8% corresponde a um *lift* de 4, o mesmo da campanha do @sec-problemas-negocio.
+No gráfico à direita da @fig-treino-classificacao, o *lift* é de `r py$lift_1` no primeiro decil e de `r py$lift_10` no último. Os três primeiros decis, com 30% dos clientes, reúnem `r py$adesoes_3`% das adesões. Na lista de mil clientes, que é a metade de cima do primeiro decil, a taxa de 8% corresponde a um *lift* de 4, o mesmo da campanha do @sec-problemas-negocio.
 
 Um modelo útil produz barras que diminuem do primeiro ao último decil. Se um decil do meio adere mais do que os do topo, a ordenação falha em parte dos clientes, e se todas as barras ficam perto de 1, o modelo não faz mais do que um sorteio. O gráfico também ajuda a decidir até onde vale estender a campanha, já que mostra a adesão esperada em cada grupo adicional de clientes.
 
-### A probabilidade como número {#sec-treino-calibracao}
+### Calibração das probabilidades {#sec-treino-calibracao}
 
-A curva ROC e os decis avaliam a ordem dos clientes e não dizem se as probabilidades estão certas. Se o modelo dividisse todas por dois, a lista e as duas medidas continuariam iguais. Quando a probabilidade entra em uma conta, é preciso verificar também a [calibração]{.termo}, isto é, se entre os clientes com previsão de 5% cerca de 5% de fato aderem. Com um contato de R$ 30 e uma margem de R$ 2.000 por adesão, a campanha se pagaria para clientes com probabilidade acima de 1,5%, desde que a adesão se deva a ela, e um modelo que exagera as probabilidades levaria a rede a contatar clientes demais.
-
-O @sec-manutencao usa essas medidas para comparar três algoritmos em um caso em que o evento também é raro.
+A curva ROC e os decis avaliam a ordem dos clientes e não dizem se as probabilidades estão certas. Se o modelo dividisse todas por dois, a lista e as duas medidas continuariam iguais. Quando a probabilidade entra em uma conta, é preciso verificar também a [calibração]{.termo}, isto é, se entre os clientes com previsão de 5% cerca de 5% de fato aderem. Com um contato de R$ 30 e uma margem de R$ 2.000 por adesão, a campanha se pagaria para clientes com probabilidade acima de 1,5%, desde que a adesão se deva a ela. Um modelo que exagera as probabilidades levaria a rede a contatar clientes demais. O @sec-manutencao retoma essas medidas em um caso em que o evento também é raro.
 
 ## Conclusão
 
-A avaliação de um modelo procura responder, com os dados do passado, como ele vai se sair em casos que ainda não existem. A resposta só é confiável se a simulação respeitar as condições do uso real, com as informações disponíveis em cada data e os grupos em que o modelo será aplicado. Quando um resultado parece bom demais, costumo revisar a separação dos dados antes de comemorar.
+A avaliação de um modelo usa os dados do passado para estimar como ele vai se sair em casos que ainda não existem, e a estimativa só é confiável se respeitar as condições do uso real, com as informações disponíveis em cada data e os grupos em que o modelo será aplicado. Quando um resultado parece bom demais, costumo revisar a separação dos dados antes de comemorar.
 
 Os algoritmos mudam de um capítulo para outro, e esse procedimento continua o mesmo. Ele também mostra quanto o resultado depende do histórico, já que nenhum ajuste compensa registros errados ou um período que não representa o presente. Por isso, antes de treinar qualquer modelo, é preciso conhecer os dados, saber como foram registrados, como se distribuem e onde estão as falhas. O próximo capítulo trata dessa etapa com uma análise descritiva, que também ajuda a formular as perguntas de que os modelos depois vão tratar.
 
@@ -399,7 +397,7 @@ O script `scripts/gera_treino_magnobra.py` cria 600 profissionais fictícios que
 
 A @fig-treino-classificacao não usa essa base. As curvas foram calculadas a partir de duas distribuições normais, uma para as notas de quem adere e outra para as de quem não adere, com a distância que reproduz os números da @tbl-treino-confusao.
 
-A relação entre as compras dos dois anos foi construída para não ser uma reta, de modo que a diferença entre os ajustes da @fig-treino-ajustes ficasse visível. Em dados reais, essa diferença pode ser menos nítida.
+A relação entre as compras dos dois anos foi construída para não ser uma reta, de modo que a diferença entre os ajustes da @fig-treino-ajustes ficasse visível. Pelo mesmo motivo, os 40 profissionais dessa figura foram sorteados um para cada faixa de R$ 1 mil de compras no ano anterior. Em dados reais, essa diferença pode ser menos nítida.
 :::
 
 ## Referências e materiais complementares
