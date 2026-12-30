@@ -546,10 +546,22 @@ Este glossário reúne, em ordem alfabética, os termos técnicos usados no livr
 *Ver* [Conversando com seus documentos](07_rag.qmd#avaliação-da-busca).
 :::
 
+::: {#gl-variancia .verbete}
+**Variância (do modelo).** Parte do erro que vem do quanto as previsões mudam quando o modelo é treinado com outros dados. É alta em modelos flexíveis demais. Em outros contextos, a variância mede a dispersão dos valores de uma variável.
+
+*Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-vies).
+:::
+
 ::: {#gl-vazamento-de-informacao .verbete}
 **Vazamento de informação (*data leakage*).** Uso, no treinamento, de uma informação que não estaria disponível no momento da previsão. O modelo parece excelente na avaliação e falha na prática.
 
 *Ver* [Dos problemas de negócio aos modelos](01a_problemas_de_negocio.qmd#o-momento-da-previsão); [Manutenção preditiva](02_classificacao_manutencao_preventiva.qmd#o-que-se-sabia-na-segunda-feira).
+:::
+
+::: {#gl-vies .verbete}
+**Viés (do modelo).** Parte do erro que vem de o modelo não conseguir representar a relação entre as variáveis e o alvo, mesmo com muitos dados. É alto em modelos rígidos demais.
+
+*Ver* [Como treinar e avaliar um modelo](01b_treinar_modelo.qmd#sec-treino-vies).
 :::
 
 ## X {.unnumbered}
