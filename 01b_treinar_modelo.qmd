@@ -117,11 +117,11 @@ for chave, contatos, adesoes in [("mil", n_lista, n_acertos),
                     "margem": br(margem, 0), "resultado": br(margem - custo, 0)}
 ```
 
-O @sec-problemas-negocio definiu o que a MagnObra quer prever, que é a adesão de cada cliente ao programa. Falta ver como um modelo aprende com o histórico e como estimar quanto ele erra em casos novos. As etapas são as mesmas para todos os modelos de aprendizado supervisionado deste livro.
+O @sec-problemas-negocio definiu o que a MagnObra quer prever e que decisões cada previsão apoia. Falta ver como um modelo aprende com o histórico e como estimar quanto ele erra em casos novos. As etapas são as mesmas para todos os modelos de aprendizado supervisionado deste livro.
 
 Em quase todas elas há um *trade-off*, uma escolha em que o ganho de um lado tem um custo do outro. Um histórico mais longo traz mais exemplos e também mais passado que já não representa a empresa, e uma lista maior de clientes alcança mais adesões e gasta mais em contatos. Nenhuma dessas escolhas tem uma resposta só técnica, porque cada uma altera o que o modelo entrega ao negócio. Quem solicita um modelo precisa saber que elas existem e participar das que afetam o resultado, e quem o constrói precisa apresentá-las em termos que a área de negócio consiga avaliar.
 
-Para explicar essas etapas, o capítulo usa outra pergunta da rede, a de quanto um profissional recém-chegado ao programa vai comprar nos 12 meses seguintes. A MagnObra quer escolher, a cada mês, 50 dos novos participantes para receber a visita de um consultor, e prefere começar pelos que tendem a comprar mais. Como a resposta é um valor em reais, o problema é de regressão, e o erro de cada previsão é uma subtração, mais fácil de acompanhar do que o erro de uma probabilidade. A previsão da adesão, que é uma classificação, volta na @sec-treino-classificacao. Os números do texto são ilustrativos, e as figuras usam dados simulados.
+O exemplo principal é a segunda pergunta da MagnObra, a de quanto um profissional recém-chegado ao programa vai comprar nos 12 meses seguintes, usada para escolher os 50 que recebem a visita de um consultor. Como a resposta é um valor em reais, o erro de cada previsão é uma subtração, mais fácil de acompanhar do que o erro de uma probabilidade. A previsão da adesão, que é uma classificação, volta na @sec-treino-classificacao. Os números do texto são ilustrativos, e as figuras usam dados simulados.
 
 ## O que é treinar um modelo {#sec-treino-parametros}
 

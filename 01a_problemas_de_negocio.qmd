@@ -29,7 +29,7 @@ A escolha da técnica depende da pergunta de negócio. A @tbl-tipos-problema rel
 
 : Perguntas de negócio e os tipos de tarefa que elas costumam gerar. {#tbl-tipos-problema tbl-colwidths="[32,20,20,28]"}
 
-A mesma situação pode gerar perguntas de tipos diferentes. A MagnObra pode querer prever quem vai aderir ao programa (classificação), estimar quanto um profissional vai comprar no ano (regressão) ou descobrir que tipos de profissionais atende (agrupamento). A escolha depende da decisão que se quer apoiar.
+A mesma situação pode gerar perguntas de tipos diferentes, conforme a decisão que se quer apoiar. Para escolher quem recebe a campanha, a MagnObra precisa prever quem vai aderir ao programa, uma classificação. Depois da adesão, a rede quer escolher, a cada mês, 50 dos novos participantes para receber a visita de um consultor, e para isso precisa estimar quanto um profissional recém-chegado ao programa vai comprar nos 12 meses seguintes, uma regressão. Se quisesse adaptar o atendimento aos tipos de profissionais que tem, a tarefa seria de agrupamento. Este capítulo desenvolve a primeira pergunta, e o @sec-treinar-modelo usa a segunda para mostrar como um modelo é treinado e avaliado.
 
 ## Traduzindo o problema de negócio
 
@@ -103,6 +103,23 @@ A campanha gera valor com o primeiro grupo, enquanto o contato com o segundo é 
 O grupo de controle permite medir o tamanho do problema. Suponha que 4% dos clientes do controle tenham aderido ao programa em 60 dias, mesmo sem a campanha, contra 8% entre os contatados. Aplicada à @tbl-valor-campanha, essa diferença indica que cerca de metade das 800 adesões teria acontecido de qualquer forma. A campanha seria responsável pelas outras 400, que somam R$ 800 mil de margem, e o resultado cairia de R$ 1,3 milhão para R$ 500 mil. A mesma correção vale para a escolha ao acaso, em que parte das 200 adesões também seria espontânea.
 
 O controle mede o efeito médio da campanha, mas não diz em quais clientes ela faz diferença. Para isso existe a modelagem de *uplift*, que compara clientes que receberam e que não receberam a campanha para estimar o efeito dela conforme o perfil de cada um. A distinção vale para outros projetos em que o modelo escolhe a quem dirigir uma ação, como uma oferta para reter clientes ou uma ligação de cobrança.
+
+## Um modelo para cada decisão {#sec-varios-modelos}
+
+É comum que um projeto comece com a expectativa de que um único modelo responda a tudo o que a empresa quer saber sobre os clientes. Na prática, cada modelo aprende a prever um alvo e serve à decisão para a qual esse alvo foi definido. O modelo de adesão não informa quanto o cliente vai comprar, e o modelo de compras não informa quem vai aderir.
+
+Os dois podem ser usados juntos. Suponha que a margem da MagnObra seja de 12% do valor das compras. A margem esperada de um cliente é a chance de ele aderir multiplicada pela margem sobre o que compraria no ano, como na @tbl-dois-modelos.
+
+| Cliente | Chance de aderir | Compras previstas no ano | Margem esperada |
+|:----|---:|---:|---:|
+| A | 10% | R$ 10 mil | R$ 120 |
+| B | 5% | R$ 40 mil | R$ 240 |
+
+: Margem esperada de dois clientes, combinando a previsão de adesão e a de compras. Valores hipotéticos. {#tbl-dois-modelos}
+
+Pelo modelo de adesão, o cliente A viria antes na lista da campanha. Com as duas previsões, o cliente B passa à frente, porque a menor chance de aderir é compensada pelo valor que ele compraria. A conta supõe que o modelo de compras valha também para clientes que ainda não aderiram, embora ele tenha aprendido só com quem aderiu, e essa suposição precisa ser verificada.
+
+A combinação tem um custo. Cada modelo precisa de dados, avaliação e acompanhamento próprios, e o erro de um passa para a conta feita com os dois. Por isso, vale começar pela decisão que traz mais retorno e acrescentar outro modelo quando ele mudar alguma escolha. Parte das decisões nem chega a precisar de um, como o envio da campanha a quem se cadastrou pela página de profissionais, que segue uma regra (@sec-preciso-modelo), e outras continuam com pessoas, como o que o consultor oferece em cada visita. Problemas maiores costumam ser resolvidos por esse conjunto de modelos, regras e pessoas.
 
 ## Riscos e cuidados
 
