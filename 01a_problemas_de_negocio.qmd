@@ -29,7 +29,7 @@ A escolha da técnica depende da pergunta de negócio. A @tbl-tipos-problema rel
 
 : Perguntas de negócio e os tipos de tarefa que elas costumam gerar. {#tbl-tipos-problema tbl-colwidths="[32,20,20,28]"}
 
-A mesma situação pode gerar perguntas de tipos diferentes, conforme a decisão que se quer apoiar. Para escolher quem recebe a campanha, a MagnObra precisa prever quem vai aderir ao programa, uma classificação. Depois da adesão, a rede quer escolher, a cada mês, 50 dos novos participantes para receber uma visita da equipe de vendas, e para isso precisa estimar quanto um profissional recém-chegado ao programa vai comprar nos 12 meses seguintes, uma regressão. Se quisesse adaptar o atendimento aos tipos de profissionais que tem, a tarefa seria de agrupamento. Este capítulo desenvolve a primeira pergunta, e o @sec-treinar-modelo usa a segunda para mostrar como um modelo é treinado e avaliado.
+A mesma situação pode gerar perguntas de tipos diferentes, conforme a decisão que se quer apoiar. Para escolher quem recebe a campanha, a MagnObra precisa prever quem vai aderir ao programa, uma classificação. Depois da adesão, a rede quer escolher, a cada mês, 50 dos novos participantes para receber uma visita da equipe de vendas, e para isso precisa estimar quanto um profissional recém-chegado ao programa vai comprar nos 12 meses seguintes, uma regressão. Se quisesse adaptar o atendimento aos tipos de profissionais que tem, a tarefa seria de agrupamento. A seguir, a primeira pergunta é transformada em um problema que um modelo possa resolver. A segunda é tratada no @sec-treinar-modelo.
 
 ## Traduzindo o problema de negócio
 
