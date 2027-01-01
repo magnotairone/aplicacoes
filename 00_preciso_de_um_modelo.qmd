@@ -2,7 +2,7 @@
 
 Quando uma empresa decide "usar ciência de dados", a primeira imagem costuma ser a de um modelo de aprendizado de máquina: um algoritmo que recebe muitos dados e devolve previsões. Mas a pergunta que deveria vir antes é mais simples: *eu preciso de um modelo para tomar essa decisão?* Muitas vezes a resposta é não, ou é "só para uma parte do problema".
 
-Para responder a essa pergunta, vamos acompanhar a MagnObra, uma rede de lojas de material de construção que quer encontrar, entre seus clientes, os profissionais de obra.
+Para responder a essa pergunta, vamos acompanhar a MagnObra, uma rede fictícia de lojas de material de construção que quer encontrar, entre seus clientes, os profissionais de obra.
 
 ## O caso da MagnObra
 
