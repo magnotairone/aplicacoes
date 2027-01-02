@@ -420,7 +420,7 @@ Para comparar modelos sem fixar um limiar, pode-se verificar o que acontece com 
 
 A área sob a curva, ou AUC, resume o desempenho em um número, que vale 0,5 para um sorteio e 1 para uma separação perfeita. No exemplo, ela é de `r py$auc`. Isso significa que, ao comparar um cliente que aderiu com um que não aderiu, escolhidos ao acaso, o modelo dá a maior probabilidade ao primeiro em `r sub("0,", "", py$auc)`% das vezes.
 
-A AUC considera todos os limiares, inclusive os que a empresa nunca usaria, e pode parecer boa mesmo quando a lista tem poucos acertos. A taxa de 4,7% de falsos positivos parece baixa, mas corresponde a 920 dos mil clientes contatados. Quando o evento é raro, a curva de precisão e *recall*, que relaciona essas duas medidas em cada limiar e cuja área é a AUC-PR, mostra melhor essa dificuldade.
+A AUC considera todos os limiares, inclusive os que a empresa nunca usaria, e pode parecer boa mesmo quando a lista tem poucos acertos. A taxa de falsos positivos de 4,7% parece baixa porque os 920 clientes indicados que não aderiram são comparados com os 19.600 que não aderiram no total. Na lista de mil contatos, porém, esses mesmos 920 são 92%. Quando o evento é raro, a curva de precisão e *recall*, que relaciona essas duas medidas em cada limiar e cuja área é a AUC-PR, mostra melhor essa dificuldade.
 
 ```{python}
 #| label: fig-treino-classificacao
